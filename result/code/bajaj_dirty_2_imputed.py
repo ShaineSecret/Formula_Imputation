@@ -1,8 +1,11 @@
 
+
 import pandas as pd
 import numpy as np
+from sklearn.impute import SimpleImputer
 
-data = {
+# Load the data
+data = pd.DataFrame({
     'date': ['2015-02-04 13:45:00+05:30', '2015-02-04 13:55:00+05:30', '2015-02-04 14:05:00+05:30', '2015-02-04 14:15:00+05:30', '2015-02-04 14:25:00+05:30', '2015-02-04 14:35:00+05:30', '2015-02-04 14:45:00+05:30', '2015-02-04 14:55:00+05:30', '2015-02-04 15:05:00+05:30', '2015-02-04 15:15:00+05:30', '2015-02-04 15:25:00+05:30', '2015-02-05 09:15:00+05:30', '2015-02-05 09:25:00+05:30', '2015-02-05 09:35:00+05:30', '2015-02-05 09:45:00+05:30', '2015-02-05 09:55:00+05:30', '2015-02-05 10:05:00+05:30', '2015-02-05 10:15:00+05:30', '2015-02-05 10:25:00+05:30', '2015-02-05 10:35:00+05:30'],
     'close': [409.0, 407.99, 407.4, 406.0, 406.7, 407.0, 406.99, 407.01, 410.0, 411.51, 421.0, 411.4, 409.0, 407.51, 407.21, 408.29, 408.28, 408.5, 408.0, 408.5],
     'high': [410.0, 409.0, 408.0, 407.4, 406.95, 407.0, 407.57, 408.0, 411.01, 412.23, 421.0, 414.85, 411.5, 410.0, 408.0, 408.5, 408.5, 408.5, 408.5, 408.5],
@@ -15,15 +18,20 @@ data = {
     'MOM10': [-1.8, -2.81, -4.04, -4.5, -5.2, -3.97, -4.31, -0.99, 0.5, 2.48, 12.0, 3.41, 1.6, 1.51, 0.51, np.nan, 1.29, 1.49, -2.0, -3.01],
     'ROC5': [-0.479353724, -0.804765378, -0.147058824, -0.854700855, -0.569640369, -0.488997555, -0.245104047, -0.095729013, 0.985221675, 1.182689943, 3.43980344, 1.083564707, 0.488931476, -0.607317073, -1.044932079, -3.019002375, -0.758385999, -0.122249389, 0.120242448, 0.316789863],
     'RSI8': [37.97423872, 32.82107532, 30.09463208, 24.56154705, 31.73365636, 34.77110744, 34.71226965, 34.96381416, 60.78114411, 68.09179905, 86.35750355, 51.966038, 46.6571807, 43.50380536, 42.83759831, 46.22566148, 46.19668671, 47.03146189, 45.20953954, 47.53240723]
-}
+})
 
-df = pd.DataFrame(data)
+# Create an imputer object that uses 'mean' as the strategy
+imputer = SimpleImputer(missing_values=np.nan, strategy='mean')
 
-# Impute the missing value in 'MOM10'
-missing_index = 15
-close_current = df.loc[missing_index, 'close']
-close_10_ago = df.loc[missing_index - 10, 'close']
-df.loc[missing_index, 'MOM10'] = close_current - close_10_ago
+# Perform imputation on our dataset
+imputed_data = imputer.fit_transform(data.select_dtypes(include=[np.number]))
 
-# Save the DataFrame to a CSV file
-df.to_csv('D:/Mphil/DataLake/Agent/FormulaImputation/code/result/data_temp/bajaj_dirty_2_imputed.csv', index=False)
+# Convert the imputed_data back into a pandas dataframe
+imputed_data = pd.DataFrame(imputed_data, columns=data.select_dtypes(include=[np.number]).columns)
+
+# Merge the imputed data with non-numeric data
+data[data.select_dtypes(include=[np.number]).columns] = imputed_data
+
+# Save the dataset in csv format
+data.to_csv('D:/Mphil/DataLake/Agent/FormulaImputation/code/result/data_temp/bajaj_dirty_2_imputed.csv', index=False)
+

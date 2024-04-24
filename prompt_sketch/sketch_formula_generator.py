@@ -58,7 +58,7 @@ Step 1 Finding Missing value: find the location of the missing value and describ
 
 Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
 
-Step 3 Drafting Solution: Draft the solution for missing value imputation, based on the related columns you find. Outputting the solution.
+Step 3 Drafting Solution: Using the related Columns you find in Step 2, draft the solution for missing value imputation. The solution should be based on the related columns you find. Outputting the solution.
 
 Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
 
@@ -66,7 +66,7 @@ Step 5 Finding Related Rows: Find the values of other rows in the table that are
 
 Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
 
-Step 7 Rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Remember the index in Python is 0-based, the fist number start with 0! Generate the rebuilt solution in Python code way. So be Extremly careful with the row index when rebuild your Python code. And write your code in this format:
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Remember the index in Python is 0-based, the fist number start with 0! Generate the rebuilt solution in Python code way. So be Extremly careful with the row index when rebuild your Python code. And write your code in this format:
 ### Python
 your python code for rebuilt solution
 ### Python

@@ -15,7 +15,8 @@ def gpt4_openai(API_file_path, formatted_query, API_URL, temperature=0.0):
         api_config = f.read()  # 从认证文件中读取API认证信息
     client = OpenAI(api_key=api_config)
     response = client.chat.completions.create(
-        model="gpt-4-turbo-2024-04-09",
+        # model="gpt-4-turbo-2024-04-09",
+        model="gpt-4-0613",
         messages=[
             {"role": "system", "content": 'you are a miss value imputation helper}'},
             {"role": "user", "content": formatted_query}
