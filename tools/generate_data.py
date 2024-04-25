@@ -146,7 +146,7 @@ class DataGenerator:
 if __name__ == "__main__":
     # sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula_Imputation/main_console.txt', sys.stdout)
     data_path = "D:\Mphil\DataLake\Agent\FormulaImputation\code\dataset\\bajaj\\bajaj.csv"
-    save_path = "D:\Mphil\DataLake\Agent\FormulaImputation\code\dataset\\bajaj"
-    reserve_col = ["date", "high", "low", "open", "volume"]
-    data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col, sub_items=20, step=20, nan_items=1, row_protect=10)
+    save_path = "D:\Mphil\DataLake\Agent\FormulaImputation\code\dataset\\bajaj\\sma5"
+    reserve_col = ["date", "close", "high", "low", "open", "volume", "ema5", "CCI5", "MOM10", "ROC5", "RSI8"]
+    data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col, sub_items=10, step=20, nan_items=1, row_protect=10)
     print(data_generator.chunk_data_sequence())

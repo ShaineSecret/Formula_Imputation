@@ -1,5 +1,5 @@
 {
-    "dirty_data_dir": "D:/Mphil/DataLake/Agent/FormulaImputation/code/dataset/bajaj/dirty_data",
+    "dirty_data_dir": "D:/Mphil/DataLake/Agent/FormulaImputation/code/dataset/bajaj/sma5/dirty_data",
     "API_file_path": "D:/Mphil/DataLake/Agent/FormulaImputation/code/examples/API/API_OpenAI.txt",
     "API_URL": "https://api.openai.com/v1/chat/completions",
     "model": "gpt4-openai",
