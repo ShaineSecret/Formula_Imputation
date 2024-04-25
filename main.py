@@ -298,7 +298,7 @@ def main():
 
         # 尝试执行填充方法，如有错误则重试最多3次
         retries = 0
-        while retries < 2:
+        while retries < 1:
             try:
                 # 根据配置选择填充方法
                 if config["imputation_method"] == "sketch":
@@ -325,8 +325,8 @@ def main():
             except Exception as e:
                 print('error', e)
                 retries += 1
-                print(f"Error processing CSV file {dirty_data_path}, retry {retries}/2: {e}")
-                if retries == 2:
+                print(f"Error processing CSV file {dirty_data_path}, retry {retries}/1: {e}")
+                if retries == 1:
                     error_data_ids.append(file_num)
         # 计算整体准确率
     accuracy = acc_num / total
