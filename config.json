@@ -3,7 +3,7 @@
     "API_file_path": "D:/Mphil/DataLake/Agent/FormulaImputation/code/examples/API/API_OpenAI.txt",
     "API_URL": "https://api.openai.com/v1/chat/completions",
     "model": "gpt4-openai",
-    "imputation_method": "sketch",
-    "result_save_path": "D:/Mphil/DataLake/Agent/FormulaImputation/code/result",
+    "imputation_method": "unprompt",
+    "result_save_path": "D:/Mphil/DataLake/Agent/FormulaImputation/code/result/result_sma5",
     "temperature": 0.0
 }

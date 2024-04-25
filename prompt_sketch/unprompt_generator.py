@@ -19,6 +19,7 @@ from prompt_sketch.answer_generator import AnswerGenerator
 from tools.data_loader import load_formula_data
 from tools.llm_response import llm_response
 from tools.save_file import autoname_save_file
+import jinja2
 
 class UnpromptGeneratorFormula(AnswerGenerator):
     def __init__(self, dirty_data_path, API_file_path, API_URL, result_save_path, temperature=0.0, model="gpt4"):
@@ -51,12 +52,21 @@ class UnpromptGeneratorFormula(AnswerGenerator):
         
 Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
 
-Give solution for each missing value! This is extremely important! Omitting any missing value is forbidden. 
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
 
 Here is the data:
-{data}
+{{data}}
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
         """
-        self.unprompt_formula_prompt = PromptTemplate.from_template(template=prompt_template)
+        self.unprompt_formula_prompt = PromptTemplate.from_template(template=prompt_template, template_format="jinja2")
 
         return self.unprompt_formula_prompt
 
@@ -86,10 +96,14 @@ Here is the data:
         """
         self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
         # Save the response as a JSON file (optional)
-        response_file_path = autoname_save_file(self.save_answer_path + '/response/umprompt_response', self.dirty_data_path, "json")
-        with open(response_file_path, "w") as f:
-            json.dump(self.response, f)
-
+        self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
+        # Save the response as a JSON file (optional)
+        response_file_path = autoname_save_file(self.save_answer_path + '/response/unprompt_response', self.dirty_data_path, "json")
+        json_data = json.dumps(self.response, indent=4)
+        if self.model != "gpt4-openai":
+            with open(response_file_path, "w") as f:
+                f.write(json_data)
+        
         return self.response, response_file_path
     
 

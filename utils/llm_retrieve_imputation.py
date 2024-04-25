@@ -24,7 +24,7 @@ pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
 class llmRetrieveImputation:
-    def __init__(self, llm_response_path, dirty_data_path, API_file_path, API_URL, result_save_path, model="gpt4",temperature=0.0,prompt_method='cot'):
+    def __init__(self, llm_response_path, dirty_data_path, API_file_path, API_URL, result_save_path, cot_response, model="gpt4",temperature=0.0,prompt_method='cot'):
         self.llm_response_path= llm_response_path
         self.dirty_data_path = dirty_data_path
         self.API_file_path = API_file_path
@@ -33,6 +33,7 @@ class llmRetrieveImputation:
         self.result_save_path = result_save_path
         self.model = model
         self.prompt_method = prompt_method
+        self.cot_response = cot_response
 
     def llm_retrieve_prompt(self):
         """
@@ -127,17 +128,22 @@ class llmRetrieveImputation:
         # 处理输入的规则文件路径
         if retrieve_value_path != None:
             self.retrieve_value_path = retrieve_value_path
+        if self.model != "gpt4-openai":
+            with open(self.retrieve_value_path, "r") as f:
+                imputation_pairs = json.load(f)["choices"][0]["message"]["content"]
+        else:
+            imputation_pairs = self.cot_response
 
-        # 加载缺失值填充规则
-        with open(self.retrieve_value_path, "r") as f:
-            imputation_pairs = json.load(f)["choices"][0]["message"]["content"]
 
         # 对规则内容进行预处理和反义处理,剔除json控制格式的prompt
+        imputation_pairs = imputation_pairs[imputation_pairs.index("### json"): ]
         imputation_pairs = imputation_pairs.strip('"')
         imputation_pairs = de_escape_char(imputation_pairs)
         imputation_pairs = imputation_pairs.replace("### json", "")
+        imputation_pairs = imputation_pairs.replace("```json", "")
         imputation_pairs = ast.literal_eval(imputation_pairs)
-
+        print("###################### Here is the imputation pairs ###############################")
+        print(imputation_pairs)
         # 读取待处理的数据集
         dirty_data = pd.read_csv(self.dirty_data_path)
 

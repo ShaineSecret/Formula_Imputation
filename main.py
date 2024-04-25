@@ -164,7 +164,8 @@ def cot_imputation(input_config, dirty_data_path, raw_data_path):
     cot_formatted_query = cot_gen.query_generate()
     # 获取cot响应和响应路径
     cot_response, cot_response_path = cot_gen.answer()
-
+    print(f"###################### Here is the cot answer ######################")
+    print(cot_response)
     # 初始化llmRetrieveImputation对象，用于检索和填充缺失值
     llm_retrieve_imputation = llmRetrieveImputation(
         llm_response_path=cot_response_path,
@@ -174,11 +175,12 @@ def cot_imputation(input_config, dirty_data_path, raw_data_path):
         API_file_path=input_config['API_file_path'],
         API_URL=input_config['API_URL'],
         temperature=input_config['temperature'],
-        model=input_config['model'])
+        model=input_config['model'],
+        cot_response=cot_response)
     # 使用cot方法进行推理响应
-    cot_reasoning_response = llm_retrieve_imputation.llm_retrieve_prompt()
+    # cot_reasoning_response = llm_retrieve_imputation.llm_retrieve_prompt()
     # 检索填充的值和值路径
-    cot_retrieve_value, cot_retrieve_value_path = llm_retrieve_imputation.llm_retrieve_value()
+    # cot_retrieve_value, cot_retrieve_value_path = llm_retrieve_imputation.llm_retrieve_value()
     # 应用规则进行数据填充，获取清洗后的数据路径
     cot_clean_data_path = llm_retrieve_imputation.rule_impute()
 
