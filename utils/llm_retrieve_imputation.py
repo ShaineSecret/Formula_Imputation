@@ -24,7 +24,7 @@ pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
 class llmRetrieveImputation:
-    def __init__(self, llm_response_path, dirty_data_path, API_file_path, API_URL, result_save_path, cot_response, model="gpt4",temperature=0.0,prompt_method='cot'):
+    def __init__(self, llm_response_path, dirty_data_path, API_file_path, API_URL, result_save_path, reasoning_response, model="gpt4",temperature=0.0,prompt_method='cot'):
         self.llm_response_path= llm_response_path
         self.dirty_data_path = dirty_data_path
         self.API_file_path = API_file_path
@@ -33,7 +33,7 @@ class llmRetrieveImputation:
         self.result_save_path = result_save_path
         self.model = model
         self.prompt_method = prompt_method
-        self.cot_response = cot_response
+        self.reasoning_response = reasoning_response
 
     def llm_retrieve_prompt(self):
         """
@@ -132,7 +132,7 @@ class llmRetrieveImputation:
             with open(self.retrieve_value_path, "r") as f:
                 imputation_pairs = json.load(f)["choices"][0]["message"]["content"]
         else:
-            imputation_pairs = self.cot_response
+            imputation_pairs = self.reasoning_response
 
 
         # 对规则内容进行预处理和反义处理,剔除json控制格式的prompt
