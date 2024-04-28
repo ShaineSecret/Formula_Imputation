@@ -1,0 +1,887 @@
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data
+['bajaj_dirty_20.csv', 'bajaj_dirty_21.csv', 'bajaj_dirty_22.csv', 'bajaj_dirty_23.csv', 'bajaj_dirty_24.csv', 'bajaj_dirty_25.csv', 'bajaj_dirty_26.csv', 'bajaj_dirty_27.csv', 'bajaj_dirty_28.csv', 'bajaj_dirty_29.csv']
+###################### Now runing bajaj_dirty_20.csv ######################
+csv file id: 20
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-19 10:25:00+05:30  424.31   426.0   423.0   426.0   8830  426.662   
+1   2015-02-19 10:35:00+05:30   422.3  425.42   422.3  424.31   6140  425.322   
+2   2015-02-19 10:45:00+05:30   423.8  424.54  420.64   422.4   7980  424.482   
+3   2015-02-19 10:55:00+05:30   425.5   425.5   423.8   423.8    590  424.382   
+4   2015-02-19 11:05:00+05:30  424.82   426.9  424.82   425.5   4290  424.146   
+5   2015-02-19 11:15:00+05:30  425.48   426.7   424.8  424.82    550   424.38   
+6   2015-02-19 11:25:00+05:30   426.0   430.0  425.48  425.48   4340   425.12   
+7   2015-02-19 11:35:00+05:30   426.8   426.9   426.0   426.0    750   425.72   
+8   2015-02-19 11:45:00+05:30   426.5   426.8  426.06   426.8   1010   425.92   
+9   2015-02-19 11:55:00+05:30   426.9   426.9   426.4   426.5    220  426.336   
+10  2015-02-19 12:05:00+05:30   426.8   428.5   426.5   426.9   8550    426.6   
+11  2015-02-19 12:15:00+05:30   426.5   428.5   426.0   426.8   8250    426.7   
+12  2015-02-19 12:25:00+05:30   427.0   428.5  425.48   426.5  10300   426.74   
+13  2015-02-19 12:35:00+05:30  427.02  427.38   426.5   427.0   1800  426.844   
+14  2015-02-19 12:45:00+05:30   426.5  427.02  426.02  427.02   2070  426.764   
+15  2015-02-19 12:55:00+05:30   426.5   426.5   426.5   426.5     30  426.704   
+16  2015-02-19 13:05:00+05:30  427.64  429.22   426.5   426.5   3620  426.932   
+17  2015-02-19 13:15:00+05:30  426.21  427.64   426.1  427.64    760  426.774   
+18  2015-02-19 13:25:00+05:30  426.68   427.5  426.21  426.21    590  426.706   
+19  2015-02-19 13:35:00+05:30   427.0  427.49  426.68  426.68    330  426.806   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   426.3938102  -129.6603148  -7.59  -1.093240093   24.1895999  
+1   425.0292068  -106.7224023  -10.6  -1.561771562  18.81469319  
+2   424.6194712  -83.24053452  -8.21  -0.981308411  31.74888119  
+3   424.9129808   32.17520028  -4.68  -0.117370892  43.42360495  
+4   424.8819872   98.29721362  -5.48  -0.276995305  40.27428613  
+5   425.0813248   73.91523713  -3.52   0.275741793  44.72136691  
+6   425.3875499    123.383342   -3.0   0.876154393  48.19464591  
+7   425.8583666   55.76208178   -1.2   0.707881076  53.34844078  
+8   426.0722444   22.25471085    0.5   0.235017626  51.16689294  
+9   426.3481629    39.7865114    0.9   0.489619133  54.03130734  
+10  426.4987753   95.11189635   2.49   0.310237849   53.1407112  
+11  426.4991835    49.5951417    4.2   0.117370892  50.29820747  
+12  426.6661223   29.27927928    3.2   0.046860356  54.89388742  
+13  426.7840816  -14.86697966   1.52   0.121922626  55.08374729  
+14  426.6893877           NaN   1.68  -0.093698758  48.96016013  
+15  426.6262585  -85.26234568   1.02  -0.070290534  48.96016013  
+16  426.9641723   156.1876248   1.64   0.267291911  61.28426396  
+17  426.7127815  -39.41441441  -0.59   -0.18501171  45.52545277  
+18  426.7018544  -9.364627786   0.18  -0.079621563  50.32364826  
+19  426.8012362   17.73304577    0.1   0.117233294  53.50996023  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': '8e02c5dc-7987-41cd-ba0b-091eaea61a0a', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:03:59', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 14. \n\nNext, we need to decide on a strategy to fill this missing value. Since \'CCI5\' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. \n\nOne common method is to use interpolation, which estimates the missing value based on the values before and after it. In this case, we can take the average of the \'CCI5\' values at row 13 and row 15. \n\nThe \'CCI5\' value at row 13 is -14.86697966 and at row 15 is -85.26234568. The average of these two values is -50.06466267. \n\nSo, we can fill the missing value with -50.06466267. \n\nHere is the JSON file:\n\n### json\n{\n"missing value 1": {"row": 14, "column": "CCI5", "value": -50.06466267}\n}\n### json'}}], 'usage': {'completion_tokens': 262, 'prompt_tokens': 1936, 'total_tokens': 2198}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 14. 
+
+Next, we need to decide on a strategy to fill this missing value. Since 'CCI5' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. 
+
+One common method is to use interpolation, which estimates the missing value based on the values before and after it. In this case, we can take the average of the 'CCI5' values at row 13 and row 15. 
+
+The 'CCI5' value at row 13 is -14.86697966 and at row 15 is -85.26234568. The average of these two values is -50.06466267. 
+
+So, we can fill the missing value with -50.06466267. 
+
+Here is the JSON file:
+
+### json
+{
+"missing value 1": {"row": 14, "column": "CCI5", "value": -50.06466267}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 14, 'column': 'CCI5', 'value': -50.06466267}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_20_imputed.csv
+Result of bajaj_dirty_20.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_21.csv ######################
+csv file id: 21
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-19 13:45:00+05:30   426.2   427.0   426.2   427.0   6350  426.746   
+1   2015-02-19 13:55:00+05:30   426.5   426.9   426.2   426.2    520  426.518   
+2   2015-02-19 14:05:00+05:30   426.5   426.8   426.5   426.5    790  426.576   
+3   2015-02-19 14:15:00+05:30  427.02  427.02   426.5   426.5    460  426.644   
+4   2015-02-19 14:25:00+05:30   427.0  427.02   427.0  427.02   1070  426.644   
+5   2015-02-19 14:35:00+05:30   429.0   429.0   426.5   427.0  71180  427.204   
+6   2015-02-19 14:45:00+05:30   427.9   429.0  426.01   429.0   5840  427.484   
+7   2015-02-19 14:55:00+05:30  428.99  428.99   427.1   427.9   2840  427.982   
+8   2015-02-19 15:05:00+05:30   431.0   432.0  428.99  428.99  12280  428.778   
+9   2015-02-19 15:15:00+05:30   431.0   432.5   431.0   431.0  32400  429.578   
+10  2015-02-19 15:25:00+05:30  428.74  431.52  428.74   431.0  32360  429.526   
+11  2015-02-20 09:15:00+05:30   425.0   429.1   422.4  428.74   5560  428.946   
+12  2015-02-20 09:25:00+05:30   425.1   426.5   425.0   425.0   5000  428.168   
+13  2015-02-20 09:35:00+05:30  424.98  425.95   423.3   425.1   2480  426.964   
+14  2015-02-20 09:45:00+05:30   423.0  424.99  422.68  424.98   3280  425.364   
+15  2015-02-20 09:55:00+05:30  421.81   424.6   421.2   423.0  10160  423.978   
+16  2015-02-20 10:05:00+05:30  420.01  422.69   418.0  421.81  58980   422.98   
+17  2015-02-20 10:15:00+05:30   420.7   421.5  419.02  420.01  11460    422.1   
+18  2015-02-20 10:25:00+05:30  421.51   422.0   420.7   420.7   8040  421.406   
+19  2015-02-20 10:35:00+05:30   421.5  422.43   420.6  421.51   8510  421.106   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   426.6008242  -85.87290338   -0.6  -0.070339977  45.22244086  
+1   426.5672161  -61.70108161    0.0  -0.266579366  48.63205575  
+2   426.5448107  -32.01506591   -0.5   0.068041576  48.63205575  
+3   426.7032072   48.47277556    0.0    0.07968501  54.97668313  
+4   426.8021381   111.5819209    0.5           0.0  54.67981772  
+5   427.5347587   166.6666667    2.5   0.656968559  71.97483952  
+6   427.6565058   49.37638818   0.26   0.328253224  58.05010014  
+7   428.1010039   93.18555008   2.78   0.583821805  65.58930542  
+8   429.0673359   166.6666667   4.32   0.932040654  75.04216263  
+9   429.7115573   102.5264575    4.0    0.93676815  75.04216263  
+10  429.3877049   5.388924342   2.54  -0.060606061  53.47062175  
+11  427.9251366   -137.303744   -1.5  -0.677728441  34.63875954  
+12  426.9834244  -82.87885398   -1.4  -0.906781044  35.33469618  
+13  426.3156163  -69.00389538  -2.04   -1.39675174  34.82615268  
+14  425.2104108   -96.6954023   -4.0  -1.856148492  27.39206861  
+15  424.0769406  -115.3524192  -7.19   -1.61636423  23.88938678  
+16  422.7212937  -132.9142988  -7.89  -1.174117647  19.56460309  
+17  422.0475291  -79.67712904  -8.29  -1.035050576  25.47516719  
+18  421.8683528           NaN  -9.49  -0.816509012  32.16287137  
+19  421.7455685   27.09725316   -9.5  -0.354609929  32.12220005  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': '5f5fd349-db74-4775-b841-3e6db1c66d58', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:04:23', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 18. \n\nNext, we need to decide on a strategy to fill this missing value. Since \'CCI5\' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. \n\nOne common method is to use interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation between the \'CCI5\' values at row 17 and row 19. \n\nThe \'CCI5\' value at row 17 is -79.67712904 and at row 19 is 27.09725316. The interpolated value would be the average of these two, which is -26.28993794.\n\nSo, the JSON file would be:\n\n### json\n{\n"missing value 1": {"row": 18, "column": "CCI5", "value": -26.28993794}\n}\n### json'}}], 'usage': {'completion_tokens': 252, 'prompt_tokens': 1939, 'total_tokens': 2191}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 18. 
+
+Next, we need to decide on a strategy to fill this missing value. Since 'CCI5' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. 
+
+One common method is to use interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation between the 'CCI5' values at row 17 and row 19. 
+
+The 'CCI5' value at row 17 is -79.67712904 and at row 19 is 27.09725316. The interpolated value would be the average of these two, which is -26.28993794.
+
+So, the JSON file would be:
+
+### json
+{
+"missing value 1": {"row": 18, "column": "CCI5", "value": -26.28993794}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 18, 'column': 'CCI5', 'value': -26.28993794}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_21_imputed.csv
+Result of bajaj_dirty_21.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_22.csv ######################
+csv file id: 22
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open  volume  \
+0   2015-02-20 10:45:00+05:30  421.01  421.99  420.65   421.0    1760   
+1   2015-02-20 10:55:00+05:30  421.52  421.99  421.01  421.01    3010   
+2   2015-02-20 11:05:00+05:30  418.65  421.52  418.65  421.52   14090   
+3   2015-02-20 11:15:00+05:30   419.8  419.89  418.65  418.65    7240   
+4   2015-02-20 11:25:00+05:30   421.5  421.75   419.8  419.87    5160   
+5   2015-02-20 11:35:00+05:30   421.7   421.7   421.5   421.5    1990   
+6   2015-02-20 11:45:00+05:30  421.34   421.8   420.1   421.7    5260   
+7   2015-02-20 11:55:00+05:30  420.95  421.34  420.57  421.34    1610   
+8   2015-02-20 12:05:00+05:30  421.69   421.7  420.28  420.95    5620   
+9   2015-02-20 12:15:00+05:30   421.5  421.69   420.5  421.69    4060   
+10  2015-02-20 12:25:00+05:30   421.4   421.5  420.15   421.5    1410   
+11  2015-02-20 12:35:00+05:30   421.4   421.5   421.4   421.4    2610   
+12  2015-02-20 12:45:00+05:30   421.5   421.5  420.81   421.0   14240   
+13  2015-02-20 12:55:00+05:30   421.4   421.5  421.01   421.5   40970   
+14  2015-02-20 13:05:00+05:30   421.6  421.65  420.31   421.4   23270   
+15  2015-02-20 13:15:00+05:30  421.71   422.5  421.43   421.6   21210   
+16  2015-02-20 13:25:00+05:30   423.0   423.0  421.71  421.71   14230   
+17  2015-02-20 13:35:00+05:30   422.2   423.0  421.51   423.0   25460   
+18  2015-02-20 13:45:00+05:30   417.6   422.2   416.0   422.2  109950   
+19  2015-02-20 13:55:00+05:30  417.16  418.39   413.0   417.6   22570   
+
+       sma5         ema5          CCI5  MOM10          ROC5         RSI8  
+0   420.946   421.500379   34.52506134  -7.73  -0.189658851  29.99791617  
+1   421.248  421.5069193   61.92851205  -3.48    0.35951525  35.10294615  
+2   420.838  420.5546129  -166.6666667  -6.45    -0.4872831  23.89549196  
+3   420.496  420.3030753  -89.22955975  -5.18  -0.405684325  33.60323389  
+4   420.496  420.7020502   36.98320413   -1.5           0.0  45.37501545  
+5   420.634  421.0347001   74.06853955  -0.11   0.163891594  46.64684352  
+6   420.598  421.1364667   42.34088457   1.33    -0.0427026  44.51475366  
+7   421.058  421.0743112   15.38585468   0.25   0.549384928  42.13059636  
+8   421.436  421.2795408   14.17004049   0.18   0.450214388  48.15230134  
+9   421.436  421.3530272   2.407704655    0.0           0.0  46.72558051  
+10  421.376  421.3686848  -55.55555556   0.39  -0.071140621  45.90741135  
+11  421.388  421.3791232   117.1735242  -0.12   0.014240281  45.90741135  
+12  421.498  421.4194155   25.16619183   2.85   0.130656848   47.1168657  
+13   421.44  421.4129436   34.46771379    1.6  -0.068770898  45.94288245  
+14   421.46  421.4752958  -32.85827395    0.1   0.023724792  48.85564547  
+15  421.522  421.5535305   160.2387511   0.01   0.073564309  50.53112429  
+16  421.842   422.035687    132.647227   1.66   0.379686758  65.62432745  
+17  421.982   422.090458   56.65349144   1.25   0.166073547  53.95660219  
+18  421.222  420.5936387           NaN  -4.09  -0.901756051  24.88346259  
+19  420.334  419.4490924  -118.0276406  -4.34   -1.05313093  23.49929413  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': 'c79eec66-e26f-480f-a8dd-a970ca2db15b', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:04:51', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 18. \n\nNext, we need to decide on a method to fill in this missing value. Since \'CCI5\' is a numerical column, we can use methods such as mean, median, mode, or interpolation to fill in the missing value. \n\nIn this case, since we only have one missing value and it\'s surrounded by other values in the \'CCI5\' column, we can use interpolation to fill in the missing value. Interpolation is a method of estimating values between two known values. \n\nLooking at the \'CCI5\' values in row 17 and row 19, we can calculate the average of these two values to fill in the missing value at row 18. \n\nThe \'CCI5\' value at row 17 is 56.65349144 and at row 19 is -118.0276406. The average of these two values is -30.68707458. \n\nSo, we can fill in the missing value at row 18 in the \'CCI5\' column with -30.68707458. \n\nHere is the JSON file with the missing value and the imputed value:\n\n### json\n{\n"missing value 1": {"row": 18, "column": "CCI5", "value": -30.68707458}\n}\n### json'}}], 'usage': {'completion_tokens': 303, 'prompt_tokens': 1938, 'total_tokens': 2241}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 18. 
+
+Next, we need to decide on a method to fill in this missing value. Since 'CCI5' is a numerical column, we can use methods such as mean, median, mode, or interpolation to fill in the missing value. 
+
+In this case, since we only have one missing value and it's surrounded by other values in the 'CCI5' column, we can use interpolation to fill in the missing value. Interpolation is a method of estimating values between two known values. 
+
+Looking at the 'CCI5' values in row 17 and row 19, we can calculate the average of these two values to fill in the missing value at row 18. 
+
+The 'CCI5' value at row 17 is 56.65349144 and at row 19 is -118.0276406. The average of these two values is -30.68707458. 
+
+So, we can fill in the missing value at row 18 in the 'CCI5' column with -30.68707458. 
+
+Here is the JSON file with the missing value and the imputed value:
+
+### json
+{
+"missing value 1": {"row": 18, "column": "CCI5", "value": -30.68707458}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 18, 'column': 'CCI5', 'value': -30.68707458}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_22_imputed.csv
+Result of bajaj_dirty_22.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_23.csv ######################
+csv file id: 23
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-20 14:05:00+05:30  417.99   418.5   413.0  417.16  16790   419.59   
+1   2015-02-20 14:15:00+05:30   418.0  418.97   416.5  417.99   4050   418.59   
+2   2015-02-20 14:25:00+05:30   418.1   418.4   416.0   418.0   8120   417.77   
+3   2015-02-20 14:35:00+05:30   418.0   418.4  417.58   418.1   7180   417.85   
+4   2015-02-20 14:45:00+05:30   419.0   419.0  417.74   418.0   7590  418.218   
+5   2015-02-20 14:55:00+05:30   419.5  419.75   418.1   419.0  11420   418.52   
+6   2015-02-20 15:05:00+05:30  419.82  422.54  418.01   419.5  35140  418.884   
+7   2015-02-20 15:15:00+05:30  417.29  419.82   417.0  419.82  28120  418.722   
+8   2015-02-20 15:25:00+05:30   416.8   417.5   415.5  417.29  14540  418.482   
+9   2015-02-23 09:15:00+05:30   421.9   422.0   416.0   416.0   7440  419.062   
+10  2015-02-23 09:25:00+05:30  422.59  423.78  421.14   421.9   3530   419.68   
+11  2015-02-23 09:35:00+05:30   421.5  422.59  421.11  422.59    690  420.016   
+12  2015-02-23 09:45:00+05:30  420.71   421.4  420.61   421.4   1790    420.7   
+13  2015-02-23 09:55:00+05:30   424.9   425.0   420.6   420.6   3230   422.32   
+14  2015-02-23 10:05:00+05:30   422.5   425.0  421.68   424.9   7200   422.44   
+15  2015-02-23 10:15:00+05:30   423.0  423.76   421.9   422.5   1500  422.522   
+16  2015-02-23 10:25:00+05:30   423.0   423.0   423.0   423.0    330  422.822   
+17  2015-02-23 10:35:00+05:30   423.0  423.89   422.1   423.0   2150   423.28   
+18  2015-02-23 10:45:00+05:30  423.51   424.3  422.21   423.0   1910  423.002   
+19  2015-02-23 10:55:00+05:30  423.02  423.51  423.02  423.51    500  423.106   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   418.9627283  -71.16202832  -3.41  -0.882122786  31.69098444  
+1   418.6418189  -17.23247042   -3.4  -1.182033097  31.79155251  
+2   418.4612126   15.23906639   -3.4  -0.971103742  32.92021907  
+3   418.3074751   76.99767261   -3.4   0.095785441  32.30921259  
+4   418.5383167    110.403397   -2.6   0.441077764  44.15489663  
+5   418.8588778   117.9659267  -2.21   0.361252662  49.23164482  
+6   419.1792519   127.1471681  -3.18   0.435406699  52.39689284  
+7   418.5495012  -71.89542484  -4.91  -0.193733557  33.51581099  
+8   417.9663342  -134.3658236   -0.8   -0.28708134  31.04003657  
+9   419.2775561   68.83475063   4.74   0.692124105  63.29326285  
+10  420.3817041   119.7451564    4.6    0.73659118  65.76879829  
+11  420.7544694   66.85716878    3.5   0.400171502  58.63018311  
+12  420.7396463   22.85729706   2.61   0.819573917  53.79381908  
+13  422.1264308   115.2748963    6.9   1.943378119  69.19603559  
+14  422.2509539           NaN    3.5   0.142213795   56.8014564  
+15  422.5006359   35.64196031    3.5   0.097020753  58.56844019  
+16  422.6670906   31.11615016   3.18   0.355871886  58.56844019  
+17  422.7780604  -37.27714749   5.71   0.544317939  58.56844019  
+18  423.0220403   164.7286822   6.71  -0.327135797  60.99746689  
+19  423.0213602    47.1349353   1.12   0.123076923  57.30823552  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': '0867cb4b-356c-4708-bc61-d9e160f0a12e', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:05:10', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nThe missing value is in the \'CCI5\' column at row 14. The Commodity Channel Index (CCI) is a versatile indicator that can be used to identify a new trend or warn of extreme conditions. It is a momentum-based oscillator used to help determine when an investment vehicle is reaching a condition of being overbought or oversold. \n\nIn this case, we can use the average of the \'CCI5\' values from the rows immediately before and after the missing value for imputation. This is a simple and commonly used method for handling missing data. \n\nThe \'CCI5\' value from row 13 is 115.2748963 and from row 15 is 35.64196031. The average of these two values is 75.458428305. \n\nSo, the JSON file would look like this:\n\n### json\n{\n"missing value 1": {"row": 14, "column": "CCI5", "value": 75.458428305}\n}\n### json'}}], 'usage': {'completion_tokens': 214, 'prompt_tokens': 1941, 'total_tokens': 2155}}
+Let's think step by step. 
+
+The missing value is in the 'CCI5' column at row 14. The Commodity Channel Index (CCI) is a versatile indicator that can be used to identify a new trend or warn of extreme conditions. It is a momentum-based oscillator used to help determine when an investment vehicle is reaching a condition of being overbought or oversold. 
+
+In this case, we can use the average of the 'CCI5' values from the rows immediately before and after the missing value for imputation. This is a simple and commonly used method for handling missing data. 
+
+The 'CCI5' value from row 13 is 115.2748963 and from row 15 is 35.64196031. The average of these two values is 75.458428305. 
+
+So, the JSON file would look like this:
+
+### json
+{
+"missing value 1": {"row": 14, "column": "CCI5", "value": 75.458428305}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 14, 'column': 'CCI5', 'value': 75.458428305}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_23_imputed.csv
+Result of bajaj_dirty_23.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_24.csv ######################
+csv file id: 24
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-23 11:05:00+05:30  423.15   423.8  423.02  423.02    290  423.136   
+1   2015-02-23 11:15:00+05:30  423.51   424.1  423.15  423.15    800  423.238   
+2   2015-02-23 11:25:00+05:30  423.16   424.0  423.16  423.51    680   423.27   
+3   2015-02-23 11:35:00+05:30   424.4   424.4  423.16  423.16    650  423.448   
+4   2015-02-23 11:45:00+05:30   424.0   424.5   424.0   424.4    980  423.644   
+5   2015-02-23 11:55:00+05:30   423.0   424.1   423.0   424.0    980  423.614   
+6   2015-02-23 12:05:00+05:30   423.0   423.0  422.19   423.0    700  423.512   
+7   2015-02-23 12:15:00+05:30   422.4   423.3   422.4   423.0    580   423.36   
+8   2015-02-23 12:25:00+05:30   422.3  422.52   422.3   422.4   1090   422.94   
+9   2015-02-23 12:35:00+05:30   422.5   422.5   422.3   422.3     40   422.64   
+10  2015-02-23 12:45:00+05:30   420.8   422.5   420.8   422.5   1020    422.2   
+11  2015-02-23 12:55:00+05:30  419.14   422.5   417.6   420.8  13490  421.428   
+12  2015-02-23 13:05:00+05:30   424.0   424.0  418.51  419.04   5540  421.748   
+13  2015-02-23 13:15:00+05:30   422.0   424.0   422.0   424.0    660  421.688   
+14  2015-02-23 13:25:00+05:30   422.0   422.8   422.0   422.0   1440  421.588   
+15  2015-02-23 13:35:00+05:30   422.8   422.8   421.0   422.0   1950  421.988   
+16  2015-02-23 13:45:00+05:30  421.27  422.31  421.27  422.11   1120  422.414   
+17  2015-02-23 13:55:00+05:30  421.51  421.51   421.2  421.27   6370  421.916   
+18  2015-02-23 14:05:00+05:30   421.0  422.31   421.0  421.21   3620  421.716   
+19  2015-02-23 14:15:00+05:30   422.5   422.5   421.0   421.0    750  421.816   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   423.0642401   75.66862361   0.56   0.035460993  58.07703886  
+1   423.2128267   127.8344671   2.01   0.120567376  60.33752607  
+2   423.1952178   39.26282051   2.45   0.037825059  56.92696653  
+3   423.5968119   142.2955975   -0.5   0.210148521  64.94899499  
+4   423.7312079   103.2801418    1.5   0.231667533  60.77606075  
+5    423.487472  -77.73744707    0.0  -0.035448423  51.34979325  
+6   423.3249813        -125.0    0.0  -0.120422186  51.34979325  
+7   423.0166542  -83.73786408   -0.6  -0.179601097  45.78481101  
+8   422.7777695  -82.69780744  -1.21  -0.494816211  44.85880568  
+9   422.6851796  -73.07561885  -0.52  -0.353773585  47.29528899  
+10  422.0567864  -166.6666667  -2.35  -0.520094563  33.09126233  
+11  421.0845243  -141.1574338  -4.37  -0.912529551  24.78459905  
+12  422.0563495   43.34170854   0.84   0.378787879  59.12009298  
+13  422.0375663   73.66071429   -2.4  -0.071039545   48.6707252  
+14  422.0250442   47.80163599   -2.0  -0.118343195   48.6707252  
+15  422.2833628   31.50242326   -0.2   0.475285171  53.00988185  
+16  421.9455752  -162.6529052  -1.73   0.508183423   44.7427275  
+17  421.8003835  -100.1710498  -0.89  -0.587264151  46.24560959  
+18   421.533589           NaN   -1.3  -0.236966825  43.38025455  
+19   421.855726    60.6884058    0.0   0.118483412   53.1397165  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': '71c72bb0-7fb5-4626-926c-643d4314b923', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:05:34', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 18. \n\nNext, we need to decide on a strategy to fill this missing value. Since \'CCI5\' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the trend in the data. \n\nOne common method is to use interpolation, which estimates the missing value based on the values before and after it. In this case, the \'CCI5\' value at row 17 is -100.1710498 and at row 19 is 60.6884058. We can take the average of these two values to estimate the missing value at row 18.\n\nSo, the value for imputation would be (-100.1710498 + 60.6884058) / 2 = -19.741322.\n\nHere is the JSON file:\n\n### json\n{\n"missing value 1": {"row": 18, "column": "CCI5", "value": -19.741322}\n}\n### json'}}], 'usage': {'completion_tokens': 258, 'prompt_tokens': 1929, 'total_tokens': 2187}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 18. 
+
+Next, we need to decide on a strategy to fill this missing value. Since 'CCI5' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the trend in the data. 
+
+One common method is to use interpolation, which estimates the missing value based on the values before and after it. In this case, the 'CCI5' value at row 17 is -100.1710498 and at row 19 is 60.6884058. We can take the average of these two values to estimate the missing value at row 18.
+
+So, the value for imputation would be (-100.1710498 + 60.6884058) / 2 = -19.741322.
+
+Here is the JSON file:
+
+### json
+{
+"missing value 1": {"row": 18, "column": "CCI5", "value": -19.741322}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 18, 'column': 'CCI5', 'value': -19.741322}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_24_imputed.csv
+Result of bajaj_dirty_24.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_25.csv ######################
+csv file id: 25
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-23 14:25:00+05:30  422.51   422.8   422.0   422.5   1840  421.758   
+1   2015-02-23 14:35:00+05:30  420.21  422.51  419.99  422.51   4190  421.546   
+2   2015-02-23 14:45:00+05:30  419.99  420.43   419.0  420.21   2560  421.242   
+3   2015-02-23 14:55:00+05:30  417.99  420.01   417.6   420.0  12630   420.64   
+4   2015-02-23 15:05:00+05:30   416.5   418.0   416.5  417.21   3740   419.44   
+5   2015-02-23 15:15:00+05:30   415.0   417.5  413.74   417.5  11910  417.938   
+6   2015-02-23 15:25:00+05:30   414.0   415.0   414.0   415.0   3380  416.696   
+7   2015-02-24 09:15:00+05:30  417.45   419.0  416.42  418.28   1270  416.188   
+8   2015-02-24 09:25:00+05:30  416.25   418.2  416.25  417.45   1170   415.84   
+9   2015-02-24 09:35:00+05:30   415.1   416.0   415.1   416.0   2370   415.56   
+10  2015-02-24 09:45:00+05:30   414.6   415.1  414.01   415.1   2190   415.48   
+11  2015-02-24 09:55:00+05:30  414.97  416.26  414.17  414.34   2330  415.674   
+12  2015-02-24 10:05:00+05:30   413.0   415.0   413.0  414.97   2550  414.784   
+13  2015-02-24 10:15:00+05:30   412.9   413.0   412.0   412.8   2140  414.114   
+14  2015-02-24 10:25:00+05:30   413.0   413.0  412.26   412.9   1260  413.694   
+15  2015-02-24 10:35:00+05:30  412.24   413.0  412.24  412.56   2030  413.222   
+16  2015-02-24 10:45:00+05:30  412.39   413.0  412.21  412.24   2120  412.706   
+17  2015-02-24 10:55:00+05:30  412.51   413.1  412.38  412.39   7320  412.608   
+18  2015-02-24 11:05:00+05:30   412.5   413.0   412.5  412.51   6220  412.528   
+19  2015-02-24 11:15:00+05:30  412.72   413.0   412.5   412.5   2090  412.472   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   422.0738173   124.7785371   1.71   -0.06859035  53.20117665  
+1   421.4525449  -105.0620821   1.07  -0.251620101  39.56203409  
+2   420.9650299  -130.8492201  -4.01  -0.360608289  38.48351616  
+3   419.9733533  -117.2129984  -4.01  -0.714964371   29.9894366  
+4   418.8155689    -115.77522   -5.5  -1.420118343  25.24517908  
+5   417.5437126  -114.4493254   -7.8  -1.777472723  21.35782645  
+6    416.362475  -103.9021369  -7.27  -1.477832512  19.11520889  
+7   416.7249834   50.89157881  -4.06  -0.604776304  42.79751936  
+8   416.5666556   38.99082569  -4.75  -0.416277901  38.33567502  
+9   416.0777704  -33.51744916   -7.4  -0.336134454  34.40695891  
+10  415.5851803           NaN  -7.91  -0.096385542  32.73976103  
+11  415.3801202  -49.38887503  -5.24   0.234299517  35.38753458  
+12  414.5867468  -120.3521435  -6.99  -1.065995928  28.54891443  
+13  414.0244979  -121.4131289  -5.09  -0.804804805  28.23240131  
+14  413.6829986  -75.58315662   -3.5  -0.505902192  29.13035578  
+15   413.201999  -65.99832916  -2.76  -0.569223348  26.27491736  
+16  412.9313327  -55.38140021  -1.61  -0.621731691  27.86974621  
+17  412.7908885   39.21568627  -4.94  -0.118644068  29.26866532  
+18  412.6939256   34.25357873  -3.75  -0.096875757  29.21470341  
+19  412.7026171   94.86373166  -2.38   -0.06779661  32.35060863  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': '85fad993-5c4c-4657-8f10-56fd8ff79ad8', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:06:00', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 10. \n\nNext, we need to decide on a strategy to fill this missing value. Since \'CCI5\' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. \n\nOne common method is to use interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation between the \'CCI5\' values at row 9 and row 11. \n\nThe \'CCI5\' value at row 9 is -33.51744916 and at row 11 is -49.38887503. The interpolated value would be the average of these two, which is -41.453162095.\n\nSo, the JSON file would be:\n\n### json\n{\n"missing value 1": {"row": 10, "column": "CCI5", "value": -41.453162095}\n}\n### json'}}], 'usage': {'completion_tokens': 252, 'prompt_tokens': 1942, 'total_tokens': 2194}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 10. 
+
+Next, we need to decide on a strategy to fill this missing value. Since 'CCI5' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. 
+
+One common method is to use interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation between the 'CCI5' values at row 9 and row 11. 
+
+The 'CCI5' value at row 9 is -33.51744916 and at row 11 is -49.38887503. The interpolated value would be the average of these two, which is -41.453162095.
+
+So, the JSON file would be:
+
+### json
+{
+"missing value 1": {"row": 10, "column": "CCI5", "value": -41.453162095}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 10, 'column': 'CCI5', 'value': -41.453162095}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_25_imputed.csv
+Result of bajaj_dirty_25.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_26.csv ######################
+csv file id: 26
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-24 11:25:00+05:30  412.44   413.0  412.01   413.0   4560  412.512   
+1   2015-02-24 11:35:00+05:30   413.0   413.0  412.03  412.44   4310  412.634   
+2   2015-02-24 11:45:00+05:30   413.0   413.0  412.86   413.0   1300  412.732   
+3   2015-02-24 11:55:00+05:30  412.69   413.0   412.5   413.0   2070   412.77   
+4   2015-02-24 12:05:00+05:30   412.8   412.8   412.3  412.69   3510  412.786   
+5   2015-02-24 12:15:00+05:30   413.0   413.0   412.8   412.8   2740  412.898   
+6   2015-02-24 12:25:00+05:30   412.0   413.0  411.99   413.0   7620  412.698   
+7   2015-02-24 12:35:00+05:30  411.96   412.0  411.51   412.0   5960   412.49   
+8   2015-02-24 12:45:00+05:30  411.81  411.96  411.01  411.96   7010  412.314   
+9   2015-02-24 12:55:00+05:30  411.46   412.0  411.02  411.02   4360  412.046   
+10  2015-02-24 13:05:00+05:30  411.42   412.0   411.4  411.48   3150   411.73   
+11  2015-02-24 13:15:00+05:30   412.0   412.0   411.2  411.42   3970   411.73   
+12  2015-02-24 13:25:00+05:30  411.99   412.0  411.06   412.0   6660  411.736   
+13  2015-02-24 13:35:00+05:30   411.4   412.0  411.03  411.23   8650  411.654   
+14  2015-02-24 13:45:00+05:30  411.86   412.0   411.4   411.4   6180  411.734   
+15  2015-02-24 13:55:00+05:30  411.99   412.0   411.1  411.86   6900  411.848   
+16  2015-02-24 14:05:00+05:30   412.0  412.01  411.61  411.99   9180  411.848   
+17  2015-02-24 14:15:00+05:30   411.8   412.0   411.8   412.0   4050   411.81   
+18  2015-02-24 14:25:00+05:30   411.0   411.8   411.0   411.8   3980   411.73   
+19  2015-02-24 14:35:00+05:30   411.0   411.0  410.51   411.0   2680  411.558   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   412.6150781  -102.4464832  -2.16   0.048515428  30.39217461  
+1   412.7433854   31.42076503  -1.97   0.147918233  38.85318574  
+2   412.8289236   145.6386293    0.0   0.118784999  38.85318574  
+3   412.7826157   8.130081301  -0.21   0.046060606  35.71437709  
+4   412.7884105  -35.30751708   -0.2   0.019383601  37.75364857  
+5   412.8589403   78.05907173   0.76   0.135777325   41.6029453  
+6   412.5726269  -137.2688478  -0.39  -0.242130751  30.74026407  
+7   412.3684179  -134.4086022  -0.55  -0.251815981  30.37767111  
+8   412.1822786   -100.621367  -0.69  -0.213235116  28.91592456  
+9   411.9415191  -75.56300019  -1.26  -0.324612403  25.62746852  
+10  411.7676794  -44.10701374  -1.02  -0.382566586  25.25237371  
+11  411.8451196   54.11255411   -1.0           0.0  39.84320375  
+12  411.8934131    59.2020592  -1.01    0.00728226  39.69054084  
+13   411.728942  -89.44281525  -1.29  -0.099560477  31.54151314  
+14   411.772628   78.49133537  -0.94   0.097214796   42.1286836  
+15  411.8450854   24.30555556  -1.01   0.138544553   44.8818032  
+16  411.8967236           NaN    0.0           0.0  45.11136138  
+17  411.8644824   75.75757576  -0.16  -0.046117624  41.19020909  
+18  411.5763216  -166.6666667  -0.81  -0.097228974    29.477249  
+19  411.3842144  -122.5955685  -0.46  -0.208808819    29.477249  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': 'd7a3054a-ffd6-4853-828a-b38459471c7f', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:06:22', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 16. \n\nNext, we need to decide on a strategy to fill this missing value. Since \'CCI5\' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. \n\nOne common method is to use interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation between the \'CCI5\' values at row 15 and row 17. \n\nThe \'CCI5\' value at row 15 is 24.30555556 and at row 17 is 75.75757576. The interpolated value at row 16 would be the average of these two values, which is 50.03156566.\n\nSo, the JSON file would be:\n\n### json\n{\n"missing value 1": {"row": 16, "column": "CCI5", "value": 50.03156566}\n}\n### json'}}], 'usage': {'completion_tokens': 257, 'prompt_tokens': 1936, 'total_tokens': 2193}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 16. 
+
+Next, we need to decide on a strategy to fill this missing value. Since 'CCI5' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. 
+
+One common method is to use interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation between the 'CCI5' values at row 15 and row 17. 
+
+The 'CCI5' value at row 15 is 24.30555556 and at row 17 is 75.75757576. The interpolated value at row 16 would be the average of these two values, which is 50.03156566.
+
+So, the JSON file would be:
+
+### json
+{
+"missing value 1": {"row": 16, "column": "CCI5", "value": 50.03156566}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 16, 'column': 'CCI5', 'value': 50.03156566}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_26_imputed.csv
+Result of bajaj_dirty_26.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_27.csv ######################
+csv file id: 27
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open  volume  \
+0   2015-02-24 14:45:00+05:30   410.5   411.0  410.39   411.0    5000   
+1   2015-02-24 14:55:00+05:30   412.0   412.0  410.01  410.47   16540   
+2   2015-02-24 15:05:00+05:30   412.0   412.0   410.5   412.0    6390   
+3   2015-02-24 15:15:00+05:30   412.0   412.8  410.51   412.0    4500   
+4   2015-02-24 15:25:00+05:30   411.6   415.0   411.4   412.0    4180   
+5   2015-02-25 09:15:00+05:30  416.11   419.0  413.01  415.66    2350   
+6   2015-02-25 09:25:00+05:30  415.39  416.95  415.01  416.11     660   
+7   2015-02-25 09:35:00+05:30  414.84  415.39  414.84  415.39     470   
+8   2015-02-25 09:45:00+05:30  412.44  414.84   412.0  414.84    6250   
+9   2015-02-25 09:55:00+05:30   408.0  412.44   407.0   412.2   12160   
+10  2015-02-25 10:05:00+05:30   408.0   409.5   407.4   408.0  108290   
+11  2015-02-25 10:15:00+05:30   406.8   408.5  406.06   408.0   16720   
+12  2015-02-25 10:25:00+05:30  407.97   410.0   406.8   406.8   15750   
+13  2015-02-25 10:35:00+05:30  408.82  411.04  407.81  408.15   11420   
+14  2015-02-25 10:45:00+05:30  408.07  410.49   408.0  408.82    4080   
+15  2015-02-25 10:55:00+05:30  408.23  408.75   408.0  408.38  103720   
+16  2015-02-25 11:05:00+05:30  409.54   411.0  408.23  408.23    3090   
+17  2015-02-25 11:15:00+05:30   408.5   412.5   408.5  409.54    2990   
+18  2015-02-25 11:25:00+05:30  410.38   411.0   408.5   408.5    1510   
+19  2015-02-25 11:35:00+05:30  410.66   411.0  410.31  410.38    1900   
+
+       sma5         ema5          CCI5  MOM10          ROC5         RSI8  
+0    411.26  411.0894763  -96.27269216  -0.92  -0.361659264  23.92375896  
+1    411.26  411.3929842   27.41067058    0.0           0.0  53.77945959  
+2     411.3  411.5953228   84.50087566   0.01   0.048567266  53.77945959  
+3     411.5  411.7302152   96.14496768    0.6   0.243309002  53.77945959  
+4    411.62  411.6868101   141.9236801  -0.26   0.145985401  46.51337213  
+5   412.742  413.1612068   166.4695058   4.12   1.366626066  80.48628092  
+6    413.42  413.9041378   78.80114894   3.39   0.822815534  72.12761464  
+7   413.988  414.2160919   31.34369038   3.04   0.689320388  66.13180745  
+8   414.076  413.6240613  -72.50203087   1.44   0.106796117  46.75082251  
+9   413.356  411.7493742   -144.298896   -3.0  -0.874635569  28.86520921  
+10  411.734  410.4995828  -93.28194523   -2.5  -1.949003869  28.86520921  
+11  410.016  409.2663885  -80.84871431   -5.2  -2.067936156  25.43076703  
+12  408.642   408.834259  -39.49985791  -4.03  -1.656060168  34.15985449  
+13  407.918   408.829506           NaN  -3.18  -0.877703424  39.99218337  
+14  407.932  408.5763373   60.91452577  -3.53   0.017156863  36.71272495  
+15  407.978  408.4608916  -3.582478424  -7.88   0.056372549   37.9532253  
+16  408.526  408.8205944   110.4477612  -5.85   0.673549656   47.5695167  
+17  408.632  408.7137296   96.75550406  -6.34   0.129911513  41.70502021  
+18  408.944  409.2691531   74.64637146  -2.06   0.381586028  53.53848267  
+19  409.462  409.7327687   114.6076146   2.66   0.634695028  55.09020456  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': 'cac92a8a-d0e0-437f-a116-bc679a9ff17e', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:06:47', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 13. \n\nNext, we need to decide on a method to fill in this missing value. Since \'CCI5\' is a technical indicator in stock market analysis, it would be inappropriate to fill in the missing value with a constant or a mean/median value. Instead, we should use a method that takes into account the temporal nature of the data. \n\nOne common method for dealing with missing values in time series data is interpolation, where we estimate the missing value based on the values at preceding and succeeding time points. \n\nIn this case, we can take the average of the \'CCI5\' values at row 12 and row 14 to fill in the missing value at row 13. \n\nThe \'CCI5\' value at row 12 is -39.49985791 and at row 14 is 60.91452577. The average of these two values is 10.70733393. \n\nSo, the missing value at row 13 in the \'CCI5\' column should be filled with 10.70733393. \n\nHere is the JSON file:\n\n### json\n{\n"missing value 1": {"row": 13, "column": "CCI5", "value": 10.70733393}\n}\n### json'}}], 'usage': {'completion_tokens': 294, 'prompt_tokens': 1939, 'total_tokens': 2233}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 13. 
+
+Next, we need to decide on a method to fill in this missing value. Since 'CCI5' is a technical indicator in stock market analysis, it would be inappropriate to fill in the missing value with a constant or a mean/median value. Instead, we should use a method that takes into account the temporal nature of the data. 
+
+One common method for dealing with missing values in time series data is interpolation, where we estimate the missing value based on the values at preceding and succeeding time points. 
+
+In this case, we can take the average of the 'CCI5' values at row 12 and row 14 to fill in the missing value at row 13. 
+
+The 'CCI5' value at row 12 is -39.49985791 and at row 14 is 60.91452577. The average of these two values is 10.70733393. 
+
+So, the missing value at row 13 in the 'CCI5' column should be filled with 10.70733393. 
+
+Here is the JSON file:
+
+### json
+{
+"missing value 1": {"row": 13, "column": "CCI5", "value": 10.70733393}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 13, 'column': 'CCI5', 'value': 10.70733393}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_27_imputed.csv
+Result of bajaj_dirty_27.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_28.csv ######################
+csv file id: 28
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open  volume  \
+0   2015-02-25 11:45:00+05:30   411.0   411.0   410.3  410.66    1240   
+1   2015-02-25 11:55:00+05:30  412.49   412.5  410.57  410.57    1300   
+2   2015-02-25 12:05:00+05:30  411.49   412.5  411.49  412.17    1080   
+3   2015-02-25 12:15:00+05:30   411.4   412.0   411.4   412.0    3990   
+4   2015-02-25 12:25:00+05:30  409.97   412.0  409.97   411.4    2930   
+5   2015-02-25 12:35:00+05:30   409.3   410.0   409.1  409.97    2360   
+6   2015-02-25 12:45:00+05:30  409.75  409.75   409.3   409.3     490   
+7   2015-02-25 12:55:00+05:30   409.1  409.75   409.1  409.75    3090   
+8   2015-02-25 13:05:00+05:30   408.5   409.4   408.5   409.1    4150   
+9   2015-02-25 13:15:00+05:30   408.8   409.0   408.5   408.5    1050   
+10  2015-02-25 13:25:00+05:30   408.3   408.9   408.3   408.8    1210   
+11  2015-02-25 13:35:00+05:30  408.44  408.55   408.0   408.3    9030   
+12  2015-02-25 13:45:00+05:30   408.0  408.56   408.0  408.44    1480   
+13  2015-02-25 13:55:00+05:30  408.54  408.99   408.0   408.0    2200   
+14  2015-02-25 14:05:00+05:30  408.14  408.54   407.5  408.54    6970   
+15  2015-02-25 14:15:00+05:30   409.0   409.0   407.7  408.14    3440   
+16  2015-02-25 14:25:00+05:30   408.4  409.59   407.5   409.0    7670   
+17  2015-02-25 14:35:00+05:30   407.6   409.5   407.4  408.78  157220   
+18  2015-02-25 14:45:00+05:30   407.5   408.0  407.11   408.0    9970   
+19  2015-02-25 14:55:00+05:30   408.0   408.2  407.11   407.5   10610   
+
+       sma5         ema5          CCI5  MOM10          ROC5         RSI8  
+0   410.016  410.1551791   91.66161922    3.0   0.678539059  57.07949482  
+1   410.606  410.9334528   143.9745973   5.69   0.720320359  64.87248025  
+2   411.204  411.1189685   81.99033038   3.52   0.731946144  56.94235347  
+3   411.408  411.2126457    34.3578873   2.58   0.248550124  56.23528256  
+4    411.27  410.7984304  -91.24472574    1.9  -0.168022208  45.88827511  
+5    410.93  410.2989536  -131.4416177   1.07  -0.413625304  41.77271202  
+6   410.382  410.1159691  -78.25822168   0.21  -0.664258527  45.52304649  
+7   409.904  409.7773127  -67.62477718    0.6  -0.580816059  41.14797917  
+8   409.324  409.3515418  -114.5334928  -1.88  -0.704910063   37.3601382  
+9    409.09  409.1676945  -86.74863388  -1.86  -0.285386736  40.49047907  
+10   408.89   408.878463  -89.65102286   -2.7   -0.24431957   36.9712638  
+11  408.628  408.7323087  -104.9508308  -4.05  -0.319707138  38.67682584  
+12  408.408  408.4882058      -103.125  -3.49  -0.268882914  35.25062849  
+13  408.416  408.5054705   21.35330006  -2.86   0.009791922  42.40658088  
+14  408.284   408.383647           NaN  -1.83  -0.161448141  38.77846861  
+15  408.424   408.589098   94.70304976   -0.3   0.171442567  49.41296833  
+16  408.416  408.5260653   45.93721145  -1.35   -0.00979336   43.4017213  
+17  408.336  408.2173769  -65.31531532   -1.5  -0.098039216  36.61429678  
+18  408.128  407.9782513   -142.749016   -1.0  -0.254565036  35.81417703  
+19    408.1  407.9855008  -61.91874694   -0.8  -0.034301955  42.93946014  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': '289b7c6f-642c-4e11-a396-a153f8ccff4b', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:07:19', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 14. \n\nNext, we need to decide on a method to fill in this missing value. Since \'CCI5\' is a technical indicator in stock market analysis, it would be inappropriate to fill in the missing value with a constant or a mean/median value. Instead, we should use a method that takes into account the temporal nature of the data. \n\nOne common method for filling in missing values in time series data is interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation, which estimates the missing value as a weighted average of the values at the time points immediately before and after the missing value. \n\nThe \'CCI5\' values at row 13 and row 15 are 21.35330006 and 94.70304976, respectively. Therefore, the interpolated value at row 14 would be the average of these two values, which is (21.35330006 + 94.70304976) / 2 = 58.02817491.\n\nSo, the JSON file would be:\n\n### json\n{\n"missing value 1": {"row": 14, "column": "CCI5", "value": 58.02817491}\n}\n### json'}}], 'usage': {'completion_tokens': 294, 'prompt_tokens': 1939, 'total_tokens': 2233}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 14. 
+
+Next, we need to decide on a method to fill in this missing value. Since 'CCI5' is a technical indicator in stock market analysis, it would be inappropriate to fill in the missing value with a constant or a mean/median value. Instead, we should use a method that takes into account the temporal nature of the data. 
+
+One common method for filling in missing values in time series data is interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation, which estimates the missing value as a weighted average of the values at the time points immediately before and after the missing value. 
+
+The 'CCI5' values at row 13 and row 15 are 21.35330006 and 94.70304976, respectively. Therefore, the interpolated value at row 14 would be the average of these two values, which is (21.35330006 + 94.70304976) / 2 = 58.02817491.
+
+So, the JSON file would be:
+
+### json
+{
+"missing value 1": {"row": 14, "column": "CCI5", "value": 58.02817491}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 14, 'column': 'CCI5', 'value': 58.02817491}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_28_imputed.csv
+Result of bajaj_dirty_28.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_29.csv ######################
+csv file id: 29
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+
+Please start your answer with "Let's think step by step"
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-25 15:05:00+05:30   408.0  408.78  407.26   408.0  15810    407.9   
+1   2015-02-25 15:15:00+05:30   408.0   408.5  407.51   408.0  20010   407.82   
+2   2015-02-25 15:25:00+05:30  408.25  411.73  407.54   408.4   8150   407.95   
+3   2015-02-26 09:15:00+05:30  411.45   414.0  409.57   409.7   1860   408.74   
+4   2015-02-26 09:25:00+05:30  412.54  412.54   410.8  411.45   1640  409.648   
+5   2015-02-26 09:35:00+05:30   412.3   413.8   412.3  412.53    880  410.508   
+6   2015-02-26 09:45:00+05:30   412.1  413.56  412.06   412.3   6260  411.328   
+7   2015-02-26 09:55:00+05:30  412.41   412.7   412.1   412.1   1390   412.16   
+8   2015-02-26 10:05:00+05:30   413.1   413.5  412.41  412.41   2060   412.49   
+9   2015-02-26 10:15:00+05:30  413.56  413.56   413.1  413.11   1470  412.694   
+10  2015-02-26 10:25:00+05:30  414.35  415.89   414.1   414.1   4840  413.104   
+11  2015-02-26 10:35:00+05:30  414.36   415.0   414.3  414.35   2680  413.556   
+12  2015-02-26 10:45:00+05:30   412.0  414.36   412.0  414.36   3490  413.474   
+13  2015-02-26 10:55:00+05:30  412.67   413.0   412.0   412.0   3640  413.388   
+14  2015-02-26 11:05:00+05:30  412.72   413.0  412.26  412.67  27600   413.22   
+15  2015-02-26 11:15:00+05:30   413.2   413.2  412.01  412.72   5160   412.99   
+16  2015-02-26 11:25:00+05:30  412.29   413.2  412.29   413.2    620  412.576   
+17  2015-02-26 11:35:00+05:30   412.0  412.87  411.23  412.29  28810  412.576   
+18  2015-02-26 11:45:00+05:30  411.44  412.02  411.44   412.0    740   412.33   
+19  2015-02-26 11:55:00+05:30   412.0   412.0   411.4  411.44    150  412.186   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   407.9903339   4.045307443   -0.3  -0.244498778  42.93946014  
+1   407.9935559   35.87647593  -0.44  -0.097943193  42.93946014  
+2   408.0790373   166.6666667   0.25   0.159470069  47.30537418  
+3   409.2026915   152.9324425   2.91   0.969325153  75.13567484  
+4   410.3151277   89.15421269    4.4   1.112745098  79.37594962  
+5   410.9767518   81.15919388    3.3   1.053921569  76.10981067  
+6   411.3511679   63.43620285    3.7   1.004901961  73.23967242  
+7   411.7041119   21.72874881   4.81   1.018983466  74.91536232  
+8   412.1694079   103.5790112    5.6    0.40102078  78.36202092  
+9   412.6329386   129.0420066   5.56   0.247248752  80.41256322  
+10  413.2052924    149.870801   6.35   0.497210769  83.48445642  
+11  413.5901949   74.22879177   6.36    0.54841058  83.52184182  
+12    413.06013  -79.74786028   3.75   -0.09941563   51.8595725  
+13  412.9300866  -84.12698413   1.22  -0.104091019  57.13220895  
+14  412.8600578           NaN   0.18  -0.203114421  57.52894176  
+15  412.9733718   -30.2280228    0.9   -0.27754314  61.44386854  
+16  412.7455812  -62.80193237   0.19  -0.499565595  51.21515228  
+17  412.4970542  -166.6666667  -0.41           0.0  48.28745958  
+18  412.1447028  -115.9278575  -1.66  -0.298058982  42.87811461  
+19  412.0964685  -59.07841894  -1.56  -0.174452413  49.36125203  
+
+Here is the requirement:
+Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+###################### Here is the cot answer ######################
+{'id': '1b8f96e1-cd64-4dd2-a5a1-991122efb6c2', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-04-28 16:07:46', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': 'Let\'s think step by step. \n\nFirst, we need to identify the missing values. In this case, there is only one missing value in the \'CCI5\' column at row 14. \n\nNext, we need to decide on a strategy to fill this missing value. Since \'CCI5\' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. \n\nOne common method is to use interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation, which assumes that the change in \'CCI5\' between two time points is constant. \n\nTo calculate the interpolated value, we take the \'CCI5\' value at the time point before the missing value (row 13), and the \'CCI5\' value at the time point after the missing value (row 15), and calculate their average. \n\nThe \'CCI5\' value at row 13 is -84.12698413, and at row 15 is -30.2280228. Their average is (-84.12698413 - 30.2280228) / 2 = -57.177503465. \n\nSo, the JSON file would be:\n\n### json\n{\n"missing value 1": {"row": 14, "column": "CCI5", "value": -57.177503465}\n}\n### json'}}], 'usage': {'completion_tokens': 317, 'prompt_tokens': 1937, 'total_tokens': 2254}}
+Let's think step by step. 
+
+First, we need to identify the missing values. In this case, there is only one missing value in the 'CCI5' column at row 14. 
+
+Next, we need to decide on a strategy to fill this missing value. Since 'CCI5' is a technical indicator in stock market analysis, it would be inappropriate to fill it with a constant value like 0 or the mean of the column. Instead, we should use a method that takes into account the temporal nature of the data. 
+
+One common method is to use interpolation, which estimates the missing value based on the values at other time points. In this case, we could use linear interpolation, which assumes that the change in 'CCI5' between two time points is constant. 
+
+To calculate the interpolated value, we take the 'CCI5' value at the time point before the missing value (row 13), and the 'CCI5' value at the time point after the missing value (row 15), and calculate their average. 
+
+The 'CCI5' value at row 13 is -84.12698413, and at row 15 is -30.2280228. Their average is (-84.12698413 - 30.2280228) / 2 = -57.177503465. 
+
+So, the JSON file would be:
+
+### json
+{
+"missing value 1": {"row": 14, "column": "CCI5", "value": -57.177503465}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 14, 'column': 'CCI5', 'value': -57.177503465}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/cot_data/bajaj_dirty_29_imputed.csv
+Result of bajaj_dirty_29.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct 0
+Total: 10
+Accuracy: 0.0
+[]
+Program ran in 247.0055193901062 seconds.

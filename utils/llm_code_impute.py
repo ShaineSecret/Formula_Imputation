@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-14 21:47:16
-LastEditTime: 2024-04-23 17:36:52
+LastEditTime: 2024-04-28 15:18:55
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -237,6 +237,8 @@ class llmFormulaImputation:
             impute_code_string = rewrite_data["choices"][0]["message"]["content"]
         elif self.model == "gpt4-openai":
             impute_code_string = self.rewrited_code
+        print("######################### Here is the rewrited code #################################")
+        print(impute_code_string)
         impute_code_string = impute_code_string.strip('"')
         impute_code_string = de_escape_char(impute_code_string)
         impute_code_string = impute_code_string.replace("### Python", "")

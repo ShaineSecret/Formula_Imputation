@@ -1,5 +1,5 @@
 {
-    "dirty_data_dir": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ema5/dirty_data",
+    "dirty_data_dir": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data",
     "_API_file_path": "D:/Mphil/DataLake/Agent/FormulaImputation/code/examples/API/API_OpenAI.txt",
     "API_file_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
     "_API_URL": "https://api.openai.com/v1/chat/completions",
@@ -7,6 +7,6 @@
     "_model": "gpt4-openai",
     "model": "gpt4-0613",
     "imputation_method": "unprompt",
-    "result_save_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ema5",
+    "result_save_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5",
     "temperature": 0.0
 }

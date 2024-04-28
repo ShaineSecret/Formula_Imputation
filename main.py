@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-04-28 12:38:14
+LastEditTime: 2024-04-28 17:02:34
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -79,6 +79,7 @@ def sketch_imputation(input_config, dirty_data_path, raw_data_path):
     sketch_code = llm_imputer.code_retrieve_allsktech()
     print(f"###################### Now rewriting code {dirty_data_path} ######################")
     rewrited_code = llm_imputer.code_rewrite()
+    print(rewrited_code)
     script_executed = False
     for _ in range(2):  # 最多尝试2次执行
         try:
@@ -200,7 +201,7 @@ def cot_imputation(input_config, dirty_data_path, raw_data_path):
 
 def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
     """
-    实现无提示补全逻辑，处理dirty data，并计算准确度。
+    实现无提示补全逻辑,处理dirty data,并计算准确度。
 
     参数:
     input_config: 包含API文件路径、API URL、模型、结果保存路径和温度的配置字典。
@@ -260,7 +261,7 @@ def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
     acc_item, total, accuracy = evaluation.accuracy()
     return acc_item, total, accuracy
 
-def main():
+def main(csv_special_files=None):
     """
     主函数执行数据清洗流程。
     1. 从配置文件加载配置。
@@ -290,6 +291,8 @@ def main():
     key=lambda f: int(re.search(r'dirty_(\d+)', f).group(1))
     )
     print(csv_filenames)
+    if csv_special_files != None:
+        csv_filenames = csv_special_files
     for csv_filename in csv_filenames:
         # 过滤不符合条件的文件
         # if not csv_filename.startswith("xxx_dirty_") or not csv_filename.endswith(".csv"):
@@ -304,7 +307,7 @@ def main():
 
         # 尝试执行填充方法，如有错误则重试最多3次
         retries = 0
-        while retries < 1:
+        while retries < 2:
             try:
                 # 根据配置选择填充方法
                 if config["imputation_method"] == "sketch":
@@ -331,7 +334,7 @@ def main():
             except Exception as e:
                 print('error', e)
                 retries += 1
-                print(f"Error processing CSV file {dirty_data_path}, retry {retries}/1: {e}")
+                print(f"Error processing CSV file {dirty_data_path}, retry {retries}/2: {e}")
                 if retries == 1:
                     error_data_ids.append(file_num)
         # 计算整体准确率
@@ -353,7 +356,7 @@ if __name__ == '__main__':
     start_time = time.time()
     sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console.txt', sys.stdout)
     sys.stderr = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console_err.txt', sys.stderr)
-    error_ids = main()
+    error_ids = main(['bajaj_dirty_28.csv'])
     print(error_ids)
     end_time = time.time()
     run_time = end_time - start_time
