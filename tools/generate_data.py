@@ -38,7 +38,7 @@ class DataGenerator:
     - reserve_col (list): 不进行NaN替换的列名列表。
     """
 
-    def __init__(self, data_path, step, sub_items=None, save_path=None, nan_items=0, nan_rate=0.0, reserve_col=None, row_protect=5):
+    def __init__(self, data_path, step, sub_items=None, save_path=None, nan_items=0, nan_rate=0.0, reserve_col=None, row_protect=5, num_chunks=0):
         self.data_path = data_path
         self.step = step
         self.sub_items = sub_items
@@ -47,6 +47,7 @@ class DataGenerator:
         self.nan_rate = nan_rate
         self.reserve_col = reserve_col
         self.row_protect = row_protect
+        self.num_chunks = num_chunks
 
     def nan_generate(self, df):
         """
@@ -111,7 +112,7 @@ class DataGenerator:
             self.dirty_save_path = self.save_path + '/dirty_data'  # 定义脏数据保存路径
             self.raw_save_path = self.save_path + '/raw_data'  # 定义原始数据保存路径
             original_name = os.path.splitext(os.path.basename(self.data_path))[0]  # 从文件路径中提取原始名称
-            num_chunks = 0  # 初始化截取的子数据集数量
+            num_chunks = self.num_chunks  # 初始化截取的子数据集数量
 
             while True:
                 start_index = num_chunks * self.step  # 计算当前子数据集的起始索引
@@ -146,7 +147,7 @@ class DataGenerator:
 if __name__ == "__main__":
     # sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula_Imputation/main_console.txt', sys.stdout)
     data_path = "D:\Mphil\DataLake\Agent\FormulaImputation\code\dataset\\bajaj\\bajaj.csv"
-    save_path = "D:\Mphil\DataLake\Agent\FormulaImputation\code\dataset\\bajaj\\sma5"
-    reserve_col = ["date", "close", "high", "low", "open", "volume", "ema5", "CCI5", "MOM10", "ROC5", "RSI8"]
-    data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col, sub_items=10, step=20, nan_items=1, row_protect=10)
+    save_path = "D:\Mphil\DataLake\Agent\FormulaImputation\code\dataset\\bajaj\\ema5"
+    reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "CCI5", "MOM10", "ROC5", "RSI8"]
+    data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col, sub_items=20, step=20, nan_items=1, row_protect=10)
     print(data_generator.chunk_data_sequence())
