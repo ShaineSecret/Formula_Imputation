@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-21 20:54:42
-LastEditTime: 2024-04-23 13:23:25
+LastEditTime: 2024-04-28 15:03:31
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -36,9 +36,13 @@ class DataGenerator:
     - nan_items (int): 在数据集中随机替换为NaN的单元格数量。
     - nan_rate (float): 每个单元格被替换为NaN的概率。
     - reserve_col (list): 不进行NaN替换的列名列表。
+    - num_chunks: 废弃
+    - start_row: 决定从哪一行开始生成子数据集。
+    - id_start: 决定数据集名字开始的id
     """
 
-    def __init__(self, data_path, step, sub_items=None, save_path=None, nan_items=0, nan_rate=0.0, reserve_col=None, row_protect=5, num_chunks=0):
+    def __init__(self, data_path, step, sub_items=None, save_path=None, nan_items=0,
+                  nan_rate=0.0, reserve_col=None, row_protect=5, num_chunks=0, start_row=0, id_start=0):
         self.data_path = data_path
         self.step = step
         self.sub_items = sub_items
@@ -48,6 +52,8 @@ class DataGenerator:
         self.reserve_col = reserve_col
         self.row_protect = row_protect
         self.num_chunks = num_chunks
+        self.start_row = start_row
+        self.id_start = id_start
 
     def nan_generate(self, df):
         """
@@ -108,28 +114,33 @@ class DataGenerator:
             生成的表格个数和路径
         """
         try:
-            df = pd.read_csv(self.data_path)  # 从指定路径读取CSV文件至DataFrame
+            skip_rows = list(range(1, self.start_row+1))  # 生成需要跳过的行号列表
+            df = pd.read_csv(self.data_path, skiprows=skip_rows)  # 从指定行开始读取CSV文件
+            # df = pd.read_csv(self.data_path)  # 从指定路径读取CSV文件至DataFrame
             self.dirty_save_path = self.save_path + '/dirty_data'  # 定义脏数据保存路径
             self.raw_save_path = self.save_path + '/raw_data'  # 定义原始数据保存路径
             original_name = os.path.splitext(os.path.basename(self.data_path))[0]  # 从文件路径中提取原始名称
             num_chunks = self.num_chunks  # 初始化截取的子数据集数量
+            id = self.id_start
 
             while True:
                 start_index = num_chunks * self.step  # 计算当前子数据集的起始索引
                 end_index = min((num_chunks + 1) * self.step, len(df))  # 计算当前子数据集的结束索引
 
                 sub_df = df.iloc[start_index:end_index, :]  # 截取当前子数据集
-                sub_df_name = f"{original_name}_raw_{num_chunks}.csv"  # 为当前子数据集命名
+                sub_df_name = f"{original_name}_raw_{id}.csv"  # 为当前子数据集命名
+                print(sub_df_name)
 
                 if self.save_path:  # 如果指定了保存路径
                     sub_df.to_csv(os.path.join(self.raw_save_path, sub_df_name), index=False)  # 保存子数据集至指定路径
 
                 dirty_sub_df = self.nan_generate(sub_df)  # 为当前子数据集生成含缺失值的数据集
-                dirty_sub_df_name = f"{original_name}_dirty_{num_chunks}.csv"  # 为含缺失值的数据集命名
+                dirty_sub_df_name = f"{original_name}_dirty_{id}.csv"  # 为含缺失值的数据集命名
                 if self.save_path:  # 如果指定了保存路径
                     dirty_sub_df.to_csv(os.path.join(self.dirty_save_path, dirty_sub_df_name), index=False)  # 保存含缺失值的数据集至指定路径
 
                 num_chunks += 1  # 增加截取的子数据集数量
+                id += 1
 
                 if self.sub_items is not None and num_chunks >= self.sub_items:  # 如果指定了子数据集数量且已达到指定数量
                     break
@@ -146,8 +157,9 @@ class DataGenerator:
     
 if __name__ == "__main__":
     # sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula_Imputation/main_console.txt', sys.stdout)
-    data_path = "D:\Mphil\DataLake\Agent\FormulaImputation\code\dataset\\bajaj\\bajaj.csv"
-    save_path = "D:\Mphil\DataLake\Agent\FormulaImputation\code\dataset\\bajaj\\ema5"
-    reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "CCI5", "MOM10", "ROC5", "RSI8"]
-    data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col, sub_items=20, step=20, nan_items=1, row_protect=10)
+    data_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/bajaj.csv"
+    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5"
+    reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "MOM10", "ROC5", "RSI8"]
+    data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
+                                    sub_items=10, step=20, nan_items=1, row_protect=10, start_row=400, id_start=20)
     print(data_generator.chunk_data_sequence())
