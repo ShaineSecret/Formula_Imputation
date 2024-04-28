@@ -58,7 +58,7 @@ Here is the data:
 {{data}}
 
 Here is the requirement:
-Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
 ### json
 {
 "missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},

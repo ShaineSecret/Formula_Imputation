@@ -126,17 +126,20 @@ class llmRetrieveImputation:
         """
 
         # 处理输入的规则文件路径
-        if retrieve_value_path != None:
-            self.retrieve_value_path = retrieve_value_path
-        if self.model != "gpt4-openai":
-            with open(self.retrieve_value_path, "r") as f:
-                imputation_pairs = json.load(f)["choices"][0]["message"]["content"]
-        else:
-            imputation_pairs = self.reasoning_response
-
+        # if retrieve_value_path != None:
+        #     self.retrieve_value_path = retrieve_value_path
+        # if self.model != "gpt4-openai":
+        #     with open(self.retrieve_value_path, "r") as f:
+        #         imputation_pairs = json.load(f)["choices"][0]["message"]["content"]
+        # else:
+        #     imputation_pairs = self.reasoning_response
+        imputation_pairs = self.reasoning_response
 
         # 对规则内容进行预处理和反义处理,剔除json控制格式的prompt
-        imputation_pairs = imputation_pairs[imputation_pairs.index("### json"): ]
+        try:
+            imputation_pairs = imputation_pairs[imputation_pairs.index("### json"): ]
+        except Exception as e:
+            imputation_pairs = imputation_pairs[imputation_pairs.index("{"): ]
         imputation_pairs = imputation_pairs.strip('"')
         imputation_pairs = de_escape_char(imputation_pairs)
         imputation_pairs = imputation_pairs.replace("### json", "")
