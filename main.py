@@ -356,7 +356,8 @@ if __name__ == '__main__':
     start_time = time.time()
     sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console.txt', sys.stdout)
     sys.stderr = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console_err.txt', sys.stderr)
-    error_ids = main(['bajaj_dirty_28.csv'])
+    error_ids = main()
+    # error_ids = main(['bajaj_dirty_28.csv'])
     print(error_ids)
     end_time = time.time()
     run_time = end_time - start_time

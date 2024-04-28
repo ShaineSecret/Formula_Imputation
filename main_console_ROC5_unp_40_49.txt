@@ -1,0 +1,1671 @@
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/dirty_data
+['bajaj_dirty_40.csv', 'bajaj_dirty_41.csv', 'bajaj_dirty_42.csv', 'bajaj_dirty_43.csv', 'bajaj_dirty_44.csv', 'bajaj_dirty_45.csv', 'bajaj_dirty_46.csv', 'bajaj_dirty_47.csv', 'bajaj_dirty_48.csv', 'bajaj_dirty_49.csv']
+###################### Now runing bajaj_dirty_40.csv ######################
+csv file id: 40
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-04 13:45:00+05:30  431.01   431.5  430.76  431.18   3400  431.794   
+1   2015-03-04 13:55:00+05:30  431.02   431.5   430.0  431.01   4470  431.322   
+2   2015-03-04 14:05:00+05:30   433.5   433.5   431.0  431.02   2710  431.574   
+3   2015-03-04 14:15:00+05:30   433.0   433.5   432.6   433.5   2670  431.806   
+4   2015-03-04 14:25:00+05:30   433.0   433.1  431.81   433.0   2950  432.306   
+5   2015-03-04 14:35:00+05:30   433.0  433.48   432.0   433.0   4140  432.704   
+6   2015-03-04 14:45:00+05:30  432.72  433.47   430.1   433.0   7370  433.044   
+7   2015-03-04 14:55:00+05:30   432.0   433.0  431.12  432.02  11560  432.744   
+8   2015-03-04 15:05:00+05:30  430.01   436.0   430.0   432.5  29960  432.146   
+9   2015-03-04 15:15:00+05:30   430.9   431.0   430.0  430.99  20710  431.726   
+10  2015-03-04 15:25:00+05:30   429.5   431.0   426.0  430.49   8170  431.026   
+11  2015-03-05 09:15:00+05:30  432.05  434.99  427.48  428.68   4520  430.892   
+12  2015-03-05 09:25:00+05:30   432.5   434.0  432.09  432.09   2560  430.992   
+13  2015-03-05 09:35:00+05:30   432.0   433.0   430.6  432.37   1360   431.39   
+14  2015-03-05 09:45:00+05:30  430.88   432.0  430.87   432.0    630  431.386   
+15  2015-03-05 09:55:00+05:30  433.01   434.4  430.51   431.5   7430  432.088   
+16  2015-03-05 10:05:00+05:30  433.48   434.0   432.8  433.23    770  432.374   
+17  2015-03-05 10:15:00+05:30  433.44   434.0   433.0  433.02    620  432.562   
+18  2015-03-05 10:25:00+05:30   433.7   435.0   433.4  433.44   3720  432.902   
+19  2015-03-05 10:35:00+05:30  433.44   434.3  433.44   433.7    250  433.414   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   431.6161244  -58.57576648  -1.69  -0.546864184  34.46180158  
+1   431.4174163  -62.08698325  -2.07   -0.54455674  34.58944642  
+2   432.1116109   147.8927203  -0.09    0.29150472  57.85448369  
+3   432.4077406    96.3689799   -0.5   0.268618007  53.47225817  
+4   432.6051604   44.66564574   -0.3   0.580720093  53.47225817  
+5   432.7367736    45.4933789  -0.38   0.461706225  53.47225817  
+6   432.7311824  -162.1884735  -0.66   0.394413252  50.28815403  
+7   432.4874549  -88.48484848  -0.24  -0.346020761  42.79861828  
+8   431.6616366  -64.34171398  -1.83  -0.690531178  29.10604812  
+9   431.4077577  -166.6666667    0.4  -0.484988453  39.06967781  
+10  430.7718385  -137.3679155  -1.51  -0.808314088  31.18934409  
+11  431.1978923   33.02712161   1.03  -0.154834535  51.53715778  
+12  431.6319282   98.47428748   -1.0   0.115740741  54.26473784  
+13  431.7546188   42.98910469   -1.0           NaN  50.64517485  
+14  431.4630792  -0.954458686  -2.12  -0.004641448  43.25848737  
+15  431.9787195   70.52164601   0.01   0.817229336  56.91622886  
+16  432.4791463   99.62136049   0.76   0.330980211  59.38175352  
+17  432.7994309   81.02406204   1.44    0.21734104  59.05305926  
+18  433.0996206   87.11502884   3.69   0.393518519  60.67026555  
+19  433.2130804   51.66147456   2.54   0.594132937  58.05004141  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-04 13:45:00+05:30  431.01   431.5  430.76  431.18   3400  431.794   
+1   2015-03-04 13:55:00+05:30  431.02   431.5   430.0  431.01   4470  431.322   
+2   2015-03-04 14:05:00+05:30   433.5   433.5   431.0  431.02   2710  431.574   
+3   2015-03-04 14:15:00+05:30   433.0   433.5   432.6   433.5   2670  431.806   
+4   2015-03-04 14:25:00+05:30   433.0   433.1  431.81   433.0   2950  432.306   
+5   2015-03-04 14:35:00+05:30   433.0  433.48   432.0   433.0   4140  432.704   
+6   2015-03-04 14:45:00+05:30  432.72  433.47   430.1   433.0   7370  433.044   
+7   2015-03-04 14:55:00+05:30   432.0   433.0  431.12  432.02  11560  432.744   
+8   2015-03-04 15:05:00+05:30  430.01   436.0   430.0   432.5  29960  432.146   
+9   2015-03-04 15:15:00+05:30   430.9   431.0   430.0  430.99  20710  431.726   
+10  2015-03-04 15:25:00+05:30   429.5   431.0   426.0  430.49   8170  431.026   
+11  2015-03-05 09:15:00+05:30  432.05  434.99  427.48  428.68   4520  430.892   
+12  2015-03-05 09:25:00+05:30   432.5   434.0  432.09  432.09   2560  430.992   
+13  2015-03-05 09:35:00+05:30   432.0   433.0   430.6  432.37   1360   431.39   
+14  2015-03-05 09:45:00+05:30  430.88   432.0  430.87   432.0    630  431.386   
+15  2015-03-05 09:55:00+05:30  433.01   434.4  430.51   431.5   7430  432.088   
+16  2015-03-05 10:05:00+05:30  433.48   434.0   432.8  433.23    770  432.374   
+17  2015-03-05 10:15:00+05:30  433.44   434.0   433.0  433.02    620  432.562   
+18  2015-03-05 10:25:00+05:30   433.7   435.0   433.4  433.44   3720  432.902   
+19  2015-03-05 10:35:00+05:30  433.44   434.3  433.44   433.7    250  433.414   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   431.6161244  -58.57576648  -1.69  -0.546864184  34.46180158  
+1   431.4174163  -62.08698325  -2.07   -0.54455674  34.58944642  
+2   432.1116109   147.8927203  -0.09    0.29150472  57.85448369  
+3   432.4077406    96.3689799   -0.5   0.268618007  53.47225817  
+4   432.6051604   44.66564574   -0.3   0.580720093  53.47225817  
+5   432.7367736    45.4933789  -0.38   0.461706225  53.47225817  
+6   432.7311824  -162.1884735  -0.66   0.394413252  50.28815403  
+7   432.4874549  -88.48484848  -0.24  -0.346020761  42.79861828  
+8   431.6616366  -64.34171398  -1.83  -0.690531178  29.10604812  
+9   431.4077577  -166.6666667    0.4  -0.484988453  39.06967781  
+10  430.7718385  -137.3679155  -1.51  -0.808314088  31.18934409  
+11  431.1978923   33.02712161   1.03  -0.154834535  51.53715778  
+12  431.6319282   98.47428748   -1.0   0.115740741  54.26473784  
+13  431.7546188   42.98910469   -1.0           NaN  50.64517485  
+14  431.4630792  -0.954458686  -2.12  -0.004641448  43.25848737  
+15  431.9787195   70.52164601   0.01   0.817229336  56.91622886  
+16  432.4791463   99.62136049   0.76   0.330980211  59.38175352  
+17  432.7994309   81.02406204   1.44    0.21734104  59.05305926  
+18  433.0996206   87.11502884   3.69   0.393518519  60.67026555  
+19  433.2130804   51.66147456   2.54   0.594132937  58.05004141  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+The missing value is in the 13th row and the "ROC5" column. To fill this missing value, we can use the mean of the "ROC5" column. 
+
+First, we need to calculate the mean of the "ROC5" column excluding the NaN value. The mean is calculated as follows:
+
+(-0.546864184 - 0.54455674 + 0.29150472 + 0.268618007 + 0.580720093 + 0.461706225 - 0.346020761 - 0.690531178 - 0.484988453 - 0.808314088 - 0.154834535 + 0.115740741 - 0.004641448 + 0.817229336 + 0.330980211 + 0.21734104 + 0.393518519 + 0.594132937) / 18 = 0.036
+
+So, the missing value can be filled with 0.036.
+
+Here is the JSON file:
+
+### json
+{
+"missing value 1": {"row": 13, "column": "ROC5", "value": 0.036}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 13, 'column': 'ROC5', 'value': 0.036}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_40_imputed.csv
+Result of bajaj_dirty_40.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_41.csv ######################
+csv file id: 41
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-05 10:45:00+05:30  433.16  433.44  432.15  433.44    430  433.444   
+1   2015-03-05 10:55:00+05:30  431.58  432.58  431.51  431.52   1030  433.064   
+2   2015-03-05 11:05:00+05:30   431.1   432.5   430.5  432.36   3030  432.596   
+3   2015-03-05 11:15:00+05:30  430.44   432.0  430.31   431.1   2900  431.944   
+4   2015-03-05 11:25:00+05:30  430.41  431.01  430.41   431.0   2380  431.338   
+5   2015-03-05 11:35:00+05:30   431.5  432.51   430.2  430.41   3960  431.006   
+6   2015-03-05 11:45:00+05:30  432.36   432.5  431.51  432.15    920  431.162   
+7   2015-03-05 11:55:00+05:30  432.51  432.97  432.36  432.36    850  431.444   
+8   2015-03-05 12:05:00+05:30  435.21   437.2  432.51   432.9  19120  432.398   
+9   2015-03-05 12:15:00+05:30  435.38  436.45   435.0  435.21   3710  433.392   
+10  2015-03-05 12:25:00+05:30  435.51  436.27  435.38  435.38   4460  434.194   
+11  2015-03-05 12:35:00+05:30  436.21  436.26   435.5   435.5    850  434.964   
+12  2015-03-05 12:45:00+05:30  436.17  436.21   435.5  436.21   2450  435.696   
+13  2015-03-05 12:55:00+05:30   435.5  436.17   435.5  435.56   3370  435.754   
+14  2015-03-05 13:05:00+05:30  432.65  435.88   432.0   435.5   9980  435.208   
+15  2015-03-05 13:15:00+05:30  433.42  433.44   432.0  432.65   2800   434.79   
+16  2015-03-05 13:25:00+05:30   432.0  433.44   432.0  433.44   2820  433.948   
+17  2015-03-05 13:35:00+05:30  432.61  433.79   432.0   432.0   1820  433.236   
+18  2015-03-05 13:45:00+05:30   432.8   432.8   432.6  432.61    390  432.696   
+19  2015-03-05 13:55:00+05:30  432.71   433.4   432.6   432.8    150  432.708   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   433.1953869  -137.6146789   3.66   0.034641232  55.12016253  
+1   432.6569246  -136.4074993  -0.47  -0.438313186  41.58473274  
+2   432.1379497  -102.1582734   -1.4   -0.53986711  38.31781365  
+3   431.5719665   -89.6882494  -1.56  -0.751671662  34.10720186  
+4   431.1846443  -89.76833977  -0.47  -0.699058693  33.91360971  
+5   431.2897629   29.18424754  -1.51  -0.383230215  46.51857921  
+6   431.6465086    134.336321  -1.12   0.180731267  54.36685213  
+7   431.9343391   107.7844311  -0.93   0.327070285  55.66377639  
+8    433.026226   151.2118423   1.51   1.108168386  72.02150474  
+9   433.8108174    96.9582834   1.94   1.154712948  72.74508421  
+10  434.3772116    68.4906686   2.35   0.929316338  73.34748627  
+11   434.988141   70.75383464   4.63           NaN  76.53859918  
+12   435.382094   71.80439492   5.07   0.846223209  75.94477782  
+13   435.421396  -36.96622052   5.06   0.066634498  66.12409274  
+14  434.4975973  -166.6666667   2.24  -0.627038449  40.60066424  
+15  434.1383982  -97.86922916   1.92  -0.479897132  46.92619955  
+16  433.4255988  -79.88606202  -0.36  -0.965131473  38.32454058  
+17  433.1537325  -51.43422354    0.1   -0.81619552  43.41655538  
+18  433.0358217  -40.13875124  -2.41  -0.619977038  45.03203916  
+19  432.9272145   64.40903054  -2.67   0.013868023  44.34662255  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-05 10:45:00+05:30  433.16  433.44  432.15  433.44    430  433.444   
+1   2015-03-05 10:55:00+05:30  431.58  432.58  431.51  431.52   1030  433.064   
+2   2015-03-05 11:05:00+05:30   431.1   432.5   430.5  432.36   3030  432.596   
+3   2015-03-05 11:15:00+05:30  430.44   432.0  430.31   431.1   2900  431.944   
+4   2015-03-05 11:25:00+05:30  430.41  431.01  430.41   431.0   2380  431.338   
+5   2015-03-05 11:35:00+05:30   431.5  432.51   430.2  430.41   3960  431.006   
+6   2015-03-05 11:45:00+05:30  432.36   432.5  431.51  432.15    920  431.162   
+7   2015-03-05 11:55:00+05:30  432.51  432.97  432.36  432.36    850  431.444   
+8   2015-03-05 12:05:00+05:30  435.21   437.2  432.51   432.9  19120  432.398   
+9   2015-03-05 12:15:00+05:30  435.38  436.45   435.0  435.21   3710  433.392   
+10  2015-03-05 12:25:00+05:30  435.51  436.27  435.38  435.38   4460  434.194   
+11  2015-03-05 12:35:00+05:30  436.21  436.26   435.5   435.5    850  434.964   
+12  2015-03-05 12:45:00+05:30  436.17  436.21   435.5  436.21   2450  435.696   
+13  2015-03-05 12:55:00+05:30   435.5  436.17   435.5  435.56   3370  435.754   
+14  2015-03-05 13:05:00+05:30  432.65  435.88   432.0   435.5   9980  435.208   
+15  2015-03-05 13:15:00+05:30  433.42  433.44   432.0  432.65   2800   434.79   
+16  2015-03-05 13:25:00+05:30   432.0  433.44   432.0  433.44   2820  433.948   
+17  2015-03-05 13:35:00+05:30  432.61  433.79   432.0   432.0   1820  433.236   
+18  2015-03-05 13:45:00+05:30   432.8   432.8   432.6  432.61    390  432.696   
+19  2015-03-05 13:55:00+05:30  432.71   433.4   432.6   432.8    150  432.708   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   433.1953869  -137.6146789   3.66   0.034641232  55.12016253  
+1   432.6569246  -136.4074993  -0.47  -0.438313186  41.58473274  
+2   432.1379497  -102.1582734   -1.4   -0.53986711  38.31781365  
+3   431.5719665   -89.6882494  -1.56  -0.751671662  34.10720186  
+4   431.1846443  -89.76833977  -0.47  -0.699058693  33.91360971  
+5   431.2897629   29.18424754  -1.51  -0.383230215  46.51857921  
+6   431.6465086    134.336321  -1.12   0.180731267  54.36685213  
+7   431.9343391   107.7844311  -0.93   0.327070285  55.66377639  
+8    433.026226   151.2118423   1.51   1.108168386  72.02150474  
+9   433.8108174    96.9582834   1.94   1.154712948  72.74508421  
+10  434.3772116    68.4906686   2.35   0.929316338  73.34748627  
+11   434.988141   70.75383464   4.63           NaN  76.53859918  
+12   435.382094   71.80439492   5.07   0.846223209  75.94477782  
+13   435.421396  -36.96622052   5.06   0.066634498  66.12409274  
+14  434.4975973  -166.6666667   2.24  -0.627038449  40.60066424  
+15  434.1383982  -97.86922916   1.92  -0.479897132  46.92619955  
+16  433.4255988  -79.88606202  -0.36  -0.965131473  38.32454058  
+17  433.1537325  -51.43422354    0.1   -0.81619552  43.41655538  
+18  433.0358217  -40.13875124  -2.41  -0.619977038  45.03203916  
+19  432.9272145   64.40903054  -2.67   0.013868023  44.34662255  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+The missing value is in the 11th row and the ROC5 column. To fill this missing value, we can use the method of interpolation. Interpolation is a method of estimating values between two known values. In this case, we can take the average of the ROC5 values from the 10th and 12th rows to fill the missing value in the 11th row.
+
+Here is the JSON file:
+
+### json
+{
+"missing value 1": {"row": 11, "column": "ROC5", "value": 0.8877697735}
+}
+### json
+
+Note: The value 0.8877697735 is the average of 0.929316338 (from the 10th row) and 0.846223209 (from the 12th row).
+error invalid decimal literal (<unknown>, line 7)
+Error processing CSV file /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/dirty_data/bajaj_dirty_41.csv, retry 1/2: invalid decimal literal (<unknown>, line 7)
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-05 10:45:00+05:30  433.16  433.44  432.15  433.44    430  433.444   
+1   2015-03-05 10:55:00+05:30  431.58  432.58  431.51  431.52   1030  433.064   
+2   2015-03-05 11:05:00+05:30   431.1   432.5   430.5  432.36   3030  432.596   
+3   2015-03-05 11:15:00+05:30  430.44   432.0  430.31   431.1   2900  431.944   
+4   2015-03-05 11:25:00+05:30  430.41  431.01  430.41   431.0   2380  431.338   
+5   2015-03-05 11:35:00+05:30   431.5  432.51   430.2  430.41   3960  431.006   
+6   2015-03-05 11:45:00+05:30  432.36   432.5  431.51  432.15    920  431.162   
+7   2015-03-05 11:55:00+05:30  432.51  432.97  432.36  432.36    850  431.444   
+8   2015-03-05 12:05:00+05:30  435.21   437.2  432.51   432.9  19120  432.398   
+9   2015-03-05 12:15:00+05:30  435.38  436.45   435.0  435.21   3710  433.392   
+10  2015-03-05 12:25:00+05:30  435.51  436.27  435.38  435.38   4460  434.194   
+11  2015-03-05 12:35:00+05:30  436.21  436.26   435.5   435.5    850  434.964   
+12  2015-03-05 12:45:00+05:30  436.17  436.21   435.5  436.21   2450  435.696   
+13  2015-03-05 12:55:00+05:30   435.5  436.17   435.5  435.56   3370  435.754   
+14  2015-03-05 13:05:00+05:30  432.65  435.88   432.0   435.5   9980  435.208   
+15  2015-03-05 13:15:00+05:30  433.42  433.44   432.0  432.65   2800   434.79   
+16  2015-03-05 13:25:00+05:30   432.0  433.44   432.0  433.44   2820  433.948   
+17  2015-03-05 13:35:00+05:30  432.61  433.79   432.0   432.0   1820  433.236   
+18  2015-03-05 13:45:00+05:30   432.8   432.8   432.6  432.61    390  432.696   
+19  2015-03-05 13:55:00+05:30  432.71   433.4   432.6   432.8    150  432.708   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   433.1953869  -137.6146789   3.66   0.034641232  55.12016253  
+1   432.6569246  -136.4074993  -0.47  -0.438313186  41.58473274  
+2   432.1379497  -102.1582734   -1.4   -0.53986711  38.31781365  
+3   431.5719665   -89.6882494  -1.56  -0.751671662  34.10720186  
+4   431.1846443  -89.76833977  -0.47  -0.699058693  33.91360971  
+5   431.2897629   29.18424754  -1.51  -0.383230215  46.51857921  
+6   431.6465086    134.336321  -1.12   0.180731267  54.36685213  
+7   431.9343391   107.7844311  -0.93   0.327070285  55.66377639  
+8    433.026226   151.2118423   1.51   1.108168386  72.02150474  
+9   433.8108174    96.9582834   1.94   1.154712948  72.74508421  
+10  434.3772116    68.4906686   2.35   0.929316338  73.34748627  
+11   434.988141   70.75383464   4.63           NaN  76.53859918  
+12   435.382094   71.80439492   5.07   0.846223209  75.94477782  
+13   435.421396  -36.96622052   5.06   0.066634498  66.12409274  
+14  434.4975973  -166.6666667   2.24  -0.627038449  40.60066424  
+15  434.1383982  -97.86922916   1.92  -0.479897132  46.92619955  
+16  433.4255988  -79.88606202  -0.36  -0.965131473  38.32454058  
+17  433.1537325  -51.43422354    0.1   -0.81619552  43.41655538  
+18  433.0358217  -40.13875124  -2.41  -0.619977038  45.03203916  
+19  432.9272145   64.40903054  -2.67   0.013868023  44.34662255  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-05 10:45:00+05:30  433.16  433.44  432.15  433.44    430  433.444   
+1   2015-03-05 10:55:00+05:30  431.58  432.58  431.51  431.52   1030  433.064   
+2   2015-03-05 11:05:00+05:30   431.1   432.5   430.5  432.36   3030  432.596   
+3   2015-03-05 11:15:00+05:30  430.44   432.0  430.31   431.1   2900  431.944   
+4   2015-03-05 11:25:00+05:30  430.41  431.01  430.41   431.0   2380  431.338   
+5   2015-03-05 11:35:00+05:30   431.5  432.51   430.2  430.41   3960  431.006   
+6   2015-03-05 11:45:00+05:30  432.36   432.5  431.51  432.15    920  431.162   
+7   2015-03-05 11:55:00+05:30  432.51  432.97  432.36  432.36    850  431.444   
+8   2015-03-05 12:05:00+05:30  435.21   437.2  432.51   432.9  19120  432.398   
+9   2015-03-05 12:15:00+05:30  435.38  436.45   435.0  435.21   3710  433.392   
+10  2015-03-05 12:25:00+05:30  435.51  436.27  435.38  435.38   4460  434.194   
+11  2015-03-05 12:35:00+05:30  436.21  436.26   435.5   435.5    850  434.964   
+12  2015-03-05 12:45:00+05:30  436.17  436.21   435.5  436.21   2450  435.696   
+13  2015-03-05 12:55:00+05:30   435.5  436.17   435.5  435.56   3370  435.754   
+14  2015-03-05 13:05:00+05:30  432.65  435.88   432.0   435.5   9980  435.208   
+15  2015-03-05 13:15:00+05:30  433.42  433.44   432.0  432.65   2800   434.79   
+16  2015-03-05 13:25:00+05:30   432.0  433.44   432.0  433.44   2820  433.948   
+17  2015-03-05 13:35:00+05:30  432.61  433.79   432.0   432.0   1820  433.236   
+18  2015-03-05 13:45:00+05:30   432.8   432.8   432.6  432.61    390  432.696   
+19  2015-03-05 13:55:00+05:30  432.71   433.4   432.6   432.8    150  432.708   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   433.1953869  -137.6146789   3.66   0.034641232  55.12016253  
+1   432.6569246  -136.4074993  -0.47  -0.438313186  41.58473274  
+2   432.1379497  -102.1582734   -1.4   -0.53986711  38.31781365  
+3   431.5719665   -89.6882494  -1.56  -0.751671662  34.10720186  
+4   431.1846443  -89.76833977  -0.47  -0.699058693  33.91360971  
+5   431.2897629   29.18424754  -1.51  -0.383230215  46.51857921  
+6   431.6465086    134.336321  -1.12   0.180731267  54.36685213  
+7   431.9343391   107.7844311  -0.93   0.327070285  55.66377639  
+8    433.026226   151.2118423   1.51   1.108168386  72.02150474  
+9   433.8108174    96.9582834   1.94   1.154712948  72.74508421  
+10  434.3772116    68.4906686   2.35   0.929316338  73.34748627  
+11   434.988141   70.75383464   4.63           NaN  76.53859918  
+12   435.382094   71.80439492   5.07   0.846223209  75.94477782  
+13   435.421396  -36.96622052   5.06   0.066634498  66.12409274  
+14  434.4975973  -166.6666667   2.24  -0.627038449  40.60066424  
+15  434.1383982  -97.86922916   1.92  -0.479897132  46.92619955  
+16  433.4255988  -79.88606202  -0.36  -0.965131473  38.32454058  
+17  433.1537325  -51.43422354    0.1   -0.81619552  43.41655538  
+18  433.0358217  -40.13875124  -2.41  -0.619977038  45.03203916  
+19  432.9272145   64.40903054  -2.67   0.013868023  44.34662255  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+The missing value is in the 11th row and the ROC5 column. The ROC5 column seems to be a calculated field, possibly a Rate of Change over 5 periods. A common way to fill missing values in such a case is to use the mean or median of the column. However, since this is a time series data, it would be more appropriate to use the value from the previous period (in this case, the 10th row) or the next period (in this case, the 12th row). 
+
+Here is the JSON file with the missing value filled using the value from the previous period:
+
+### json
+{
+"missing value 1": {"row": 11, "column": "ROC5", "value": 0.929316338}
+}
+### json
+
+If you want to use the value from the next period, the JSON file would look like this:
+
+### json
+{
+"missing value 1": {"row": 11, "column": "ROC5", "value": 0.846223209}
+}
+### json
+
+Please note that the choice between using the previous or next period's value depends on the specific context and the nature of the data.
+error unterminated string literal (detected at line 15) (<unknown>, line 15)
+Error processing CSV file /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/dirty_data/bajaj_dirty_41.csv, retry 2/2: unterminated string literal (detected at line 15) (<unknown>, line 15)
+###################### Now runing bajaj_dirty_42.csv ######################
+csv file id: 42
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-05 14:05:00+05:30  433.97   435.0  432.71   435.0   1420  432.818   
+1   2015-03-05 14:15:00+05:30  433.51  434.29  433.51  433.98    190   433.12   
+2   2015-03-05 14:25:00+05:30   432.9  434.15   432.9  433.51   2860  433.178   
+3   2015-03-05 14:35:00+05:30  433.02   433.9  433.01  433.23   2140  433.222   
+4   2015-03-05 14:45:00+05:30  433.43  433.85   432.6  433.02   1930  433.366   
+5   2015-03-05 14:55:00+05:30  433.02   435.0   432.6   433.0   6490  433.176   
+6   2015-03-05 15:05:00+05:30   434.5   435.0  433.02  434.97   6730  433.374   
+7   2015-03-05 15:15:00+05:30  433.51   435.0   433.5   434.5  11060  433.496   
+8   2015-03-05 15:25:00+05:30   434.5  434.77   433.0  433.51   4410  433.792   
+9   2015-03-09 09:15:00+05:30   434.7  438.57   434.5  438.57   6600  434.046   
+10  2015-03-09 09:25:00+05:30  428.84  434.71   426.5   434.7   9900   433.21   
+11  2015-03-09 09:35:00+05:30   428.8   429.4  428.02  428.02   2260   432.07   
+12  2015-03-09 09:45:00+05:30  423.51   428.8  421.11   428.8  16970   430.07   
+13  2015-03-09 09:55:00+05:30  419.59  424.84   418.5  423.51  10110  427.088   
+14  2015-03-09 10:05:00+05:30  420.02   421.0  419.05  419.59   9480  424.152   
+15  2015-03-09 10:15:00+05:30  420.21   421.0   420.0  420.43   4610  422.426   
+16  2015-03-09 10:25:00+05:30   421.2   424.0   420.2  420.21   4850  420.906   
+17  2015-03-09 10:35:00+05:30   422.0  424.01   420.5  423.01  15100  420.604   
+18  2015-03-09 10:45:00+05:30  421.04  422.74  420.81   422.0   3890  420.894   
+19  2015-03-09 10:55:00+05:30  421.61  423.38  421.02  421.04   9450  421.212   
+
+           ema5          CCI5   MOM10          ROC5         RSI8  
+0   433.2748096   166.6666667   -1.54   0.126897697  55.24566013  
+1   433.3532064   74.93188011    -2.7   0.349537037  51.07251843  
+2   433.2021376  -1.092896175   -3.27   0.067034974  45.82632883  
+3   433.1414251   -27.2830082   -2.48   0.050831793  47.04917767  
+4   433.2376167  -59.08289242    0.78   0.166393196  51.33828103  
+5   433.1650778    37.4800638    -0.4  -0.218909141  46.98840891  
+6   433.6100519   163.2996633     2.5   0.228368434  60.71895956  
+7   433.5767013    66.6404818     0.9   0.140910141  50.68327097  
+8   433.8844675   55.78512397     1.7   0.341785599  58.51876646  
+9   434.1563117   166.6666667    1.99   0.293011559  59.98655957  
+10  432.3842078  -166.6666667   -5.13   -0.96531338  27.45536641  
+11  431.1894719  -100.0804562   -4.71  -1.311852704  27.33970349  
+12  428.6296479  -118.0842384   -9.39  -2.306751863  16.70386826  
+13  425.6164319  -110.8176654  -13.43  -3.431530495  12.56441908  
+14  423.7509546  -88.67152068  -13.41  -3.377041638  15.19893685  
+15  422.5706364  -57.01357466  -12.81  -2.012405559  16.46990019  
+16  422.1137576   13.77324452   -13.3   -1.77238806  23.31407262  
+17  422.0758384   100.2685219  -11.51  -0.356544119  28.70869727  
+18  421.7305589   29.54961134  -13.46   0.345575443  26.18269838  
+19  421.6903726   57.21258134  -13.09           NaN  30.34169115  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-05 14:05:00+05:30  433.97   435.0  432.71   435.0   1420  432.818   
+1   2015-03-05 14:15:00+05:30  433.51  434.29  433.51  433.98    190   433.12   
+2   2015-03-05 14:25:00+05:30   432.9  434.15   432.9  433.51   2860  433.178   
+3   2015-03-05 14:35:00+05:30  433.02   433.9  433.01  433.23   2140  433.222   
+4   2015-03-05 14:45:00+05:30  433.43  433.85   432.6  433.02   1930  433.366   
+5   2015-03-05 14:55:00+05:30  433.02   435.0   432.6   433.0   6490  433.176   
+6   2015-03-05 15:05:00+05:30   434.5   435.0  433.02  434.97   6730  433.374   
+7   2015-03-05 15:15:00+05:30  433.51   435.0   433.5   434.5  11060  433.496   
+8   2015-03-05 15:25:00+05:30   434.5  434.77   433.0  433.51   4410  433.792   
+9   2015-03-09 09:15:00+05:30   434.7  438.57   434.5  438.57   6600  434.046   
+10  2015-03-09 09:25:00+05:30  428.84  434.71   426.5   434.7   9900   433.21   
+11  2015-03-09 09:35:00+05:30   428.8   429.4  428.02  428.02   2260   432.07   
+12  2015-03-09 09:45:00+05:30  423.51   428.8  421.11   428.8  16970   430.07   
+13  2015-03-09 09:55:00+05:30  419.59  424.84   418.5  423.51  10110  427.088   
+14  2015-03-09 10:05:00+05:30  420.02   421.0  419.05  419.59   9480  424.152   
+15  2015-03-09 10:15:00+05:30  420.21   421.0   420.0  420.43   4610  422.426   
+16  2015-03-09 10:25:00+05:30   421.2   424.0   420.2  420.21   4850  420.906   
+17  2015-03-09 10:35:00+05:30   422.0  424.01   420.5  423.01  15100  420.604   
+18  2015-03-09 10:45:00+05:30  421.04  422.74  420.81   422.0   3890  420.894   
+19  2015-03-09 10:55:00+05:30  421.61  423.38  421.02  421.04   9450  421.212   
+
+           ema5          CCI5   MOM10          ROC5         RSI8  
+0   433.2748096   166.6666667   -1.54   0.126897697  55.24566013  
+1   433.3532064   74.93188011    -2.7   0.349537037  51.07251843  
+2   433.2021376  -1.092896175   -3.27   0.067034974  45.82632883  
+3   433.1414251   -27.2830082   -2.48   0.050831793  47.04917767  
+4   433.2376167  -59.08289242    0.78   0.166393196  51.33828103  
+5   433.1650778    37.4800638    -0.4  -0.218909141  46.98840891  
+6   433.6100519   163.2996633     2.5   0.228368434  60.71895956  
+7   433.5767013    66.6404818     0.9   0.140910141  50.68327097  
+8   433.8844675   55.78512397     1.7   0.341785599  58.51876646  
+9   434.1563117   166.6666667    1.99   0.293011559  59.98655957  
+10  432.3842078  -166.6666667   -5.13   -0.96531338  27.45536641  
+11  431.1894719  -100.0804562   -4.71  -1.311852704  27.33970349  
+12  428.6296479  -118.0842384   -9.39  -2.306751863  16.70386826  
+13  425.6164319  -110.8176654  -13.43  -3.431530495  12.56441908  
+14  423.7509546  -88.67152068  -13.41  -3.377041638  15.19893685  
+15  422.5706364  -57.01357466  -12.81  -2.012405559  16.46990019  
+16  422.1137576   13.77324452   -13.3   -1.77238806  23.31407262  
+17  422.0758384   100.2685219  -11.51  -0.356544119  28.70869727  
+18  421.7305589   29.54961134  -13.46   0.345575443  26.18269838  
+19  421.6903726   57.21258134  -13.09           NaN  30.34169115  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+The missing value is in the last row, column "ROC5". The "ROC5" column seems to be a technical indicator used in stock market analysis, specifically, it's the Rate of Change (ROC) for a 5-period. 
+
+The ROC is a momentum oscillator, which measures the percentage change between the current price and the price a certain number of periods ago. The ROC5 for a specific period would be calculated as ((Price at current period - Price at period 5 periods ago) / Price at period 5 periods ago) * 100.
+
+Given that we don't have the price data for 5 periods before the first period in the data, we can't calculate the ROC5 for the first 4 periods. However, we can calculate the ROC5 for the last period using the 'close' price data from 5 periods before.
+
+Here is the JSON file with the imputed value:
+
+### json
+{
+"missing value 1": {"row": 19, "column": "ROC5", "value": ((421.61 - 434.7) / 434.7) * 100 = -3.01}
+}
+### json
+error invalid syntax (<unknown>, line 3)
+Error processing CSV file /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/dirty_data/bajaj_dirty_42.csv, retry 1/2: invalid syntax (<unknown>, line 3)
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-05 14:05:00+05:30  433.97   435.0  432.71   435.0   1420  432.818   
+1   2015-03-05 14:15:00+05:30  433.51  434.29  433.51  433.98    190   433.12   
+2   2015-03-05 14:25:00+05:30   432.9  434.15   432.9  433.51   2860  433.178   
+3   2015-03-05 14:35:00+05:30  433.02   433.9  433.01  433.23   2140  433.222   
+4   2015-03-05 14:45:00+05:30  433.43  433.85   432.6  433.02   1930  433.366   
+5   2015-03-05 14:55:00+05:30  433.02   435.0   432.6   433.0   6490  433.176   
+6   2015-03-05 15:05:00+05:30   434.5   435.0  433.02  434.97   6730  433.374   
+7   2015-03-05 15:15:00+05:30  433.51   435.0   433.5   434.5  11060  433.496   
+8   2015-03-05 15:25:00+05:30   434.5  434.77   433.0  433.51   4410  433.792   
+9   2015-03-09 09:15:00+05:30   434.7  438.57   434.5  438.57   6600  434.046   
+10  2015-03-09 09:25:00+05:30  428.84  434.71   426.5   434.7   9900   433.21   
+11  2015-03-09 09:35:00+05:30   428.8   429.4  428.02  428.02   2260   432.07   
+12  2015-03-09 09:45:00+05:30  423.51   428.8  421.11   428.8  16970   430.07   
+13  2015-03-09 09:55:00+05:30  419.59  424.84   418.5  423.51  10110  427.088   
+14  2015-03-09 10:05:00+05:30  420.02   421.0  419.05  419.59   9480  424.152   
+15  2015-03-09 10:15:00+05:30  420.21   421.0   420.0  420.43   4610  422.426   
+16  2015-03-09 10:25:00+05:30   421.2   424.0   420.2  420.21   4850  420.906   
+17  2015-03-09 10:35:00+05:30   422.0  424.01   420.5  423.01  15100  420.604   
+18  2015-03-09 10:45:00+05:30  421.04  422.74  420.81   422.0   3890  420.894   
+19  2015-03-09 10:55:00+05:30  421.61  423.38  421.02  421.04   9450  421.212   
+
+           ema5          CCI5   MOM10          ROC5         RSI8  
+0   433.2748096   166.6666667   -1.54   0.126897697  55.24566013  
+1   433.3532064   74.93188011    -2.7   0.349537037  51.07251843  
+2   433.2021376  -1.092896175   -3.27   0.067034974  45.82632883  
+3   433.1414251   -27.2830082   -2.48   0.050831793  47.04917767  
+4   433.2376167  -59.08289242    0.78   0.166393196  51.33828103  
+5   433.1650778    37.4800638    -0.4  -0.218909141  46.98840891  
+6   433.6100519   163.2996633     2.5   0.228368434  60.71895956  
+7   433.5767013    66.6404818     0.9   0.140910141  50.68327097  
+8   433.8844675   55.78512397     1.7   0.341785599  58.51876646  
+9   434.1563117   166.6666667    1.99   0.293011559  59.98655957  
+10  432.3842078  -166.6666667   -5.13   -0.96531338  27.45536641  
+11  431.1894719  -100.0804562   -4.71  -1.311852704  27.33970349  
+12  428.6296479  -118.0842384   -9.39  -2.306751863  16.70386826  
+13  425.6164319  -110.8176654  -13.43  -3.431530495  12.56441908  
+14  423.7509546  -88.67152068  -13.41  -3.377041638  15.19893685  
+15  422.5706364  -57.01357466  -12.81  -2.012405559  16.46990019  
+16  422.1137576   13.77324452   -13.3   -1.77238806  23.31407262  
+17  422.0758384   100.2685219  -11.51  -0.356544119  28.70869727  
+18  421.7305589   29.54961134  -13.46   0.345575443  26.18269838  
+19  421.6903726   57.21258134  -13.09           NaN  30.34169115  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-05 14:05:00+05:30  433.97   435.0  432.71   435.0   1420  432.818   
+1   2015-03-05 14:15:00+05:30  433.51  434.29  433.51  433.98    190   433.12   
+2   2015-03-05 14:25:00+05:30   432.9  434.15   432.9  433.51   2860  433.178   
+3   2015-03-05 14:35:00+05:30  433.02   433.9  433.01  433.23   2140  433.222   
+4   2015-03-05 14:45:00+05:30  433.43  433.85   432.6  433.02   1930  433.366   
+5   2015-03-05 14:55:00+05:30  433.02   435.0   432.6   433.0   6490  433.176   
+6   2015-03-05 15:05:00+05:30   434.5   435.0  433.02  434.97   6730  433.374   
+7   2015-03-05 15:15:00+05:30  433.51   435.0   433.5   434.5  11060  433.496   
+8   2015-03-05 15:25:00+05:30   434.5  434.77   433.0  433.51   4410  433.792   
+9   2015-03-09 09:15:00+05:30   434.7  438.57   434.5  438.57   6600  434.046   
+10  2015-03-09 09:25:00+05:30  428.84  434.71   426.5   434.7   9900   433.21   
+11  2015-03-09 09:35:00+05:30   428.8   429.4  428.02  428.02   2260   432.07   
+12  2015-03-09 09:45:00+05:30  423.51   428.8  421.11   428.8  16970   430.07   
+13  2015-03-09 09:55:00+05:30  419.59  424.84   418.5  423.51  10110  427.088   
+14  2015-03-09 10:05:00+05:30  420.02   421.0  419.05  419.59   9480  424.152   
+15  2015-03-09 10:15:00+05:30  420.21   421.0   420.0  420.43   4610  422.426   
+16  2015-03-09 10:25:00+05:30   421.2   424.0   420.2  420.21   4850  420.906   
+17  2015-03-09 10:35:00+05:30   422.0  424.01   420.5  423.01  15100  420.604   
+18  2015-03-09 10:45:00+05:30  421.04  422.74  420.81   422.0   3890  420.894   
+19  2015-03-09 10:55:00+05:30  421.61  423.38  421.02  421.04   9450  421.212   
+
+           ema5          CCI5   MOM10          ROC5         RSI8  
+0   433.2748096   166.6666667   -1.54   0.126897697  55.24566013  
+1   433.3532064   74.93188011    -2.7   0.349537037  51.07251843  
+2   433.2021376  -1.092896175   -3.27   0.067034974  45.82632883  
+3   433.1414251   -27.2830082   -2.48   0.050831793  47.04917767  
+4   433.2376167  -59.08289242    0.78   0.166393196  51.33828103  
+5   433.1650778    37.4800638    -0.4  -0.218909141  46.98840891  
+6   433.6100519   163.2996633     2.5   0.228368434  60.71895956  
+7   433.5767013    66.6404818     0.9   0.140910141  50.68327097  
+8   433.8844675   55.78512397     1.7   0.341785599  58.51876646  
+9   434.1563117   166.6666667    1.99   0.293011559  59.98655957  
+10  432.3842078  -166.6666667   -5.13   -0.96531338  27.45536641  
+11  431.1894719  -100.0804562   -4.71  -1.311852704  27.33970349  
+12  428.6296479  -118.0842384   -9.39  -2.306751863  16.70386826  
+13  425.6164319  -110.8176654  -13.43  -3.431530495  12.56441908  
+14  423.7509546  -88.67152068  -13.41  -3.377041638  15.19893685  
+15  422.5706364  -57.01357466  -12.81  -2.012405559  16.46990019  
+16  422.1137576   13.77324452   -13.3   -1.77238806  23.31407262  
+17  422.0758384   100.2685219  -11.51  -0.356544119  28.70869727  
+18  421.7305589   29.54961134  -13.46   0.345575443  26.18269838  
+19  421.6903726   57.21258134  -13.09           NaN  30.34169115  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+The missing value is in the last row, column "ROC5". To fill this missing value, we can use the method of interpolation. Interpolation is a method of estimating values between two known values. In this case, we can use the values in the "ROC5" column above and below the missing value to estimate it. However, since there is no value below the missing value, we can use the value above it. 
+
+Here is the JSON file:
+
+### json
+{
+"missing value 1": {"row": 19, "column": "ROC5", "value": 0.345575443}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 19, 'column': 'ROC5', 'value': 0.345575443}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_42_imputed.csv
+Result of bajaj_dirty_42.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_43.csv ######################
+csv file id: 43
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-09 11:05:00+05:30  421.11   423.0  421.09  421.12   4960  421.392   
+1   2015-03-09 11:15:00+05:30  420.92   421.9   420.5  421.11   4420  421.336   
+2   2015-03-09 11:25:00+05:30  420.86  421.87  420.42  421.67   2120  421.108   
+3   2015-03-09 11:35:00+05:30  420.31  421.08  420.21  420.86   1460  420.962   
+4   2015-03-09 11:45:00+05:30  420.36   420.9  420.32  420.72   1780  420.712   
+5   2015-03-09 11:55:00+05:30  420.75  421.33  420.31  420.36   7400   420.64   
+6   2015-03-09 12:05:00+05:30  422.41  422.84  420.51   420.7   2710  420.938   
+7   2015-03-09 12:15:00+05:30  421.35   422.5  421.22  422.41   3550  421.036   
+8   2015-03-09 12:25:00+05:30  420.86  421.71   420.5  421.35   4720  421.146   
+9   2015-03-09 12:35:00+05:30  420.98  420.98  420.52  420.86   1440   421.27   
+10  2015-03-09 12:45:00+05:30  420.57   421.0  420.52  420.52   2380  421.234   
+11  2015-03-09 12:55:00+05:30  418.01   420.8   418.0   420.8  13110  420.354   
+12  2015-03-09 13:05:00+05:30  417.35  417.85   415.0  417.61  10090  419.554   
+13  2015-03-09 13:15:00+05:30  417.87  418.96  417.09  417.35   2310  418.956   
+14  2015-03-09 13:25:00+05:30  418.21  418.62   417.5  417.87   1770  418.402   
+15  2015-03-09 13:35:00+05:30  418.52   418.7  417.51  418.21   2140  417.992   
+16  2015-03-09 13:45:00+05:30   418.7  419.86   418.0  418.51   2710   418.13   
+17  2015-03-09 13:55:00+05:30   419.8   420.0   418.8  419.78   5000   418.62   
+18  2015-03-09 14:05:00+05:30  421.37   421.5  419.57  419.93   8370   419.32   
+19  2015-03-09 14:15:00+05:30  419.93   421.5  419.93  421.47   3820  419.664   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   421.4969151  -39.69359331  -7.73   0.214178625  28.71952849  
+1   421.3046101  -128.5226302  -7.88  -0.066476733  28.06784132  
+2   421.1564067  -89.14410719  -2.65   -0.27014218  27.83984997  
+3   420.8742711  -107.4899943   0.72  -0.173380201  25.65656123  
+4   420.7028474  -83.93719807   0.34  -0.296482531  26.25740555  
+5   420.7185649  -1.813784764   0.54  -0.085488352  31.21317536  
+6   421.2823766   153.0895873   1.21   0.353986506  48.16014109  
+7   421.3049178   69.86729118  -0.65   0.116428266  40.82078777  
+8   421.1566118  -22.81368821  -0.18   0.130855797  37.77917012  
+9   421.0977412  -63.91731888  -0.63   0.147492625  39.05024838  
+10  420.9218275  -77.66802247  -0.54  -0.042780749  36.16539182  
+11  419.9512183  -166.6666667  -2.91  -1.041642007  23.68135525  
+12  419.0841455  -134.1013825  -3.51  -0.949329536  21.49511654  
+13  418.6794304  -51.10896818  -2.44  -0.710450031  27.52015261  
+14  418.5229536  -23.86934673  -2.15  -0.657988503  31.45138899  
+15  418.5219691   31.47574819  -2.23  -0.487433721  35.11836762  
+16  418.5813127    115.289548  -3.71   0.165067821  37.34262319  
+17  418.9875418   126.8784153  -1.55   0.587037259  49.44654003  
+18  419.7816945   133.5215391   0.51   0.837581066  61.55931724  
+19  419.8311297   69.10183428  -1.05           NaN  49.20185919  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-09 11:05:00+05:30  421.11   423.0  421.09  421.12   4960  421.392   
+1   2015-03-09 11:15:00+05:30  420.92   421.9   420.5  421.11   4420  421.336   
+2   2015-03-09 11:25:00+05:30  420.86  421.87  420.42  421.67   2120  421.108   
+3   2015-03-09 11:35:00+05:30  420.31  421.08  420.21  420.86   1460  420.962   
+4   2015-03-09 11:45:00+05:30  420.36   420.9  420.32  420.72   1780  420.712   
+5   2015-03-09 11:55:00+05:30  420.75  421.33  420.31  420.36   7400   420.64   
+6   2015-03-09 12:05:00+05:30  422.41  422.84  420.51   420.7   2710  420.938   
+7   2015-03-09 12:15:00+05:30  421.35   422.5  421.22  422.41   3550  421.036   
+8   2015-03-09 12:25:00+05:30  420.86  421.71   420.5  421.35   4720  421.146   
+9   2015-03-09 12:35:00+05:30  420.98  420.98  420.52  420.86   1440   421.27   
+10  2015-03-09 12:45:00+05:30  420.57   421.0  420.52  420.52   2380  421.234   
+11  2015-03-09 12:55:00+05:30  418.01   420.8   418.0   420.8  13110  420.354   
+12  2015-03-09 13:05:00+05:30  417.35  417.85   415.0  417.61  10090  419.554   
+13  2015-03-09 13:15:00+05:30  417.87  418.96  417.09  417.35   2310  418.956   
+14  2015-03-09 13:25:00+05:30  418.21  418.62   417.5  417.87   1770  418.402   
+15  2015-03-09 13:35:00+05:30  418.52   418.7  417.51  418.21   2140  417.992   
+16  2015-03-09 13:45:00+05:30   418.7  419.86   418.0  418.51   2710   418.13   
+17  2015-03-09 13:55:00+05:30   419.8   420.0   418.8  419.78   5000   418.62   
+18  2015-03-09 14:05:00+05:30  421.37   421.5  419.57  419.93   8370   419.32   
+19  2015-03-09 14:15:00+05:30  419.93   421.5  419.93  421.47   3820  419.664   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   421.4969151  -39.69359331  -7.73   0.214178625  28.71952849  
+1   421.3046101  -128.5226302  -7.88  -0.066476733  28.06784132  
+2   421.1564067  -89.14410719  -2.65   -0.27014218  27.83984997  
+3   420.8742711  -107.4899943   0.72  -0.173380201  25.65656123  
+4   420.7028474  -83.93719807   0.34  -0.296482531  26.25740555  
+5   420.7185649  -1.813784764   0.54  -0.085488352  31.21317536  
+6   421.2823766   153.0895873   1.21   0.353986506  48.16014109  
+7   421.3049178   69.86729118  -0.65   0.116428266  40.82078777  
+8   421.1566118  -22.81368821  -0.18   0.130855797  37.77917012  
+9   421.0977412  -63.91731888  -0.63   0.147492625  39.05024838  
+10  420.9218275  -77.66802247  -0.54  -0.042780749  36.16539182  
+11  419.9512183  -166.6666667  -2.91  -1.041642007  23.68135525  
+12  419.0841455  -134.1013825  -3.51  -0.949329536  21.49511654  
+13  418.6794304  -51.10896818  -2.44  -0.710450031  27.52015261  
+14  418.5229536  -23.86934673  -2.15  -0.657988503  31.45138899  
+15  418.5219691   31.47574819  -2.23  -0.487433721  35.11836762  
+16  418.5813127    115.289548  -3.71   0.165067821  37.34262319  
+17  418.9875418   126.8784153  -1.55   0.587037259  49.44654003  
+18  419.7816945   133.5215391   0.51   0.837581066  61.55931724  
+19  419.8311297   69.10183428  -1.05           NaN  49.20185919  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+The missing value is in the last row of the column "ROC5". The ROC5 column seems to be a technical indicator used in stock market analysis, specifically, it is the Rate of Change for the last 5 periods. 
+
+A common way to fill this missing value would be to use the mean or median of the column. However, since this is a time series data, it would be more appropriate to use the previous value (from the previous time period) to fill the missing value. This method is called forward fill. 
+
+In this case, the previous value is 0.837581066. 
+
+Here is the JSON file:
+
+### json
+{
+"missing value 1": {"row": 19, "column": "ROC5", "value": 0.837581066}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 19, 'column': 'ROC5', 'value': 0.837581066}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_43_imputed.csv
+Result of bajaj_dirty_43.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_44.csv ######################
+csv file id: 44
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-09 14:25:00+05:30  420.21  421.35  419.93  419.93   6110  420.002   
+1   2015-03-09 14:35:00+05:30  419.96  420.78   419.6   420.4   4870  420.254   
+2   2015-03-09 14:45:00+05:30   420.4  421.44  419.98   420.0   6430  420.374   
+3   2015-03-09 14:55:00+05:30  422.16   422.5   421.0   421.0  13480  420.532   
+4   2015-03-09 15:05:00+05:30   421.2  423.07   420.5   422.3  11410  420.786   
+5   2015-03-09 15:15:00+05:30  420.51   421.0   417.5  420.59  17500  420.846   
+6   2015-03-09 15:25:00+05:30   423.0   426.0  420.51  420.51   9300  421.454   
+7   2015-03-10 09:15:00+05:30   428.0   428.0   422.5   425.0   5240  422.974   
+8   2015-03-10 09:25:00+05:30   425.0   428.0  424.03  427.42   1350  423.542   
+9   2015-03-10 09:35:00+05:30   425.0   425.0   423.0  424.08   2220  424.302   
+10  2015-03-10 09:45:00+05:30   423.5   425.0   423.5   425.0    740    424.9   
+11  2015-03-10 09:55:00+05:30  421.99   423.6  421.99   423.5  12720  424.698   
+12  2015-03-10 10:05:00+05:30   421.5  421.62   420.1  421.62   2640  423.398   
+13  2015-03-10 10:15:00+05:30   421.5   421.5  420.01   421.5   1040  422.698   
+14  2015-03-10 10:25:00+05:30   421.5   421.5   421.5   421.5   1830  421.998   
+15  2015-03-10 10:35:00+05:30  422.25   423.0  420.97   421.5   4780  421.748   
+16  2015-03-10 10:45:00+05:30   423.0   423.0   422.0   422.5   1870   421.95   
+17  2015-03-10 10:55:00+05:30   423.0   423.0   422.0   423.0   5320   422.25   
+18  2015-03-10 11:05:00+05:30   423.0   423.0   423.0   423.0    200   422.55   
+19  2015-03-10 11:15:00+05:30   423.5   423.9   423.0   423.0    470   422.95   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   419.9574198   46.48074369  -0.36    0.40380388   51.3711455  
+1   419.9582799  -30.64437984   1.95   0.300931455  49.22609099  
+2   420.1055199      42.96875   3.05   0.142925202  53.16013599  
+3   420.7903466   166.6666667   4.29   0.187483684  65.41145721  
+4   420.9268977   67.87550368   2.99   0.302431358  56.24136567  
+5   420.7879318  -95.27921704   1.99   0.071392875  50.43359357  
+6   421.5252879   119.3723812    4.3   0.723878465  65.23823112  
+7   423.6835253   140.8288565    8.2   1.807802093  79.37532348  
+8   424.1223502   75.67804024   3.63   0.672730718  62.06677637  
+9   424.4149001   18.53146853   5.07   0.902184236  62.06677637  
+10  424.1099334   -44.5390826   3.29   0.711041355  54.32986486  
+11  423.4032889  -121.5302921   2.03  -0.238770686  47.51555495  
+12  422.7688593  -118.4991612    1.1  -1.518691589  45.40360012  
+13  422.3459062  -83.57956944  -0.66  -0.823529412  45.40360012  
+14  422.0639375  -34.91595136    0.3  -0.823529412  45.40360012  
+15  422.1259583   54.91474423   1.74           NaN  50.43685266  
+16  422.4173055   118.3176101    0.0   0.239342165  55.16109001  
+17   422.611537   78.12262285   -5.0   0.355871886  55.16109001  
+18  422.7410247   86.69656203   -2.0   0.355871886  55.16109001  
+19  422.9940165   125.7267442   -1.5   0.474495848   59.0457776  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-09 14:25:00+05:30  420.21  421.35  419.93  419.93   6110  420.002   
+1   2015-03-09 14:35:00+05:30  419.96  420.78   419.6   420.4   4870  420.254   
+2   2015-03-09 14:45:00+05:30   420.4  421.44  419.98   420.0   6430  420.374   
+3   2015-03-09 14:55:00+05:30  422.16   422.5   421.0   421.0  13480  420.532   
+4   2015-03-09 15:05:00+05:30   421.2  423.07   420.5   422.3  11410  420.786   
+5   2015-03-09 15:15:00+05:30  420.51   421.0   417.5  420.59  17500  420.846   
+6   2015-03-09 15:25:00+05:30   423.0   426.0  420.51  420.51   9300  421.454   
+7   2015-03-10 09:15:00+05:30   428.0   428.0   422.5   425.0   5240  422.974   
+8   2015-03-10 09:25:00+05:30   425.0   428.0  424.03  427.42   1350  423.542   
+9   2015-03-10 09:35:00+05:30   425.0   425.0   423.0  424.08   2220  424.302   
+10  2015-03-10 09:45:00+05:30   423.5   425.0   423.5   425.0    740    424.9   
+11  2015-03-10 09:55:00+05:30  421.99   423.6  421.99   423.5  12720  424.698   
+12  2015-03-10 10:05:00+05:30   421.5  421.62   420.1  421.62   2640  423.398   
+13  2015-03-10 10:15:00+05:30   421.5   421.5  420.01   421.5   1040  422.698   
+14  2015-03-10 10:25:00+05:30   421.5   421.5   421.5   421.5   1830  421.998   
+15  2015-03-10 10:35:00+05:30  422.25   423.0  420.97   421.5   4780  421.748   
+16  2015-03-10 10:45:00+05:30   423.0   423.0   422.0   422.5   1870   421.95   
+17  2015-03-10 10:55:00+05:30   423.0   423.0   422.0   423.0   5320   422.25   
+18  2015-03-10 11:05:00+05:30   423.0   423.0   423.0   423.0    200   422.55   
+19  2015-03-10 11:15:00+05:30   423.5   423.9   423.0   423.0    470   422.95   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   419.9574198   46.48074369  -0.36    0.40380388   51.3711455  
+1   419.9582799  -30.64437984   1.95   0.300931455  49.22609099  
+2   420.1055199      42.96875   3.05   0.142925202  53.16013599  
+3   420.7903466   166.6666667   4.29   0.187483684  65.41145721  
+4   420.9268977   67.87550368   2.99   0.302431358  56.24136567  
+5   420.7879318  -95.27921704   1.99   0.071392875  50.43359357  
+6   421.5252879   119.3723812    4.3   0.723878465  65.23823112  
+7   423.6835253   140.8288565    8.2   1.807802093  79.37532348  
+8   424.1223502   75.67804024   3.63   0.672730718  62.06677637  
+9   424.4149001   18.53146853   5.07   0.902184236  62.06677637  
+10  424.1099334   -44.5390826   3.29   0.711041355  54.32986486  
+11  423.4032889  -121.5302921   2.03  -0.238770686  47.51555495  
+12  422.7688593  -118.4991612    1.1  -1.518691589  45.40360012  
+13  422.3459062  -83.57956944  -0.66  -0.823529412  45.40360012  
+14  422.0639375  -34.91595136    0.3  -0.823529412  45.40360012  
+15  422.1259583   54.91474423   1.74           NaN  50.43685266  
+16  422.4173055   118.3176101    0.0   0.239342165  55.16109001  
+17   422.611537   78.12262285   -5.0   0.355871886  55.16109001  
+18  422.7410247   86.69656203   -2.0   0.355871886  55.16109001  
+19  422.9940165   125.7267442   -1.5   0.474495848   59.0457776  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+Based on the provided data, there is only one missing value in the dataset. The missing value is in the 15th row and the 'ROC5' column. 
+
+To fill this missing value, we can use the method of interpolation. Interpolation is a method of estimating values between two known values. In this case, we can take the average of the 'ROC5' values from the 14th row and the 16th row. 
+
+The 'ROC5' value in the 14th row is -0.823529412 and in the 16th row is 0.239342165. The average of these two values is (-0.823529412 + 0.239342165) / 2 = -0.2920936235.
+
+So, the JSON file for the missing value would be:
+
+### json
+{
+"missing value 1": {"row": 15, "column": "ROC5", "value": -0.2920936235}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 15, 'column': 'ROC5', 'value': -0.2920936235}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_44_imputed.csv
+Result of bajaj_dirty_44.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_45.csv ######################
+csv file id: 45
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-10 11:25:00+05:30  426.17   428.0   423.9   423.9   2660  423.734   
+1   2015-03-10 11:35:00+05:30   428.5   428.5  426.17  426.17  13980  424.834   
+2   2015-03-10 11:45:00+05:30   427.0   428.5   426.5   428.5   1850  425.634   
+3   2015-03-10 11:55:00+05:30   424.3   427.0   424.3   427.0    690  425.894   
+4   2015-03-10 12:05:00+05:30   424.2   425.0   424.2   424.9    880  426.034   
+5   2015-03-10 12:15:00+05:30   425.0  425.71   424.2   424.2   1800    425.8   
+6   2015-03-10 12:25:00+05:30   425.0   425.0   424.8   425.0    810    425.1   
+7   2015-03-10 12:35:00+05:30   425.0   425.0   425.0   425.0    620    424.7   
+8   2015-03-10 12:45:00+05:30   425.0  425.27  424.34   425.0   2710   424.84   
+9   2015-03-10 12:55:00+05:30  424.91  425.27  424.91  425.27    540  424.982   
+10  2015-03-10 13:05:00+05:30  423.99  424.91  422.85  424.91   1910   424.78   
+11  2015-03-10 13:15:00+05:30   423.5  423.99   423.5  423.99   1020   424.48   
+12  2015-03-10 13:25:00+05:30   425.0   425.0   423.5   423.5   2630   424.48   
+13  2015-03-10 13:35:00+05:30   425.0  425.27   424.9   425.0   3710   424.48   
+14  2015-03-10 13:45:00+05:30  423.55   425.0   423.5   425.0   1270  424.208   
+15  2015-03-10 13:55:00+05:30   423.0   424.0   423.0   424.0   1410   424.01   
+16  2015-03-10 14:05:00+05:30  423.51  424.29   423.0   423.0   3140  424.012   
+17  2015-03-10 14:15:00+05:30  424.79  424.79   423.0   423.5   2170   423.97   
+18  2015-03-10 14:25:00+05:30  424.06   425.5   424.0  424.79   3700  423.782   
+19  2015-03-10 14:35:00+05:30   424.0   425.0   424.0  424.06   3110  423.872   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   424.0526776   166.6666667   2.67   0.928359976  73.21030364  
+1   425.5351184    114.166183   6.51   1.300236407  80.08107934  
+2   426.0234123   66.78383128    5.5   0.945626478  67.36878402  
+3   425.4489415  -38.64136414    2.8   0.307328605  50.78470261  
+4   425.0326277    -101.68399    2.7   0.165289256  50.26099131  
+5   425.0217518  -50.77933879   2.75   -0.27453833  54.54655334  
+6   425.0145012  -38.18140435    2.0    -0.8168028  54.54655334  
+7   425.0096675   32.04172876    2.0  -0.468384075  54.54655334  
+8    425.006445   9.615384615    2.0    0.16497761  54.54655334  
+9   424.9742966   97.92843691   1.41    0.16737388  53.65924306  
+10  424.6461978  -166.6666667  -2.18  -0.237647059  45.09027792  
+11  424.2641318  -98.28454517   -5.0  -0.352941176   41.0956202  
+12  424.5094212   14.30143014   -2.0           0.0  55.03291588  
+13  424.6729475   80.74265976    0.7           NaN  55.03291588  
+14  424.2986317  -32.56238588  -0.65  -0.320067779  42.37412318  
+15  423.8657544  -97.92607459   -2.0  -0.233496073  38.53194638  
+16  423.7471696   -61.7101592  -1.49   0.002361275  43.92059031  
+17  424.0947798   21.84235518  -0.21  -0.049411765  55.18866359  
+18  424.0831865   105.0309967  -0.94  -0.221176471  48.79790719  
+19  424.0554577   53.10663308  -0.91   0.106244835  48.27282722  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-10 11:25:00+05:30  426.17   428.0   423.9   423.9   2660  423.734   
+1   2015-03-10 11:35:00+05:30   428.5   428.5  426.17  426.17  13980  424.834   
+2   2015-03-10 11:45:00+05:30   427.0   428.5   426.5   428.5   1850  425.634   
+3   2015-03-10 11:55:00+05:30   424.3   427.0   424.3   427.0    690  425.894   
+4   2015-03-10 12:05:00+05:30   424.2   425.0   424.2   424.9    880  426.034   
+5   2015-03-10 12:15:00+05:30   425.0  425.71   424.2   424.2   1800    425.8   
+6   2015-03-10 12:25:00+05:30   425.0   425.0   424.8   425.0    810    425.1   
+7   2015-03-10 12:35:00+05:30   425.0   425.0   425.0   425.0    620    424.7   
+8   2015-03-10 12:45:00+05:30   425.0  425.27  424.34   425.0   2710   424.84   
+9   2015-03-10 12:55:00+05:30  424.91  425.27  424.91  425.27    540  424.982   
+10  2015-03-10 13:05:00+05:30  423.99  424.91  422.85  424.91   1910   424.78   
+11  2015-03-10 13:15:00+05:30   423.5  423.99   423.5  423.99   1020   424.48   
+12  2015-03-10 13:25:00+05:30   425.0   425.0   423.5   423.5   2630   424.48   
+13  2015-03-10 13:35:00+05:30   425.0  425.27   424.9   425.0   3710   424.48   
+14  2015-03-10 13:45:00+05:30  423.55   425.0   423.5   425.0   1270  424.208   
+15  2015-03-10 13:55:00+05:30   423.0   424.0   423.0   424.0   1410   424.01   
+16  2015-03-10 14:05:00+05:30  423.51  424.29   423.0   423.0   3140  424.012   
+17  2015-03-10 14:15:00+05:30  424.79  424.79   423.0   423.5   2170   423.97   
+18  2015-03-10 14:25:00+05:30  424.06   425.5   424.0  424.79   3700  423.782   
+19  2015-03-10 14:35:00+05:30   424.0   425.0   424.0  424.06   3110  423.872   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   424.0526776   166.6666667   2.67   0.928359976  73.21030364  
+1   425.5351184    114.166183   6.51   1.300236407  80.08107934  
+2   426.0234123   66.78383128    5.5   0.945626478  67.36878402  
+3   425.4489415  -38.64136414    2.8   0.307328605  50.78470261  
+4   425.0326277    -101.68399    2.7   0.165289256  50.26099131  
+5   425.0217518  -50.77933879   2.75   -0.27453833  54.54655334  
+6   425.0145012  -38.18140435    2.0    -0.8168028  54.54655334  
+7   425.0096675   32.04172876    2.0  -0.468384075  54.54655334  
+8    425.006445   9.615384615    2.0    0.16497761  54.54655334  
+9   424.9742966   97.92843691   1.41    0.16737388  53.65924306  
+10  424.6461978  -166.6666667  -2.18  -0.237647059  45.09027792  
+11  424.2641318  -98.28454517   -5.0  -0.352941176   41.0956202  
+12  424.5094212   14.30143014   -2.0           0.0  55.03291588  
+13  424.6729475   80.74265976    0.7           NaN  55.03291588  
+14  424.2986317  -32.56238588  -0.65  -0.320067779  42.37412318  
+15  423.8657544  -97.92607459   -2.0  -0.233496073  38.53194638  
+16  423.7471696   -61.7101592  -1.49   0.002361275  43.92059031  
+17  424.0947798   21.84235518  -0.21  -0.049411765  55.18866359  
+18  424.0831865   105.0309967  -0.94  -0.221176471  48.79790719  
+19  424.0554577   53.10663308  -0.91   0.106244835  48.27282722  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+Based on the data provided, there is only one missing value in the dataset. The missing value is in the 'ROC5' column of the 13th row. 
+
+To fill this missing value, we can use the method of interpolation. Interpolation is a method of estimating values between two known values. In this case, we can take the average of the 'ROC5' values from the 12th and 14th rows to fill the missing value in the 13th row.
+
+The 'ROC5' value for the 12th row is 0 and for the 14th row is -0.320067779. The average of these two values is -0.1600338895.
+
+So, the JSON file for the missing value would be:
+
+### json
+{
+"missing value 1": {"row": 13, "column": "ROC5", "value": -0.1600338895}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 13, 'column': 'ROC5', 'value': -0.1600338895}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_45_imputed.csv
+Result of bajaj_dirty_45.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_46.csv ######################
+csv file id: 46
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-10 14:45:00+05:30  423.13   425.5  423.13   424.0   7560  423.898   
+1   2015-03-10 14:55:00+05:30   422.0  423.22  421.06  423.13   4420  423.596   
+2   2015-03-10 15:05:00+05:30   421.8   422.0   421.0   422.0  12550  422.998   
+3   2015-03-10 15:15:00+05:30   418.0   421.8   418.0   421.8   4470  421.786   
+4   2015-03-10 15:25:00+05:30   416.8   418.0   415.0   417.0  25080  420.346   
+5   2015-03-11 09:15:00+05:30  418.11  420.74   417.6   420.2   2870  419.342   
+6   2015-03-11 09:25:00+05:30  418.01   418.9  418.01  418.11   1340  418.544   
+7   2015-03-11 09:35:00+05:30  415.82   418.9   415.1  418.01   1110  417.348   
+8   2015-03-11 09:45:00+05:30   415.6   416.8   415.5  415.82   7860  416.868   
+9   2015-03-11 09:55:00+05:30   417.0   417.0   415.6   415.6   6970  416.908   
+10  2015-03-11 10:05:00+05:30   416.5   417.0  415.82   417.0   1270  416.586   
+11  2015-03-11 10:15:00+05:30   416.5  418.11  415.91   416.5    710  416.284   
+12  2015-03-11 10:25:00+05:30  416.22   416.5  415.92   416.5    530  416.364   
+13  2015-03-11 10:35:00+05:30  415.96  416.22  415.96  416.22    310  416.436   
+14  2015-03-11 10:45:00+05:30   416.0   416.4  415.96  415.96    190  416.236   
+15  2015-03-11 10:55:00+05:30  414.34   416.4  414.34   416.0   3390  415.804   
+16  2015-03-11 11:05:00+05:30  415.59  415.59  414.34  414.34    570  415.622   
+17  2015-03-11 11:15:00+05:30  415.49   416.0  414.97  415.59    920  415.476   
+18  2015-03-11 11:25:00+05:30  414.95  415.49  414.66  415.49    140  415.274   
+19  2015-03-11 11:35:00+05:30   415.9  415.99  414.71  414.95    360  415.254   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   423.7469718  -45.59748428  -0.86   0.030732861  40.96772841  
+1   423.1646479  -166.6666667   -1.5  -0.356544119  33.45305259  
+2   422.7097652   -97.5422427   -3.2   -0.70387721  32.25624144  
+3   421.1398435  -131.6348195   -7.0   -1.42904306  18.15364168  
+4    419.693229  -123.5521236  -6.75  -1.698113208  15.67958532  
+5    419.165486  -32.95466175  -4.89  -1.186396616  27.93317214  
+6    418.780324  -33.61929902   -5.5   -0.94549763  27.58346861  
+7   417.7935493  -83.12225599  -8.97  -1.417733523  21.00253455  
+8   417.0623662  -82.71478543  -8.46  -0.574162679  20.44258991  
+9   417.0415775   -45.1397686   -7.0   0.047984645   33.3632448  
+10  416.8610517  -35.87962963  -6.63           NaN   31.2891367  
+11  416.7407011   110.3000811   -5.5  -0.361235377   31.2891367  
+12  416.5671341  -50.03599712  -5.58   0.096195469  29.92826685  
+13   416.364756  -107.7283372  -2.04   0.086621752   28.6078371  
+14  416.2431707  -57.35930736   -0.8  -0.239808153   29.1573867  
+15  415.6087805  -166.2332033  -3.77  -0.518607443  21.35936108  
+16  415.6025203  -73.41269841  -2.42  -0.218487395  36.07283925  
+17  415.5650135  -13.65409623  -0.33  -0.175388016  35.46615275  
+18   415.360009   -64.0632976  -0.65  -0.242811809  32.13115151  
+19   415.540006   90.83119109   -1.1  -0.024038462  42.92235242  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-10 14:45:00+05:30  423.13   425.5  423.13   424.0   7560  423.898   
+1   2015-03-10 14:55:00+05:30   422.0  423.22  421.06  423.13   4420  423.596   
+2   2015-03-10 15:05:00+05:30   421.8   422.0   421.0   422.0  12550  422.998   
+3   2015-03-10 15:15:00+05:30   418.0   421.8   418.0   421.8   4470  421.786   
+4   2015-03-10 15:25:00+05:30   416.8   418.0   415.0   417.0  25080  420.346   
+5   2015-03-11 09:15:00+05:30  418.11  420.74   417.6   420.2   2870  419.342   
+6   2015-03-11 09:25:00+05:30  418.01   418.9  418.01  418.11   1340  418.544   
+7   2015-03-11 09:35:00+05:30  415.82   418.9   415.1  418.01   1110  417.348   
+8   2015-03-11 09:45:00+05:30   415.6   416.8   415.5  415.82   7860  416.868   
+9   2015-03-11 09:55:00+05:30   417.0   417.0   415.6   415.6   6970  416.908   
+10  2015-03-11 10:05:00+05:30   416.5   417.0  415.82   417.0   1270  416.586   
+11  2015-03-11 10:15:00+05:30   416.5  418.11  415.91   416.5    710  416.284   
+12  2015-03-11 10:25:00+05:30  416.22   416.5  415.92   416.5    530  416.364   
+13  2015-03-11 10:35:00+05:30  415.96  416.22  415.96  416.22    310  416.436   
+14  2015-03-11 10:45:00+05:30   416.0   416.4  415.96  415.96    190  416.236   
+15  2015-03-11 10:55:00+05:30  414.34   416.4  414.34   416.0   3390  415.804   
+16  2015-03-11 11:05:00+05:30  415.59  415.59  414.34  414.34    570  415.622   
+17  2015-03-11 11:15:00+05:30  415.49   416.0  414.97  415.59    920  415.476   
+18  2015-03-11 11:25:00+05:30  414.95  415.49  414.66  415.49    140  415.274   
+19  2015-03-11 11:35:00+05:30   415.9  415.99  414.71  414.95    360  415.254   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   423.7469718  -45.59748428  -0.86   0.030732861  40.96772841  
+1   423.1646479  -166.6666667   -1.5  -0.356544119  33.45305259  
+2   422.7097652   -97.5422427   -3.2   -0.70387721  32.25624144  
+3   421.1398435  -131.6348195   -7.0   -1.42904306  18.15364168  
+4    419.693229  -123.5521236  -6.75  -1.698113208  15.67958532  
+5    419.165486  -32.95466175  -4.89  -1.186396616  27.93317214  
+6    418.780324  -33.61929902   -5.5   -0.94549763  27.58346861  
+7   417.7935493  -83.12225599  -8.97  -1.417733523  21.00253455  
+8   417.0623662  -82.71478543  -8.46  -0.574162679  20.44258991  
+9   417.0415775   -45.1397686   -7.0   0.047984645   33.3632448  
+10  416.8610517  -35.87962963  -6.63           NaN   31.2891367  
+11  416.7407011   110.3000811   -5.5  -0.361235377   31.2891367  
+12  416.5671341  -50.03599712  -5.58   0.096195469  29.92826685  
+13   416.364756  -107.7283372  -2.04   0.086621752   28.6078371  
+14  416.2431707  -57.35930736   -0.8  -0.239808153   29.1573867  
+15  415.6087805  -166.2332033  -3.77  -0.518607443  21.35936108  
+16  415.6025203  -73.41269841  -2.42  -0.218487395  36.07283925  
+17  415.5650135  -13.65409623  -0.33  -0.175388016  35.46615275  
+18   415.360009   -64.0632976  -0.65  -0.242811809  32.13115151  
+19   415.540006   90.83119109   -1.1  -0.024038462  42.92235242  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+From the data provided, it appears that there is only one missing value in the dataset. The missing value is in the 10th row (indexing from 0) and in the 'ROC5' column. 
+
+To fill this missing value, we can use the method of interpolation. Interpolation is a method of estimating values between two known values. In this case, we can take the average of the 'ROC5' values from the 9th row and the 11th row to fill the missing value in the 10th row.
+
+The 'ROC5' value in the 9th row is 0.047984645 and in the 11th row is -0.361235377. The average of these two values is -0.156625366.
+
+So, the JSON file would look like this:
+
+### json
+{
+"missing value 1": {"row": 10, "column": "ROC5", "value": -0.156625366}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 10, 'column': 'ROC5', 'value': -0.156625366}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_46_imputed.csv
+Result of bajaj_dirty_46.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_47.csv ######################
+csv file id: 47
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-11 11:45:00+05:30   415.5   415.9   415.5   415.9     60  415.486   
+1   2015-03-11 11:55:00+05:30  415.11   415.5   415.1   415.5    780   415.39   
+2   2015-03-11 12:05:00+05:30   415.5   415.5  415.11  415.11    240  415.392   
+3   2015-03-11 12:15:00+05:30   413.0   415.8  412.24   415.5   6970  415.002   
+4   2015-03-11 12:25:00+05:30   413.0   413.0  412.61   413.0    540  414.422   
+5   2015-03-11 12:35:00+05:30   411.5   413.0   411.0   413.0   2330  413.622   
+6   2015-03-11 12:45:00+05:30  411.21   411.8   411.2   411.5    750  412.842   
+7   2015-03-11 12:55:00+05:30   410.7  411.21   410.5  411.21   1840  411.882   
+8   2015-03-11 13:05:00+05:30   410.7   411.0   409.0   410.7   6400  411.422   
+9   2015-03-11 13:15:00+05:30  410.52   411.0  410.15   410.7   2480  410.926   
+10  2015-03-11 13:25:00+05:30   409.7  411.61   409.7  410.97   2260  410.566   
+11  2015-03-11 13:35:00+05:30   410.6  411.39   409.7   409.7   2270  410.444   
+12  2015-03-11 13:45:00+05:30   411.6   411.6   410.6   410.6    520  410.624   
+13  2015-03-11 13:55:00+05:30  411.19   412.0  411.19   411.6   2000  410.722   
+14  2015-03-11 14:05:00+05:30  411.56   411.6   410.9  410.93    820   410.93   
+15  2015-03-11 14:15:00+05:30  411.19   411.7  411.06  411.56   1930  411.228   
+16  2015-03-11 14:25:00+05:30  411.57   412.0  411.19  411.19  13590  411.422   
+17  2015-03-11 14:35:00+05:30  414.98  414.99  411.63  411.99   4560  412.098   
+18  2015-03-11 14:45:00+05:30  413.52  415.35  413.21  414.98   6070  412.564   
+19  2015-03-11 14:55:00+05:30   417.0   417.0  412.56  413.52  10830  413.652   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   415.5266707   81.05872622   -1.0   0.279963315  39.87170225  
+1   415.3877805  -49.39919893  -1.39  -0.115498448   36.9457331  
+2    415.425187   3.190967108  -0.72   0.002406797  41.82477952  
+3   414.6167913  -166.6666667  -2.96  -0.469936137  26.69310673  
+4   414.0778609  -109.6388672   -3.0  -0.697283001  26.69310673  
+5   413.2185739  -108.7614408  -2.84  -0.962695548  20.79674846  
+6   412.5490493  -90.82794019  -4.38  -0.939510009  19.82895378  
+7   411.9326995  -94.68933064  -4.79  -1.155234657  18.13297299  
+8   411.5217997  -107.9210305  -4.25  -0.556900726  18.13297299  
+9   411.1878665  -52.29092148  -5.38  -0.600484262  17.44514182  
+10   410.691911  -62.97709924   -5.8  -0.437424058   14.5680841  
+11   410.661274   25.22100884  -4.51  -0.148342696  29.21191872  
+12  410.9741827   166.6666667   -3.9   0.219138057  41.86560981  
+13  411.0461218   98.62869198  -1.81   0.119308498     38.62999  
+14  411.2174145   54.53805454  -1.44           NaN  43.16062594  
+15  411.2082763    33.0505479  -0.31   0.363680742  39.80244088  
+16  411.3288509         125.0   0.36   0.236239649  44.83994486  
+17  412.5459006   166.6666667   4.28   0.821185617  70.31566828  
+18  412.8706004   87.72893773   2.82   0.566648022  57.35412009  
+19  414.2470669   103.8025146   6.48   1.321799981  71.60987915  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-11 11:45:00+05:30   415.5   415.9   415.5   415.9     60  415.486   
+1   2015-03-11 11:55:00+05:30  415.11   415.5   415.1   415.5    780   415.39   
+2   2015-03-11 12:05:00+05:30   415.5   415.5  415.11  415.11    240  415.392   
+3   2015-03-11 12:15:00+05:30   413.0   415.8  412.24   415.5   6970  415.002   
+4   2015-03-11 12:25:00+05:30   413.0   413.0  412.61   413.0    540  414.422   
+5   2015-03-11 12:35:00+05:30   411.5   413.0   411.0   413.0   2330  413.622   
+6   2015-03-11 12:45:00+05:30  411.21   411.8   411.2   411.5    750  412.842   
+7   2015-03-11 12:55:00+05:30   410.7  411.21   410.5  411.21   1840  411.882   
+8   2015-03-11 13:05:00+05:30   410.7   411.0   409.0   410.7   6400  411.422   
+9   2015-03-11 13:15:00+05:30  410.52   411.0  410.15   410.7   2480  410.926   
+10  2015-03-11 13:25:00+05:30   409.7  411.61   409.7  410.97   2260  410.566   
+11  2015-03-11 13:35:00+05:30   410.6  411.39   409.7   409.7   2270  410.444   
+12  2015-03-11 13:45:00+05:30   411.6   411.6   410.6   410.6    520  410.624   
+13  2015-03-11 13:55:00+05:30  411.19   412.0  411.19   411.6   2000  410.722   
+14  2015-03-11 14:05:00+05:30  411.56   411.6   410.9  410.93    820   410.93   
+15  2015-03-11 14:15:00+05:30  411.19   411.7  411.06  411.56   1930  411.228   
+16  2015-03-11 14:25:00+05:30  411.57   412.0  411.19  411.19  13590  411.422   
+17  2015-03-11 14:35:00+05:30  414.98  414.99  411.63  411.99   4560  412.098   
+18  2015-03-11 14:45:00+05:30  413.52  415.35  413.21  414.98   6070  412.564   
+19  2015-03-11 14:55:00+05:30   417.0   417.0  412.56  413.52  10830  413.652   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   415.5266707   81.05872622   -1.0   0.279963315  39.87170225  
+1   415.3877805  -49.39919893  -1.39  -0.115498448   36.9457331  
+2    415.425187   3.190967108  -0.72   0.002406797  41.82477952  
+3   414.6167913  -166.6666667  -2.96  -0.469936137  26.69310673  
+4   414.0778609  -109.6388672   -3.0  -0.697283001  26.69310673  
+5   413.2185739  -108.7614408  -2.84  -0.962695548  20.79674846  
+6   412.5490493  -90.82794019  -4.38  -0.939510009  19.82895378  
+7   411.9326995  -94.68933064  -4.79  -1.155234657  18.13297299  
+8   411.5217997  -107.9210305  -4.25  -0.556900726  18.13297299  
+9   411.1878665  -52.29092148  -5.38  -0.600484262  17.44514182  
+10   410.691911  -62.97709924   -5.8  -0.437424058   14.5680841  
+11   410.661274   25.22100884  -4.51  -0.148342696  29.21191872  
+12  410.9741827   166.6666667   -3.9   0.219138057  41.86560981  
+13  411.0461218   98.62869198  -1.81   0.119308498     38.62999  
+14  411.2174145   54.53805454  -1.44           NaN  43.16062594  
+15  411.2082763    33.0505479  -0.31   0.363680742  39.80244088  
+16  411.3288509         125.0   0.36   0.236239649  44.83994486  
+17  412.5459006   166.6666667   4.28   0.821185617  70.31566828  
+18  412.8706004   87.72893773   2.82   0.566648022  57.35412009  
+19  414.2470669   103.8025146   6.48   1.321799981  71.60987915  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+Based on the provided data, there is only one missing value in the dataset. The missing value is in the 14th row (index 14) and in the 'ROC5' column. 
+
+To fill this missing value, we can use the method of interpolation. Interpolation is a method of estimating values between two known values. In this case, we can take the average of the 'ROC5' values from the 13th row (index 13) and the 15th row (index 15). 
+
+The 'ROC5' value for the 13th row is 0.119308498 and for the 15th row is 0.363680742. The average of these two values is (0.119308498 + 0.363680742) / 2 = 0.24149462.
+
+So, the JSON file for the missing value would be:
+
+### json
+{
+"missing value 1": {"row": 14, "column": "ROC5", "value": 0.24149462}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 14, 'column': 'ROC5', 'value': 0.24149462}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_47_imputed.csv
+Result of bajaj_dirty_47.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_48.csv ######################
+csv file id: 48
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-11 15:05:00+05:30  411.66  415.59   411.0  415.59  16590  413.746   
+1   2015-03-11 15:15:00+05:30   410.6   413.5   410.5  411.66   8170  413.552   
+2   2015-03-11 15:25:00+05:30   418.0   418.0   410.5   410.5  11330  414.156   
+3   2015-03-12 09:15:00+05:30  418.04   422.5   414.0   414.0   4350   415.06   
+4   2015-03-12 09:25:00+05:30  417.72   419.5   417.5  418.04  14880  415.204   
+5   2015-03-12 09:35:00+05:30  416.64   417.7   414.0   417.7   3130    416.2   
+6   2015-03-12 09:45:00+05:30   415.1  416.71  414.76  416.64    630    417.1   
+7   2015-03-12 09:55:00+05:30  416.44  416.44  414.11   415.1   3920  416.788   
+8   2015-03-12 10:05:00+05:30  414.17  416.44  414.13  416.44   3050  416.014   
+9   2015-03-12 10:15:00+05:30  414.22   415.1  414.17  414.17    820  415.314   
+10  2015-03-12 10:25:00+05:30  414.54   415.0   414.1  414.22   1780  414.894   
+11  2015-03-12 10:35:00+05:30  413.73  414.54  413.73  414.54    130   414.62   
+12  2015-03-12 10:45:00+05:30  415.16  415.16  413.73  413.73   1040  414.364   
+13  2015-03-12 10:55:00+05:30  414.33  415.17   413.8  415.16   1340  414.396   
+14  2015-03-12 11:05:00+05:30  415.01   415.5   414.1   414.1    920  414.554   
+15  2015-03-12 11:15:00+05:30   415.0   415.4   415.0  415.01    760  414.646   
+16  2015-03-12 11:25:00+05:30  414.31  415.37   414.0   415.0   3290  414.762   
+17  2015-03-12 11:35:00+05:30  414.31  414.96  414.31  414.96    140  414.592   
+18  2015-03-12 11:45:00+05:30  414.33   418.0   413.5  414.31   3470  414.592   
+19  2015-03-12 11:55:00+05:30   414.0  414.44  413.71  413.92    470   414.39   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   413.3847113   -48.2509047   1.96   0.114302391  45.14473226  
+1   412.4564742  -119.6041021    0.0  -0.235682873   41.6525306  
+2   414.3043161   78.96771699    6.4   0.727745915  63.92018071  
+3   415.5495441   113.6116547   6.85   1.093054749   64.0050429  
+4   416.2730294   80.65325732   6.16   0.172661871  62.65761455  
+5   416.3953529   6.954102921   5.45    1.20973619  57.95190691  
+6   415.9635686  -66.05871886   3.53   1.095957136  51.63267073  
+7   416.1223791  -61.42943762   1.46  -0.373205742  56.36434048  
+8   415.4715861  -90.34172294   0.65  -0.925748732  47.38896637  
+9   415.0543907  -110.5878249  -2.78  -0.837881835  47.59901684  
+10  414.8829271  -71.13341204   2.88  -0.504032258  49.08583339  
+11  414.4986181  -106.9108092   3.13  -0.330040954  45.36242082  
+12  414.7190787   46.28526023  -2.84  -0.307367208  52.61465768  
+13  414.5893858   0.514403292  -3.71           NaN  48.35697169  
+14  414.7295905   104.4061303  -2.71   0.190719907  51.99429961  
+15   414.819727   104.2007638  -1.64   0.110966372  51.93282501  
+16   414.649818  -55.20702635  -0.79   0.140188045  47.50378822  
+17  414.5365453  -49.94388328  -2.13  -0.204740341  47.50378822  
+18  414.4676969   101.3400335   0.16           0.0  47.67273898  
+19  414.3117979  -110.8495853  -0.22   -0.24336763   44.9450791  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-11 15:05:00+05:30  411.66  415.59   411.0  415.59  16590  413.746   
+1   2015-03-11 15:15:00+05:30   410.6   413.5   410.5  411.66   8170  413.552   
+2   2015-03-11 15:25:00+05:30   418.0   418.0   410.5   410.5  11330  414.156   
+3   2015-03-12 09:15:00+05:30  418.04   422.5   414.0   414.0   4350   415.06   
+4   2015-03-12 09:25:00+05:30  417.72   419.5   417.5  418.04  14880  415.204   
+5   2015-03-12 09:35:00+05:30  416.64   417.7   414.0   417.7   3130    416.2   
+6   2015-03-12 09:45:00+05:30   415.1  416.71  414.76  416.64    630    417.1   
+7   2015-03-12 09:55:00+05:30  416.44  416.44  414.11   415.1   3920  416.788   
+8   2015-03-12 10:05:00+05:30  414.17  416.44  414.13  416.44   3050  416.014   
+9   2015-03-12 10:15:00+05:30  414.22   415.1  414.17  414.17    820  415.314   
+10  2015-03-12 10:25:00+05:30  414.54   415.0   414.1  414.22   1780  414.894   
+11  2015-03-12 10:35:00+05:30  413.73  414.54  413.73  414.54    130   414.62   
+12  2015-03-12 10:45:00+05:30  415.16  415.16  413.73  413.73   1040  414.364   
+13  2015-03-12 10:55:00+05:30  414.33  415.17   413.8  415.16   1340  414.396   
+14  2015-03-12 11:05:00+05:30  415.01   415.5   414.1   414.1    920  414.554   
+15  2015-03-12 11:15:00+05:30   415.0   415.4   415.0  415.01    760  414.646   
+16  2015-03-12 11:25:00+05:30  414.31  415.37   414.0   415.0   3290  414.762   
+17  2015-03-12 11:35:00+05:30  414.31  414.96  414.31  414.96    140  414.592   
+18  2015-03-12 11:45:00+05:30  414.33   418.0   413.5  414.31   3470  414.592   
+19  2015-03-12 11:55:00+05:30   414.0  414.44  413.71  413.92    470   414.39   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   413.3847113   -48.2509047   1.96   0.114302391  45.14473226  
+1   412.4564742  -119.6041021    0.0  -0.235682873   41.6525306  
+2   414.3043161   78.96771699    6.4   0.727745915  63.92018071  
+3   415.5495441   113.6116547   6.85   1.093054749   64.0050429  
+4   416.2730294   80.65325732   6.16   0.172661871  62.65761455  
+5   416.3953529   6.954102921   5.45    1.20973619  57.95190691  
+6   415.9635686  -66.05871886   3.53   1.095957136  51.63267073  
+7   416.1223791  -61.42943762   1.46  -0.373205742  56.36434048  
+8   415.4715861  -90.34172294   0.65  -0.925748732  47.38896637  
+9   415.0543907  -110.5878249  -2.78  -0.837881835  47.59901684  
+10  414.8829271  -71.13341204   2.88  -0.504032258  49.08583339  
+11  414.4986181  -106.9108092   3.13  -0.330040954  45.36242082  
+12  414.7190787   46.28526023  -2.84  -0.307367208  52.61465768  
+13  414.5893858   0.514403292  -3.71           NaN  48.35697169  
+14  414.7295905   104.4061303  -2.71   0.190719907  51.99429961  
+15   414.819727   104.2007638  -1.64   0.110966372  51.93282501  
+16   414.649818  -55.20702635  -0.79   0.140188045  47.50378822  
+17  414.5365453  -49.94388328  -2.13  -0.204740341  47.50378822  
+18  414.4676969   101.3400335   0.16           0.0  47.67273898  
+19  414.3117979  -110.8495853  -0.22   -0.24336763   44.9450791  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+Based on the provided data, there is only one missing value in the dataset. The missing value is in the 'ROC5' column of the 13th row. 
+
+To fill this missing value, we can use the method of interpolation. Interpolation is a method of estimating values between two known values. In this case, we can take the average of the 'ROC5' values from the 12th and 14th rows to fill the missing value in the 13th row.
+
+The 'ROC5' value for the 12th row is -0.307367208 and for the 14th row is 0.190719907. The average of these two values is -0.0583236505.
+
+So, the JSON file for the missing value would be:
+
+### json
+{
+"missing value 1": {"row": 13, "column": "ROC5", "value": -0.0583236505}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 13, 'column': 'ROC5', 'value': -0.0583236505}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_48_imputed.csv
+Result of bajaj_dirty_48.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_49.csv ######################
+csv file id: 49
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-12 12:05:00+05:30   413.6   414.2   413.5   414.2   1000   414.11   
+1   2015-03-12 12:15:00+05:30  413.51   414.0  413.51   413.6    260   413.95   
+2   2015-03-12 12:25:00+05:30  413.71   415.2  413.56  413.56   3120   413.83   
+3   2015-03-12 12:35:00+05:30   413.6   413.9  413.55  413.62    780  413.684   
+4   2015-03-12 12:45:00+05:30  413.71  414.01  413.71   413.9    990  413.626   
+5   2015-03-12 12:55:00+05:30  413.55  414.12  413.55   414.0   1100  413.616   
+6   2015-03-12 13:05:00+05:30   414.0   414.0  413.55  413.55    250  413.714   
+7   2015-03-12 13:15:00+05:30  413.91   414.0   413.7   413.7     30  413.754   
+8   2015-03-12 13:25:00+05:30  413.91  414.14   413.7   413.7   1170  413.816   
+9   2015-03-12 13:35:00+05:30  414.47   414.5  413.71  413.91   1420  413.968   
+10  2015-03-12 13:45:00+05:30   412.9   414.6  411.39   414.6  10690  413.838   
+11  2015-03-12 13:55:00+05:30  412.97   413.0  412.11   412.9   3380  413.632   
+12  2015-03-12 14:05:00+05:30  412.42  413.42  412.26  412.97   1490  413.334   
+13  2015-03-12 14:15:00+05:30  412.84  412.89  412.27  412.42    380   413.12   
+14  2015-03-12 14:25:00+05:30  411.79   412.9  411.11  412.84   6330  412.584   
+15  2015-03-12 14:35:00+05:30   411.8   411.8  411.23  411.79    860  412.364   
+16  2015-03-12 14:45:00+05:30   413.2  413.69  411.42   411.8    770   412.41   
+17  2015-03-12 14:55:00+05:30  413.79   415.0   412.6  413.11  13270  412.684   
+18  2015-03-12 15:05:00+05:30   412.0   416.4   412.0  413.79   8030  412.516   
+19  2015-03-12 15:15:00+05:30   413.0  414.02   412.1   412.5  10470  412.758   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0    414.074532  -105.7064645  -0.94  -0.337349398   41.6443196  
+1   413.8863546   -75.8596855  -0.22  -0.193092129  40.87246233  
+2   413.8275698  -4.273504273  -1.45  -0.144819097  43.53057875  
+3   413.7517132  -64.13857678  -0.73  -0.176188063  42.33430312  
+4   413.7378088  -3.937007874   -1.3  -0.070048309  44.09026936  
+5   413.6752059  -35.20671835  -1.45  -0.012088975  41.96597275  
+6   413.7834706   1.072961373  -0.31   0.118497739  49.74827132  
+7    413.825647   83.68495077   -0.4   0.048343042  48.26877662  
+8   413.8537647   106.0606061  -0.42   0.074951644  48.26877662  
+9   414.0591765   166.6666667   0.47    0.18370356  58.33816749  
+10  413.6727843  -166.6666667   -0.7  -0.157175674  35.92984435  
+11  413.4385229  -99.27570461  -0.54  -0.248792271  37.15978616  
+12  413.0990152  -64.79481641  -1.29           NaN  31.69604135  
+13  413.0126768  -54.29650614  -0.76  -0.258510304  39.46404065  
+14  412.6051179  -166.6666667  -1.92  -0.646608922  29.78566357  
+15  412.3367453  -107.8729002  -1.75  -0.266408331  29.97259042  
+16  412.6244968   64.08741878   -0.8   0.055694118  50.89094304  
+17  413.0129979   132.0005671  -0.12   0.332185636  57.06768736  
+18  412.6753319    66.3487578  -1.91  -0.203468656  39.73782567  
+19  412.7835546    11.5327381  -1.47   0.293839093  49.52429676  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.
+
+Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-12 12:05:00+05:30   413.6   414.2   413.5   414.2   1000   414.11   
+1   2015-03-12 12:15:00+05:30  413.51   414.0  413.51   413.6    260   413.95   
+2   2015-03-12 12:25:00+05:30  413.71   415.2  413.56  413.56   3120   413.83   
+3   2015-03-12 12:35:00+05:30   413.6   413.9  413.55  413.62    780  413.684   
+4   2015-03-12 12:45:00+05:30  413.71  414.01  413.71   413.9    990  413.626   
+5   2015-03-12 12:55:00+05:30  413.55  414.12  413.55   414.0   1100  413.616   
+6   2015-03-12 13:05:00+05:30   414.0   414.0  413.55  413.55    250  413.714   
+7   2015-03-12 13:15:00+05:30  413.91   414.0   413.7   413.7     30  413.754   
+8   2015-03-12 13:25:00+05:30  413.91  414.14   413.7   413.7   1170  413.816   
+9   2015-03-12 13:35:00+05:30  414.47   414.5  413.71  413.91   1420  413.968   
+10  2015-03-12 13:45:00+05:30   412.9   414.6  411.39   414.6  10690  413.838   
+11  2015-03-12 13:55:00+05:30  412.97   413.0  412.11   412.9   3380  413.632   
+12  2015-03-12 14:05:00+05:30  412.42  413.42  412.26  412.97   1490  413.334   
+13  2015-03-12 14:15:00+05:30  412.84  412.89  412.27  412.42    380   413.12   
+14  2015-03-12 14:25:00+05:30  411.79   412.9  411.11  412.84   6330  412.584   
+15  2015-03-12 14:35:00+05:30   411.8   411.8  411.23  411.79    860  412.364   
+16  2015-03-12 14:45:00+05:30   413.2  413.69  411.42   411.8    770   412.41   
+17  2015-03-12 14:55:00+05:30  413.79   415.0   412.6  413.11  13270  412.684   
+18  2015-03-12 15:05:00+05:30   412.0   416.4   412.0  413.79   8030  412.516   
+19  2015-03-12 15:15:00+05:30   413.0  414.02   412.1   412.5  10470  412.758   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0    414.074532  -105.7064645  -0.94  -0.337349398   41.6443196  
+1   413.8863546   -75.8596855  -0.22  -0.193092129  40.87246233  
+2   413.8275698  -4.273504273  -1.45  -0.144819097  43.53057875  
+3   413.7517132  -64.13857678  -0.73  -0.176188063  42.33430312  
+4   413.7378088  -3.937007874   -1.3  -0.070048309  44.09026936  
+5   413.6752059  -35.20671835  -1.45  -0.012088975  41.96597275  
+6   413.7834706   1.072961373  -0.31   0.118497739  49.74827132  
+7    413.825647   83.68495077   -0.4   0.048343042  48.26877662  
+8   413.8537647   106.0606061  -0.42   0.074951644  48.26877662  
+9   414.0591765   166.6666667   0.47    0.18370356  58.33816749  
+10  413.6727843  -166.6666667   -0.7  -0.157175674  35.92984435  
+11  413.4385229  -99.27570461  -0.54  -0.248792271  37.15978616  
+12  413.0990152  -64.79481641  -1.29           NaN  31.69604135  
+13  413.0126768  -54.29650614  -0.76  -0.258510304  39.46404065  
+14  412.6051179  -166.6666667  -1.92  -0.646608922  29.78566357  
+15  412.3367453  -107.8729002  -1.75  -0.266408331  29.97259042  
+16  412.6244968   64.08741878   -0.8   0.055694118  50.89094304  
+17  413.0129979   132.0005671  -0.12   0.332185636  57.06768736  
+18  412.6753319    66.3487578  -1.91  -0.203468656  39.73782567  
+19  412.7835546    11.5327381  -1.47   0.293839093  49.52429676  
+
+Here is the requirement:
+Give only the json file for your reply, and follow the format extremly. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+### json
+{
+"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
+"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+}
+### json
+        
+Based on the data provided, there is only one missing value in the dataset. It is located in the 12th row and the "ROC5" column. 
+
+To fill this missing value, we can use the method of interpolation. Interpolation is a method of estimating values between two known values. In this case, we can take the average of the "ROC5" values from the 11th row and the 13th row to fill the missing value in the 12th row.
+
+The "ROC5" value in the 11th row is -0.248792271 and in the 13th row is -0.258510304. The average of these two values is -0.2536512875.
+
+So, the JSON file for the missing value would be:
+
+### json
+{
+"missing value 1": {"row": 12, "column": "ROC5", "value": -0.2536512875}
+}
+### json
+###################### Here is the imputation pairs ###############################
+{'missing value 1': {'row': 12, 'column': 'ROC5', 'value': -0.2536512875}}
+Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/unprompt_data/bajaj_dirty_49_imputed.csv
+Result of bajaj_dirty_49.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct 0
+Total: 9
+Accuracy: 0.0
+
+CSV files with errors:
+  File number: 41
+  File number: 42
+[41, 42]
+Program ran in 374.4264175891876 seconds.
