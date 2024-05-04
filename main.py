@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-04-28 17:02:34
+LastEditTime: 2024-05-05 01:17:02
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -11,7 +11,7 @@ from prompt_sketch.sketch_formula_generator import SketchGeneratorFormula
 from prompt_sketch.cot_generator import CotGeneratorFormula
 from prompt_sketch.unprompt_generator import UnpromptGeneratorFormula
 from utils.llm_code_impute import llmFormulaImputation
-from utils.llm_retrieve_imputation import llmRetrieveImputation
+from Formula.Formula_Imputation.utils.llm_rule_imputation import llmRuleImputation
 from eval.evaluate_formula_imputation import EvaluationFormulaImputation
 import json
 from typing import List
@@ -31,6 +31,7 @@ class Logger(object):
     def flush(self):
         pass
 
+'''
 def sketch_imputation(input_config, dirty_data_path, raw_data_path):
     """
     实现基于草图的缺失值填充逻辑，并返回准确项数量、总项数量和准确率。
@@ -136,7 +137,66 @@ def sketch_imputation(input_config, dirty_data_path, raw_data_path):
                 print(f"用temp_data填充缺失值失败: {e}")
 
     return acc_item, total, accuracy 
+'''
+def sketch_imputation(input_config, dirty_data_path, raw_data_path):
+    """
+    实现基于草图的缺失值填充逻辑，并返回准确项数量、总项数量和准确率。
+    
+    参数:
+    - input_config: 包含API文件路径、API URL、模型、结果保存路径和温度的配置字典。
+    - dirty_data_path: 待处理的脏数据路径。
+    - raw_data_path: 原始数据路径。
+    
+    返回:
+    - acc_item: 填充正确的数据项数量。
+    - total: 总数据项数量。
+    - accuracy: 填充准确率。
+    """
+    # 初始化草图生成器
+    sketch_gen = SketchGeneratorFormula(
+        dirty_data_path=dirty_data_path,
+        API_file_path=input_config['API_file_path'],
+        API_URL=input_config['API_URL'],
+        model=input_config['model'],
+        result_save_path=input_config['result_save_path'],
+        temperature=input_config['temperature']
+    )
+    sketch_answer, sketch_answer_path = sketch_gen.run()
 
+    llm_imputer = llmFormulaImputation(
+        sketch_response_path=sketch_answer_path,
+        dirty_data_path=dirty_data_path,
+        API_file_path=input_config['API_file_path'],
+        API_URL=input_config['API_URL'],
+        model=input_config['model'],
+        result_save_path=input_config['result_save_path'],
+        temperature=input_config['temperature'],
+        sketch_response=sketch_answer
+    )
+    clean_data_path = llm_imputer.run()
+    evaluator = EvaluationFormulaImputation(
+        clean_data_path=clean_data_path,
+        raw_data_path=raw_data_path,
+        dirty_data_path=dirty_data_path
+    )
+    for _ in range(2):  # 最多尝试2次执行
+        try:
+            print(f"###################### Now evaluating {dirty_data_path} for {_} time ######################")
+                # 进行数据填充效果评估
+            evaluator.load_evaluate_data()
+            imputation_pairs = evaluator.locate_imputation_pair()
+            acc_item, total, accuracy = evaluator.accuracy()
+            script_executed = True
+            break
+
+        except Exception as e:
+            print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
+            print(f"执行失败: {e}")
+            clean_data_path = llm_imputer.run()
+
+    return acc_item, total, accuracy 
+
+'''
 def cot_imputation(input_config, dirty_data_path, raw_data_path):
     """
     实现基于cot方法的数据缺失值填充逻辑。
@@ -185,6 +245,56 @@ def cot_imputation(input_config, dirty_data_path, raw_data_path):
     # cot_retrieve_value, cot_retrieve_value_path = llm_retrieve_imputation.llm_retrieve_value()
     # 应用规则进行数据填充，获取清洗后的数据路径
     cot_clean_data_path = llm_retrieve_imputation.rule_impute()
+
+    # 初始化评价指标对象，用于评估填充效果
+    evaluation = EvaluationFormulaImputation(
+        clean_data_path=cot_clean_data_path, 
+        raw_data_path=raw_data_path, 
+        dirty_data_path=dirty_data_path)
+    # 加载数据以进行评估
+    evaluation.load_evaluate_data()
+    # 定位填充的配对项
+    imputation_pairs = evaluation.locate_imputation_pair()
+    # 计算准确率
+    acc_item, total, accuracy = evaluation.accuracy()
+    return acc_item, total, accuracy
+'''
+def cot_imputation(input_config, dirty_data_path, raw_data_path):
+    """
+    实现基于cot方法的数据缺失值填充逻辑。
+
+    参数:
+    input_config: 包含API文件路径、API_URL、模型、结果保存路径和温度等配置信息的字典。
+    dirty_data_path: 待处理的含有缺失值的数据集路径。
+    raw_data_path: 原始数据集路径，用于评估填充效果。
+
+    返回:
+    acc_item: 正确填充的项数。
+    total: 总项数。
+    accuracy: 填充准确率。
+    """
+    # 初始化CotGeneratorFormula对象，用于生成和解答cot查询
+    cot_gen = CotGeneratorFormula(
+        dirty_data_path=dirty_data_path,
+        API_file_path=input_config['API_file_path'],
+        API_URL=input_config['API_URL'],
+        model=input_config['model'],
+        result_save_path=input_config['result_save_path'],
+        temperature=input_config['temperature']
+    )
+    cot_response, cot_response_path = cot_gen.run()
+
+    llm_imputation = llmRuleImputation(
+        llm_response_path=cot_response_path,
+        dirty_data_path=dirty_data_path,
+        result_save_path=input_config['result_save_path'],
+        prompt_method='cot',
+        API_file_path=input_config['API_file_path'],
+        API_URL=input_config['API_URL'],
+        temperature=input_config['temperature'],
+        model=input_config['model'],
+        reasoning_response=cot_response)
+    cot_clean_data_path = llm_imputation.run()
 
     # 初始化评价指标对象，用于评估填充效果
     evaluation = EvaluationFormulaImputation(
@@ -247,6 +357,58 @@ def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
     if input_config['model'] != 'gpt4-openai':
         unprompt_reasoning_response = llm_retrieve_imputation.llm_retrieve_prompt()
     unprompt_clean_data_path = llm_retrieve_imputation.rule_impute()
+
+    # 初始化补全结果评估，配置参数包括清洗后数据路径、原始数据路径和脏数据路径
+    evaluation = EvaluationFormulaImputation(
+        clean_data_path=unprompt_clean_data_path, 
+        raw_data_path=raw_data_path, 
+        dirty_data_path=dirty_data_path)
+    # 加载数据进行评估
+    evaluation.load_evaluate_data()
+    # 定位补全数据对
+    imputation_pairs = evaluation.locate_imputation_pair()
+    # 计算准确度
+    acc_item, total, accuracy = evaluation.accuracy()
+    return acc_item, total, accuracy
+
+
+def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
+    """
+    实现无提示补全逻辑,处理dirty data,并计算准确度。
+
+    参数:
+    input_config: 包含API文件路径、API URL、模型、结果保存路径和温度的配置字典。
+    dirty_data_path: 需要处理的脏数据路径。
+    raw_data_path: 原始数据路径。
+
+    返回:
+    acc_item: 正确补全的项目数。
+    total: 总项目数。
+    accuracy: 补全的准确度（正确补全项目数除以总项目数）。
+    """
+    # 初始化无提示生成器，配置参数包括脏数据路径、API配置文件路径、API URL、模型、结果保存路径和温度
+    unprompt_gen = UnpromptGeneratorFormula(
+        dirty_data_path=dirty_data_path,
+        API_file_path=input_config['API_file_path'],
+        API_URL=input_config['API_URL'],
+        model=input_config['model'],
+        result_save_path=input_config['result_save_path'],
+        temperature=input_config['temperature']
+    )
+    unprompt_response, unprompt_response_path = unprompt_gen.run()
+
+    # 初始化LLM检索补全，配置参数包括LLM响应路径、脏数据路径、结果保存路径、提示方法、API配置文件路径、API URL、温度和模型
+    llm_imputation = llmRuleImputation(
+        llm_response_path=unprompt_response_path,
+        dirty_data_path=dirty_data_path,
+        result_save_path=input_config['result_save_path'],
+        prompt_method='unprompt',
+        API_file_path=input_config['API_file_path'],
+        API_URL=input_config['API_URL'],
+        temperature=input_config['temperature'],
+        model=input_config['model'],
+        reasoning_response=unprompt_response)
+    unprompt_clean_data_path = llm_imputation.run()
 
     # 初始化补全结果评估，配置参数包括清洗后数据路径、原始数据路径和脏数据路径
     evaluation = EvaluationFormulaImputation(

@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-14 21:47:16
-LastEditTime: 2024-04-28 15:18:55
+LastEditTime: 2024-05-05 01:08:21
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -308,6 +308,50 @@ class llmFormulaImputation:
         print(f"data impute successfully, clean data in path: {self.clean_data_path}")
         return self.clean_data_path
 
+    def run(self):
+        """
+        执行代码重写和脚本生成流程，尝试多次生成和执行脚本以处理可能的异常。
+        
+        该方法首先从dirty_data_path获取草稿代码，进行重写，然后尝试生成脚本并执行。
+        如果执行失败，将进行再次重写并尝试执行，最多尝试两次。
+        成功执行后，返回清理后的数据路径。
+        
+        返回:
+            clean_data_path (str): 清理后的数据文件路径。
+        """
+        # 获取原始草稿代码
+        sketch_code = self.code_retrieve_allsktech()
+        print(f"###################### Now rewriting code {self.dirty_data_path} ######################")
+        # 代码重写
+        rewrite_code = self.code_rewrite()
+        print(rewrite_code)
+        
+        script_executed = False
+        for _ in range(2):  # 最多尝试2次执行
+            try:
+                print(f"###################### Now generating code {self.dirty_data_path} for {_} time ######################")
+                self.code_file_generate()
+                script_executed = True
+                break
+            except Exception as e:
+                print("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
+                print(f"执行失败: {e}")
+                # 代码再次重写
+                rewrite_again = rewrite_code + str(e)
+                print(f"Here is the code need to be rewrited agian {rewrite_again}")
+                self.rewrited_code = self.code_rewrite(rewrite_again)
+
+        if not script_executed:
+            clean_data_path = self.dirty_data_path
+            raise Exception(f"多次尝试执行Python脚本均失败, 数据源{self.dirty_data_path}")
+        else:
+            # 尝试获取清理后的数据路径
+            try:
+                clean_data_path = self.get_clean_data()
+            except Exception as e:
+                print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to imputate $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+                print(f"用temp_data填充缺失值失败: {e}")
+        return clean_data_path
     # 废弃
     def code_llm_imputation_formula(self):
         """

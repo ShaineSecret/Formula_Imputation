@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-19 15:19:38
-LastEditTime: 2024-04-19 16:22:05
+LastEditTime: 2024-05-04 20:47:06
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -106,16 +106,27 @@ Give only the json file for your reply, and follow the format extremly. Do not g
         
         return self.response, response_file_path
     
+    def run(self):
+        unprompt_prompt = self.prompt_generate()
+        unprompt_query = self.query_generate()
+        print(f"###################### Now generating unprompt {self.dirty_data_path} ######################")
+        unprompt_answer, unprompt_answer_file_path = self.answer()
+        print(f"###################### Here is the unprompt answer ######################")
+        print(unprompt_answer)
+        
+        return unprompt_answer, unprompt_answer_file_path
+    
 
 if __name__ == "__main__":
     llm = UnpromptGeneratorFormula(
         # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt",
+        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result",
+        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
         model="gpt4"
     )
-    print(llm.prompt_generate())
-    print(llm.query_generate())
-    print(llm.answer())
+    print(llm.run())
+    # print(llm.prompt_generate())
+    # print(llm.query_generate())
+    # print(llm.answer())

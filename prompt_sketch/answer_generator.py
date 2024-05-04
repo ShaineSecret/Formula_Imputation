@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-19 15:04:10
-LastEditTime: 2024-04-22 16:52:50
+LastEditTime: 2024-05-04 17:27:32
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -16,6 +16,8 @@ Version:
 '''
 import os
 import json
+import sys
+sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
 import requests
 from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
@@ -92,6 +94,13 @@ class AnswerGenerator(object):
             json.dump(self.response, f)
 
         return self.response, answer_file_path
+    
+    @abstractmethod
+    def run(self):
+        """
+        Run the whole process of generating the prompt, generating the query, sending the query to the API, and saving the response.
+        """
+        pass
     
 
 if __name__ == "__main__":

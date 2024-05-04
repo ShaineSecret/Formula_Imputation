@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-19 16:49:19
-LastEditTime: 2024-04-22 16:57:15
+LastEditTime: 2024-05-05 01:08:48
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -23,7 +23,7 @@ from langchain.prompts import load_prompt
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
-class llmRetrieveImputation:
+class llmRuleImputation:
     def __init__(self, llm_response_path, dirty_data_path, API_file_path, API_URL, result_save_path, reasoning_response, model="gpt4",temperature=0.0,prompt_method='cot'):
         self.llm_response_path= llm_response_path
         self.dirty_data_path = dirty_data_path
@@ -169,9 +169,31 @@ class llmRetrieveImputation:
         dirty_data.to_csv(self.clean_data_path, index=False)
         print(f"Data imputed successfully, clean data in path: {self.clean_data_path}")
         return self.clean_data_path
+    
+    def run(self):
+        """
+        执行数据清理和模型推理的主函数。
+        
+        根据模型类型，可能会先进行模型推理，然后进行数据规则补全。
+        
+        参数:
+        self - 对象自身的引用，包含模型类型、数据等属性。
+        
+        返回:
+        clean_data_path - 清理后的数据文件路径。
+        """
+        # 检查模型类型，如果不是gpt4-openai，则进行模型推理
+        if self.model != 'gpt4-openai':
+            reasoning_response = self.llm_retrieve_prompt()
+        
+        # 执行数据规则补全，获取清理后的数据路径
+        clean_data_path = self.rule_impute()
+        
+        return clean_data_path
+
 
 if __name__ == '__main__':
-    llm_retrieve_imputation = llmRetrieveImputation(
+    llm_retrieve_imputation = llmRuleImputation(
         llm_response_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result/response/cot_response/bajaj_test_gemma_imputed.json",
         dirty_data_path='/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv',
         result_save_path='/hpc2hdd/home/yzhang269/Formula_Imputation/result',

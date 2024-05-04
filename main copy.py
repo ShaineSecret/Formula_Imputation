@@ -11,7 +11,7 @@ from prompt_sketch.sketch_formula_generator import SketchGeneratorFormula
 from prompt_sketch.cot_generator import CotGeneratorFormula
 from prompt_sketch.unprompt_generator import UnpromptGeneratorFormula
 from utils.llm_code_impute import llmFormulaImputation
-from utils.llm_retrieve_imputation import llmRetrieveImputation
+from Formula.Formula_Imputation.utils.llm_rule_imputation import llmRetrieveImputation
 from eval.evaluate_formula_imputation import EvaluationFormulaImputation
 import json
 from typing import List

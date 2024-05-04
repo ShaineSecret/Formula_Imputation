@@ -1,0 +1,21 @@
+{
+    "id": "884cf445-d723-4552-8a1b-f2c489e9fd40",
+    "object": "chat.completion",
+    "model": "gpt-4",
+    "created": "2024-05-04 20:52:58",
+    "choices": [
+        {
+            "index": 0,
+            "finish_reason": "stop",
+            "message": {
+                "role": "assistant",
+                "content": "### json\n{\n  \"missing value 1\": {\"row\": 4, \"column\": \"sma5\", \"value\": 418.454}\n}\n### json"
+            }
+        }
+    ],
+    "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 628,
+        "total_tokens": 664
+    }
+}

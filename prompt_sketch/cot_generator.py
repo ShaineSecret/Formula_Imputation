@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-19 15:06:06
-LastEditTime: 2024-04-19 16:22:17
+LastEditTime: 2024-05-04 20:50:13
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -105,16 +105,41 @@ Give only the json file for your reply. Do not generate any other information! G
         
         return self.response, response_file_path
     
+    def run(self):
+        """
+        主执行函数,负责协调生成cot(某种特定输出)的过程。
+        
+        无需参数。
+        
+        返回:
+        - cot_answer: 生成的cot答案字符串
+        - cot_answer_file_path: cot答案文件的路径
+        """
+        # 生成cot的提示信息
+        cot_prompt = self.prompt_generate()
+        # 生成cot的查询信息
+        cot_query = self.query_generate()
+        # 打印开始生成cot的提示
+        print(f"###################### Now generating cot {self.dirty_data_path} ######################")
+        # 生成cot的答案及其文件路径
+        cot_answer, cot_answer_file_path = self.answer()
+        # 打印cot答案
+        print(f"###################### Here is the cot answer ######################")
+        print(cot_answer)
+        
+        return cot_answer, cot_answer_file_path
+    
 
 if __name__ == "__main__":
     llm = CotGeneratorFormula(
         # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt",
+        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result",
+        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
         model="gpt4"
     )
-    print(llm.prompt_generate())
-    print(llm.query_generate())
-    print(llm.answer())
+    llm.run()
+    # print(llm.prompt_generate())
+    # print(llm.query_generate())
+    # print(llm.answer())
