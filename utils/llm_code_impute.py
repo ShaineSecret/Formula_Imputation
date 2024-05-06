@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-14 21:47:16
-LastEditTime: 2024-05-05 01:08:21
+LastEditTime: 2024-05-06 18:45:39
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -17,8 +17,8 @@ from tools.save_file import autoname_save_file
 from tools.string_to_python_script import string_to_python_script
 from tools.execute_python_script import execute_python_script
 import json
-import pandas as pd
 from langchain.prompts import load_prompt
+import pandas as pd
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
@@ -26,7 +26,7 @@ pd.set_option('display.max_columns', 500)
 
 class llmFormulaImputation:
 
-    def __init__(self, sketch_response_path, dirty_data_path, API_file_path, API_URL, result_save_path, sketch_response, model="gpt4",temperature=0.0):
+    def __init__(self, dirty_data_path, API_file_path, API_URL, result_save_path, extract_rule=None, sketch_response_path=None, sketch_response=None, model="gpt4",temperature=0.0):
         """
         初始化函数
         :param sketch_response: 用于存储llm生成的sktech的json文件
@@ -43,6 +43,7 @@ class llmFormulaImputation:
         self.result_save_path = result_save_path
         self.model = model
         self.sketch_response = sketch_response
+        self.extract_rule = extract_rule
     def code_retrieve_allsktech(self):
         """
         从指定路径加载并解析sketch响应文件,将解析结果存储在实例变量中。
@@ -58,7 +59,9 @@ class llmFormulaImputation:
         """
         
         # 打开并加载sketch响应文件
-        if self.model != "gpt4-openai":
+        if self.extract_rule != None:
+            self.sketch_step1_to_7 = self.extract_rule
+        elif self.model != "gpt4-openai":
             with open(self.sketch_response_path, 'r') as file:
                 self.sketch_response = json.load(file)
             self.sketch_step1_to_7 = self.sketch_response["choices"][0]["message"]["content"]
@@ -250,8 +253,9 @@ class llmFormulaImputation:
         string_to_python_script(code_string=impute_code_string, output_path=code_save_path)
         # 4. 执行Python文件并保存结果到temp_CSV文件
         execute_python_script(code_save_path)
+        print("######################### code run successfully, temp data in path: {} #########################".format(code_save_path))
 
-        return "code run successfully, temp data in path: {}".format(code_save_path)
+        return code_save_path
     
     def get_clean_data(self):
         """
@@ -320,7 +324,9 @@ class llmFormulaImputation:
             clean_data_path (str): 清理后的数据文件路径。
         """
         # 获取原始草稿代码
+        print(f"###################### Here is the sketch for {self.dirty_data_path} ######################")
         sketch_code = self.code_retrieve_allsktech()
+        print(sketch_code)
         print(f"###################### Now rewriting code {self.dirty_data_path} ######################")
         # 代码重写
         rewrite_code = self.code_rewrite()
@@ -330,7 +336,7 @@ class llmFormulaImputation:
         for _ in range(2):  # 最多尝试2次执行
             try:
                 print(f"###################### Now generating code {self.dirty_data_path} for {_} time ######################")
-                self.code_file_generate()
+                code_save_path = self.code_file_generate()
                 script_executed = True
                 break
             except Exception as e:
@@ -340,6 +346,7 @@ class llmFormulaImputation:
                 rewrite_again = rewrite_code + str(e)
                 print(f"Here is the code need to be rewrited agian {rewrite_again}")
                 self.rewrited_code = self.code_rewrite(rewrite_again)
+                rewrite_code = self.rewrited_code
 
         if not script_executed:
             clean_data_path = self.dirty_data_path
@@ -351,7 +358,8 @@ class llmFormulaImputation:
             except Exception as e:
                 print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to imputate $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
                 print(f"用temp_data填充缺失值失败: {e}")
-        return clean_data_path
+                clean_data_path = self.dirty_data_path
+        return clean_data_path, rewrite_code, code_save_path
     # 废弃
     def code_llm_imputation_formula(self):
         """

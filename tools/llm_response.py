@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-15 01:00:55
-LastEditTime: 2024-04-23 16:51:34
+LastEditTime: 2024-05-05 19:50:34
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -129,7 +129,7 @@ def gpt35_formula_response(API_file_path, formatted_query, API_URL, temperature=
 
     # 准备发送到API的数据
     data = { 
-                "model": "gpt-3.5-turbo-instruct", 
+                "model": "gpt-3.5-turbo", 
                 "messages": [{"role": "user", "content": formatted_query}], 
                 "temperature": temperature 
                 }

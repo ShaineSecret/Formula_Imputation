@@ -13,8 +13,8 @@ from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
 from langchain.prompts import load_prompt
 import pandas as pd
-pd.set_option('display.max_columns', 500)  #最多显示500列
-pd.set_option('display.max_rows', 10)  #最多显示10行
+pd.set_option('display.max_rows', 500)
+pd.set_option('display.max_columns', 500)
 from prompt_sketch.answer_generator import AnswerGenerator
 from tools.data_loader import load_formula_data
 from tools.llm_response import llm_response

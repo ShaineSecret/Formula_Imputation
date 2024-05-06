@@ -2,11 +2,13 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-15 00:40:02
-LastEditTime: 2024-04-15 01:37:28
+LastEditTime: 2024-05-06 10:14:28
 LastEditors: ShaineSecret
 Version: 
 '''
 import pandas as pd
+pd.set_option('display.max_rows', 500)
+pd.set_option('display.max_columns', 500)
 
 def load_formula_data(dirty_data_path, read_type):
     """

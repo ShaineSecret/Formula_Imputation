@@ -9,9 +9,15 @@ data = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015
         'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, 415.6, np.nan, 413.04]}
 df = pd.DataFrame(data)
 
-# Calculate the 'sma5' value for the missing value
-df['sma5'].fillna(df['close'].rolling(window=5).mean(), inplace=True)
+# Find the missing values
+missing_values = df['sma5'].isnull()
 
-# Save the dataframe to a new csv file
-df.to_csv('D:/Mphil/DataLake/Agent/FormulaImputation/code/result/result_sma5_sketch/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+# Get the 'close' values for the current and 4 preceding periods
+close_values = df.loc[missing_values, 'close'].rolling(window=5).mean()
+
+# Fill in the missing 'sma5' value
+df.loc[missing_values, 'sma5'] = close_values
+
+# Save the dataset in csv format after imputation
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 

@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-19 15:04:10
-LastEditTime: 2024-05-04 17:27:32
+LastEditTime: 2024-05-06 10:15:00
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -24,8 +24,8 @@ from langchain.chains import LLMChain
 from langchain.prompts import load_prompt
 from abc import ABCMeta, abstractmethod
 import pandas as pd
-pd.set_option('display.max_columns', 500)  #最多显示500列
-pd.set_option('display.max_rows', 10)  #最多显示10行
+pd.set_option('display.max_rows', 500)
+pd.set_option('display.max_columns', 500)
 from tools.data_loader import load_formula_data
 from tools.llm_response import llm_response
 from tools.save_file import autoname_save_file

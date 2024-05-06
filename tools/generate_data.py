@@ -7,6 +7,8 @@ LastEditors: ShaineSecret
 Version: 
 '''
 import pandas as pd
+pd.set_option('display.max_rows', 500)
+pd.set_option('display.max_columns', 500)
 import numpy as np
 import os
 import sys
