@@ -2,46 +2,39 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-16 17:28:52
-LastEditTime: 2024-05-06 17:02:46
+LastEditTime: 2024-05-07 00:49:20
 LastEditors: ShaineSecret
 Version: 
 '''
 import pandas as pd
-import numpy as np
-l = [1, 2, 3, 4]
-print(l[1:3])
-# def get_clean_data(dirty_data, clean_data_temp):
 
+# Create a DataFrame with the given data
+data = pd.DataFrame({
+    'date': [
+        "2015-02-03 13:25:00+05:30", "2015-02-03 13:35:00+05:30", "2015-02-03 13:45:00+05:30",
+        "2015-02-03 13:55:00+05:30", "2015-02-03 14:05:00+05:30", "2015-02-03 14:15:00+05:30",
+        "2015-02-03 14:25:00+05:30", "2015-02-03 14:35:00+05:30", "2015-02-03 14:45:00+05:30",
+        "2015-02-03 14:55:00+05:30", "2015-02-03 15:05:00+05:30", "2015-02-03 15:15:00+05:30",
+        "2015-02-03 15:25:00+05:30", "2015-02-04 09:15:00+05:30", "2015-02-04 09:25:00+05:30",
+        "2015-02-04 09:35:00+05:30", "2015-02-04 09:45:00+05:30", "2015-02-04 09:55:00+05:30",
+        "2015-02-04 10:05:00+05:30", "2015-02-04 10:15:00+05:30"
+    ],
+    'close': [
+        418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02,
+        418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5
+    ],
+    'high': [
+        419.0, 419.0, 419.0, 419.0, 419.0, 419.0, 419.0, 418.95, 418.66, 418.78,
+        418.87, 418.5, 417.5, 419.82, 419.3, 419.0, 416.9, 412.6, 413.5, 413.5
+    ],
+    # ... (other columns) ...
+    'sma5': [
+        417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324,
+        418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, 415.6, None, 413.04
+    ],
+    # ... (other columns) ...
+})
 
-#         # 读取原始脏数据和临时清洁数据
-#         dirty_data = dirty_data
-#         clean_data_temp = clean_data_temp
-#         is_null_matrix = dirty_data.isnull()
-
-#         # 将布尔型DataFrame转换为长格式（stacked），使缺失值的位置信息变为行数据
-#         missing_values_df = is_null_matrix.stack()
-
-#         # 只保留True（即缺失值）的行
-#         missing_values_df = missing_values_df[missing_values_df]
-
-#         # 重置索引，使得行索引和列索引分别作为单独的列
-#         missing_values_locations = missing_values_df.reset_index()
-
-#         # 重命名列以更直观地表示行索引和列索引
-#         missing_values_locations.rename(columns={'level_0': 'row_index', 'level_1': 'column_index', 0: 'is_missing'}, inplace=True)
-
-#         # 输出结果
-#         clean_data = dirty_data
-#         print(missing_values_locations[['row_index', 'column_index']])
-#         for item in range(missing_values_locations.shape[0]):
-#                 row = missing_values_locations.loc[item]['row_index']
-#                 col = missing_values_locations.loc[item]['column_index']
-#                 clean_data.loc[row, col] = clean_data_temp.loc[row, col]
-#         print(clean_data)
-                
-
-
-
-# dirty_data = pd.DataFrame({'a': [1, np.nan, 3], 'b': [4, 5, 6], 'c':[7, 8, 9]})
-# clean_data_temp = pd.DataFrame({'a': [1, 2, 3],'c':[7, 8, 9]})
-# get_clean_data(dirty_data, clean_data_temp)
+# Calculate the missing sma5 value
+print(data.loc[14:18, 'close'])
+sma5_imputed = data.loc[14:18, 'close'].astype(float).mean()

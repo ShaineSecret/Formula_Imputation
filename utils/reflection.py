@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-05-05 15:59:35
-LastEditTime: 2024-05-06 18:31:58
+LastEditTime: 2024-05-07 00:51:11
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -18,6 +18,7 @@ import pandas as pd
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 from tools.data_loader import load_formula_data
+from tools.de_escape_char import de_escape_char
 from tools.llm_response import llm_response
 from tools.save_file import autoname_save_file
 
@@ -53,8 +54,8 @@ class SketchReflector:
 You are an advanced reasoning agent that can improve based on self-reflection. You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. You were unsuccessful in imputing missing values in the dirty table for some reason.
 Here are some hints for your reflection:
 1. using the wrong solution, try to use your domain knowledge in the field related to this data and fill in the missing value with the calculation based on other variables
-2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation.
-3. remember the index in Python is 0-based. So [0:5; 1] means the first row to fouth row of the second column.
+2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation. For example, you should use data from second row to fouth row, but you used data from first row to thrird row.
+3. remember the index in Python is 0-based.
 Here is the wrong sketch to reflect:
 {wrong_sketch}
 Here is the dirty data:
@@ -80,6 +81,7 @@ In a few sentences, Diagnose a possible reason for failure or phrasing discrepan
         dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
         # Use the prompt template to format the query, incorporating the wrong sketch
         # and the loaded dirty data
+        self.wrong_sketch = de_escape_char(self.wrong_sketch["choices"][0]["message"]["content"])
         self.formatted_query = prompt_template.format(wrong_sketch=self.wrong_sketch, dirty_data=dirty_data)
         return self.formatted_query
 
@@ -127,7 +129,7 @@ In a few sentences, Diagnose a possible reason for failure or phrasing discrepan
         self.response, self.response_file_path = self.answer()
         # 打印答案
         print("###################################### Here is the reflection answer ######################################")
-        print(self.response)
+        print(self.response["choices"][0]["message"]["content"])
         # 返回答案和答案文件路径
         return self.response, self.response_file_path
 

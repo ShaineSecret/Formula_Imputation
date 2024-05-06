@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-14 21:47:16
-LastEditTime: 2024-05-06 18:45:39
+LastEditTime: 2024-05-07 01:08:23
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -156,23 +156,42 @@ class llmFormulaImputation:
             self.sketch_step1_to_7 = rewrite_again
         dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
         # 设置rewrite的prompt
-        prompt_template = """
-        Rewrite this python code, the python code should take the given data for input and fill in the missing value of it.
-        When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value!
-        You must turn this data as DadaFrame of pandas in your python code.
-        The Python code need to save the dataset in csv format after imputation in this path {save_path} .
-        Here is the requirement:
-        Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-        ### Python
-        put only your rewrited python code here.
-        ### Python
+        if self.extract_rule == None:
+            prompt_template = """
+Rewrite this python code, the python code should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path {save_path} .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
 
-        Here is the code for you to rewrite:
-        {code}
+Here is the code for you to rewrite:
+{code}
 
-        You must turn this data as DadaFrame in your python code. Here is the data:
-        {data}
-        """
+You must turn this data as DadaFrame in your python code. Here is the data:
+{data}
+            """
+        else:
+            prompt_template = """
+Assume you are a code rewriter, and you are given with a python code for imputation task as a example. You are require to rewrite a new python code for imputation of a new dataset, using the same method as the example. The new python code should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value! And pay attention to the change of index in new pythond code for imputation in new dataset.
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path {save_path} .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+Here is the code for you to rewrite:
+{code}
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+{data}
+            """
         prompt = PromptTemplate.from_template(template=prompt_template)
 
         """

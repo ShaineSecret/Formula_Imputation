@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-06 18:41:06
+LastEditTime: 2024-05-06 22:21:31
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -71,7 +71,7 @@ def sketch_imputation(input_config, dirty_data_path, raw_data_path):
         temperature=input_config['temperature'],
         sketch_response=sketch_answer
     )
-    clean_data_path = llm_imputer.run()
+    clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
     evaluator = EvaluationFormulaImputation(
         clean_data_path=clean_data_path,
         raw_data_path=raw_data_path,
@@ -90,7 +90,7 @@ def sketch_imputation(input_config, dirty_data_path, raw_data_path):
         except Exception as e:
             print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
             print(f"执行失败: {e}")
-            clean_data_path = llm_imputer.run()
+            clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
 
     return acc_item, total, accuracy 
 
@@ -265,7 +265,7 @@ def rule_extract(input_config, extract_rule_file):
             except Exception as e:
                 print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
                 print(f"执行失败: {e}")
-                clean_data_path = llm_imputer.run()
+                clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
         
         # 如果填充完全正确，则输出结果并终止循环
         if acc_item == total:
@@ -276,6 +276,10 @@ def rule_extract(input_config, extract_rule_file):
             break
         elif retry == 3:
             print("!!!!!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!!!!!!!!")
+            print(f"Imputation Correct {acc_item}")
+            print(f"Total: {total}")
+            print(f"Accuracy: {accuracy}")
+            print(rewrite_code["choices"][0]["message"]["content"])
             return "Unable to extract rule for this variable"
         else:
             retry += 1
@@ -340,29 +344,25 @@ def rule_execute(config, dirty_csv_filenames, extracted_rule=None, extracted_rul
                         temperature=config['temperature'],
                         extract_rule=extracted_rule
                     )
-                    clean_data_path = llm_imputer.run()
+                    clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
                     evaluator = EvaluationFormulaImputation(
                         clean_data_path=clean_data_path,
                         raw_data_path=raw_data_path,
                         dirty_data_path=dirty_data_path
                     )                      
-                    for _ in range(2):  # 最多尝试2次执行
-                        try:
-                            print(f"###################### Now evaluating {dirty_data_path} for {_} time ######################")
-                                # 进行数据填充效果评估
-                            evaluator.load_evaluate_data()
-                            imputation_pairs = evaluator.locate_imputation_pair()
-                            acc_num_temp, total_temp, accuracy_temp = evaluator.accuracy()
-                            script_executed = True
-                            break
+                    try:
+                        print(f"###################### Now evaluating {dirty_data_path} for {retries} time ######################")
+                            # 进行数据填充效果评估
+                        evaluator.load_evaluate_data()
+                        imputation_pairs = evaluator.locate_imputation_pair()
+                        print(imputation_pairs)
+                        acc_num_temp, total_temp, accuracy_temp = evaluator.accuracy()
+                        script_executed = True
 
-                        except Exception as e:
-                            print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-                            print(f"执行失败: {e}")
-                            clean_data_path = llm_imputer.run()
-                    # acc_num_temp, total_temp, accuracy_temp = sketch_imputation(input_config=config, 
-                    #                                                             dirty_data_path=dirty_data_path, 
-                    #                                                             raw_data_path=raw_data_path)
+                    except Exception as e:
+                        print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
+                        print(f"执行失败: {e}")
+
                 elif config["imputation_method"] == "cot":
                     acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config, 
                                                                                 dirty_data_path=dirty_data_path, 
@@ -378,18 +378,18 @@ def rule_execute(config, dirty_csv_filenames, extracted_rule=None, extracted_rul
                 print(f'Result of {csv_filename}, acc_num: {acc_num_temp}, total: {total_temp}, accuracy: {accuracy_temp}')
                 acc_num += acc_num_temp
                 total += total_temp
+                print(f"Imputation Correct in round {csv_filename}: {acc_num}")
+                print(f"Total in round {csv_filename}: {total}")
+                accuracy = acc_num / total
+                print(f"Accuracy in round {csv_filename}: {accuracy}")
                 break
 
             except Exception as e:
                 print('error', e)
-                retries += 1
                 print(f"Error processing CSV file {dirty_data_path}, retry {retries}/2: {e}")
+                retries += 1
                 if retries == 1:
                     error_data_ids.append(file_num)
-        print(f"Imputation Correct in round {csv_filename}: {acc_num}")
-        print(f"Total in round {csv_filename}: {total}")
-        accuracy = acc_num / total
-        print(f"Accuracy in round {csv_filename}: {accuracy}")
         # 计算整体准确率
     accuracy = acc_num / total
     # 输出处理结果
@@ -465,7 +465,7 @@ def main(csv_special_files=None):
         file_num = int(csv_filename.split("_")[2][:-4])
         print(f"csv file id: {file_num}")
 
-        # 尝试执行填充方法，如有错误则重试最多3次
+        # 尝试执行填充方法 如有错误则重试最多3次
         retries = 0
         while retries < 2:
             try:
