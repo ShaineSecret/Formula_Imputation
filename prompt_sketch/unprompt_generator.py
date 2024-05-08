@@ -112,6 +112,7 @@ Give only the json file for your reply, and follow the format extremly. Do not g
         print(f"###################### Now generating unprompt {self.dirty_data_path} ######################")
         unprompt_answer, unprompt_answer_file_path = self.answer()
         print(f"###################### Here is the unprompt answer ######################")
+        unprompt_answer = unprompt_answer["choices"][0]["message"]["content"]
         print(unprompt_answer)
         
         return unprompt_answer, unprompt_answer_file_path

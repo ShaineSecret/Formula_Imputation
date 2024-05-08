@@ -125,6 +125,7 @@ Give only the json file for your reply. Do not generate any other information! G
         cot_answer, cot_answer_file_path = self.answer()
         # 打印cot答案
         print(f"###################### Here is the cot answer ######################")
+        cot_answer = cot_answer["choices"][0]["message"]["content"]
         print(cot_answer)
         
         return cot_answer, cot_answer_file_path

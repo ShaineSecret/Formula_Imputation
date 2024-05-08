@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-05-05 15:59:35
-LastEditTime: 2024-05-07 00:51:11
+LastEditTime: 2024-05-07 16:57:18
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -40,7 +40,8 @@ class SketchReflector:
         self.API_URL = API_URL
         self.result_save_path = result_save_path
         self.temperature = temperature
-        self.model = model
+        # self.model = model
+        self.model = 'gpt4'
         self.response = None
         self.response_file_path = None
 
@@ -62,6 +63,11 @@ Here is the dirty data:
 {dirty_data}
 Requirement:
 In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. Take the hints as examples, and Give a new sketch for the missing value imputation of this dirty table. The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!!
+You MUST Return your answer in this Format:
+### Diagnosis:
+write your diagnosis here
+### New Sketch:
+write your new sketch here
 """
         prompt = PromptTemplate.from_template(prompt_template)
         return prompt
@@ -81,7 +87,8 @@ In a few sentences, Diagnose a possible reason for failure or phrasing discrepan
         dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
         # Use the prompt template to format the query, incorporating the wrong sketch
         # and the loaded dirty data
-        self.wrong_sketch = de_escape_char(self.wrong_sketch["choices"][0]["message"]["content"])
+
+        # self.wrong_sketch = de_escape_char(self.wrong_sketch["choices"][0]["message"]["content"])
         self.formatted_query = prompt_template.format(wrong_sketch=self.wrong_sketch, dirty_data=dirty_data)
         return self.formatted_query
 
@@ -129,8 +136,13 @@ In a few sentences, Diagnose a possible reason for failure or phrasing discrepan
         self.response, self.response_file_path = self.answer()
         # 打印答案
         print("###################################### Here is the reflection answer ######################################")
-        print(self.response["choices"][0]["message"]["content"])
+        self.response = self.response["choices"][0]["message"]["content"]
+        print(self.response)
+        print("###################################### Here is the reflection answer without diagnosis ######################################")
+        parts = self.response.split("### New Sketch:")
+        self.response = parts[1]
         # 返回答案和答案文件路径
+        # return self.response, self.response_file_path
         return self.response, self.response_file_path
 
 if __name__ == "__main__":
@@ -149,4 +161,4 @@ if __name__ == "__main__":
         model="gpt4-0613"
     )
     response, response_file_path = llm.run()    
-    print(response["choices"][0]["message"]["content"])
+    print(response)

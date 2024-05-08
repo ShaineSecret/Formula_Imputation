@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-14 21:47:16
-LastEditTime: 2024-05-07 01:08:23
+LastEditTime: 2024-05-08 01:36:59
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -61,7 +61,7 @@ class llmFormulaImputation:
         # 打开并加载sketch响应文件
         if self.extract_rule != None:
             self.sketch_step1_to_7 = self.extract_rule
-        elif self.model != "gpt4-openai":
+        elif self.model != "gpt4-openai" and self.sketch_response == None:
             with open(self.sketch_response_path, 'r') as file:
                 self.sketch_response = json.load(file)
             self.sketch_step1_to_7 = self.sketch_response["choices"][0]["message"]["content"]
@@ -158,8 +158,8 @@ class llmFormulaImputation:
         # 设置rewrite的prompt
         if self.extract_rule == None:
             prompt_template = """
-Rewrite this python code, the python code should take the given data for input and fill in the missing value of it.
-When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value!
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
 You must turn this data as DadaFrame of pandas in your python code.
 The Python code need to save the dataset in csv format after imputation in this path {save_path} .
 Here is the requirement:
@@ -168,7 +168,7 @@ Give only the Python code for your reply. Do not generate any other information!
 put only your rewrited python code here.
 ### Python
 
-Here is the code for you to rewrite:
+Here is the python code sketch for you to rewrite:
 {code}
 
 You must turn this data as DadaFrame in your python code. Here is the data:
@@ -272,7 +272,7 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         string_to_python_script(code_string=impute_code_string, output_path=code_save_path)
         # 4. 执行Python文件并保存结果到temp_CSV文件
         execute_python_script(code_save_path)
-        print("######################### code run successfully, temp data in path: {} #########################".format(code_save_path))
+        print("######################### code run successfully, code data in path: {} #########################".format(code_save_path))
 
         return code_save_path
     

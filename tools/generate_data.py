@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-21 20:54:42
-LastEditTime: 2024-04-28 23:20:37
+LastEditTime: 2024-05-08 10:54:55
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -85,7 +85,14 @@ class DataGenerator:
         # 根据nan_rate以指定概率替换所有单元格为NaN
         if self.nan_rate > 0.0:
             # 使用mask方法，根据随机生成的布尔数组替换值为NaN
-            df[cols_to_replace] = df[cols_to_replace].mask(np.random.rand(*df[cols_to_replace].shape) < self.nan_rate, "NaN")
+            specific_rows = df.index[self.row_protect:]
+            for row in specific_rows:
+                mask = np.random.rand(1, len(cols_to_replace)) < self.nan_rate  # 为指定列生成布尔掩码
+                random_cols = np.random.choice(cols_to_replace, size=1, replace=True)[0]
+                if mask == True:
+                    df.loc[row, random_cols] = "NaN"
+
+            # df[cols_to_replace] = df[cols_to_replace].mask(np.random.rand(*df[cols_to_replace].shape) < self.nan_rate, "NaN")
         return df
 
     def chunk_data_sequence(self):
@@ -160,8 +167,11 @@ class DataGenerator:
 if __name__ == "__main__":
     # sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula_Imputation/main_console.txt', sys.stdout)
     data_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/bajaj.csv"
-    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/RSI8"
-    reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "CCI5", "MOM10", "ROC5"]
+    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul"
+    reserve_col = ["date", "close", "high", "low", "open", "volume", "ema5", "CCI5", "MOM10", "ROC5", "RSI8"]
+    # reserve_col = ["date", "close", "high", "low", "open", "volume"]
     data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
-                                    sub_items=10, step=20, nan_items=1, row_protect=10, start_row=1000, id_start=50)
+                                    sub_items=10, step=20, nan_rate=0.2, row_protect=10, start_row=20, id_start=1)
+    # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
+    #                             sub_items=10, step=20, nan_items=2, row_protect=10, start_row=20, id_start=1)
     print(data_generator.chunk_data_sequence())

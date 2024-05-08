@@ -2,11 +2,12 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-06 22:21:31
+LastEditTime: 2024-05-08 01:55:02
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
 import os
+from langchain_core.prompts import PromptTemplate
 from prompt_sketch.sketch_formula_generator import SketchGeneratorFormula
 from prompt_sketch.cot_generator import CotGeneratorFormula
 from prompt_sketch.unprompt_generator import UnpromptGeneratorFormula
@@ -15,6 +16,11 @@ from utils.llm_rule_imputation import llmRuleImputation
 from eval.evaluate_formula_imputation import EvaluationFormulaImputation
 from utils.reflection import SketchReflector
 from tools.de_escape_char import de_escape_char
+from tools.llm_response import llm_response
+from tools.data_loader import load_formula_data
+from tools.save_file import autoname_save_file
+from tools.string_to_python_script import string_to_python_script
+from tools.execute_python_script import execute_python_script
 import json
 from typing import List
 import sys
@@ -140,6 +146,8 @@ def cot_imputation(input_config, dirty_data_path, raw_data_path):
     evaluation.load_evaluate_data()
     # 定位填充的配对项
     imputation_pairs = evaluation.locate_imputation_pair()
+    print(f"###################### Now evaluating {dirty_data_path} ######################")
+    print(imputation_pairs)
     # 计算准确率
     acc_item, total, accuracy = evaluation.accuracy()
     return acc_item, total, accuracy
@@ -191,7 +199,64 @@ def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
     evaluation.load_evaluate_data()
     # 定位补全数据对
     imputation_pairs = evaluation.locate_imputation_pair()
+    print(f"###################### Now evaluating {dirty_data_path} ######################")
+    print(imputation_pairs)
     # 计算准确度
+    acc_item, total, accuracy = evaluation.accuracy()
+    return acc_item, total, accuracy
+
+def gpt_code_imputation(input_config, dirty_data_path, raw_data_path):
+    result_save_path = input_config["result_save_path"]
+    API_file_path = input_config["API_file_path"]
+    API_URL = input_config["API_URL"]
+    temperature = input_config["temperature"]
+    model = input_config["model"]
+    prompt_template = """
+Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
+You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
+The Python code need to save the dataset in csv format after imputation in this path {save_path} .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+{data}
+            """
+    prompt = PromptTemplate.from_template(template=prompt_template)
+    dirty_data = load_formula_data(dirty_data_path=dirty_data_path, read_type=str)
+    data_save_path = autoname_save_file(result_save_path+ '/data/code_data', dirty_data_path, "csv")
+    impute_query = prompt.format(data=dirty_data, save_path=data_save_path)
+    print("######################### Here is the gpt code query #################################")
+    print(impute_query)
+    rewrited_code = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
+    impute_code_string = rewrited_code["choices"][0]["message"]["content"]
+    print("######################### Here is the rewrited code #################################")
+    print(impute_code_string)
+    impute_code_string = impute_code_string.strip('"')
+    impute_code_string = de_escape_char(impute_code_string)
+    impute_code_string = impute_code_string.replace("### Python", "")
+    impute_code_string = impute_code_string.replace("```python", "")
+    impute_code_string = impute_code_string.replace("```", "")
+    code_save_path = autoname_save_file(result_save_path + '/code_unsketch', dirty_data_path, "py")
+    string_to_python_script(code_string=impute_code_string, output_path=code_save_path)
+    try:
+        execute_python_script(code_save_path)
+        print("######################### code run successfully, code in path: {} #########################".format(code_save_path))
+    except Exception as e:
+        print("Execution gpt code no sketch failed:", e)
+        # 初始化评价指标对象，用于评估填充效果
+    evaluation = EvaluationFormulaImputation(
+        clean_data_path=data_save_path, 
+        raw_data_path=raw_data_path, 
+        dirty_data_path=dirty_data_path)
+    # 加载数据以进行评估
+    evaluation.load_evaluate_data()
+    imputation_pairs = evaluation.locate_imputation_pair()
+    print(f"###################### Now evaluating {dirty_data_path} ######################")
+    print(imputation_pairs)
+    # 计算准确率
     acc_item, total, accuracy = evaluation.accuracy()
     return acc_item, total, accuracy
 
@@ -234,6 +299,7 @@ def rule_extract(input_config, extract_rule_file):
     retry = 0
     # 尝试通过草图填充缺失值，并进行最多三次的重试
     sketch_answer, sketch_answer_path = sketch_gen.run()
+    # sketch_answer = sketch_answer["choices"][0]["message"]["content"]
     while retry < 3:
         # 使用草图回答进行缺失值填充
         llm_imputer = llmFormulaImputation(
@@ -246,7 +312,15 @@ def rule_extract(input_config, extract_rule_file):
             temperature=input_config['temperature'],
             sketch_response=sketch_answer
         )
-        clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
+        # clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
+        for _ in range(2):
+            try:
+                clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
+                print("###################### Extracting Rule Imputation for {dirty_data_path} Successful ####################")
+                break
+            except Exception as e:
+                print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
+                print(f"执行失败: {e}, in execute code in extraction {_}, Retry: {retry} ")
         
         # 对填充结果进行评估
         evaluator = EvaluationFormulaImputation(
@@ -254,18 +328,23 @@ def rule_extract(input_config, extract_rule_file):
             raw_data_path=raw_data_path,
             dirty_data_path=dirty_data_path
         )
-        for _ in range(2):  # 最多尝试2次执行
-            try:
-                print(f"###################### Now evaluating {dirty_data_path} for {_} time ######################")
-                evaluator.load_evaluate_data()
-                imputation_pairs = evaluator.locate_imputation_pair()
-                acc_item, total, accuracy = evaluator.accuracy()
-                script_executed = True
-                break
-            except Exception as e:
-                print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-                print(f"执行失败: {e}")
-                clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
+        evaluator.load_evaluate_data()
+        imputation_pairs = evaluator.locate_imputation_pair()
+        print("###################### Here is the result of imputation ######################")
+        print(imputation_pairs)
+        acc_item, total, accuracy = evaluator.accuracy()        
+        # for _ in range(2):  # 最多尝试2次执行
+        #     try:
+        #         print(f"###################### Now evaluating {dirty_data_path} for {_} time Retry: {retry} ######################")
+        #         evaluator.load_evaluate_data()
+        #         imputation_pairs = evaluator.locate_imputation_pair()
+        #         acc_item, total, accuracy = evaluator.accuracy()
+        #         script_executed = True
+        #         break
+        #     except Exception as e:
+        #         print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
+        #         print(f"执行失败: {e}")
+        #         clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
         
         # 如果填充完全正确，则输出结果并终止循环
         if acc_item == total:
@@ -274,16 +353,16 @@ def rule_extract(input_config, extract_rule_file):
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
             break
-        elif retry == 3:
+        elif retry == 2:
             print("!!!!!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!!!!!!!!")
             print(f"Imputation Correct {acc_item}")
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
             print(rewrite_code["choices"][0]["message"]["content"])
-            return "Unable to extract rule for this variable"
+            return None, None
         else:
+            print(f"$$$$$$$$$$$$$$$$$$$$$$ Here is the wrong rule extracted in Python code in retry {retry} $$$$$$$$$$$$$$$$$$$$$$")
             retry += 1
-            print("$$$$$$$$$$$$$$$$$$$$$$ Here is the wrong rule extracted in Python code $$$$$$$$$$$$$$$$$$$$$$")
             print(f"Imputation Correct {acc_item}")
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
@@ -344,7 +423,10 @@ def rule_execute(config, dirty_csv_filenames, extracted_rule=None, extracted_rul
                         temperature=config['temperature'],
                         extract_rule=extracted_rule
                     )
-                    clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
+                    try:
+                        clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
+                    except Exception as e:
+                        print(f"Executing Error: {e}")
                     evaluator = EvaluationFormulaImputation(
                         clean_data_path=clean_data_path,
                         raw_data_path=raw_data_path,
@@ -361,7 +443,7 @@ def rule_execute(config, dirty_csv_filenames, extracted_rule=None, extracted_rul
 
                     except Exception as e:
                         print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-                        print(f"执行失败: {e}")
+                        print(f"Evalutaion Error: {e}")
 
                 elif config["imputation_method"] == "cot":
                     acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config, 
@@ -371,6 +453,10 @@ def rule_execute(config, dirty_csv_filenames, extracted_rule=None, extracted_rul
                     acc_num_temp, total_temp, accuracy_temp = unprompt_imputation(input_config=config, 
                                                                                 dirty_data_path=dirty_data_path, 
                                                                                 raw_data_path=raw_data_path)
+                elif config["imputation_method"] == "code_unsketch":
+                    acc_num_temp, total_temp, accuracy_temp = gpt_code_imputation(input_config=config, 
+                                                                                dirty_data_path=dirty_data_path, 
+                                                                                raw_data_path=raw_data_path)                    
                 else:
                     raise ValueError("Invalid imputation method")
 
@@ -403,12 +489,6 @@ def rule_execute(config, dirty_csv_filenames, extracted_rule=None, extracted_rul
         for file_num in error_data_ids:
             print(f"  File number: {file_num}")
     return error_data_ids
-
-
-
-
-
-
 
 def main(csv_special_files=None):
     """
@@ -445,15 +525,23 @@ def main(csv_special_files=None):
     
     extract_rule_file = csv_filenames[0]
     dirty_csv_filenames = csv_filenames[1: ]
-    print(f"###################### Now extracting rule ######################")
-    extracted_rule, extracted_rule_path = rule_extract(config, extract_rule_file)
-    print(f"###################### Now executing rule ######################")
-    error_ids = rule_execute(config, dirty_csv_filenames, extracted_rule=extracted_rule)
-    return error_ids
-
-
-'''
-    for csv_filename in csv_filenames:
+    
+    if config["imputation_method"] == "sketch":
+        print(f"###################### Now extracting rule ######################")
+        extracted_rule, extracted_rule_path = rule_extract(config, extract_rule_file)
+        if extracted_rule == None:
+            print("Extract rule failed")
+            return None
+        print(f"###################### Now executing rule ######################")
+        error_ids = rule_execute(config, dirty_csv_filenames, extracted_rule=extracted_rule)
+        print("###################### Imputation Finished ######################")
+        return error_ids
+    
+    error_data_ids = []
+    acc_num = 0  # 记录正确处理的记录数
+    total = 0  # 记录处理的总记录数
+    accuracy = 0.0  # 存储准确率
+    for csv_filename in dirty_csv_filenames:
         # 过滤不符合条件的文件
         # if not csv_filename.startswith("xxx_dirty_") or not csv_filename.endswith(".csv"):
         if not csv_filename.endswith(".csv"):
@@ -470,16 +558,20 @@ def main(csv_special_files=None):
         while retries < 2:
             try:
                 # 根据配置选择填充方法
-                if config["imputation_method"] == "sketch":
-                    acc_num_temp, total_temp, accuracy_temp = sketch_imputation(input_config=config, 
-                                                                                dirty_data_path=dirty_data_path, 
-                                                                                raw_data_path=raw_data_path)
-                elif config["imputation_method"] == "cot":
+                # if config["imputation_method"] == "sketch":
+                #     acc_num_temp, total_temp, accuracy_temp = sketch_imputation(input_config=config, 
+                #                                                                 dirty_data_path=dirty_data_path, 
+                #                                                                 raw_data_path=raw_data_path)
+                if config["imputation_method"] == "cot":
                     acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config, 
                                                                                 dirty_data_path=dirty_data_path, 
                                                                                 raw_data_path=raw_data_path)
                 elif config["imputation_method"] == "unprompt":
                     acc_num_temp, total_temp, accuracy_temp = unprompt_imputation(input_config=config, 
+                                                                                dirty_data_path=dirty_data_path, 
+                                                                                raw_data_path=raw_data_path)
+                elif config["imputation_method"] == "code_unsketch":
+                    acc_num_temp, total_temp, accuracy_temp = gpt_code_imputation(input_config=config, 
                                                                                 dirty_data_path=dirty_data_path, 
                                                                                 raw_data_path=raw_data_path)
                 else:
@@ -498,6 +590,10 @@ def main(csv_special_files=None):
                 if retries == 1:
                     error_data_ids.append(file_num)
         # 计算整体准确率
+        print(f"Imputation Correct in round {csv_filename}: {acc_num}")
+        print(f"Total in round {csv_filename}: {total}")
+        accuracy = acc_num / total
+        print(f"Accuracy in round {csv_filename}: {accuracy}")
     accuracy = acc_num / total
     # 输出处理结果
     print(f"Imputation Correct {acc_num}")
@@ -510,7 +606,7 @@ def main(csv_special_files=None):
         for file_num in error_data_ids:
             print(f"  File number: {file_num}")
     return error_data_ids
-'''
+
 
 if __name__ == '__main__':
     start_time = time.time()

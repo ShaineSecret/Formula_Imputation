@@ -132,6 +132,7 @@ Here is the data:
         sketch_answer, sketch_answer_file_path = self.answer()
         # 打印草图答案
         print(f"###################### Here is the sketch answer ######################")
+        sketch_answer = sketch_answer["choices"][0]["message"]["content"]
         print(sketch_answer)
         
         return sketch_answer, sketch_answer_file_path
