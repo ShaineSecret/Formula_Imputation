@@ -1,0 +1,10 @@
+{
+    "dirty_data_dir": "./dataset/bajaj/ema5/dirty_data",
+    "API_file_path": "examples/API/API_OpenAI.txt",
+    "API_URL": "http://localhost:11434/v1/",
+    "model": "gpt4-openai",
+    "_model": "codeqwen:7b",
+    "imputation_method": "code_unsketch",
+    "result_save_path": "./result/result_ema5_oai",
+    "temperature": 0.0
+}
