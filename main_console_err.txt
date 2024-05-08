@@ -1,6 +1,44 @@
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
-  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
-  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
-  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+Traceback (most recent call last):
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 645, in <module>
+    error_ids = main()
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 584, in main
+    extracted_rule, extracted_rule_path = rule_extract(config, csv_folder, extract_rule_file)
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 315, in rule_extract
+    sketch_answer, sketch_answer_path = sketch_gen.run()
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/prompt_sketch/sketch_formula_generator.py", line 132, in run
+    sketch_answer, sketch_answer_file_path = self.answer()
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/prompt_sketch/sketch_formula_generator.py", line 106, in answer
+    self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/tools/llm_response.py", line 159, in llm_response
+    return gpt4_0613_formula_response(API_file_path, formatted_query, API_URL, temperature)
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/tools/llm_response.py", line 69, in gpt4_0613_formula_response
+    response = requests.post(API_URL, headers=headers, data=json.dumps(data))
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages/requests/api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages/requests/adapters.py", line 486, in send
+    resp = conn.urlopen(
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages/urllib3/connectionpool.py", line 537, in _make_request
+    response = conn.getresponse()
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages/urllib3/connection.py", line 466, in getresponse
+    httplib_response = super().getresponse()
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/http/client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+KeyboardInterrupt

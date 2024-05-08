@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-21 20:54:42
-LastEditTime: 2024-05-08 10:54:55
+LastEditTime: 2024-05-08 13:17:54
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -171,7 +171,7 @@ if __name__ == "__main__":
     reserve_col = ["date", "close", "high", "low", "open", "volume", "ema5", "CCI5", "MOM10", "ROC5", "RSI8"]
     # reserve_col = ["date", "close", "high", "low", "open", "volume"]
     data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
-                                    sub_items=10, step=20, nan_rate=0.2, row_protect=10, start_row=20, id_start=1)
+                                    sub_items=10, step=20, nan_items=1, row_protect=10, start_row=20, id_start=1)
     # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
     #                             sub_items=10, step=20, nan_items=2, row_protect=10, start_row=20, id_start=1)
     print(data_generator.chunk_data_sequence())
