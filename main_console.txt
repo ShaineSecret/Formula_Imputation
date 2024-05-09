@@ -1,188 +1,811 @@
-['MOM10', 'ema5', 'ROC5', 'CCI5', 'sma5']
-******************************************* Now runing MOM10 *******************************************
+['sma5']
+******************************************* Now runing sma5 *******************************************
 result_save_path
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_MOM10
-###################### Now runing bajaj_dirty_1.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/MOM10/dirty_data/bajaj_dirty_1.csv
-csv file id: 1
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5
+###################### Now extracting rule ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data
+###################### Now runing bajaj_dirty_0.csv ######################
+csv file id: 0
 
         
-Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
 
-Please start your answer with "Let's think step by step"
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
 
-Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Using the related Columns you find in Step 2, draft the solution for missing value imputation. The solution should be based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Remember the index in Python is 0-based, the fist number start with 0! Generate the rebuilt solution in Python code way. So be Extremly careful with the row index when rebuild your Python code. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
 
 Here is the data:
                          date   close    high     low    open volume     sma5  \
-0   2015-04-27 10:25:00+05:30  405.74  407.82   404.5  404.51   1840   406.52   
-1   2015-04-27 10:35:00+05:30   400.2  405.74   400.2  405.74   1870    404.5   
-2   2015-04-27 10:45:00+05:30  399.68   400.9   398.0   400.2   7650  402.986   
-3   2015-04-27 10:55:00+05:30   400.0   400.7  399.51   400.0   8970  402.026   
-4   2015-04-27 11:05:00+05:30  401.83  402.51   400.0   400.0  12180   401.49   
-5   2015-04-27 11:15:00+05:30  404.04  404.34   401.0  401.83  16360   401.15   
-6   2015-04-27 11:25:00+05:30   402.0  404.05   401.0  404.04   8760   401.51   
-7   2015-04-27 11:35:00+05:30  403.42   404.2   402.0   402.0   4660  402.258   
-8   2015-04-27 11:45:00+05:30   403.5  404.06  403.13  403.42   7250  402.958   
-9   2015-04-27 11:55:00+05:30  400.89   404.0   400.1   403.5  24120   402.77   
-10  2015-04-27 12:05:00+05:30   400.3  400.89   399.9  400.89   8790  402.022   
-11  2015-04-27 12:15:00+05:30  400.06  402.21  400.05   400.3   4330  401.634   
-12  2015-04-27 12:25:00+05:30  400.02  400.47   400.0  400.06   1110  400.954   
-13  2015-04-27 12:35:00+05:30   400.1   400.4   400.0  400.02    720  400.274   
-14  2015-04-27 12:45:00+05:30  399.43   400.3  399.43   400.1   1750  399.982   
-15  2015-04-27 12:55:00+05:30  398.19  399.43  398.19  399.43    850   399.56   
-16  2015-04-27 13:05:00+05:30   399.7   400.0  398.17  398.19    670  399.488   
-17  2015-04-27 13:15:00+05:30  399.42  400.32  399.42   399.7   1270  399.368   
-18  2015-04-27 13:25:00+05:30  399.52   400.0   399.0  399.42    750  399.252   
-19  2015-04-27 13:35:00+05:30  399.81   399.9  399.01  399.52    320  399.328   
-
-           ema5          CCI5   MOM10          ROC5         RSI8  
-0   406.6165821  -33.29981003   -8.96   -1.03902439  23.68380416  
-1   404.4777214  -147.0266326  -13.73  -2.461613454  14.31521352  
-2   402.8784809  -120.5497795  -14.72  -1.858809085  13.73249635  
-3   401.9189873  -69.14732211   -13.0  -1.185770751   16.1334692  
-4   401.8893249   -14.1443071   -9.98  -0.662529975  29.04093445  
-5   402.6062166   108.6120723   -5.96  -0.418987529  41.47296196  
-6   402.4041444   57.89240646    -8.3   0.449775112  35.00340918  
-7   402.7427629   75.85609016   -3.83   0.935748599   42.1788128  
-8   402.9951753   81.77971704    -1.3         0.875  42.58690688  
-9   402.2934502  -120.2350244   -3.62  -0.233929771   33.7146451  
-10  401.6289668  -127.8782895   -5.44  -0.925650926  31.99272523  
-11  401.1059779  -64.61968427   -0.14  -0.482587065  31.25072237  
-12  400.7439852  -72.75739042    0.34   -0.84279411  31.11327363  
-13  400.5293235  -64.62202213     0.1  -0.842627014  31.79891016  
-14  400.1628823  -130.2450487    -2.4  -0.364189678  29.03306391  
-15  399.5052549  -147.6278213     NaN  -0.527104671  24.52172333  
-16  399.5701699   -38.7677397     NaN  -0.089986502  37.94190499  
-17  399.5201133   33.13253012    -4.0    -0.1499925  36.56417158  
-18  399.5200755   27.42616034   -3.98  -0.144963759  37.49062824  
-19   399.616717   49.88662132   -1.08   0.095135568   40.3766323  
-
-Here is the requirement:
-Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
-### json
-{
-"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
-"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
-}
-### json
-        
-###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/MOM10/dirty_data/bajaj_dirty_1.csv ######################
-###################### Here is the cot answer ######################
-Let's think step by step. 
-
-The missing values are in the 'MOM10' column at rows 15 and 16. The 'MOM10' column seems to be a momentum indicator, which is a trend-following metric that uses historical data to predict future price movements. 
-
-A common way to fill missing values in time series data is to use the method of forward filling, where the last observed value is used to fill the missing value. However, in this case, the 'MOM10' value at row 14 is -2.4, which might not be a good estimate for the missing values at rows 15 and 16 because the 'close' prices at these rows are higher than at row 14.
-
-Another method is to use the mean of the 'MOM10' values before and after the missing values. However, this might not be accurate because the 'MOM10' values seem to fluctuate quite a bit.
-
-A better method might be to use linear interpolation, which assumes that the change in 'MOM10' value from row to row is constant. This method might be more accurate because it takes into account the trend in the 'MOM10' values.
-
-Using linear interpolation, the 'MOM10' value at row 15 would be the average of the 'MOM10' values at rows 14 and 17, which is (-2.4 - 4) / 2 = -3.2. The 'MOM10' value at row 16 would be the average of the 'MOM10' values at rows 15 and 17, which is (-3.2 - 4) / 2 = -3.6.
-
-Here is the JSON file:
-
-### json
-{
-"missing value 1": {"row": 15, "column": "MOM10", "value": -3.2},
-"missing value 2": {"row": 16, "column": "MOM10", "value": -3.6}
-}
-### json
-Let's think step by step. 
-
-The missing values are in the 'MOM10' column at rows 15 and 16. The 'MOM10' column seems to be a momentum indicator, which is a trend-following metric that uses historical data to predict future price movements. 
-
-A common way to fill missing values in time series data is to use the method of forward filling, where the last observed value is used to fill the missing value. However, in this case, the 'MOM10' value at row 14 is -2.4, which might not be a good estimate for the missing values at rows 15 and 16 because the 'close' prices at these rows are higher than at row 14.
-
-Another method is to use the mean of the 'MOM10' values before and after the missing values. However, this might not be accurate because the 'MOM10' values seem to fluctuate quite a bit.
-
-A better method might be to use linear interpolation, which assumes that the change in 'MOM10' value from row to row is constant. This method might be more accurate because it takes into account the trend in the 'MOM10' values.
-
-Using linear interpolation, the 'MOM10' value at row 15 would be the average of the 'MOM10' values at rows 14 and 17, which is (-2.4 - 4) / 2 = -3.2. The 'MOM10' value at row 16 would be the average of the 'MOM10' values at rows 15 and 17, which is (-3.2 - 4) / 2 = -3.6.
-
-Here is the JSON file:
-
-### json
-{
-"missing value 1": {"row": 15, "column": "MOM10", "value": -3.2},
-"missing value 2": {"row": 16, "column": "MOM10", "value": -3.6}
-}
-### json
-###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 15, 'column': 'MOM10', 'value': -3.2}, 'missing value 2': {'row': 16, 'column': 'MOM10', 'value': -3.6}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_MOM10/data/cot_data/bajaj_dirty_1_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/MOM10/dirty_data/bajaj_dirty_1.csv ######################
-   llm_imputation  raw_data_value
-0            -3.2           -5.85
-1            -3.6           -2.30
-Result of MOM10 bajaj_dirty_1.csv, acc_num: 0, total: 2, accuracy: 0.0
-Imputation Correct in round MOM10 bajaj_dirty_1.csv: 0
-Total in round MOM10 bajaj_dirty_1.csv: 2
-Accuracy in round MOM10 bajaj_dirty_1.csv: 0.0
-###################### Now runing bajaj_dirty_2.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/MOM10/dirty_data/bajaj_dirty_2.csv
-csv file id: 2
-
-        
-Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
-
-Please start your answer with "Let's think step by step"
-
-Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
-
-Here is the data:
-                         date   close    high     low    open volume     sma5  \
-0   2015-04-27 13:45:00+05:30  399.84  399.98   398.1  399.81   1690  399.658   
-1   2015-04-27 13:55:00+05:30  400.06  400.68  399.07  399.89   3650   399.73   
-2   2015-04-27 14:05:00+05:30   400.0  400.12   399.8  400.06    930  399.846   
-3   2015-04-27 14:15:00+05:30   401.0  401.01   400.0   400.0   1920  400.142   
-4   2015-04-27 14:25:00+05:30  400.05   401.0   400.0   401.0   6780   400.19   
-5   2015-04-27 14:35:00+05:30   400.0   400.1   399.5  400.05  27050  400.222   
-6   2015-04-27 14:45:00+05:30   400.0   400.0  399.23   400.0   5100   400.21   
-7   2015-04-27 14:55:00+05:30  399.99   400.0  398.51   400.0  16490  400.208   
-8   2015-04-27 15:05:00+05:30   399.0  399.99  398.24  399.61   6620  399.808   
-9   2015-04-27 15:15:00+05:30  399.99  399.99   397.5   398.0   9990  399.796   
-10  2015-04-27 15:25:00+05:30   399.0   400.0   398.5  399.99   4450  399.596   
-11  2015-04-28 09:15:00+05:30  396.58   419.9  391.84   419.9   6890  398.912   
-12  2015-04-28 09:25:00+05:30  400.21  400.67   396.6   396.6   6600  398.956   
-13  2015-04-28 09:35:00+05:30  400.74   401.0   400.0  400.21   8120  399.304   
-14  2015-04-28 09:45:00+05:30  401.26   404.8   400.2  400.74   8330  399.558   
-15  2015-04-28 09:55:00+05:30  403.64   404.6   401.3   401.3   5150  400.486   
-16  2015-04-28 10:05:00+05:30   404.1  406.99   403.5   403.5  10530   401.99   
-17  2015-04-28 10:15:00+05:30   401.3   406.0  401.01   404.1   6770  402.208   
-18  2015-04-28 10:25:00+05:30   402.0   402.0   401.0   401.2   2070   402.46   
-19  2015-04-28 10:35:00+05:30   401.0  402.59   401.0   402.0   2560  402.408   
+0   2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1   2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2   2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3   2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4   2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5   2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6   2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7   2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8   2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9   2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+10  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+11  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070      NaN   
+12  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+13  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+14  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+15  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+16  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+17  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420    415.6   
+18  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+19  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
 
            ema5          CCI5  MOM10          ROC5         RSI8  
-0   399.6911447   -79.4966237  -0.46   0.414375047  40.70031493  
-1   399.8140965    124.430956    0.0   0.090067551  43.28094214  
-2   399.8760643    88.5005637  -0.02   0.145210555   42.7017284  
-3   400.2507095   143.4365782    0.9   0.370444533  54.34064635  
-4   400.1838064   54.51488953   0.62   0.060028514  44.52182061  
-5   400.1225376  -69.55006337   1.81   0.040016006  44.04313396  
-6   400.0816917  -80.76484018    0.3   -0.01499775  44.04313396  
-7   400.0511278  -90.56473829   0.57       -0.0025  43.91978018  
-8   399.7007519  -125.4309202  -0.52  -0.498753117   33.3512704  
-9   399.7971679  -73.44096233   0.18  -0.014998125  47.72682017  
-10  399.5314453  -46.37020144    NaN         -0.25  38.28853171  
-11  398.5476302   166.6666667  -3.48        -0.855  24.66309481  
-12  399.1017535  -40.56740843   0.21   0.055001375  53.20832389  
-13  399.6478356   22.75740168  -0.26   0.436090226  55.99079385  
-14  400.1852238   66.26905235   1.21   0.317507938   58.7418001  
-15  401.3368158   80.26888098   3.64   1.162907268  68.90806382  
-16  402.2578772   114.4381073    4.1   1.896212618  70.51298857  
-17  401.9385848   4.525440313    NaN   0.272357013  51.88263557  
-18  401.9590565  -93.73433584    3.0   0.314418326  55.26001426  
-19   401.639371  -86.90899153   1.01  -0.064795893   49.5784869  
-
-Here is the requirement:
-Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
-### json
-{
-"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
-"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
-}
-### json
+0   418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1   418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2   418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3   418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4   418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5   418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6   418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7   418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8   418.2295803  -143.3666191  -0.34   0.004784689  47.76642658  
+9   418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+10  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+11  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+12  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+13  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+14  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+15  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+16   415.691866  -148.8164532  -6.62  -0.523939445  28.19139283  
+17   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+18   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+19   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
         
-###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/MOM10/dirty_data/bajaj_dirty_2.csv ######################
+###################### Now generating sketch /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_0.csv ######################
+###################### Here is the sketch answer ######################
+Step 1 Finding Missing value:
+
+We can use the pandas library in Python to find the missing values. The isnull() function can be used to check and manage NULL values in a data frame.
+
+```python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = data.isnull()
+
+# Print the row with missing values
+print(data[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'sma5' column. The 'sma5' column is a simple moving average of the 'close' column for the last 5 periods. Therefore, the related columns are 'close' and 'date'.
+
+Step 3 Drafting Solution:
+
+We can calculate the 'sma5' value by taking the average of the 'close' values of the previous 5 periods.
+
+Step 4 Calculating Intermediate Values:
+
+There are no intermediate values needed for this solution.
+
+Step 5 Finding Related Rows:
+
+We need the 'close' values of the previous 5 periods to calculate the 'sma5' value.
+
+Step 6 Calculating and Varifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Calculate the 'sma5' value for the missing value
+data['sma5'].fillna(data['close'].rolling(window=5).mean(), inplace=True)
+```
+
+This code calculates the simple moving average of the 'close' column for the last 5 periods and fills the missing 'sma5' value with this calculated value.
+###################### Here is the sketch for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_0.csv ######################
+Step 1 Finding Missing value:
+
+We can use the pandas library in Python to find the missing values. The isnull() function can be used to check and manage NULL values in a data frame.
+
+```python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = data.isnull()
+
+# Print the row with missing values
+print(data[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'sma5' column. The 'sma5' column is a simple moving average of the 'close' column for the last 5 periods. Therefore, the related columns are 'close' and 'date'.
+
+Step 3 Drafting Solution:
+
+We can calculate the 'sma5' value by taking the average of the 'close' values of the previous 5 periods.
+
+Step 4 Calculating Intermediate Values:
+
+There are no intermediate values needed for this solution.
+
+Step 5 Finding Related Rows:
+
+We need the 'close' values of the previous 5 periods to calculate the 'sma5' value.
+
+Step 6 Calculating and Varifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Calculate the 'sma5' value for the missing value
+data['sma5'].fillna(data['close'].rolling(window=5).mean(), inplace=True)
+```
+
+This code calculates the simple moving average of the 'close' column for the last 5 periods and fills the missing 'sma5' value with this calculated value.
+###################### Now rewriting code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_0.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data_temp/bajaj_dirty_0_imputed.csv
+
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data_temp/bajaj_dirty_0_imputed.csv .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+Here is the python code sketch for you to rewrite:
+Step 1 Finding Missing value:
+
+We can use the pandas library in Python to find the missing values. The isnull() function can be used to check and manage NULL values in a data frame.
+
+```python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = data.isnull()
+
+# Print the row with missing values
+print(data[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'sma5' column. The 'sma5' column is a simple moving average of the 'close' column for the last 5 periods. Therefore, the related columns are 'close' and 'date'.
+
+Step 3 Drafting Solution:
+
+We can calculate the 'sma5' value by taking the average of the 'close' values of the previous 5 periods.
+
+Step 4 Calculating Intermediate Values:
+
+There are no intermediate values needed for this solution.
+
+Step 5 Finding Related Rows:
+
+We need the 'close' values of the previous 5 periods to calculate the 'sma5' value.
+
+Step 6 Calculating and Varifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Calculate the 'sma5' value for the missing value
+data['sma5'].fillna(data['close'].rolling(window=5).mean(), inplace=True)
+```
+
+This code calculates the simple moving average of the 'close' column for the last 5 periods and fills the missing 'sma5' value with this calculated value.
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1   2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2   2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3   2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4   2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5   2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6   2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7   2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8   2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9   2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+10  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+11  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070      NaN   
+12  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+13  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+14  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+15  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+16  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+17  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420    415.6   
+18  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+19  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1   418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2   418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3   418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4   418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5   418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6   418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7   418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8   418.2295803  -143.3666191  -0.34   0.004784689  47.76642658  
+9   418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+10  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+11  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+12  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+13  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+14  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+15  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+16   415.691866  -148.8164532  -6.62  -0.523939445  28.19139283  
+17   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+18   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+19   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
+            
+{'id': 'adaccf44-fe9c-4f6d-b298-8e01b3abaf8b', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-05-09 20:18:56', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Create DataFrame\ndata = pd.DataFrame({\n    'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],\n    'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],\n    'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, np.nan, 417.138, 417.094, 417.294, 417.074, 416.64, 415.6, 414.74, 413.04]\n})\n\n# Convert 'close' column to float\ndata['close'] = data['close'].astype(float)\n\n# Calculate the 'sma5' value for the missing value\ndata['sma5'].fillna(data['close'].rolling(window=5).mean(), inplace=True)\n\n# Save the DataFrame to a csv file\ndata.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data_temp/bajaj_dirty_0_imputed.csv', index=False)\n```\n### Python"}}], 'usage': {'completion_tokens': 708, 'prompt_tokens': 2306, 'total_tokens': 3014}}
+###################### Now generating code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_0.csv for 0 time ######################
+######################### Here is the rewrited code #################################
+### Python
+```python
+import pandas as pd
+import numpy as np
+
+# Create DataFrame
+data = pd.DataFrame({
+    'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+    'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+    'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, np.nan, 417.138, 417.094, 417.294, 417.074, 416.64, 415.6, 414.74, 413.04]
+})
+
+# Convert 'close' column to float
+data['close'] = data['close'].astype(float)
+
+# Calculate the 'sma5' value for the missing value
+data['sma5'].fillna(data['close'].rolling(window=5).mean(), inplace=True)
+
+# Save the DataFrame to a csv file
+data.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/code/bajaj_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/code/bajaj_dirty_0_imputed.py #########################
+   row_index column_index
+0         11         sma5
+   row_index column_index
+0         11         sma5
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_0_imputed.csv
+###################### Extracting Rule Imputation for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_0.csv Successful ####################
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0          417.24          417.24
+###################### Here is the right rule extracted in Python code ######################
+Imputation Correct 1
+Total: 1
+Accuracy: 1.0
+### Python
+
+import pandas as pd
+import numpy as np
+
+# Create DataFrame
+data = pd.DataFrame({
+    'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+    'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+    'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, np.nan, 417.138, 417.094, 417.294, 417.074, 416.64, 415.6, 414.74, 413.04]
+})
+
+# Convert 'close' column to float
+data['close'] = data['close'].astype(float)
+
+# Calculate the 'sma5' value for the missing value
+data['sma5'].fillna(data['close'].rolling(window=5).mean(), inplace=True)
+
+# Save the DataFrame to a csv file
+data.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+###################### Now Summary rule ######################
+######################### Here is the gpt summary query #################################
+
+Assume you are a code rewriter, you are given a code focus on imputation of missing value in a particular dataset. Please rewrite this code into a function, so it can take any dirty dataset with the same structure. The input of the function is the dirty dataset, clean_data_save_path.
+You need to find the missing value index of the dirty data in the python function.
+Here is the requirement:
+The name of the function is "impute_missing_value".
+Give only the Python code for your reply. Do not generate any other information! Do not write any explanation!
+And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+You must turn this data as DadaFrame in your python code. Here is the code:
+### Python
+
+import pandas as pd
+import numpy as np
+
+# Create DataFrame
+data = pd.DataFrame({
+    'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+    'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+    'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, np.nan, 417.138, 417.094, 417.294, 417.074, 416.64, 415.6, 414.74, 413.04]
+})
+
+# Convert 'close' column to float
+data['close'] = data['close'].astype(float)
+
+# Calculate the 'sma5' value for the missing value
+data['sma5'].fillna(data['close'].rolling(window=5).mean(), inplace=True)
+
+# Save the DataFrame to a csv file
+data.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+            
+######################### Here is the summary #################################
+```python
+import pandas as pd
+import numpy as np
+
+def impute_missing_value(dirty_dataset, clean_data_save_path):
+    # Convert 'close' column to float
+    dirty_dataset['close'] = dirty_dataset['close'].astype(float)
+
+    # Calculate the 'sma5' value for the missing value
+    dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+
+    # Save the DataFrame to a csv file
+    dirty_dataset.to_csv(clean_data_save_path, index=False)
+```
+###################### Now runing bajaj_dirty_1.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_1.csv
+csv file id: 1
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_1_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0         411.146         411.146
+1         411.222         411.222
+Result of sma5 bajaj_dirty_1.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_1.csv: 2
+Total in round sma5 bajaj_dirty_1.csv: 2
+Accuracy in round sma5 bajaj_dirty_1.csv: 1.0
+###################### Now runing bajaj_dirty_2.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_2.csv
+csv file id: 2
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_2_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0         411.302         411.302
+1         412.582         412.582
+2         412.084         412.084
+Result of sma5 bajaj_dirty_2.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_2.csv: 5
+Total in round sma5 bajaj_dirty_2.csv: 5
+Accuracy in round sma5 bajaj_dirty_2.csv: 1.0
+###################### Now runing bajaj_dirty_3.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_3.csv
+csv file id: 3
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_3_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0          407.17          407.17
+Result of sma5 bajaj_dirty_3.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_3.csv: 6
+Total in round sma5 bajaj_dirty_3.csv: 6
+Accuracy in round sma5 bajaj_dirty_3.csv: 1.0
+###################### Now runing bajaj_dirty_4.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_4.csv
+csv file id: 4
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_4_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0         408.332         408.332
+1         408.094         408.094
+Result of sma5 bajaj_dirty_4.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_4.csv: 8
+Total in round sma5 bajaj_dirty_4.csv: 8
+Accuracy in round sma5 bajaj_dirty_4.csv: 1.0
+###################### Now runing bajaj_dirty_5.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_5.csv
+csv file id: 5
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_5_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_5.csv ######################
+Empty DataFrame
+Columns: [llm_imputation, raw_data_value]
+Index: []
+Result of sma5 bajaj_dirty_5.csv, acc_num: 0, total: 0, accuracy: nan
+Imputation Correct in round sma5 bajaj_dirty_5.csv: 8
+Total in round sma5 bajaj_dirty_5.csv: 8
+Accuracy in round sma5 bajaj_dirty_5.csv: 1.0
+###################### Now runing bajaj_dirty_6.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_6.csv
+csv file id: 6
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_6_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0         400.416         400.416
+Result of sma5 bajaj_dirty_6.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_6.csv: 9
+Total in round sma5 bajaj_dirty_6.csv: 9
+Accuracy in round sma5 bajaj_dirty_6.csv: 1.0
+###################### Now runing bajaj_dirty_7.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_7.csv
+csv file id: 7
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_7_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0         403.248         403.248
+1         404.114         404.114
+2         404.116         404.116
+Result of sma5 bajaj_dirty_7.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_7.csv: 12
+Total in round sma5 bajaj_dirty_7.csv: 12
+Accuracy in round sma5 bajaj_dirty_7.csv: 1.0
+###################### Now runing bajaj_dirty_8.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_8.csv
+csv file id: 8
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_8_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0         401.890         401.890
+1         402.106         402.106
+2         401.586         401.586
+Result of sma5 bajaj_dirty_8.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_8.csv: 15
+Total in round sma5 bajaj_dirty_8.csv: 15
+Accuracy in round sma5 bajaj_dirty_8.csv: 1.0
+###################### Now runing bajaj_dirty_9.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_9.csv
+csv file id: 9
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_9_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0         400.142         400.142
+Result of sma5 bajaj_dirty_9.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_9.csv: 16
+Total in round sma5 bajaj_dirty_9.csv: 16
+Accuracy in round sma5 bajaj_dirty_9.csv: 1.0
+###################### Now runing bajaj_dirty_10.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_10.csv
+csv file id: 10
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_10_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0         403.874         403.874
+1         404.206         404.206
+Result of sma5 bajaj_dirty_10.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_10.csv: 18
+Total in round sma5 bajaj_dirty_10.csv: 18
+Accuracy in round sma5 bajaj_dirty_10.csv: 1.0
+###################### Now runing bajaj_dirty_11.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_11.csv
+csv file id: 11
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_11_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0         403.538         403.538
+1         407.242         407.242
+Result of sma5 bajaj_dirty_11.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_11.csv: 20
+Total in round sma5 bajaj_dirty_11.csv: 20
+Accuracy in round sma5 bajaj_dirty_11.csv: 1.0
+###################### Now runing bajaj_dirty_12.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_12.csv
+csv file id: 12
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_12_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_12.csv ######################
+Empty DataFrame
+Columns: [llm_imputation, raw_data_value]
+Index: []
+Result of sma5 bajaj_dirty_12.csv, acc_num: 0, total: 0, accuracy: nan
+Imputation Correct in round sma5 bajaj_dirty_12.csv: 20
+Total in round sma5 bajaj_dirty_12.csv: 20
+Accuracy in round sma5 bajaj_dirty_12.csv: 1.0
+###################### Now runing bajaj_dirty_13.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_13.csv
+csv file id: 13
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_13_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0         411.934         411.934
+Result of sma5 bajaj_dirty_13.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_13.csv: 21
+Total in round sma5 bajaj_dirty_13.csv: 21
+Accuracy in round sma5 bajaj_dirty_13.csv: 1.0
+###################### Now runing bajaj_dirty_14.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_14.csv
+csv file id: 14
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_14_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0         418.944         418.944
+1         418.224         418.224
+Result of sma5 bajaj_dirty_14.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_14.csv: 23
+Total in round sma5 bajaj_dirty_14.csv: 23
+Accuracy in round sma5 bajaj_dirty_14.csv: 1.0
+###################### Now runing bajaj_dirty_15.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_15.csv
+csv file id: 15
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_15_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0         416.238         416.238
+Result of sma5 bajaj_dirty_15.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_15.csv: 24
+Total in round sma5 bajaj_dirty_15.csv: 24
+Accuracy in round sma5 bajaj_dirty_15.csv: 1.0
+###################### Now runing bajaj_dirty_16.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_16.csv
+csv file id: 16
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_16_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0         432.242         432.242
+1         431.360         431.360
+Result of sma5 bajaj_dirty_16.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_16.csv: 26
+Total in round sma5 bajaj_dirty_16.csv: 26
+Accuracy in round sma5 bajaj_dirty_16.csv: 1.0
+###################### Now runing bajaj_dirty_17.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_17.csv
+csv file id: 17
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_17_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_17.csv ######################
+   llm_imputation  raw_data_value
+0         429.158         429.158
+1         430.460         430.460
+2         429.466         429.466
+Result of sma5 bajaj_dirty_17.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_17.csv: 29
+Total in round sma5 bajaj_dirty_17.csv: 29
+Accuracy in round sma5 bajaj_dirty_17.csv: 1.0
+###################### Now runing bajaj_dirty_18.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_18.csv
+csv file id: 18
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_18_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_18.csv ######################
+   llm_imputation  raw_data_value
+0         424.868         424.868
+1         424.014         424.014
+Result of sma5 bajaj_dirty_18.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_18.csv: 31
+Total in round sma5 bajaj_dirty_18.csv: 31
+Accuracy in round sma5 bajaj_dirty_18.csv: 1.0
+###################### Now runing bajaj_dirty_19.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_19.csv
+csv file id: 19
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_19_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_19.csv ######################
+   llm_imputation  raw_data_value
+0          431.76          431.76
+Result of sma5 bajaj_dirty_19.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_19.csv: 32
+Total in round sma5 bajaj_dirty_19.csv: 32
+Accuracy in round sma5 bajaj_dirty_19.csv: 1.0
+###################### Now runing bajaj_dirty_20.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_20.csv
+csv file id: 20
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_20_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_20.csv ######################
+   llm_imputation  raw_data_value
+0         426.932         426.932
+Result of sma5 bajaj_dirty_20.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_20.csv: 33
+Total in round sma5 bajaj_dirty_20.csv: 33
+Accuracy in round sma5 bajaj_dirty_20.csv: 1.0
+###################### Now runing bajaj_dirty_21.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_21.csv
+csv file id: 21
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_21_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_21.csv ######################
+   llm_imputation  raw_data_value
+0         429.526         429.526
+1         426.964         426.964
+Result of sma5 bajaj_dirty_21.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_21.csv: 35
+Total in round sma5 bajaj_dirty_21.csv: 35
+Accuracy in round sma5 bajaj_dirty_21.csv: 1.0
+###################### Now runing bajaj_dirty_22.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_22.csv
+csv file id: 22
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_22_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_22.csv ######################
+   llm_imputation  raw_data_value
+0         421.376         421.376
+1         421.498         421.498
+2         421.440         421.440
+Result of sma5 bajaj_dirty_22.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_22.csv: 38
+Total in round sma5 bajaj_dirty_22.csv: 38
+Accuracy in round sma5 bajaj_dirty_22.csv: 1.0
+###################### Now runing bajaj_dirty_23.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_23.csv
+csv file id: 23
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_23_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_23.csv ######################
+   llm_imputation  raw_data_value
+0          419.68          419.68
+1          423.28          423.28
+Result of sma5 bajaj_dirty_23.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_23.csv: 40
+Total in round sma5 bajaj_dirty_23.csv: 40
+Accuracy in round sma5 bajaj_dirty_23.csv: 1.0
+###################### Now runing bajaj_dirty_24.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_24.csv
+csv file id: 24
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_24_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_24.csv ######################
+   llm_imputation  raw_data_value
+0         421.588         421.588
+Result of sma5 bajaj_dirty_24.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_24.csv: 41
+Total in round sma5 bajaj_dirty_24.csv: 41
+Accuracy in round sma5 bajaj_dirty_24.csv: 1.0
+###################### Now runing bajaj_dirty_25.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_25.csv
+csv file id: 25
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_25_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_25.csv ######################
+   llm_imputation  raw_data_value
+0         413.694         413.694
+Result of sma5 bajaj_dirty_25.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_25.csv: 42
+Total in round sma5 bajaj_dirty_25.csv: 42
+Accuracy in round sma5 bajaj_dirty_25.csv: 1.0
+###################### Now runing bajaj_dirty_26.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_26.csv
+csv file id: 26
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_26_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_26.csv ######################
+   llm_imputation  raw_data_value
+0         411.734         411.734
+1         411.558         411.558
+Result of sma5 bajaj_dirty_26.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_26.csv: 44
+Total in round sma5 bajaj_dirty_26.csv: 44
+Accuracy in round sma5 bajaj_dirty_26.csv: 1.0
+###################### Now runing bajaj_dirty_27.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_27.csv
+csv file id: 27
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_27_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_27.csv ######################
+Empty DataFrame
+Columns: [llm_imputation, raw_data_value]
+Index: []
+Result of sma5 bajaj_dirty_27.csv, acc_num: 0, total: 0, accuracy: nan
+Imputation Correct in round sma5 bajaj_dirty_27.csv: 44
+Total in round sma5 bajaj_dirty_27.csv: 44
+Accuracy in round sma5 bajaj_dirty_27.csv: 1.0
+###################### Now runing bajaj_dirty_28.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_28.csv
+csv file id: 28
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_28_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_28.csv ######################
+   llm_imputation  raw_data_value
+0         408.890         408.890
+1         408.408         408.408
+Result of sma5 bajaj_dirty_28.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_28.csv: 46
+Total in round sma5 bajaj_dirty_28.csv: 46
+Accuracy in round sma5 bajaj_dirty_28.csv: 1.0
+###################### Now runing bajaj_dirty_29.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_29.csv
+csv file id: 29
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_29_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_29.csv ######################
+   llm_imputation  raw_data_value
+0         413.104         413.104
+1         412.576         412.576
+2         412.576         412.576
+Result of sma5 bajaj_dirty_29.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_29.csv: 49
+Total in round sma5 bajaj_dirty_29.csv: 49
+Accuracy in round sma5 bajaj_dirty_29.csv: 1.0
+###################### Now runing bajaj_dirty_30.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_30.csv
+csv file id: 30
+###################### Now executing rule ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data/bajaj_dirty_30_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data/bajaj_dirty_30.csv ######################
+   llm_imputation  raw_data_value
+0         409.756         409.756
+Result of sma5 bajaj_dirty_30.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5 bajaj_dirty_30.csv: 50
+Total in round sma5 bajaj_dirty_30.csv: 50
+Accuracy in round sma5 bajaj_dirty_30.csv: 1.0
+Imputation Correct in sma5: 50
+Total in sma5: 50
+Accuracy in sma5 : 1.0
+Error ids: []
+Program ran in 170.42365145683289 seconds.

@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-05-08 11:36:38
-LastEditTime: 2024-05-09 09:35:50
+LastEditTime: 2024-05-09 14:49:21
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -25,7 +25,7 @@ import time
 import pandas as pd
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
-def get_summary(input_config, extract_rule):
+def get_summary(input_config, extract_rule, initial_save_path):
     result_save_path = input_config["result_save_path"]
     API_file_path = input_config["API_file_path"]
     API_URL = input_config["API_URL"]
@@ -66,6 +66,8 @@ You must turn this data as DadaFrame in your python code. Here is the code:
     summary = summary.replace("```python", "")
     summary = summary.replace("```", "")
     code_save_path = autoname_save_file(result_save_path, 'summary', "py")
+    string_to_python_script(code_string=summary, output_path=code_save_path)
+    code_save_path = autoname_save_file(initial_save_path, 'summary', "py")
     string_to_python_script(code_string=summary, output_path=code_save_path)
 
 

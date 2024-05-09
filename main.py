@@ -2,11 +2,12 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-09 10:26:18
+LastEditTime: 2024-05-09 19:16:11
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
 import os
+import importlib
 from langchain_core.prompts import PromptTemplate
 from prompt_sketch.sketch_formula_generator import SketchGeneratorFormula
 from prompt_sketch.cot_generator import CotGeneratorFormula
@@ -29,6 +30,7 @@ import sys
 import re
 import time
 import pandas as pd
+sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result")
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
@@ -265,12 +267,15 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 '''
 
 def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
-    sys.path.append(result_save_path)
     dirty_data = pd.read_csv(dirty_data_path)
-
+    dirty_data["date"] = dirty_data["date"].astype(str)
     try:
-        from summary_imputed import impute_missing_value
-        impute_missing_value(dirty_data, clean_data_save_path)
+        import summary_imputed
+        importlib.reload(summary_imputed)
+        print("here is the path", sys.path)
+        summary_imputed.impute_missing_value(dirty_data, clean_data_save_path)
+        # sys.path.pop()
+        # print("here is the path for next round", sys.path)
     except Exception as e:
         print("Error in using code for imputation: ",  e)
 
@@ -332,7 +337,7 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         for _ in range(2):
             try:
                 clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-                print("###################### Extracting Rule Imputation for {dirty_data_path} Successful ####################")
+                print(f"###################### Extracting Rule Imputation for {dirty_data_path} Successful ####################")
                 break
             except Exception as e:
                 print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
@@ -441,6 +446,7 @@ def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, ex
     )
     try:
         clean_data_path = autoname_save_file(config["result_save_path"] + '/data/sketch_data', dirty_data_path, "csv")
+        print(f"###################### Now runing code for imputation save in {clean_data_path} ######################")
         rule_execute_code(result_save_path=config["result_save_path"], dirty_data_path=dirty_data_path,
                            clean_data_save_path=clean_data_path)
     except Exception as e:
@@ -526,7 +532,8 @@ def main(csv_special_files=None):
     entries = os.listdir(all_csv_folder)
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     subdirs.remove("sma5_mul")
-    subdirs.remove("RSI8")
+    # subdirs.remove("RSI8")
+    subdirs = ["sma5"]
     
     print(subdirs)
 
@@ -574,7 +581,9 @@ def main(csv_special_files=None):
                         print(f"!!!!!!!!!!!!!!!!!!! Extract rule failed {sub_variable} !!!!!!!!!!!!!!!!!!!")
             else:
                 print(f"###################### Now Summary rule ######################")
-                extracted_rule = get_summary(config, extracted_rule)
+                extracted_rule = get_summary(config, extracted_rule, initial_result_save_path)
+        if sub_variable == "ema5":
+            print("ema5")
         for csv_filename in dirty_csv_filenames:
             # 过滤不符合条件的文件
             # if not csv_filename.startswith("xxx_dirty_") or not csv_filename.endswith(".csv"):
@@ -638,6 +647,8 @@ def main(csv_special_files=None):
                         total_temp = unimpute_data[sub_variable].isna().sum()
                         acc_num_temp = 0
                         accuracy_temp = 0
+                        acc_num += acc_num_temp
+                        total += total_temp
                     retries += 1
             # 计算整体准确率
             print(f"Imputation Correct in round {sub_variable} {csv_filename}: {acc_num}")

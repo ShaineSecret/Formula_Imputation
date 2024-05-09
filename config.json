@@ -7,7 +7,7 @@
     "API_URL": "https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
     "_model": "gpt4-openai",
     "model": "gpt4-0613",
-    "imputation_method": "cot",
+    "imputation_method": "sketch",
     "_result_save_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul",
     "result_save_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result",
     "temperature": 0.0

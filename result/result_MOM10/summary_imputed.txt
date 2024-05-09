@@ -1,24 +1,20 @@
-### Python
 ```python
 import pandas as pd
 import numpy as np
 
 def impute_missing_value(dirty_dataset, clean_data_save_path):
-    # Load the data
+    # Convert the data into a pandas DataFrame
     df = pd.DataFrame(dirty_dataset)
 
-    # Find the location of the missing value
-    missing_value_index = df[df.isnull().any(axis=1)].index.tolist()
+    # Convert 'date' column to datetime
+    df['date'] = pd.to_datetime(df['date'])
 
-    for index in missing_value_index:
-        # Find the closing prices of the current row and the row 10 periods ago
-        current_close = df.loc[index, 'close']
-        previous_close = df.loc[index-10, 'close']
+    # Set 'date' column as index
+    df.set_index('date', inplace=True)
 
-        # Calculate the MOM10 value
-        df.loc[index, 'MOM10'] = current_close - previous_close
+    # Calculate the momentum indicator
+    df['MOM10'] = df['close'].diff(10)
 
-    # Save the dataset in csv format after imputation
-    df.to_csv(clean_data_save_path, index=False)
+    # Save the DataFrame to a csv file
+    df.to_csv(clean_data_save_path)
 ```
-### Python
