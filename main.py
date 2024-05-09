@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-09 19:16:11
+LastEditTime: 2024-05-09 21:10:17
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -381,7 +381,8 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
             print(rewrite_code["choices"][0]["message"]["content"])
-            return None, None
+            retry += 1
+            # return None, None
         else:
             print(f"$$$$$$$$$$$$$$$$$$$$$$ Here is the wrong rule extracted in Python code in retry {retry} $$$$$$$$$$$$$$$$$$$$$$")
             retry += 1
@@ -533,7 +534,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    subdirs = ["sma5"]
+    # subdirs = ["sma5"]
     
     print(subdirs)
 
@@ -579,11 +580,10 @@ def main(csv_special_files=None):
             # print(extracted_rule == None, extracted_rule, '==================')
             if extracted_rule == None:
                         print(f"!!!!!!!!!!!!!!!!!!! Extract rule failed {sub_variable} !!!!!!!!!!!!!!!!!!!")
-            else:
-                print(f"###################### Now Summary rule ######################")
-                extracted_rule = get_summary(config, extracted_rule, initial_result_save_path)
-        if sub_variable == "ema5":
-            print("ema5")
+            print(f"###################### Now Summary rule ######################")
+            extracted_rule = get_summary(config, extracted_rule, initial_result_save_path)
+        # if sub_variable == "ema5":
+        #     print("ema5")
         for csv_filename in dirty_csv_filenames:
             # 过滤不符合条件的文件
             # if not csv_filename.startswith("xxx_dirty_") or not csv_filename.endswith(".csv"):
@@ -604,18 +604,21 @@ def main(csv_special_files=None):
                     if config["imputation_method"] == "sketch":
                     #     print(f"###################### Now extracting rule ######################")
                     #     extracted_rule, extracted_rule_path = rule_extract(config, csv_folder, extract_rule_file)
-                        if extracted_rule == None:
-                            print(f"###################### No Result for {sub_variable} {dirty_data_path} ######################")
-                            unimpute_data = pd.read_csv(dirty_data_path)
-                            total_temp = unimpute_data[sub_variable].isna().sum()
-                            acc_num_temp = 0
-                            accuracy_temp = 0
-                        else:
-                            print(f"###################### Now executing rule ######################")
-                            # extracted_rule = get_summary(config, extracted_rule)
-                            acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path, 
+                        acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path, 
                                                                                         raw_data_path=raw_data_path,
                                                                                         extracted_rule=extracted_rule)
+                        # if extracted_rule == None:
+                        #     print(f"###################### No Result for {sub_variable} {dirty_data_path} ######################")
+                        #     unimpute_data = pd.read_csv(dirty_data_path)
+                        #     total_temp = unimpute_data[sub_variable].isna().sum()
+                        #     acc_num_temp = 0
+                        #     accuracy_temp = 0
+                        # else:
+                        #     print(f"###################### Now executing rule ######################")
+                        #     # extracted_rule = get_summary(config, extracted_rule)
+                        #     acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path, 
+                        #                                                                 raw_data_path=raw_data_path,
+                        #                                                                 extracted_rule=extracted_rule)
                     elif config["imputation_method"] == "cot":
                         acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config, 
                                                                                     dirty_data_path=dirty_data_path, 
@@ -657,9 +660,9 @@ def main(csv_special_files=None):
             print(f"Accuracy in round {sub_variable} {csv_filename}: {accuracy}")
         accuracy = acc_num / total
         # 输出处理结果
-        print(f"Imputation Correct in {sub_variable}: {acc_num}")
-        print(f"Total in {sub_variable}: {total}")
-        print(f"Accuracy in {sub_variable} : {accuracy}")
+        print(f"All Imputation Correct in {sub_variable}: {acc_num}")
+        print(f"All Total in {sub_variable}: {total}")
+        print(f"All Accuracy in {sub_variable} : {accuracy}")
 
         # 如果有文件发生错误，则输出错误文件列表
         if error_data_ids:

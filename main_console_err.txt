@@ -1,12 +1,467 @@
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
 The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
 
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:16: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset['MOM10'].fillna(method='bfill', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -15,7 +470,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -24,7 +481,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -33,7 +492,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -42,16 +503,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:92: RuntimeWarning: invalid value encountered in scalar divide
-  accuracy = acc_num / total
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
-The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
-
-For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
-
-
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -60,7 +514,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -69,7 +525,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -78,7 +536,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -87,7 +547,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -96,7 +558,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -105,16 +569,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:92: RuntimeWarning: invalid value encountered in scalar divide
-  accuracy = acc_num / total
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
-The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
-
-For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
-
-
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -123,7 +580,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -132,7 +591,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -141,7 +602,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -150,7 +613,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -159,7 +624,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -168,7 +635,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -177,7 +646,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -186,7 +657,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -195,7 +668,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -204,7 +679,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -213,7 +690,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -222,7 +701,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -231,7 +712,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -240,16 +723,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:92: RuntimeWarning: invalid value encountered in scalar divide
-  accuracy = acc_num / total
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
-The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
-
-For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
-
-
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -258,7 +734,9 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
@@ -267,6 +745,390 @@ The behavior will change in pandas 3.0. This inplace method will never work beca
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
 
 
-  dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:10: FutureWarning: Series.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  dirty_dataset.set_index('date', inplace=True)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/summary_imputed.py:13: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  dirty_dataset['MOM10'] = dirty_dataset['close'].diff(periods=10)
 /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,

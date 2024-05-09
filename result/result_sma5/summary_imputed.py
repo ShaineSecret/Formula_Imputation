@@ -3,11 +3,14 @@ import pandas as pd
 import numpy as np
 
 def impute_missing_value(dirty_dataset, clean_data_save_path):
-    # Convert 'close' column to float
-    dirty_dataset['close'] = dirty_dataset['close'].astype(float)
+    # Convert the data into a pandas dataframe
+    df = pd.DataFrame(dirty_dataset)
 
     # Calculate the 'sma5' value for the missing value
-    dirty_dataset['sma5'].fillna(dirty_dataset['close'].rolling(window=5).mean(), inplace=True)
+    df['sma5'] = df['close'].rolling(window=5).mean()
 
-    # Save the DataFrame to a csv file
-    dirty_dataset.to_csv(clean_data_save_path, index=False)
+    # Fill the missing value
+    df['sma5'].fillna(df['sma5'].bfill(), inplace=True)
+
+    # Save the dataset in csv format after imputation
+    df.to_csv(clean_data_save_path, index=False)
