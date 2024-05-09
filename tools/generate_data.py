@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-21 20:54:42
-LastEditTime: 2024-05-08 13:17:54
+LastEditTime: 2024-05-09 00:01:45
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -167,11 +167,12 @@ class DataGenerator:
 if __name__ == "__main__":
     # sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula_Imputation/main_console.txt', sys.stdout)
     data_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/bajaj.csv"
-    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul"
-    reserve_col = ["date", "close", "high", "low", "open", "volume", "ema5", "CCI5", "MOM10", "ROC5", "RSI8"]
+    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/RSI8"
+    # reserve_col = ["date", "close", "high", "low", "open", "volume", "ema5", "sma5", "CCI5", "MOM10", "ROC5", "RSI8"]
+    reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "CCI5", "MOM10", "ROC5"]
     # reserve_col = ["date", "close", "high", "low", "open", "volume"]
     data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
-                                    sub_items=10, step=20, nan_items=1, row_protect=10, start_row=20, id_start=1)
+                                    sub_items=31, step=20, nan_rate=0.15, row_protect=10, start_row=3100, id_start=0)
     # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
     #                             sub_items=10, step=20, nan_items=2, row_protect=10, start_row=20, id_start=1)
     print(data_generator.chunk_data_sequence())

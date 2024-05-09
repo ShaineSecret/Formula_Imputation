@@ -1,13 +1,15 @@
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/eval/evaluate_formula_imputation.py:65: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  self.evaluation_group = self.evaluation_group._append({'llm_imputation': lmm_imputation,
 Traceback (most recent call last):
-  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 645, in <module>
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 668, in <module>
     error_ids = main()
-  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 584, in main
-    extracted_rule, extracted_rule_path = rule_extract(config, csv_folder, extract_rule_file)
-  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 315, in rule_extract
-    sketch_answer, sketch_answer_path = sketch_gen.run()
-  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/prompt_sketch/sketch_formula_generator.py", line 132, in run
-    sketch_answer, sketch_answer_file_path = self.answer()
-  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/prompt_sketch/sketch_formula_generator.py", line 106, in answer
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 611, in main
+    acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config,
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main.py", line 128, in cot_imputation
+    cot_response, cot_response_path = cot_gen.run()
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/prompt_sketch/cot_generator.py", line 125, in run
+    cot_answer, cot_answer_file_path = self.answer()
+  File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/prompt_sketch/cot_generator.py", line 98, in answer
     self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
   File "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/tools/llm_response.py", line 159, in llm_response
     return gpt4_0613_formula_response(API_file_path, formatted_query, API_URL, temperature)

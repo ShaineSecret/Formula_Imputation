@@ -13,12 +13,12 @@ data = {
 # Convert the data into a pandas dataframe
 df = pd.DataFrame(data)
 
-# Calculate the 'sma5' value for the missing value
+# Calculate the simple moving average for the last 5 periods
 df['sma5'] = df['close'].rolling(window=5).mean()
 
-# Fill the missing value
-df['sma5'].fillna(df['sma5'].bfill(), inplace=True)
+# Fill the missing values in the 'sma5' column with the calculated simple moving average
+df['sma5'].fillna(df['sma5'], inplace=True)
 
-# Save the dataset in csv format after imputation
+# Save the dataframe to a csv file
 df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 

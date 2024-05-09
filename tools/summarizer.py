@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-05-08 11:36:38
-LastEditTime: 2024-05-08 14:29:31
+LastEditTime: 2024-05-09 09:35:50
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -37,7 +37,7 @@ Assume you are a code rewriter, you are given a code focus on imputation of miss
 You need to find the missing value index of the dirty data in the python function.
 Here is the requirement:
 The name of the function is "impute_missing_value".
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! 
+Give only the Python code for your reply. Do not generate any other information! Do not write any explanation!
 And write your code in this format:
 ### Python
 put only your rewrited python code here.
@@ -58,13 +58,13 @@ You must turn this data as DadaFrame in your python code. Here is the code:
     print(summary)
     # impute_code_string = impute_code_string.strip('"')
     summary = de_escape_char(summary)
-    # summary = summary.replace("### Python", "")
-    summary = summary.replace("```python", "")
-    summary = summary.replace("```", "")
-    file_save_path = autoname_save_file(result_save_path, 'summary', "py")
+    file_save_path = autoname_save_file(result_save_path, 'summary', "txt")
     with open(file_save_path, 'w', encoding='utf-8') as file:
        file.write(summary)
     summary = summary.strip('"')
+    # summary = summary.replace("### Python", "")
+    summary = summary.replace("```python", "")
+    summary = summary.replace("```", "")
     code_save_path = autoname_save_file(result_save_path, 'summary', "py")
     string_to_python_script(code_string=summary, output_path=code_save_path)
 
