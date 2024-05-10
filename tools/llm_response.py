@@ -181,13 +181,6 @@ def llm_response(API_file_path, formatted_query, API_URL, temperature=0.0, model
     返回值:
     - 从API接收的JSON响应。
     """
-    ollama_models = [
-        # "codellama:7b", "codellama:13b",
-        # "codellama:7b-instruct", "codellama:13b-instruct",
-        # "codellama:7b-python", "codellama:13b-python",
-        # above test performance not good
-        "codeqwen:7b", "llama3"
-    ]
 
     if model == "gpt4":
         return gpt4_formula_response(API_file_path, formatted_query, API_URL, temperature)
@@ -197,7 +190,7 @@ def llm_response(API_file_path, formatted_query, API_URL, temperature=0.0, model
         return gpt4_0613_formula_response(API_file_path, formatted_query, API_URL, temperature)
     elif model == "gpt4-openai":
         return gpt4_openai_response(API_file_path, formatted_query, temperature)
-    elif model in ollama_models:
+    elif model == "llama3":
         return ollama_response(formatted_query, API_URL, model)
     else:
         raise ValueError("Invalid model type")
