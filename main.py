@@ -22,7 +22,7 @@ from tools.data_loader import load_formula_data
 from tools.save_file import autoname_save_file
 from tools.string_to_python_script import string_to_python_script
 from tools.execute_python_script import execute_python_script
-from tools.gpt_code_imputation import gpt_code_imputation
+from tools.gpt_code_imputation import code_imputation
 from tools.summarizer import get_summary
 import json
 from typing import List
@@ -460,7 +460,7 @@ def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, ex
         clean_data_path=clean_data_path,
         raw_data_path=raw_data_path,
         dirty_data_path=dirty_data_path
-    )                      
+    )
     try:
         print(f"###################### Now evaluating {dirty_data_path} ######################")
             # 进行数据填充效果评估
@@ -535,7 +535,7 @@ def main(csv_special_files=None):
     subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
     # subdirs = ["sma5"]
-    
+
     print(subdirs)
 
     for sub_variable in subdirs:
@@ -549,12 +549,12 @@ def main(csv_special_files=None):
         # print(csv_filenames)
         if csv_special_files != None:
             csv_filenames = csv_special_files
-        
+
         extract_rule_file = csv_filenames[0]
         dirty_csv_filenames = csv_filenames[1: ]
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
-        
+
         # if config["imputation_method"] == "sketch":
         #     print(f"###################### Now extracting rule ######################")
         #     extracted_rule, extracted_rule_path = rule_extract(config, extract_rule_file)
@@ -604,7 +604,7 @@ def main(csv_special_files=None):
                     if config["imputation_method"] == "sketch":
                     #     print(f"###################### Now extracting rule ######################")
                     #     extracted_rule, extracted_rule_path = rule_extract(config, csv_folder, extract_rule_file)
-                        acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path, 
+                        acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path,
                                                                                         raw_data_path=raw_data_path,
                                                                                         extracted_rule=extracted_rule)
                         # if extracted_rule == None:
@@ -616,21 +616,21 @@ def main(csv_special_files=None):
                         # else:
                         #     print(f"###################### Now executing rule ######################")
                         #     # extracted_rule = get_summary(config, extracted_rule)
-                        #     acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path, 
+                        #     acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path,
                         #                                                                 raw_data_path=raw_data_path,
                         #                                                                 extracted_rule=extracted_rule)
                     elif config["imputation_method"] == "cot":
-                        acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config, 
-                                                                                    dirty_data_path=dirty_data_path, 
+                        acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config,
+                                                                                    dirty_data_path=dirty_data_path,
                                                                                     raw_data_path=raw_data_path)
                     elif config["imputation_method"] == "unprompt":
-                        acc_num_temp, total_temp, accuracy_temp = unprompt_imputation(input_config=config, 
-                                                                                    dirty_data_path=dirty_data_path, 
+                        acc_num_temp, total_temp, accuracy_temp = unprompt_imputation(input_config=config,
+                                                                                    dirty_data_path=dirty_data_path,
                                                                                     raw_data_path=raw_data_path)
                     elif config["imputation_method"] == "code_unsketch":
-                        acc_num_temp, total_temp, accuracy_temp = gpt_code_imputation(input_config=config, 
-                                                                                    dirty_data_path=dirty_data_path, 
-                                                                                    raw_data_path=raw_data_path)
+                        acc_num_temp, total_temp, accuracy_temp = code_imputation(input_config=config,
+                                                                                  dirty_data_path=dirty_data_path,
+                                                                                  raw_data_path=raw_data_path)
                     else:
                         raise ValueError("Invalid imputation method")
 
