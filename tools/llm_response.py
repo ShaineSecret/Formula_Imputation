@@ -47,7 +47,7 @@ def ollama_response(formatted_query, API_URL, model):
     response = client.chat.completions.create(
         model=model,
         messages=[
-            {"role": "system", "content": 'you are a helpful Python code writer}'},
+            {"role": "system", "content": 'you are a miss value imputation helper}'},
             {"role": "user", "content": formatted_query}
         ],
         # response_format={"type": "json_object"},

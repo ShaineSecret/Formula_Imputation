@@ -21,7 +21,7 @@ from tools.data_loader import load_formula_data
 from tools.save_file import autoname_save_file
 from tools.string_to_python_script import string_to_python_script
 from tools.execute_python_script import execute_python_script
-from tools.gpt_code_imputation import gpt_code_imputation
+from tools.gpt_code_imputation import code_imputation
 from tools.summarizer import get_summary
 import json
 from typing import List
@@ -472,9 +472,9 @@ def rule_execute(config, dirty_csv_filenames, extracted_rule=None, extracted_rul
                                                                                 dirty_data_path=dirty_data_path, 
                                                                                 raw_data_path=raw_data_path)
                 elif config["imputation_method"] == "code_unsketch":
-                    acc_num_temp, total_temp, accuracy_temp = gpt_code_imputation(input_config=config, 
-                                                                                dirty_data_path=dirty_data_path, 
-                                                                                raw_data_path=raw_data_path)                    
+                    acc_num_temp, total_temp, accuracy_temp = code_imputation(input_config=config,
+                                                                              dirty_data_path=dirty_data_path,
+                                                                              raw_data_path=raw_data_path)
                 else:
                     raise ValueError("Invalid imputation method")
 
@@ -590,9 +590,9 @@ def main(csv_special_files=None):
                                                                                 dirty_data_path=dirty_data_path, 
                                                                                 raw_data_path=raw_data_path)
                 elif config["imputation_method"] == "code_unsketch":
-                    acc_num_temp, total_temp, accuracy_temp = gpt_code_imputation(input_config=config, 
-                                                                                dirty_data_path=dirty_data_path, 
-                                                                                raw_data_path=raw_data_path)
+                    acc_num_temp, total_temp, accuracy_temp = code_imputation(input_config=config,
+                                                                              dirty_data_path=dirty_data_path,
+                                                                              raw_data_path=raw_data_path)
                 else:
                     raise ValueError("Invalid imputation method")
 
