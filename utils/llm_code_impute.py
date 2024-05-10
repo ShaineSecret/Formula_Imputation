@@ -61,7 +61,7 @@ class llmFormulaImputation:
         # 打开并加载sketch响应文件
         if self.extract_rule != None:
             self.sketch_step1_to_7 = self.extract_rule
-        elif self.model != "gpt4-openai" and self.sketch_response == None:
+        elif self.model != "llama3" and self.sketch_response == None:
             with open(self.sketch_response_path, 'r') as file:
                 self.sketch_response = json.load(file)
             self.sketch_step1_to_7 = self.sketch_response["choices"][0]["message"]["content"]
@@ -227,7 +227,7 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         # rewrite_code_path = current_path + "/rewrit_code_bajaj.py"
         # self.rewrite_json_path = self.result_save_path + "/rewrite_code_bajaj.json"
         self.rewrite_json_path = autoname_save_file(self.result_save_path + '/rewrite_json/sketch_rewrite', self.dirty_data_path, "json")
-        if self.model != "gpt4-openai":
+        if self.model != "llama3":
             with open(self.rewrite_json_path, "w") as f:
                 json.dump(self.rewrited_code, f)
 
@@ -252,12 +252,12 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         # 1. 读取JSON文件
         # current_path = os.path.dirname(__file__)
         # self.rewrite_json_path = current_path + "/rewrite_code_bajaj.json"
-        if self.model != "gpt4-openai":
+        if self.model != "llama3":
             with open(self.rewrite_json_path, 'r') as json_file:
                 rewrite_data = json.load(json_file)
         # 2. 提取并存储代码片段
             impute_code_string = rewrite_data["choices"][0]["message"]["content"]
-        elif self.model == "gpt4-openai":
+        elif self.model == "llama3":
             impute_code_string = self.rewrited_code
         print("######################### Here is the rewrited code #################################")
         print(impute_code_string)

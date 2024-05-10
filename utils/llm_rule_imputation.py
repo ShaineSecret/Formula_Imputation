@@ -128,7 +128,7 @@ class llmRuleImputation:
         # 处理输入的规则文件路径
         # if retrieve_value_path != None:
         #     self.retrieve_value_path = retrieve_value_path
-        # if self.model != "gpt4-openai":
+        # if self.model != "llama3":
         #     with open(self.retrieve_value_path, "r") as f:
         #         imputation_pairs = json.load(f)["choices"][0]["message"]["content"]
         # else:
@@ -144,6 +144,7 @@ class llmRuleImputation:
         imputation_pairs = de_escape_char(imputation_pairs)
         imputation_pairs = imputation_pairs.replace("### json", "")
         imputation_pairs = imputation_pairs.replace("```json", "")
+        imputation_pairs = imputation_pairs.replace("```", "")
         imputation_pairs = ast.literal_eval(imputation_pairs)
         print("###################### Here is the imputation pairs ###############################")
         print(imputation_pairs)
@@ -182,8 +183,8 @@ class llmRuleImputation:
         返回:
         clean_data_path - 清理后的数据文件路径。
         """
-        # 检查模型类型，如果不是gpt4-openai，则进行模型推理
-        if self.model != 'gpt4-openai':
+        # 检查模型类型，如果不是llama3，则进行模型推理
+        if self.model != 'llama3':
             reasoning_response = self.llm_retrieve_prompt()
         
         # 执行数据规则补全，获取清理后的数据路径

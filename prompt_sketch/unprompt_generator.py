@@ -100,7 +100,7 @@ Give only the json file for your reply, and follow the format extremly. Do not g
         # Save the response as a JSON file (optional)
         response_file_path = autoname_save_file(self.save_answer_path + '/response/unprompt_response', self.dirty_data_path, "json")
         json_data = json.dumps(self.response, indent=4)
-        if self.model != "gpt4-openai":
+        if self.model != "llama3":
             with open(response_file_path, "w") as f:
                 f.write(json_data)
         
@@ -112,7 +112,7 @@ Give only the json file for your reply, and follow the format extremly. Do not g
         print(f"###################### Now generating unprompt {self.dirty_data_path} ######################")
         unprompt_answer, unprompt_answer_file_path = self.answer()
         print(f"###################### Here is the unprompt answer ######################")
-        unprompt_answer = unprompt_answer["choices"][0]["message"]["content"]
+        # unprompt_answer = unprompt_answer["choices"][0]["message"]["content"]
         print(unprompt_answer)
         
         return unprompt_answer, unprompt_answer_file_path

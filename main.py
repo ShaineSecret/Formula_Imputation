@@ -30,7 +30,7 @@ import sys
 import re
 import time
 import pandas as pd
-sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result")
+sys.path.append("./result")
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
@@ -380,7 +380,8 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             print(f"Imputation Correct {acc_item}")
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
-            print(rewrite_code["choices"][0]["message"]["content"])
+            # print(rewrite_code["choices"][0]["message"]["content"])
+            print(rewrite_code)
             retry += 1
             # return None, None
         else:
@@ -389,7 +390,8 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             print(f"Imputation Correct {acc_item}")
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
-            print(rewrite_code["choices"][0]["message"]["content"])
+            # print(rewrite_code["choices"][0]["message"]["content"])
+            print(rewrite_code)
             # 对错误的草图进行反思，以生成新的草图
             sketch_reflector = SketchReflector(
                 wrong_sketch=sketch_answer,
@@ -403,8 +405,8 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             sketch_answer, sketch_answer_path = sketch_reflector.run()
 
     # 重写代码并返回
-    rewrite_code = rewrite_code["choices"][0]["message"]["content"]
-    # rewrite_code = de_escape_char(rewrite_code)
+    # rewrite_code = rewrite_code["choices"][0]["message"]["content"]
+    rewrite_code = de_escape_char(rewrite_code)
     rewrite_code = rewrite_code.replace("```python", "")
     print(de_escape_char(rewrite_code))
     return rewrite_code, code_save_path
@@ -516,7 +518,7 @@ def main(csv_special_files=None):
     返回值: 无
     """
     # 加载配置
-    with open("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/config.json", "r") as config_file:
+    with open("config_ollama.json", "r") as config_file:
         config = json.load(config_file)
     initial_result_save_path = config["result_save_path"]
     initial_dirty_data_path = config["dirty_data_dir"]
@@ -532,7 +534,7 @@ def main(csv_special_files=None):
     # print(all_csv_folder)
     entries = os.listdir(all_csv_folder)
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
-    subdirs.remove("sma5_mul")
+    # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
     # subdirs = ["sma5"]
 
@@ -551,7 +553,7 @@ def main(csv_special_files=None):
             csv_filenames = csv_special_files
 
         extract_rule_file = csv_filenames[0]
-        dirty_csv_filenames = csv_filenames[1: ]
+        dirty_csv_filenames = csv_filenames[1:] # add stop index for test
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
 
@@ -572,7 +574,6 @@ def main(csv_special_files=None):
         total = 0  # 记录处理的总记录数
         accuracy = 0.0  # 存储准确率
         config["result_save_path"] = config["result_save_path"] + "/" + "result_" + sub_variable
-        print("result_save_path")
         print(config["result_save_path"])
         if config["imputation_method"] == "sketch":
             print(f"###################### Now extracting rule ######################")
@@ -677,8 +678,8 @@ def main(csv_special_files=None):
 
 if __name__ == '__main__':
     start_time = time.time()
-    sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console.txt', sys.stdout)
-    sys.stderr = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console_err.txt', sys.stderr)
+    sys.stdout = Logger('./main_console.txt', sys.stdout)
+    sys.stderr = Logger('./main_console_err.txt', sys.stderr)
     error_ids = main()
     # error_ids = main(['bajaj_dirty_28.csv'])
     print(f"Error ids: {error_ids}")

@@ -58,8 +58,8 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
                                  )
     print("######################### Here is the gpt code query #################################")
     print(impute_query)
-    rewrited_code = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
-    impute_code_string = rewrited_code["choices"][0]["message"]["content"]
+    impute_code_string = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
+    # impute_code_string = rewrited_code["choices"][0]["message"]["content"]
     print("######################### Here is the rewrited code #################################")
     print(impute_code_string)
     impute_code_string = impute_code_string.strip('"')

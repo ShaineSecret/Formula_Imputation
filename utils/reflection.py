@@ -107,8 +107,8 @@ write your new sketch here
         # 将响应转换为JSON格式并格式化
         json_data = json.dumps(self.response, indent=4)
         
-        # 如果模型不是"gpt4-openai"，则将响应写入文件
-        if self.model != "gpt4-openai":
+        # 如果模型不是"llama3"，则将响应写入文件
+        if self.model != "llama3":
             with open(response_file_path, "w") as f:
                 f.write(json_data)
         

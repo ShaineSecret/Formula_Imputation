@@ -17,7 +17,7 @@ Version:
 import os
 import json
 import sys
-sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
+# sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
 import requests
 from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain

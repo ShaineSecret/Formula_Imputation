@@ -107,7 +107,7 @@ Here is the data:
         # Save the response as a JSON file (optional)
         response_file_path = autoname_save_file(self.save_answer_path + '/response/sketch_response', self.dirty_data_path, "json")
         json_data = json.dumps(self.response, indent=4)
-        if self.model != "gpt4-openai":
+        if self.model != "llama3":
             with open(response_file_path, "w") as f:
                 f.write(json_data)
         
@@ -132,7 +132,7 @@ Here is the data:
         sketch_answer, sketch_answer_file_path = self.answer()
         # 打印草图答案
         print(f"###################### Here is the sketch answer ######################")
-        sketch_answer = sketch_answer["choices"][0]["message"]["content"]
+        # sketch_answer = sketch_answer["choices"][0]["message"]["content"]
         print(sketch_answer)
         
         return sketch_answer, sketch_answer_file_path

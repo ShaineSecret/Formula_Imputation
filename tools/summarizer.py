@@ -52,8 +52,8 @@ You must turn this data as DadaFrame in your python code. Here is the code:
     impute_query = prompt.format(code=extract_rule)
     print("######################### Here is the gpt summary query #################################")
     print(impute_query)
-    summarize_code = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
-    summary = summarize_code["choices"][0]["message"]["content"]
+    summary = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
+    # summary = summarize_code["choices"][0]["message"]["content"]
     print("######################### Here is the summary #################################")
     print(summary)
     # impute_code_string = impute_code_string.strip('"')

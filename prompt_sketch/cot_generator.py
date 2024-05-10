@@ -99,7 +99,7 @@ Give only the json file for your reply. Do not generate any other information! G
         # Save the response as a JSON file (optional)
         response_file_path = autoname_save_file(self.save_answer_path + '/response/cot_response', self.dirty_data_path, "json")
         json_data = json.dumps(self.response, indent=4)
-        if self.model != "gpt4-openai":
+        if self.model != "llama3":
             with open(response_file_path, "w") as f:
                 f.write(json_data)
         
@@ -125,7 +125,7 @@ Give only the json file for your reply. Do not generate any other information! G
         cot_answer, cot_answer_file_path = self.answer()
         # 打印cot答案
         print(f"###################### Here is the cot answer ######################")
-        cot_answer = cot_answer["choices"][0]["message"]["content"]
+        # cot_answer = cot_answer["choices"][0]["message"]["content"]
         print(cot_answer)
         
         return cot_answer, cot_answer_file_path
