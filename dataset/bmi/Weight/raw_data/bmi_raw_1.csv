@@ -1,0 +1,11 @@
+Age,Height,Weight,Bmi,BmiClass
+19,1.58,41.5,16.62393847,Underweight
+19,1.6,42.3,16.5234375,Underweight
+19,1.59,41.2,16.2968237,Underweight
+19,1.58,37.0,14.82134273,Underweight
+19,1.53,33.6,14.3534538,Underweight
+19,1.5,30.8,13.68888889,Underweight
+19,1.48,28.7,13.10262966,Underweight
+19,1.47,26.9,12.44851682,Underweight
+19,1.69,74.4,26.04950807,Overweight
+18,1.75,69.2,22.59591837,Normal Weight

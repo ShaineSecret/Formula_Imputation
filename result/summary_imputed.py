@@ -3,14 +3,11 @@ import pandas as pd
 import numpy as np
 
 def impute_missing_value(dirty_dataset, clean_data_save_path):
-    # Convert the data into a pandas dataframe
-    df = pd.DataFrame(dirty_dataset)
+    # Load the dirty dataset
+    df = pd.read_csv(dirty_dataset)
 
-    # Calculate the 'sma5' value for the missing value
-    df['sma5'] = df['close'].rolling(window=5).mean()
+    # Fill in the missing 'Bmi' values
+    df['Bmi'] = df['Bmi'].fillna(df['Weight'] / (df['Height'] ** 2))
 
-    # Fill the missing value
-    df['sma5'].fillna(df['sma5'].bfill(), inplace=True)
-
-    # Save the dataset in csv format after imputation
+    # Save the dataframe to a new CSV file
     df.to_csv(clean_data_save_path, index=False)
