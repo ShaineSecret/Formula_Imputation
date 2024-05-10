@@ -8,7 +8,6 @@ Version:
 '''
 import os
 
-
 def autoname_save_file(file_save_path, file_name_in_path, file_type):
     """
     生成自动命名的文件保存路径。
@@ -28,6 +27,5 @@ def autoname_save_file(file_save_path, file_name_in_path, file_type):
     answer_file_name = os.path.basename(file_name_in_path)
     answer_file_name = os.path.splitext(answer_file_name)[0] + '_imputed.' + file_type
     # 拼接完整的文件保存路径
-    answer_file_path = os.path.join(file_save_path, answer_file_name)
-
+    answer_file_path = file_save_path + "/" + answer_file_name
     return answer_file_path

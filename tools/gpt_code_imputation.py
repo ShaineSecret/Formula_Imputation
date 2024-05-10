@@ -41,25 +41,30 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
     Here are the requirements:
     You must read in the data at {input_path} via pd.read_csv() function
     You must save the result to {save_path} with index=False via pd.to_csv() function
-    You must reply with the Python code in format ```python``` only. No other information! 
+    Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:	
+    ### Python	
+    put only your rewrited python code here.	
+    ### Python
 
-    The missing value is in column: {columns}
     Here is the input dirty data:
     {data}
     """
     prompt = PromptTemplate.from_template(template=prompt_template)
     dirty_data = load_formula_data(dirty_data_path=dirty_data_path, read_type=str)
-    missing_value_columns = dirty_data.columns[dirty_data.isnull().any()].tolist()
     data_save_path = autoname_save_file(result_save_path + '/data/code_data', dirty_data_path, "csv")
-    impute_query = prompt.format(data=dirty_data.to_string(),
-                                 columns=missing_value_columns,
+    impute_query = prompt.format(data=dirty_data,
                                  input_path=dirty_data_path,
                                  save_path=data_save_path
                                  )
     print("######################### Here is the gpt code query #################################")
     print(impute_query)
     rewrited_code = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
-    impute_code_string = rewrited_code["choices"][0]["message"]["content"]
+    if isinstance(rewrited_code, dict):
+        # for ust JSON response
+        impute_code_string = rewrited_code["choices"][0]["message"]["content"]
+    else:
+        # for OpenAI, Llama3 response
+        impute_code_string = rewrited_code
     print("######################### Here is the rewrited code #################################")
     print(impute_code_string)
     impute_code_string = impute_code_string.strip('"')
@@ -76,8 +81,8 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
         print("Execution gpt code no sketch failed:", e)
         # 初始化评价指标对象，用于评估填充效果
     evaluation = EvaluationFormulaImputation(
-        clean_data_path=data_save_path, 
-        raw_data_path=raw_data_path, 
+        clean_data_path=data_save_path,
+        raw_data_path=raw_data_path,
         dirty_data_path=dirty_data_path)
     # 加载数据以进行评估
     evaluation.load_evaluate_data()
