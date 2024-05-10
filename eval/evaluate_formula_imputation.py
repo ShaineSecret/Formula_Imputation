@@ -2,17 +2,18 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-17 21:46:18
-LastEditTime: 2024-04-22 00:54:04
+LastEditTime: 2024-05-10 17:25:43
 LastEditors: ShaineSecret
 Version: 
 '''
 import pandas as pd
 
 class EvaluationFormulaImputation:
-    def __init__(self, clean_data_path, raw_data_path, dirty_data_path):
+    def __init__(self, clean_data_path, raw_data_path, dirty_data_path, epsilon):
         self.clean_data_path = clean_data_path
         self.raw_data_path = raw_data_path
         self.dirty_data_path = dirty_data_path
+        self.epsilon = epsilon
 
     def load_evaluate_data(self):
         """
@@ -66,6 +67,12 @@ class EvaluationFormulaImputation:
                                                          'raw_data_value': raw_data_value}, ignore_index=True)
         return self.evaluation_group
 
+    def almost_equal(self, a, b):
+        """
+        判断两个浮点数是否近似相等
+        """
+        return abs(a - b) < self.epsilon
+
     def accuracy(self):
         """
         计算填充缺失值的准确率
@@ -79,7 +86,8 @@ class EvaluationFormulaImputation:
             accuracy (float): 准确率，即填充正确的个数占总个数的比例(acc / total)
         """
         # 根据llm_imputation和raw_data_value列的比较结果，创建一个名为acc的新列，记录是否填充正确的信息（True或False）
-        self.evaluation_group['acc'] = self.evaluation_group['llm_imputation'] == self.evaluation_group['raw_data_value']
+        
+        self.evaluation_group['acc'] = self.almost_equal(self.evaluation_group['llm_imputation'], self.evaluation_group['raw_data_value'])
         # 将acc列中的布尔值转换为整数（1或0），方便后续计算
         self.evaluation_group['acc'] = self.evaluation_group['acc'].astype(int)  
 
