@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-15 01:00:55
-LastEditTime: 2024-05-07 16:04:21
+LastEditTime: 2024-05-09 22:30:36
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -16,8 +16,8 @@ def gpt4_openai_response(API_file_path, formatted_query, temperature):
         api_config = f.read()  # 从认证文件中读取API认证信息
     client = OpenAI(api_key=api_config)
     response = client.chat.completions.create(
-        model="gpt-4-turbo-2024-04-09",
-        # model="gpt-4-0613",
+        # model="gpt-4-turbo-2024-04-09",
+        model="gpt-4-0613",
         messages=[
             {"role": "system", "content": 'you are a miss value imputation helper}'},
             {"role": "user", "content": formatted_query}
