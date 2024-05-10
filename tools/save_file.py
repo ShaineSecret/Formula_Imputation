@@ -21,9 +21,6 @@ def autoname_save_file(file_save_path, file_name_in_path, file_type):
     返回:
     str - 完整的自动命名文件的保存路径。
     """
-    if not os.path.isdir(file_save_path):
-        os.makedirs(file_save_path)
-
     # 获取去除路径部分的文件名，并移除文件扩展名
     if not os.path.isdir(file_save_path):
         os.makedirs(file_save_path)
