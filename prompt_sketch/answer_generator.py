@@ -75,7 +75,7 @@ class AnswerGenerator(object):
         # 加载脏数据
         dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
         # 使用数据填充查询模板
-        self.formatted_query = prompt_format.format(data=dirty_data.to_string())
+        self.formatted_query = prompt_format.format(data=dirty_data.to_string(index=False))
         print(self.formatted_query)
         return self.formatted_query
 
