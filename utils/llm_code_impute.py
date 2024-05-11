@@ -7,6 +7,7 @@ LastEditors: ShaineSecret
 Version: 
 '''
 import langchain
+import re
 from langchain_core.prompts import PromptTemplate
 import os
 import sys
@@ -21,8 +22,7 @@ from langchain.prompts import load_prompt
 import pandas as pd
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
-
-
+pycode_re = re.compile(r'```(?:python)\n(.*)\n```')
 
 class llmFormulaImputation:
 
@@ -75,79 +75,8 @@ class llmFormulaImputation:
         return self.sketch_step1_to_7
     
     # 废弃
-    def code_rule_retrieve(self, sketch_response=None, sketch_response_path=None, code_only=None):
-        """
-        从给定的sketch响应或文件路径中检索并提取Python代码规则。
-        
-        :param sketch_response: 从外部API获取的原始sketch响应数据,为字典格式。
-        :param sketch_response_path: 包含sketch响应数据的文件的路径,如果提供,将优先使用该文件。
-        :return: 提取的Python代码规则,进行了去转义处理。
-        """
-        
-        # 尝试从文件加载sketch响应,如果路径提供
-        if sketch_response != None:
-            # 直接从提供的sketch_response中提取内容
-            llm_content = sketch_response["choices"][0]["message"]["content"]
-        elif code_only != None:
-            llm_content = code_only
-        else:
-            with open(sketch_response_path, 'r') as file:
-                self.sketch_response = json.load(file)
-                llm_content = self.sketch_response["choices"][0]["message"]["content"]
-        
-        self.rule_extract_code = None
-        # 查找并提取Python代码段
-        python_code_start = llm_content.find('### Python')
-        if python_code_start != -1:
-            python_code_end = llm_content.find('### Python', python_code_start + len('### Python'))
-            if python_code_end != -1:
-                # 提取并清理Python代码段
-                self.rule_extract_code = llm_content[python_code_start+len('### Python'):python_code_end].strip()
-                self.rule_extract_code = self.rule_extract_code.replace('### Python', '').strip()
-        
-        # 打印提取的代码,用于调试
-        print(self.rule_extract_code)
-        
-        # 对提取的代码进行转义字符取消处理
-        self.rule_descape_code = de_escape_char(self.rule_extract_code)
-        
-        # 再次打印处理后的代码,用于确认
-        print(self.rule_descape_code)
 
-        return self.rule_descape_code
 
-    def code_llm_retrieve(self):
-        """
-        从sketch_response中提取Python代码。
-        
-        首先从sketch_response文件中读取内容,并提取出相关的Python代码片段。
-        然后,使用这个代码片段和一个模板来构造一个查询提示信息。
-        最后,使用这个提示信息去调用gpt4_formula_response函数,以获取进一步处理的Python代码。
-        
-        返回:
-            llm_extract_code: 从sketch中提取出的Python代码。
-        """
-        # 步骤1：从sketch_response中提取内容
-        with open(self.sketch_response_path, 'r') as file:
-            self.sketch_response = json.load(file)
-        llm_content = self.sketch_response["choices"][0]["message"]["content"]
-
-        # 步骤2：使用prompt_template和llm_content构造提示信息
-        prompt_template = """
-        please extract the Python code in this sketch. Only give the Python code for your reply, nothing more!
-
-        Here is the sktech:
-        {sktech}
-        """
-        # 使用模板格式化生成最终的查询提示信息
-        prompt = PromptTemplate.from_template(template=prompt_template)
-        self.llm_extract_code = prompt.format(sketch=llm_content)
-        print(self.impute_query)
-        prompt = prompt_template.format(sketch=llm_content)
-        # 步骤3：调用gpt4_formula_response函数,传入构造的提示信息
-        llm_extract_code = llm_response(self.API_file_path, prompt, self.API_URL, self.temperature, model=self.model)
-
-        return llm_extract_code
     def code_rewrite(self, rewrite_again=None):
         # 加载含有缺失值的数据
         # current_path = os.path.dirname(__file__)
@@ -158,21 +87,20 @@ class llmFormulaImputation:
         # 设置rewrite的prompt
         if self.extract_rule == None:
             prompt_template = """
-Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
-When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
-You must turn this data as DadaFrame of pandas in your python code.
-The Python code need to save the dataset in csv format after imputation in this path {save_path} .
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. 
+
 Here is the requirement:
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+The new python code you rewrite should take the given data for input and fill in the missing value of it. Here is the python code sketch for you to rewrite:
+{code}
+
+You must load CSV data as DadaFrame in your python code from this path {input_path}
+The Python code need to save the dataset in csv format after imputation in this path {save_path}
+
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
 put only your rewrited python code here.
 ### Python
-
-Here is the python code sketch for you to rewrite:
-{code}
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-{data}
             """
         else:
             prompt_template = """
@@ -205,10 +133,10 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         # clean_data_save_path = self.result_save_path + '/data'
         self.temp_data_save_path = autoname_save_file(self.result_save_path+ '/data_temp', self.dirty_data_path, "csv")
         print(self.temp_data_save_path)
-        print(prompt.format(data=dirty_data, code=self.sketch_step1_to_7, save_path=self.temp_data_save_path))
         # 完成prompt构建，按照上面template
-        self.impute_query = prompt.format(data=dirty_data, code=self.sketch_step1_to_7, save_path=self.temp_data_save_path)
-    
+        self.impute_query = prompt.format(input_path=self.dirty_data_path, code=self.sketch_step1_to_7, save_path=self.temp_data_save_path)
+        print(self.impute_query)
+
         # 仅使用step 7的rewrite】
         # print(prompt.format(data=dirty_data, code=self.rule_extract_code))
         # self.impute_query = prompt.format(data=dirty_data, code=self.rule_extract_code)
@@ -257,7 +185,7 @@ You must turn this data as DadaFrame in your python code. Here is the data:
                 rewrite_data = json.load(json_file)
         # 2. 提取并存储代码片段
             impute_code_string = rewrite_data["choices"][0]["message"]["content"]
-        elif self.model == "llama3":
+        else:
             impute_code_string = self.rewrited_code
         print("######################### Here is the rewrited code #################################")
         print(impute_code_string)
@@ -266,6 +194,7 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         impute_code_string = impute_code_string.replace("### Python", "")
         impute_code_string = impute_code_string.replace("```python", "")
         impute_code_string = impute_code_string.replace("```", "")
+
         # code_save_path = self.result_save_path + "/code/code_impute_bajaj.py"
         code_save_path = autoname_save_file(self.result_save_path + '/code', self.dirty_data_path, "py")
         # 3. 将impute_code_string转换为可执行的Python文件并保存
@@ -351,10 +280,10 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         rewrite_code = self.code_rewrite()
         print(rewrite_code)
         
+        code_save_path = ""
         script_executed = False
-        # for _ in range(2):  # 最多尝试2次执行
         try:
-            print(f"###################### Now generating code {self.dirty_data_path} for {_} time ######################")
+            print(f"###################### Now generating code {self.dirty_data_path}  ######################")
             code_save_path = self.code_file_generate()
             script_executed = True
             # break
@@ -369,7 +298,7 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 
         if not script_executed:
             clean_data_path = self.dirty_data_path
-            raise Exception(f"多次尝试执行Python脚本均失败, 数据源{self.dirty_data_path}")
+            # raise Exception(f"多次尝试执行Python脚本均失败, 数据源{self.dirty_data_path}")
         else:
             # 尝试获取清理后的数据路径
             try:
@@ -380,22 +309,22 @@ You must turn this data as DadaFrame in your python code. Here is the data:
                 clean_data_path = self.dirty_data_path
         return clean_data_path, rewrite_code, code_save_path
     # 废弃
-    def code_llm_imputation_formula(self):
-        """
-        使用llm_response从llm_response生成imputation的响应。 已废除该函数
-
-        输入：
-            self: 对象自身的引用,该方法为类的成员方法
-
-        输出：
-            imputation_response (str): 根据输入的impute_query由LLM生成的响应文本
-        """
-        # 通过调用gpt35_formula_response函数,生成imputation的响应
-        self.imputation_response = llm_response(self.API_file_path, self.impute_query, self.API_URL, self.temperature)
-        answer_file_path = "/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/utils/code_impute_bajaj.json"
-        with open(answer_file_path, "w") as f:
-            json.dump(self.imputation_response, f)
-        return self.imputation_response
+    # def code_llm_imputation_formula(self):
+    #     """
+    #     使用llm_response从llm_response生成imputation的响应。 已废除该函数
+    #
+    #     输入：
+    #         self: 对象自身的引用,该方法为类的成员方法
+    #
+    #     输出：
+    #         imputation_response (str): 根据输入的impute_query由LLM生成的响应文本
+    #     """
+    #     # 通过调用gpt35_formula_response函数,生成imputation的响应
+    #     self.imputation_response = llm_response(self.API_file_path, self.impute_query, self.API_URL, self.temperature)
+    #     answer_file_path = "/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/utils/code_impute_bajaj.json"
+    #     with open(answer_file_path, "w") as f:
+    #         json.dump(self.imputation_response, f)
+    #     return self.imputation_response
     
 # if __name__ == "__main__":
 #     llm_impute_formula = llmFormulaImputation(

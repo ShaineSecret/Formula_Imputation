@@ -57,10 +57,13 @@ Here are some hints for your reflection:
 1. using the wrong solution, try to use your domain knowledge in the field related to this data and fill in the missing value with the calculation based on other variables
 2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation. For example, you should use data from second row to fouth row, but you used data from first row to thrird row.
 3. remember the index in Python is 0-based.
+
 Here is the wrong sketch to reflect:
 {wrong_sketch}
+
 Here is the dirty data:
 {dirty_data}
+
 Requirement:
 In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. Take the hints as examples, and Give a new sketch for the missing value imputation of this dirty table. The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!!
 You MUST Return your answer in this Format:

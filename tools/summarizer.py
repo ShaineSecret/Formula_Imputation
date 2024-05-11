@@ -33,7 +33,10 @@ def get_summary(input_config, extract_rule, initial_save_path):
     model = input_config["model"]
 
     prompt_template = """
-Assume you are a code rewriter, you are given a code focus on imputation of missing value in a particular dataset. Please rewrite this code into a function, so it can take any dirty dataset with the same structure. The input of the function is the dirty dataset, clean_data_save_path.
+Assume you are a code rewriter, you are given a code focus on imputation of missing value in a particular dataset.
+ lease rewrite this code into a function, so it can take any dirty dataset with the same structure. 
+ The input of the function is the dirty dataset, clean_data_save_path.
+ 
 You need to find the missing values index of the dirty data in the python function.
 Here is the requirement:
 The name of the function is "impute_missing_value".
