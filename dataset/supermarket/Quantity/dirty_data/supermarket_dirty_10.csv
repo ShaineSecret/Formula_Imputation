@@ -1,0 +1,11 @@
+InvoiceID,ProductLine,UnitPrice,Quantity,Tax5,Total,Payment,CostsOfGoodsSold,GrossMarginPercentage,GrossIncome
+655-85-5130,Fashion accessories,38.3,4,7.66,160.86,Cash,153.2,4.8,7.3536
+447-15-7839,Sports and travel,22.24,10,11.12,233.52,Cash,222.4,4.8,10.6752
+154-74-7179,Sports and travel,54.45,1,2.7225,57.1725,Ewallet,54.45,4.8,2.6136
+253-12-6086,Sports and travel,98.4,7,34.44,723.24,Credit card,688.8,4.8,33.0624
+808-65-0703,Home and lifestyle,35.47,4,7.094,148.974,Credit card,141.88,4.8,6.81024
+571-94-0759,Food and beverages,74.6,10,37.3,783.3,Cash,746.0,4.8,35.808
+144-51-6085,Home and lifestyle,70.74,NaN,14.148,297.108,Credit card,282.96,4.8,13.58208
+731-14-2199,Home and lifestyle,35.54,10,17.77,373.17,Ewallet,355.4,4.8,17.0592
+783-09-1637,Sports and travel,67.43,5,16.8575,354.0075,Ewallet,337.15,4.8,16.1832
+687-15-1097,Health and beauty,21.12,2,2.112,44.352,Cash,42.24,4.8,2.02752

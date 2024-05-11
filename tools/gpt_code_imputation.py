@@ -78,7 +78,8 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
     evaluation = EvaluationFormulaImputation(
         clean_data_path=data_save_path, 
         raw_data_path=raw_data_path, 
-        dirty_data_path=dirty_data_path)
+        dirty_data_path=dirty_data_path,
+        epsilon=input_config["epsilon"])
     # 加载数据以进行评估
     evaluation.load_evaluate_data()
     imputation_pairs = evaluation.locate_imputation_pair()

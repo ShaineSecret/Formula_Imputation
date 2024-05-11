@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-21 20:54:42
-LastEditTime: 2024-05-10 18:30:15
+LastEditTime: 2024-05-11 01:13:22
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -166,8 +166,9 @@ class DataGenerator:
     
 if __name__ == "__main__":
     # sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula_Imputation/main_console.txt', sys.stdout)
-    data_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bmi/bmi.csv"
-    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bmi/Weight"
+    data_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/supermarket/supermarket.csv"
+    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/supermarket/GrossIncome"
+    # bajaj
     # reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "CCI5", "MOM10", "ROC5", "RSI8"]
     # reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "CCI5", "MOM10", "ROC5"]
     # reserve_col = ["date", "close", "high", "low", "open", "volume"]
@@ -175,10 +176,18 @@ if __name__ == "__main__":
     #                                 sub_items=31, step=20, nan_items=1, nan_rate=0.1, row_protect=10, start_row=3100, id_start=0)
     # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
     #                             sub_items=10, step=20, nan_items=2, row_protect=10, start_row=20, id_start=1)
+    # bmi
     # reserve_col = ["Age", "Height", "Weight", "Bmi", "BmiClass"]
-    reserve_col = ["Age", "Bmi", "Height", "BmiClass"]
+    # reserve_col = ["Age", "Bmi", "Height", "BmiClass"]
     # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
-    #                                 sub_items=1, step=7, nan_items=1, row_protect=0, start_row=494, id_start=0)
+    #                                 sub_items=1, step=7, nan_items=2, row_protect=0, start_row=494, id_start=0)
+    # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
+    #                                 sub_items=24, step=10, nan_items=1, nan_rate=0.1, row_protect=0, start_row=501, id_start=1)    
+    # supermarket
+    # reserve_col = ["InvoiceID", "ProductLine", "UnitPrice", "Quantity", "Tax5", "Total", "Payment", "CostsOfGoodsSold", "GrossMarginPercentage", "GrossIncome"]
+    reserve_col = ["InvoiceID", "ProductLine", "UnitPrice", "Quantity", "Tax5", "Payment", "Total", "CostsOfGoodsSold", "GrossMarginPercentage"]
+    # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
+    #                                 sub_items=1, step=6, nan_items=2, row_protect=0, start_row=830, id_start=0)    
     data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
-                                    sub_items=24, step=10, nan_items=1, nan_rate=0.1, row_protect=0, start_row=501, id_start=1)    
+                                    sub_items=16, step=10, nan_items=1, nan_rate=0.1, row_protect=0, start_row=836, id_start=1)  
     print(data_generator.chunk_data_sequence())
