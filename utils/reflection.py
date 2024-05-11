@@ -10,7 +10,7 @@ import os
 import json
 import requests
 import sys
-sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
+# sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
 from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
 from langchain.prompts import load_prompt
@@ -40,8 +40,8 @@ class SketchReflector:
         self.API_URL = API_URL
         self.result_save_path = result_save_path
         self.temperature = temperature
-        # self.model = model
-        self.model = 'gpt4'
+        self.model = model
+        # self.model = 'gpt4'
         self.response = None
         self.response_file_path = None
 
@@ -136,7 +136,7 @@ write your new sketch here
         self.response, self.response_file_path = self.answer()
         # 打印答案
         print("###################################### Here is the reflection answer ######################################")
-        self.response = self.response["choices"][0]["message"]["content"]
+        # self.response = self.response["choices"][0]["message"]["content"]
         print(self.response)
         print("###################################### Here is the reflection answer without diagnosis ######################################")
         parts = self.response.split("### New Sketch:")
@@ -145,20 +145,20 @@ write your new sketch here
         # return self.response, self.response_file_path
         return self.response, self.response_file_path
 
-if __name__ == "__main__":
-
-    sketch_response_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/response/sketch_response/bajaj_dirty_42_imputed.json"
-    with open(sketch_response_path, 'r') as file:
-            sketch_response = json.load(file)
-    wrong_sketch = sketch_response["choices"][0]["message"]["content"]
-    llm = SketchReflector(
-        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        wrong_sketch= wrong_sketch,
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/dirty_data/bajaj_dirty_42.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
-        API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
-        model="gpt4-0613"
-    )
-    response, response_file_path = llm.run()    
-    print(response)
+# if __name__ == "__main__":
+#
+#     sketch_response_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/response/sketch_response/bajaj_dirty_42_imputed.json"
+#     with open(sketch_response_path, 'r') as file:
+#             sketch_response = json.load(file)
+#     wrong_sketch = sketch_response["choices"][0]["message"]["content"]
+#     llm = SketchReflector(
+#         # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+#         wrong_sketch= wrong_sketch,
+#         dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/dirty_data/bajaj_dirty_42.csv",
+#         API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
+#         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
+#         result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
+#         model="gpt4-0613"
+#     )
+#     response, response_file_path = llm.run()
+#     print(response)

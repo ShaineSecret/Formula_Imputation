@@ -10,7 +10,7 @@ Version:
 import os
 from langchain_core.prompts import PromptTemplate
 import sys
-sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
+# sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
 from tools.de_escape_char import de_escape_char
 from tools.llm_response import llm_response
 from tools.data_loader import load_formula_data
@@ -70,18 +70,17 @@ You must turn this data as DadaFrame in your python code. Here is the code:
     code_save_path = autoname_save_file(initial_save_path, 'summary', "py")
     string_to_python_script(code_string=summary, output_path=code_save_path)
 
-
     return summary
 
-if __name__ == "__main__":
-    input_config = {
-        "result_save_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul",
-        "API_file_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
-        "API_URL": "https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        "temperature": 0.0,
-        "model": "gpt4-0613"
-    }
-    with open('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/code/bajaj_dirty_0_imputed.py', 'r') as file:
-       extract_rule = file.read()
-
-    get_summary(input_config,extract_rule )
+# if __name__ == "__main__":
+#     input_config = {
+#         "result_save_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul",
+#         "API_file_path": "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
+#         "API_URL": "https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
+#         "temperature": 0.0,
+#         "model": "gpt4-0613"
+#     }
+#     with open('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/code/bajaj_dirty_0_imputed.py', 'r') as file:
+#        extract_rule = file.read()
+#
+#     get_summary(input_config,extract_rule )

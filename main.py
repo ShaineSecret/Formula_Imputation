@@ -46,64 +46,6 @@ class Logger(object):
     def flush(self):
         pass
 
-def sketch_imputation(input_config, dirty_data_path, raw_data_path):
-    """
-    实现基于草图的缺失值填充逻辑，并返回准确项数量、总项数量和准确率。
-    
-    参数:
-    - input_config: 包含API文件路径、API URL、模型、结果保存路径和温度的配置字典。
-    - dirty_data_path: 待处理的脏数据路径。
-    - raw_data_path: 原始数据路径。
-    
-    返回:
-    - acc_item: 填充正确的数据项数量。
-    - total: 总数据项数量。
-    - accuracy: 填充准确率。
-    """
-    # 初始化草图生成器
-    sketch_gen = SketchGeneratorFormula(
-        dirty_data_path=dirty_data_path,
-        API_file_path=input_config['API_file_path'],
-        API_URL=input_config['API_URL'],
-        model=input_config['model'],
-        result_save_path=input_config['result_save_path'],
-        temperature=input_config['temperature']
-    )
-    sketch_answer, sketch_answer_path = sketch_gen.run()
-
-    llm_imputer = llmFormulaImputation(
-        sketch_response_path=sketch_answer_path,
-        dirty_data_path=dirty_data_path,
-        API_file_path=input_config['API_file_path'],
-        API_URL=input_config['API_URL'],
-        model=input_config['model'],
-        result_save_path=input_config['result_save_path'],
-        temperature=input_config['temperature'],
-        sketch_response=sketch_answer
-    )
-    clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-    evaluator = EvaluationFormulaImputation(
-        clean_data_path=clean_data_path,
-        raw_data_path=raw_data_path,
-        dirty_data_path=dirty_data_path,
-        epsilon=input_config["epsilon"]
-    )
-    for _ in range(2):  # 最多尝试2次执行
-        try:
-            print(f"###################### Now evaluating {dirty_data_path} for {_} time ######################")
-                # 进行数据填充效果评估
-            evaluator.load_evaluate_data()
-            imputation_pairs = evaluator.locate_imputation_pair()
-            acc_item, total, accuracy = evaluator.accuracy()
-            script_executed = True
-            break
-
-        except Exception as e:
-            print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-            print(f"执行失败: {e}")
-            clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-
-    return acc_item, total, accuracy 
 
 def cot_imputation(input_config, dirty_data_path, raw_data_path):
     """
@@ -337,14 +279,14 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             sketch_response=sketch_answer
         )
         # clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-        for _ in range(2):
-            try:
-                clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-                print(f"###################### Extracting Rule Imputation for {dirty_data_path} Successful ####################")
-                break
-            except Exception as e:
-                print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-                print(f"执行失败: {e}, in execute code in extraction {_}, Retry: {retry} ")
+        # for _ in range(2):
+        try:
+            clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
+            print(f"###################### Extracting Rule Imputation for {dirty_data_path} Successful ####################")
+            break
+        except Exception as e:
+            print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
+            print(f"执行失败: {e}, in execute code in extraction, Retry: {retry} ")
         
         # 对填充结果进行评估
         evaluator = EvaluationFormulaImputation(
@@ -442,15 +384,7 @@ def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, ex
     # while retries < 2:
     #     try:
     #         # 根据配置选择填充方法
-    llm_imputer = llmFormulaImputation(
-        dirty_data_path=dirty_data_path,
-        API_file_path=config['API_file_path'],
-        API_URL=config['API_URL'],
-        model=config['model'],
-        result_save_path=config['result_save_path'],
-        temperature=config['temperature'],
-        extract_rule=extracted_rule
-    )
+
     try:
         clean_data_path = autoname_save_file(config["result_save_path"] + '/data/sketch_data', dirty_data_path, "csv")
         print(f"###################### Now runing code for imputation save in {clean_data_path} ######################")
@@ -541,7 +475,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    # subdirs = ["RSI8"]
+    subdirs = ["RSI8"]
     # subdirs.remove("Bmi")
     
     print(subdirs)
@@ -559,7 +493,7 @@ def main(csv_special_files=None):
             csv_filenames = csv_special_files
         
         extract_rule_file = csv_filenames[0]
-        dirty_csv_filenames = csv_filenames[1:]
+        dirty_csv_filenames = csv_filenames[1:5]
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
         

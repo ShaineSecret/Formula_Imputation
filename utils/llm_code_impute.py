@@ -352,20 +352,20 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         print(rewrite_code)
         
         script_executed = False
-        for _ in range(2):  # 最多尝试2次执行
-            try:
-                print(f"###################### Now generating code {self.dirty_data_path} for {_} time ######################")
-                code_save_path = self.code_file_generate()
-                script_executed = True
-                break
-            except Exception as e:
-                print("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
-                print(f"执行失败: {e}")
-                # 代码再次重写
-                rewrite_again = rewrite_code + str(e)
-                print(f"Here is the code need to be rewrited agian {rewrite_again}")
-                self.rewrited_code = self.code_rewrite(rewrite_again)
-                rewrite_code = self.rewrited_code
+        # for _ in range(2):  # 最多尝试2次执行
+        try:
+            print(f"###################### Now generating code {self.dirty_data_path} for {_} time ######################")
+            code_save_path = self.code_file_generate()
+            script_executed = True
+            # break
+        except Exception as e:
+            print("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
+            print(f"执行失败: {e}")
+            # 代码再次重写
+            # rewrite_again = rewrite_code + str(e)
+            # print(f"Here is the code need to be rewrote again\n {rewrite_again}")
+            # self.rewrited_code = self.code_rewrite(rewrite_again)
+            # rewrite_code = self.rewrited_code
 
         if not script_executed:
             clean_data_path = self.dirty_data_path
@@ -397,25 +397,21 @@ You must turn this data as DadaFrame in your python code. Here is the data:
             json.dump(self.imputation_response, f)
         return self.imputation_response
     
-if __name__ == "__main__":
-    llm_impute_formula = llmFormulaImputation(
-        # sketch_response_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/examples/value_impute_bajaj.json",
-        sketch_response_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result/sketch_answer/bajaj_test_gemma_imputed.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt",
-    API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result",
-        temperature=0.0)
-    # 缺少读json文件第一个函数
-    print(llm_impute_formula.code_retrieve_allsktech())
-    print(llm_impute_formula.code_rewrite())
-    print(llm_impute_formula.code_file_generate())
-    print(llm_impute_formula.get_clean_data())
-
-
-    print(llm_impute_formula.code_impute_prompt_generator())
-    print(llm_impute_formula.code_imputation_formula())
-    
-
-
-
+# if __name__ == "__main__":
+#     llm_impute_formula = llmFormulaImputation(
+#         # sketch_response_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/examples/value_impute_bajaj.json",
+#         sketch_response_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result/sketch_answer/bajaj_test_gemma_imputed.json",
+#         dirty_data_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+#         API_file_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt",
+#     API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
+#         result_save_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result",
+#         temperature=0.0)
+#     # 缺少读json文件第一个函数
+#     print(llm_impute_formula.code_retrieve_allsktech())
+#     print(llm_impute_formula.code_rewrite())
+#     print(llm_impute_formula.code_file_generate())
+#     print(llm_impute_formula.get_clean_data())
+#
+#
+#     print(llm_impute_formula.code_impute_prompt_generator())
+#     print(llm_impute_formula.code_imputation_formula())
