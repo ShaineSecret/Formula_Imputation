@@ -52,21 +52,27 @@ class SketchReflector:
         :return: A configured PromptTemplate object ready to be used for query generation.
         """
         prompt_template = """
-You are an advanced reasoning agent that can improve based on self-reflection. You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. You were unsuccessful in imputing missing values in the dirty table for some reason.
-Here are some hints for your reflection:
-1. using the wrong solution, try to use your domain knowledge in the field related to this data and fill in the missing value with the calculation based on other variables
-2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation. For example, you should use data from second row to fouth row, but you used data from first row to thrird row.
-3. remember the index in Python is 0-based.
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. 
+You were unsuccessful in imputing missing values in the dirty table for some reason.
 
-Here is the wrong sketch to reflect:
-{wrong_sketch}
+Here are some hints for your reflection:
+1. using the wrong solution, try to use your domain knowledge in the field related to this data and find out the correct calculation
+2. using the wrong columns when generating the solution, please reflect the correct columns you should use for imputation.
+3. You should always follow the same steps as the wrong sketch when writing new sketch. This is extremely important!
+4. You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! This is important!
 
 Here is the dirty data:
 {dirty_data}
 
-Requirement:
-In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. Take the hints as examples, and Give a new sketch for the missing value imputation of this dirty table. The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!!
-You MUST Return your answer in this Format:
+Here is the wrong sketch to reflect:
+{wrong_sketch}
+
+Here is the requirement of writing new sketch:
+Diagnose a possible reason for failure or phrasing discrepancy in a few sentences.  
+Write a new sketch for the missing value imputation of the dirty data.
+
+You must format your answer as below, do not change any keywords:
 ### Diagnosis:
 write your diagnosis here
 ### New Sketch:
@@ -92,7 +98,7 @@ write your new sketch here
         # and the loaded dirty data
 
         # self.wrong_sketch = de_escape_char(self.wrong_sketch["choices"][0]["message"]["content"])
-        self.formatted_query = prompt_template.format(wrong_sketch=self.wrong_sketch, dirty_data=dirty_data)
+        self.formatted_query = prompt_template.format(wrong_sketch=self.wrong_sketch, dirty_data=dirty_data.to_string())
         return self.formatted_query
 
     def answer(self):
@@ -141,9 +147,11 @@ write your new sketch here
         print("###################################### Here is the reflection answer ######################################")
         # self.response = self.response["choices"][0]["message"]["content"]
         print(self.response)
-        print("###################################### Here is the reflection answer without diagnosis ######################################")
-        parts = self.response.split("### New Sketch:")
-        self.response = parts[1]
+        parts = self.response.split("New Sketch")
+        if len(parts) > 1:
+            self.response = parts[1]
+        else:
+            self.response = self.response.strip()
         # 返回答案和答案文件路径
         # return self.response, self.response_file_path
         return self.response, self.response_file_path

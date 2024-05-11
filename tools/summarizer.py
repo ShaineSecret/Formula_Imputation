@@ -33,27 +33,27 @@ def get_summary(input_config, extract_rule, initial_save_path):
     model = input_config["model"]
 
     prompt_template = """
-Assume you are a code rewriter, you are given a code focus on imputation of missing value in a particular dataset.
- lease rewrite this code into a function, so it can take any dirty dataset with the same structure. 
- The input of the function is the dirty dataset, clean_data_save_path.
+You are a Python code optimizer. You are given a code focus on imputation of missing value in a particular dataset.
+Abstract this code into a helpful and generalized code, so it can process the dataset with the same schema. 
  
-You need to find the missing values index of the dirty data in the python function.
 Here is the requirement:
-The name of the function is "impute_missing_value".
-Give only the Python code for your reply. Do not generate any other information! Do not write any explanation!
-And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
+Import the same packages as the original code in the beginning. You must not change any packages! 
+The name of the new function is "impute_missing_value", with two arguments: "dirty_data", "clean_data_save_path".
+At the beginning of the function inside, you should convert "dirty_data" as DataFrame via pd.DataFrame() method.
 
-You must turn this data as DadaFrame in your python code. Here is the code:
+Here is the original code:
 {code}
-            """
+
+Write your code in below format:
+### Python
+Here is the new code
+### Python
+"""
     prompt = PromptTemplate.from_template(template=prompt_template)
     # dirty_data = load_formula_data(dirty_data_path=dirty_data_path, read_type=str)
     # data_save_path = autoname_save_file(result_save_path+ '/data/code_data', dirty_data_path, "csv")
     impute_query = prompt.format(code=extract_rule)
-    print("######################### Here is the gpt summary query #################################")
+    print("######################### Here is the summary query #################################")
     print(impute_query)
     summary = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
     # summary = summarize_code["choices"][0]["message"]["content"]

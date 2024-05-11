@@ -30,7 +30,7 @@ import sys
 import re
 import time
 import pandas as pd
-sys.path.append("./result")
+# sys.path.append("./result")
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
@@ -213,16 +213,18 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 
 def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
     dirty_data = pd.read_csv(dirty_data_path)
-    dirty_data["date"] = dirty_data["date"].astype(str)
+    # dirty_data["date"] = dirty_data["date"].astype(str)
+    sys.path.append(result_save_path)
+    print("here is the path", sys.path)
     try:
         import summary_imputed
         importlib.reload(summary_imputed)
-        print("here is the path", sys.path)
         summary_imputed.impute_missing_value(dirty_data, clean_data_save_path)
-        # sys.path.pop()
         # print("here is the path for next round", sys.path)
+        sys.path.pop()
     except Exception as e:
-        print("Error in using code for imputation: ",  e)
+        sys.path.pop()
+        raise e
 
 
 def rule_extract(input_config, csv_folder, extract_rule_file):
@@ -279,15 +281,15 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             sketch_response=sketch_answer
         )
         # clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-        # for _ in range(2):
         try:
             clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-            print(f"###################### Extracting Rule Imputation for {dirty_data_path} Successful ####################")
-            break
+            print(f"###################### Extracting Rule Imputation for {dirty_data_path} Finished ####################")
         except Exception as e:
             print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
             print(f"执行失败: {e}, in execute code in extraction, Retry: {retry} ")
-        
+            clean_data_path = ""
+
+
         # 对填充结果进行评估
         evaluator = EvaluationFormulaImputation(
             clean_data_path=clean_data_path,
@@ -299,7 +301,7 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         imputation_pairs = evaluator.locate_imputation_pair()
         print("###################### Here is the result of imputation ######################")
         print(imputation_pairs)
-        acc_item, total, accuracy = evaluator.accuracy()        
+        acc_item, total, accuracy = evaluator.accuracy()
         # for _ in range(2):  # 最多尝试2次执行
         #     try:
         #         print(f"###################### Now evaluating {dirty_data_path} for {_} time Retry: {retry} ######################")
@@ -385,9 +387,9 @@ def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, ex
     #     try:
     #         # 根据配置选择填充方法
 
+    clean_data_path = autoname_save_file(config["result_save_path"] + '/data/sketch_data', dirty_data_path, "csv")
+    print(f"###################### Now runing code for imputation save in {clean_data_path} ######################")
     try:
-        clean_data_path = autoname_save_file(config["result_save_path"] + '/data/sketch_data', dirty_data_path, "csv")
-        print(f"###################### Now runing code for imputation save in {clean_data_path} ######################")
         rule_execute_code(result_save_path=config["result_save_path"], dirty_data_path=dirty_data_path,
                            clean_data_save_path=clean_data_path)
     except Exception as e:
@@ -409,11 +411,10 @@ def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, ex
         imputation_pairs = evaluator.locate_imputation_pair()
         print(imputation_pairs)
         acc_num_temp, total_temp, accuracy_temp = evaluator.accuracy()
-        script_executed = True
-
     except Exception as e:
         print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-        print(f"Evalutaion Error: {e}")
+        print(f"Evaluation Error: {e}")
+        acc_num_temp, total_temp, accuracy_temp = 0, 1, 0
 
             # # 打印当前文件的处理结果
             # print(f'Result of {csv_filename}, acc_num: {acc_num_temp}, total: {total_temp}, accuracy: {accuracy_temp}')
@@ -461,6 +462,7 @@ def main(csv_special_files=None):
         config = json.load(config_file)
     initial_result_save_path = config["result_save_path"]
     initial_dirty_data_path = config["dirty_data_dir"]
+    # sys.path.append(config["result_save_path"])
 
     # 初始化变量
     # error_data_ids = []  # 存储发生错误的文件ID列表
@@ -475,7 +477,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    subdirs = ["RSI8"]
+    # subdirs = ["RSI8"]
     # subdirs.remove("Bmi")
     
     print(subdirs)
@@ -493,7 +495,7 @@ def main(csv_special_files=None):
             csv_filenames = csv_special_files
         
         extract_rule_file = csv_filenames[0]
-        dirty_csv_filenames = csv_filenames[1:5]
+        dirty_csv_filenames = csv_filenames[1:]
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
         
@@ -520,8 +522,9 @@ def main(csv_special_files=None):
             print(f"###################### Now extracting rule ######################")
             extracted_rule, extracted_rule_path = rule_extract(config, csv_folder, extract_rule_file)
             # print(extracted_rule == None, extracted_rule, '==================')
-            if extracted_rule == None:
-                        print(f"!!!!!!!!!!!!!!!!!!! Extract rule failed {sub_variable} !!!!!!!!!!!!!!!!!!!")
+            # if extracted_rule == "":
+            #     print(f"!!!!!!!!!!!!!!!!!!! Extract rule failed {sub_variable} !!!!!!!!!!!!!!!!!!!")
+
             print(f"###################### Now Summary rule ######################")
             extracted_rule = get_summary(config, extracted_rule, initial_result_save_path)
         # if sub_variable == "ema5":
@@ -544,23 +547,9 @@ def main(csv_special_files=None):
                 try:
                     # 根据配置选择填充方法
                     if config["imputation_method"] == "sketch":
-                    #     print(f"###################### Now extracting rule ######################")
-                    #     extracted_rule, extracted_rule_path = rule_extract(config, csv_folder, extract_rule_file)
-                        acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path, 
+                        acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path,
                                                                                         raw_data_path=raw_data_path,
                                                                                         extracted_rule=extracted_rule)
-                        # if extracted_rule == None:
-                        #     print(f"###################### No Result for {sub_variable} {dirty_data_path} ######################")
-                        #     unimpute_data = pd.read_csv(dirty_data_path)
-                        #     total_temp = unimpute_data[sub_variable].isna().sum()
-                        #     acc_num_temp = 0
-                        #     accuracy_temp = 0
-                        # else:
-                        #     print(f"###################### Now executing rule ######################")
-                        #     # extracted_rule = get_summary(config, extracted_rule)
-                        #     acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path, 
-                        #                                                                 raw_data_path=raw_data_path,
-                        #                                                                 extracted_rule=extracted_rule)
                     elif config["imputation_method"] == "cot":
                         acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config, 
                                                                                     dirty_data_path=dirty_data_path, 

@@ -64,7 +64,9 @@ Step 5 Finding Related Rows: Find the values of other rows in the table that are
 Step 6 Calculating and Verifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
 Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. 
 
-Follow all steps and format your answer in Python code solutions for each missing value! Omitting any steps of any missing value is forbidden.
+Follow all steps and format your answer in Python code solution. Omitting any steps is forbidden. 
+Do not ask user for any information. User can not reply to you.
+ 
 Here is the format requirement of Python code:
 ### Python
 your python code for rebuilt solution

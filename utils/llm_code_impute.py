@@ -83,21 +83,22 @@ class llmFormulaImputation:
         # print(current_path)
         if rewrite_again != None:
             self.sketch_step1_to_7 = rewrite_again
-        dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
+        # dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
         # 设置rewrite的prompt
         if self.extract_rule == None:
             prompt_template = """
-Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. 
+Assume you are a code rewriter, you are given some python code blocks with descriptions on tabular data imputation task. 
 
-Here is the requirement:
-When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
-The new python code you rewrite should take the given data for input and fill in the missing value of it. Here is the python code sketch for you to rewrite:
+Here is the writing requirement:
+You should mainly refer to the Python code in the last step when you rewrite code.
+You must load CSV data as DataFrame in your python code from path {input_path}
+The Python code need to save the dataset in csv format after imputation to path {save_path}
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here!
+ 
+Here is the python code blocks for you to rewrite:
 {code}
 
-You must load CSV data as DadaFrame in your python code from this path {input_path}
-The Python code need to save the dataset in csv format after imputation in this path {save_path}
-
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+Here is the requirement of output format:
 ### Python
 put only your rewrited python code here.
 ### Python
@@ -289,9 +290,8 @@ You must turn this data as DadaFrame in your python code. Here is the data:
             # break
         except Exception as e:
             print("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
-            print(f"执行失败: {e}")
+            print(e)
             # 代码再次重写
-            # rewrite_again = rewrite_code + str(e)
             # print(f"Here is the code need to be rewrote again\n {rewrite_again}")
             # self.rewrited_code = self.code_rewrite(rewrite_again)
             # rewrite_code = self.rewrited_code
