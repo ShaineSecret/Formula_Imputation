@@ -1,0 +1,7 @@
+InvoiceID,ProductLine,UnitPrice,Quantity,Tax5,Total,Payment,CostsOfGoodsSold,GrossMarginPercentage,GrossIncome
+714-02-3114,Sports and travel,98.8,2,9.88,207.48,Cash,197.6,4.8,9.4848
+518-17-2983,Fashion accessories,48.63,4,9.726,204.246,Ewallet,194.52,4.8,9.33696
+779-42-2410,Food and beverages,57.74,3,8.661,181.881,Ewallet,173.22,4.8,8.31456
+190-14-3147,Health and beauty,17.97,4,3.594,75.474,Ewallet,71.88,4.8,3.45024
+408-66-6712,Health and beauty,47.71,6,14.313,300.573,Ewallet,286.26,4.8,13.74048
+679-22-6530,Sports and travel,40.62,2,4.062,85.302,Credit card,81.24,4.8,3.89952

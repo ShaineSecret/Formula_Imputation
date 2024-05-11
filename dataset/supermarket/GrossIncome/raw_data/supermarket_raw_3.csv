@@ -1,0 +1,11 @@
+InvoiceID,ProductLine,UnitPrice,Quantity,Tax5,Total,Payment,CostsOfGoodsSold,GrossMarginPercentage,GrossIncome
+770-42-8960,Food and beverages,21.12,8,8.448,177.408,Cash,168.96,4.8,8.11008
+748-45-2862,Home and lifestyle,28.31,4,5.662,118.902,Cash,113.24,4.8,5.43552
+234-36-2483,Health and beauty,57.59,6,17.277,362.817,Cash,345.54,4.8,16.58592
+316-66-3011,Food and beverages,47.63,9,21.4335,450.1035,Cash,428.67,4.8,20.57616
+848-95-6252,Home and lifestyle,86.27,1,4.3135,90.5835,Ewallet,86.27,4.8,4.14096
+840-76-5966,Sports and travel,12.76,2,1.276,26.796,Ewallet,25.52,4.8,1.22496
+152-03-4217,Home and lifestyle,11.28,9,5.076,106.596,Credit card,101.52,4.8,4.87296
+533-66-5566,Home and lifestyle,51.07,7,17.8745,375.3645,Cash,357.49,4.8,17.15952
+124-31-1458,Electronic accessories,79.59,3,11.9385,250.7085,Cash,238.77,4.8,11.46096
+176-78-1170,Health and beauty,33.81,3,5.0715,106.5015,Ewallet,101.43,4.8,4.86864

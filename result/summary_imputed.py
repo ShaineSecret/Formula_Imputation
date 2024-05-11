@@ -3,11 +3,19 @@ import pandas as pd
 import numpy as np
 
 def impute_missing_value(dirty_dataset, clean_data_save_path):
-    # Load the dirty dataset
-    df = pd.read_csv(dirty_dataset)
+    # Convert the data to a DataFrame
+    df = pd.DataFrame(dirty_dataset)
 
-    # Fill in the missing 'Bmi' values
-    df['Bmi'] = df['Bmi'].fillna(df['Weight'] / (df['Height'] ** 2))
+    # Convert 'Quantity' to a numeric value and handle potential spaces
+    df['Quantity'] = pd.to_numeric(df['Quantity'].str.strip(), errors='coerce')
 
-    # Save the dataframe to a new CSV file
+    # Calculate 'UnitPrice' where it is missing
+    for i in df.index[df['UnitPrice'].isnull()]:
+        if df.at[i, 'Quantity'] != 0:  # Ensure that 'Quantity' is not zero
+            total_minus_tax = df.at[i, 'Total'] - df.at[i, 'Tax5']
+            df.at[i, 'UnitPrice'] = total_minus_tax / df.at[i, 'Quantity']
+        else:
+            df.at[i, 'UnitPrice'] = None  # Assign None if 'Quantity' is zero to avoid division by zero
+
+    # Save the DataFrame to a CSV file
     df.to_csv(clean_data_save_path, index=False)

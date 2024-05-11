@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-10 20:30:21
+LastEditTime: 2024-05-11 01:17:45
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -271,7 +271,9 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 
 def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
     dirty_data = pd.read_csv(dirty_data_path)
-    dirty_data["BmiClass"] = dirty_data["BmiClass"].astype(str)
+    dirty_data["InvoiceID"] = dirty_data["InvoiceID"].astype(str)
+    dirty_data["ProductLine"] = dirty_data["ProductLine"].astype(str)
+    dirty_data["Payment"] = dirty_data["Payment"].astype(str)
     try:
         import summary_imputed
         importlib.reload(summary_imputed)

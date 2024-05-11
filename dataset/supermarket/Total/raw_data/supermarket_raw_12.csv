@@ -1,0 +1,11 @@
+InvoiceID,ProductLine,UnitPrice,Quantity,Tax5,Total,Payment,CostsOfGoodsSold,GrossMarginPercentage,GrossIncome
+443-59-0061,Food and beverages,67.45,10,33.725,708.225,Ewallet,674.5,4.8,32.376
+509-29-3912,Sports and travel,38.72,9,17.424,365.904,Ewallet,348.48,4.8,16.72704
+327-40-9673,Sports and travel,72.6,6,21.78,457.38,Cash,435.6,4.8,20.9088
+840-19-2096,Electronic accessories,87.91,5,21.9775,461.5275,Ewallet,439.55,4.8,21.0984
+828-46-6863,Food and beverages,98.53,6,29.559,620.739,Credit card,591.18,4.8,28.37664
+641-96-3695,Fashion accessories,43.46,6,13.038,273.798,Ewallet,260.76,4.8,12.51648
+420-97-3340,Food and beverages,71.68,3,10.752,225.792,Credit card,215.04,4.8,10.32192
+436-54-4512,Food and beverages,91.61,1,4.5805,96.1905,Cash,91.61,4.8,4.39728
+670-79-6321,Home and lifestyle,94.59,7,33.1065,695.2365,Credit card,662.13,4.8,31.78224
+852-62-7105,Fashion accessories,83.25,10,41.625,874.125,Credit card,832.5,4.8,39.96
