@@ -22,7 +22,7 @@ from tools.data_loader import load_formula_data
 from tools.save_file import autoname_save_file
 from tools.string_to_python_script import string_to_python_script
 from tools.execute_python_script import execute_python_script
-from tools.gpt_code_imputation import gpt_code_imputation
+from tools.gpt_code_imputation import code_imputation
 from tools.summarizer import get_summary
 import json
 from typing import List
@@ -30,7 +30,7 @@ import sys
 import re
 import time
 import pandas as pd
-sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result")
+sys.path.append("./result")
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
@@ -523,7 +523,7 @@ def main(csv_special_files=None):
     返回值: 无
     """
     # 加载配置
-    with open("config_ollama.json", "r") as config_file:
+    with open("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/config.json", "r") as config_file:
         config = json.load(config_file)
     initial_result_save_path = config["result_save_path"]
     initial_dirty_data_path = config["dirty_data_dir"]
@@ -636,7 +636,7 @@ def main(csv_special_files=None):
                                                                                     dirty_data_path=dirty_data_path, 
                                                                                     raw_data_path=raw_data_path)
                     elif config["imputation_method"] == "code_unsketch":
-                        acc_num_temp, total_temp, accuracy_temp = gpt_code_imputation(input_config=config, 
+                        acc_num_temp, total_temp, accuracy_temp = code_imputation(input_config=config,
                                                                                     dirty_data_path=dirty_data_path, 
                                                                                     raw_data_path=raw_data_path)
                     else:
