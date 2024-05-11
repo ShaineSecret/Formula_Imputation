@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-05-08 11:36:38
-LastEditTime: 2024-05-09 14:49:21
+LastEditTime: 2024-05-10 19:58:41
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -34,7 +34,7 @@ def get_summary(input_config, extract_rule, initial_save_path):
 
     prompt_template = """
 Assume you are a code rewriter, you are given a code focus on imputation of missing value in a particular dataset. Please rewrite this code into a function, so it can take any dirty dataset with the same structure. The input of the function is the dirty dataset, clean_data_save_path.
-You need to find the missing value index of the dirty data in the python function.
+You need to find the missing values index of the dirty data in the python function.
 Here is the requirement:
 The name of the function is "impute_missing_value".
 Give only the Python code for your reply. Do not generate any other information! Do not write any explanation!

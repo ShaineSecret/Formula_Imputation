@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-09 21:10:17
+LastEditTime: 2024-05-10 20:30:21
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -30,7 +30,7 @@ import sys
 import re
 import time
 import pandas as pd
-sys.path.append("./result")
+sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result")
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
@@ -85,7 +85,8 @@ def sketch_imputation(input_config, dirty_data_path, raw_data_path):
     evaluator = EvaluationFormulaImputation(
         clean_data_path=clean_data_path,
         raw_data_path=raw_data_path,
-        dirty_data_path=dirty_data_path
+        dirty_data_path=dirty_data_path,
+        epsilon=input_config["epsilon"]
     )
     for _ in range(2):  # 最多尝试2次执行
         try:
@@ -145,7 +146,8 @@ def cot_imputation(input_config, dirty_data_path, raw_data_path):
     evaluation = EvaluationFormulaImputation(
         clean_data_path=cot_clean_data_path, 
         raw_data_path=raw_data_path, 
-        dirty_data_path=dirty_data_path)
+        dirty_data_path=dirty_data_path,
+        epsilon=input_config["epsilon"])
     # 加载数据以进行评估
     evaluation.load_evaluate_data()
     # 定位填充的配对项
@@ -198,7 +200,8 @@ def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
     evaluation = EvaluationFormulaImputation(
         clean_data_path=unprompt_clean_data_path, 
         raw_data_path=raw_data_path, 
-        dirty_data_path=dirty_data_path)
+        dirty_data_path=dirty_data_path,
+        epsilon=input_config["epsilon"])
     # 加载数据进行评估
     evaluation.load_evaluate_data()
     # 定位补全数据对
@@ -347,7 +350,8 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         evaluator = EvaluationFormulaImputation(
             clean_data_path=clean_data_path,
             raw_data_path=raw_data_path,
-            dirty_data_path=dirty_data_path
+            dirty_data_path=dirty_data_path,
+            epsilon=input_config["epsilon"]
         )
         evaluator.load_evaluate_data()
         imputation_pairs = evaluator.locate_imputation_pair()
@@ -461,8 +465,9 @@ def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, ex
     evaluator = EvaluationFormulaImputation(
         clean_data_path=clean_data_path,
         raw_data_path=raw_data_path,
-        dirty_data_path=dirty_data_path
-    )
+        dirty_data_path=dirty_data_path,
+        epsilon=config['epsilon']
+    )                      
     try:
         print(f"###################### Now evaluating {dirty_data_path} ######################")
             # 进行数据填充效果评估
@@ -534,10 +539,10 @@ def main(csv_special_files=None):
     # print(all_csv_folder)
     entries = os.listdir(all_csv_folder)
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
-    # subdirs.remove("sma5_mul")
+    subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
     # subdirs = ["sma5"]
-
+    
     print(subdirs)
 
     for sub_variable in subdirs:
@@ -556,7 +561,7 @@ def main(csv_special_files=None):
         dirty_csv_filenames = csv_filenames[1:] # add stop index for test
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
-
+        
         # if config["imputation_method"] == "sketch":
         #     print(f"###################### Now extracting rule ######################")
         #     extracted_rule, extracted_rule_path = rule_extract(config, extract_rule_file)
