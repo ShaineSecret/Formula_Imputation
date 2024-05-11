@@ -685,7 +685,7 @@ def main(csv_special_files=None):
 
 if __name__ == '__main__':
     start_time = time.time()
-    sys.stdout = Logger('output_file/bajaj/main_console_unp_llama.txt', sys.stdout)
+    sys.stdout = Logger('main_console.txt', sys.stdout)
     sys.stderr = Logger('./main_console_err.txt', sys.stderr)
     error_ids = main()
     # error_ids = main(['bajaj_dirty_28.csv'])

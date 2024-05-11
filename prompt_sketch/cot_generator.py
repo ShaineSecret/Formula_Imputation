@@ -48,25 +48,23 @@ class CotGeneratorFormula(AnswerGenerator):
         - self.sketch_formula_prompt: 字典,从指定JSON文件加载的草图公式内容。
         """
 
-        prompt_template = """
-        
-Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a value to fill in each missing value, denoted by NaN.
-
-Please start your answer with "Let's think step by step"
-
-Give the answer for each missing value! This is extremely important! Omitting any missing value is forbidden. The answer must be the value for imputation!
+        prompt_template = """        
+Assume that you are a data scientist and you have a CSV table with missing values denoted as NaN. 
+The first row is reserved for header with column names. You should give the answer for each missing value.
+Omitting any missing value is not allowed.
 
 Here is the data:
 {{data}}
 
-Here is the requirement:
-Give only the json file for your reply. Do not generate any other information! Generate the value and fill in json form in this format based on the reasoning above:
+You must format your answer in JSON style. Do not generate extra field! Do not generate other information!
+Below is the template of format. You must append more results based on number of missing values!
 ### json
 {
-"missing value 1": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation},
-"missing value 2": {"row": the row of missing value, "column": the column of missing value, "value": the value for imputation}
+"result_1": {"row": the row index of missing value, "column": the column name of missing value, "value": your answer},
 }
 ### json
+
+Please start your answer with "Let's think step by step"
         """
         self.cot_formula_prompt = PromptTemplate.from_template(template=prompt_template, template_format="jinja2")
 

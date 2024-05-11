@@ -58,8 +58,8 @@ def ollama_response(formatted_query, API_URL, model):
         presence_penalty=0
         # stop=None
     )
-    print('################## Here is the response from Llama3 #################################')
-    print(response.choices[0].message.content)
+    # print('################## Here is the response from Llama3 #################################')
+    # print(response.choices[0].message.content)
     return response.choices[0].message.content
 
 
