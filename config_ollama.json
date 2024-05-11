@@ -1,9 +1,10 @@
 {
     "dirty_data_dir": "./dataset/bajaj",
     "result_save_path": "./result/bajaj",
-    "API_file_path": "./examples/API/API_OpenAI.txt",
+    "API_file_path": "",
     "API_URL": "http://localhost:11434/v1/",
     "model": "llama3",
     "imputation_method": "unprompt",
-    "temperature": 0.0
+    "temperature": 0.0,
+    "epsilon": 1e-3
 }

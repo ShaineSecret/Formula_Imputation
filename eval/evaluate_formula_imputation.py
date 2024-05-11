@@ -7,6 +7,8 @@ LastEditors: ShaineSecret
 Version: 
 '''
 import pandas as pd
+import warnings
+warnings.simplefilter(action='ignore', category=FutureWarning)
 
 class EvaluationFormulaImputation:
     def __init__(self, clean_data_path, raw_data_path, dirty_data_path, epsilon):

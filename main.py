@@ -540,8 +540,8 @@ def main(csv_special_files=None):
     entries = os.listdir(all_csv_folder)
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
-    subdirs.remove("RSI8")
-    # subdirs = ["Height"]
+    # subdirs.remove("RSI8")
+    # subdirs = ["RSI8"]
     # subdirs.remove("Bmi")
     
     print(subdirs)
@@ -559,7 +559,7 @@ def main(csv_special_files=None):
             csv_filenames = csv_special_files
         
         extract_rule_file = csv_filenames[0]
-        dirty_csv_filenames = csv_filenames[1: ]
+        dirty_csv_filenames = csv_filenames[1:]
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
         
@@ -580,7 +580,7 @@ def main(csv_special_files=None):
         total = 0  # 记录处理的总记录数
         accuracy = 0.0  # 存储准确率
         config["result_save_path"] = config["result_save_path"] + "/" + "result_" + sub_variable
-        print("result_save_path")
+        # print("result_save_path")
         print(config["result_save_path"])
         if config["imputation_method"] == "sketch":
             print(f"###################### Now extracting rule ######################")
@@ -685,7 +685,7 @@ def main(csv_special_files=None):
 
 if __name__ == '__main__':
     start_time = time.time()
-    sys.stdout = Logger('./main_console.txt', sys.stdout)
+    sys.stdout = Logger('output_file/bajaj/main_console_unp_llama.txt', sys.stdout)
     sys.stderr = Logger('./main_console_err.txt', sys.stderr)
     error_ids = main()
     # error_ids = main(['bajaj_dirty_28.csv'])

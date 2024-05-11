@@ -43,16 +43,15 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
     You must save the result to {save_path} with index=False via pd.to_csv() function
     You must reply with the Python code in format ```python``` only. No other information! 
 
-    The missing value is in column: {columns}
     Here is the input dirty data:
     {data}
     """
     prompt = PromptTemplate.from_template(template=prompt_template)
     dirty_data = load_formula_data(dirty_data_path=dirty_data_path, read_type=str)
-    missing_value_columns = dirty_data.columns[dirty_data.isnull().any()].tolist()
+    # missing_value_columns = dirty_data.columns[dirty_data.isnull().any()].tolist()
     data_save_path = autoname_save_file(result_save_path + '/data/code_data', dirty_data_path, "csv")
     impute_query = prompt.format(data=dirty_data.to_string(),
-                                 columns=missing_value_columns,
+                                 # columns=missing_value_columns,
                                  input_path=dirty_data_path,
                                  save_path=data_save_path
                                  )

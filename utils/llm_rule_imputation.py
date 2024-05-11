@@ -156,7 +156,10 @@ class llmRuleImputation:
             row = pair["row"]
             col = pair["column"]
             value = pair["value"]
-            dirty_data.iloc[row, dirty_data.columns.get_loc(col)] = value
+            if isinstance(value, (int, float)):
+                dirty_data.iloc[row, dirty_data.columns.get_loc(col)] = value
+            else:
+                dirty_data.iloc[row, dirty_data.columns.get_loc(col)] = 0
         
         # 根据不同的处理方法,确定clean data的保存路径
         if self.prompt_method == 'cot':
