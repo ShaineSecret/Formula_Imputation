@@ -239,7 +239,7 @@ def cot_imputation(input_config, dirty_data_path, raw_data_path):
         model=input_config['model'],
         reasoning_response=cot_response)
     # 使用cot方法进行推理响应
-    if input_config['model'] != 'gpt4-openai':
+    if input_config['model'] != 'llama3':
         cot_reasoning_response = llm_retrieve_imputation.llm_retrieve_prompt()
     # 检索填充的值和值路径
     # cot_retrieve_value, cot_retrieve_value_path = llm_retrieve_imputation.llm_retrieve_value()
@@ -354,7 +354,7 @@ def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
     # 获取检索到的值及其路径
     # unprompt_retrieve_value, unprompt_retrieve_value_path = llm_retrieve_imputation.llm_retrieve_value()
     # 应用规则进行数据补全，得到清洗后的数据路径
-    if input_config['model'] != 'gpt4-openai':
+    if input_config['model'] != 'llama3':
         unprompt_reasoning_response = llm_retrieve_imputation.llm_retrieve_prompt()
     unprompt_clean_data_path = llm_retrieve_imputation.rule_impute()
 

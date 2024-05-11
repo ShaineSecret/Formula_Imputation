@@ -523,7 +523,7 @@ def main(csv_special_files=None):
     返回值: 无
     """
     # 加载配置
-    with open("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/config.json", "r") as config_file:
+    with open("./config_ollama.json", "r") as config_file:
         config = json.load(config_file)
     initial_result_save_path = config["result_save_path"]
     initial_dirty_data_path = config["dirty_data_dir"]
@@ -540,7 +540,7 @@ def main(csv_special_files=None):
     entries = os.listdir(all_csv_folder)
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
-    # subdirs.remove("RSI8")
+    subdirs.remove("RSI8")
     # subdirs = ["Height"]
     # subdirs.remove("Bmi")
     

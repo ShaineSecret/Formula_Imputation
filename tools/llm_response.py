@@ -47,7 +47,7 @@ def ollama_response(formatted_query, API_URL, model):
     response = client.chat.completions.create(
         model=model,
         messages=[
-            {"role": "system", "content": 'you are a miss value imputation helper}'},
+            {"role": "system", "content": "You are a helpful assistant. Try your best to answer user's query and do not ask for more information, user can not reply"},
             {"role": "user", "content": formatted_query}
         ],
         # response_format={"type": "json_object"},
@@ -58,7 +58,7 @@ def ollama_response(formatted_query, API_URL, model):
         presence_penalty=0
         # stop=None
     )
-    print('################## Here is the response from Ollama #################################')
+    print('################## Here is the response from Llama3 #################################')
     print(response.choices[0].message.content)
     return response.choices[0].message.content
 
