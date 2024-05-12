@@ -23,7 +23,8 @@ from tools.llm_response import llm_response
 from tools.save_file import autoname_save_file
 
 class SketchReflector:
-    def __init__(self, wrong_sketch, dirty_data_path, API_file_path, API_URL, result_save_path, temperature=0, model='gpt4'):
+    def __init__(self, wrong_sketch, code_output, dirty_data_path, result_save_path,
+                 API_file_path, API_URL, temperature, model):
         """
         Initialize the SketchReflection class with necessary parameters.
 
@@ -35,10 +36,11 @@ class SketchReflector:
         :param model: The name or identifier of the language model to use.
         """
         self.wrong_sketch = wrong_sketch
+        self.code_output = code_output
         self.dirty_data_path = dirty_data_path
+        self.result_save_path = result_save_path
         self.API_file_path = API_file_path
         self.API_URL = API_URL
-        self.result_save_path = result_save_path
         self.temperature = temperature
         self.model = model
         # self.model = 'gpt4'
@@ -56,11 +58,12 @@ You are an advanced reasoning agent that can improve based on self-reflection.
 You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. 
 You were unsuccessful in imputing missing values in the dirty table for some reason.
 
-Here are some hints for your reflection:
-1. using the wrong solution, try to use your domain knowledge in the field related to this data and find out the correct calculation
-2. using the wrong columns when generating the solution, please reflect the correct columns you should use for imputation.
-3. You should always follow the same steps as the wrong sketch when writing new sketch. This is extremely important!
-4. You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! This is important!
+Here are some hints for your reflection on wrong sketch, code output and error:
+First of all, go through the column names of dirty data and infer what the topic of the table.
+1. Reflect sketch step 1 to see if impute on the correct columns that have missing value.
+2. Reflect sketch step 2 to see if use proper columns. For example, the column with numerical value should be considered. 
+3. Reflect sketch step 3 to sse if formula is too complicated. Make sure it was generated based columns in sketch step 1 and 2 with simple calculation.
+4. Reflect sketch step 4 to see if all the unit tests get passed. Otherwise, you should modify the calculation of formula. 
 
 Here is the dirty data:
 {dirty_data}
@@ -68,9 +71,14 @@ Here is the dirty data:
 Here is the wrong sketch to reflect:
 {wrong_sketch}
 
+Here is the running output from code :
+{code_output}
+
 Here is the requirement of writing new sketch:
-Diagnose a possible reason for failure or phrasing discrepancy in a few sentences.  
+Diagnose a possible reason for failure or phrasing discrepancy in a few sentences based on the hints.
 Write a new sketch for the missing value imputation of the dirty data.
+You should always follow the same steps as the wrong sketch when writing new sketch. This is extremely important!
+You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! This is important!
 
 You must format your answer as below, do not change any keywords:
 ### Diagnosis:
@@ -98,7 +106,10 @@ write your new sketch here
         # and the loaded dirty data
 
         # self.wrong_sketch = de_escape_char(self.wrong_sketch["choices"][0]["message"]["content"])
-        self.formatted_query = prompt_template.format(wrong_sketch=self.wrong_sketch, dirty_data=dirty_data.to_string())
+        self.formatted_query = prompt_template.format(dirty_data=dirty_data.to_string(),
+                                                      wrong_sketch=self.wrong_sketch,
+                                                      code_output=self.code_output
+                                                      )
         return self.formatted_query
 
     def answer(self):

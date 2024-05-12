@@ -70,7 +70,7 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
     code_save_path = autoname_save_file(result_save_path + '/code_unsketch', dirty_data_path, "py")
     string_to_python_script(code_string=impute_code_string, output_path=code_save_path)
     try:
-        execute_python_script(code_save_path)
+        _ = execute_python_script(code_save_path)
         print("######################### code run successfully, code in path: {} #########################".format(code_save_path))
     except Exception as e:
         print("Execution gpt code no sketch failed:", e)

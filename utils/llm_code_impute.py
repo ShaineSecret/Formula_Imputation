@@ -90,7 +90,7 @@ class llmFormulaImputation:
 Assume you are a code rewriter, you are given some python code blocks with descriptions on tabular data imputation task. 
 
 Here is the writing requirement:
-You should mainly refer to the Python code in the last step when you rewrite code.
+You must trust the original code. Do not change or rename any existing variables.
 You must load CSV data as DataFrame in your python code from path {input_path}
 The Python code need to save the dataset in csv format after imputation to path {save_path}
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here!
@@ -98,9 +98,9 @@ Give only the Python code for your reply. Do not generate any other information!
 Here is the python code blocks for you to rewrite:
 {code}
 
-Here is the requirement of output format:
+Here is the output format:
 ### Python
-put only your rewrited python code here.
+New python code
 ### Python
             """
         else:
@@ -201,10 +201,10 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         # 3. 将impute_code_string转换为可执行的Python文件并保存
         string_to_python_script(code_string=impute_code_string, output_path=code_save_path)
         # 4. 执行Python文件并保存结果到temp_CSV文件
-        execute_python_script(code_save_path)
+        code_result = execute_python_script(code_save_path)
         print("######################### code run successfully, code data in path: {} #########################".format(code_save_path))
 
-        return code_save_path
+        return code_save_path, code_result
     
     def get_clean_data(self):
         """
@@ -273,24 +273,24 @@ You must turn this data as DadaFrame in your python code. Here is the data:
             clean_data_path (str): 清理后的数据文件路径。
         """
         # 获取原始草稿代码
-        print(f"###################### Here is the sketch for {self.dirty_data_path} ######################")
+        # print(f"###################### Here is the sketch for {self.dirty_data_path} ######################")
         sketch_code = self.code_retrieve_allsktech()
-        print(sketch_code)
+        # print(sketch_code)
         print(f"###################### Now rewriting code {self.dirty_data_path} ######################")
         # 代码重写
         rewrite_code = self.code_rewrite()
-        print(rewrite_code)
+        # print(rewrite_code)
         
         code_save_path = ""
         script_executed = False
         try:
-            print(f"###################### Now generating code {self.dirty_data_path}  ######################")
-            code_save_path = self.code_file_generate()
+            print(f"###################### Now generating code file {self.dirty_data_path}  ######################")
+            code_save_path, code_output = self.code_file_generate()
             script_executed = True
             # break
         except Exception as e:
             print("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
-            print(e)
+            code_output = e
             # 代码再次重写
             # print(f"Here is the code need to be rewrote again\n {rewrite_again}")
             # self.rewrited_code = self.code_rewrite(rewrite_again)
@@ -307,7 +307,7 @@ You must turn this data as DadaFrame in your python code. Here is the data:
                 print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to imputate $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
                 print(f"用temp_data填充缺失值失败: {e}")
                 clean_data_path = self.dirty_data_path
-        return clean_data_path, rewrite_code, code_save_path
+        return clean_data_path, rewrite_code, code_save_path, code_output
     # 废弃
     # def code_llm_imputation_formula(self):
     #     """

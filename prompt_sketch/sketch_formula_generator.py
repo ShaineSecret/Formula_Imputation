@@ -49,27 +49,25 @@ class SketchGeneratorFormula(AnswerGenerator):
         """
 
         prompt_template = """
-Assume that you are a data scientist and you have a CSV table with missing values denoted as NaN. 
+Assume that you are a data scientist and you have a CSV table with some missing values. 
 The first row is reserved for header with column names. 
 
-Here is the data:
+Here is the data and missing value is denoted as NaN:
 {data}
 
 Here is the step instruction:
-Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
-Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
-Step 3 Drafting Solution: Using the related Columns you find in Step 2, draft the solution for missing value imputation. The solution should be based on the related columns you find. Outputting the solution.
-Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
-Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
-Step 6 Calculating and Verifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
-Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. 
+Step 1 Detect Column with Missing Value: find the column name of missing values and output: `print("missing column:", column_with_missing_value)`
+Step 2 Find Related Columns: Find related Columns that helpful for the imputation of missing values based on your domain knowledge. Output the column name: `print("Related columns:", related_columns)`
+Step 3 Formula Draft: Define a formula function for missing value imputation according to the related columns you find in Step 2. Write down the formula.
+Step 4 Validate formula: Design unit test on formula using three rows without any missing values. For each row, the field values of related columns in step 2 should be the formula input.
+You must validate if the formula output be the same as the field value of column in step 1 and use `print` function to indicate pass or fail: `print(impute_formula(row[related_columns]) == row[column_has_missing_value])`. Do not use `assert` keyword!!
 
-Follow all steps and format your answer in Python code solution. Omitting any steps is forbidden. 
+Follow all steps and write them in a Python code. Omitting any steps is forbidden!!! 
 Do not ask user for any information. User can not reply to you.
- 
+
 Here is the format requirement of Python code:
 ### Python
-your python code for rebuilt solution
+your python code
 ### Python
         """
         self.sketch_formula_prompt = PromptTemplate.from_template(template=prompt_template)

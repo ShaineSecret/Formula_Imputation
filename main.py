@@ -267,6 +267,7 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
     # 尝试通过草图填充缺失值，并进行最多三次的重试
     sketch_answer, sketch_answer_path = sketch_gen.run()
     # sketch_answer = sketch_answer["choices"][0]["message"]["content"]
+    rewrite_code = ""
     while retry < 3:
     # while retry < 1:
         # 使用草图回答进行缺失值填充
@@ -281,16 +282,14 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             sketch_response=sketch_answer
         )
         # clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-        try:
-            clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-            print(f"###################### Extracting Rule Imputation for {dirty_data_path} Finished ####################")
-        except Exception as e:
-            print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-            print(f"执行失败: {e}, in execute code in extraction, Retry: {retry} ")
-            clean_data_path = ""
+        # try:
+        clean_data_path, rewrite_code, code_save_path, code_output = llm_imputer.run()
+        print(f"###################### Extracting Rule Imputation for {dirty_data_path} Finished ####################")
+        # except Exception as e:
+        #     print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
+        #     print(f"执行失败: {e}, in execute code in extraction, Retry: {retry} ")
+        #     clean_data_path = ""
 
-
-        # 对填充结果进行评估
         evaluator = EvaluationFormulaImputation(
             clean_data_path=clean_data_path,
             raw_data_path=raw_data_path,
@@ -314,7 +313,7 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         #         print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
         #         print(f"执行失败: {e}")
         #         clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-        
+
         # 如果填充完全正确，则输出结果并终止循环
         if acc_item == total:
             print("###################### Here is the right rule extracted in Python code ######################")
@@ -322,35 +321,39 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
             break
-        elif retry == 2:
-        # elif retry == 0:
-            print("!!!!!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!!!!!!!!")
-            print(f"Imputation Correct {acc_item}")
-            print(f"Total: {total}")
-            print(f"Accuracy: {accuracy}")
-            # print(rewrite_code["choices"][0]["message"]["content"])
-            print(rewrite_code)
-            retry += 1
-            # return None, None
+        # rewrite code has error
         else:
-            print(f"$$$$$$$$$$$$$$$$$$$$$$ Here is the wrong rule extracted in Python code in retry {retry} $$$$$$$$$$$$$$$$$$$$$$")
-            retry += 1
-            print(f"Imputation Correct {acc_item}")
-            print(f"Total: {total}")
-            print(f"Accuracy: {accuracy}")
-            # print(rewrite_code["choices"][0]["message"]["content"])
-            print(rewrite_code)
-            # 对错误的草图进行反思，以生成新的草图
-            sketch_reflector = SketchReflector(
-                wrong_sketch=sketch_answer,
-                dirty_data_path=dirty_data_path,
-                API_file_path=input_config['API_file_path'],
-                API_URL=input_config['API_URL'],
-                result_save_path=input_config['result_save_path'],
-                temperature=input_config['temperature'],
-                model=input_config['model'])
-            print(f"###################### Begin reflect for {retry} times ######################")
-            sketch_answer, sketch_answer_path = sketch_reflector.run()
+            if retry == 2:
+                print("!!!!!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!!!!!!!!")
+                # print(f"Imputation Correct {acc_item}")
+                # print(f"Total: {total}")
+                # print(f"Accuracy: {accuracy}")
+                # print(rewrite_code["choices"][0]["message"]["content"])
+                # print(rewrite_code)
+                retry += 1
+                # return None, None
+            else:
+                print(f"$$$$$$$$$$$$$$$$$$$$$$ wrong rule extracted in Python code in retry {retry} $$$$$$$$$$$$$$$$$$$$$$")
+                retry += 1
+                # print(f"Imputation Correct {acc_item}")
+                # print(f"Total: {total}")
+                # print(f"Accuracy: {accuracy}")
+                # print(rewrite_code["choices"][0]["message"]["content"])
+                # print(rewrite_code)
+                # 对错误的草图进行反思，以生成新的草图
+                sketch_reflector = SketchReflector(
+                    wrong_sketch=sketch_answer,
+                    code_output=code_output,
+                    dirty_data_path=dirty_data_path,
+                    result_save_path=input_config['result_save_path'],
+                    API_file_path=input_config['API_file_path'],
+                    API_URL=input_config['API_URL'],
+                    temperature=input_config['temperature'],
+                    model=input_config['model'],
+                )
+
+                print(f"###################### Begin reflect for {retry} times ######################")
+                sketch_answer, sketch_answer_path = sketch_reflector.run()
 
     # 重写代码并返回
     # rewrite_code = rewrite_code["choices"][0]["message"]["content"]
@@ -477,7 +480,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    # subdirs = ["RSI8"]
+    subdirs = ["Bmi"]
     # subdirs.remove("Bmi")
     
     print(subdirs)
@@ -495,7 +498,7 @@ def main(csv_special_files=None):
             csv_filenames = csv_special_files
         
         extract_rule_file = csv_filenames[0]
-        dirty_csv_filenames = csv_filenames[1:]
+        dirty_csv_filenames = csv_filenames[1:5]
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
         

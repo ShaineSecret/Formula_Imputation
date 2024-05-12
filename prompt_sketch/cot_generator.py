@@ -57,10 +57,11 @@ Here is the data:
 {{data}}
 
 Here is requirement of missing value result:
-Format your answer as {"row": row_index, "column": column_name, "value": result},
+Write your answer in key-value style: {"row": row_index, "column": column_name, "value": result} 
 The "value" key represents the value to find, use 0 if unknown.
 Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
-Below is a sample:
+
+You must format your answer as below, do not change any keywords:
 ```
 [{"row": row_index, "column": column_name, "value": result}, ...]
 ```
