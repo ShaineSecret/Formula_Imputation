@@ -1,0 +1,8 @@
+Champion,Pos,GP,PRate,BRate,PRateplusBRate,WRate,K,D,A,KDA,DPM
+Tahm Kench,Support,4,0.012,0.025,0.037,0.5,2,NaN,37,3.9,170
+Taliyah,Middle,3,0.009,0.006,0.015,0.33,5,9,20,2.8,395
+Thresh,Support,7,0.022,0.028,0.049,0.29,6,27,67,2.7,148
+Tristana,ADC,22,0.068,0.247,0.438,0.55,105,51,73,3.5,615
+Tristana,Middle,40,0.123,0.247,0.438,0.58,190,97,186,3.9,619
+Trundle,Jungle,1,0.003,0.003,0.006,0.0,2,1,5,7.0,280
+Twisted Fate,Middle,3,0.009,0.003,0.012,0.33,9,NaN,11,4.0,550
