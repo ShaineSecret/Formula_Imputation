@@ -68,7 +68,7 @@ Below is the format:
 "result_1": {"row": row_index, "column": column_name, "value": answer},
 }
 ###
-        """
+"""
         self.unprompt_formula_prompt = PromptTemplate.from_template(template=prompt_template, template_format="jinja2")
 
         return self.unprompt_formula_prompt
