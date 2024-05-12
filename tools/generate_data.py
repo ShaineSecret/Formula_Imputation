@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-21 20:54:42
-LastEditTime: 2024-05-11 20:22:17
+LastEditTime: 2024-05-12 14:11:23
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -166,8 +166,8 @@ class DataGenerator:
     
 if __name__ == "__main__":
     # sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula_Imputation/main_console.txt', sys.stdout)
-    data_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/greenTrip/greenTrip.csv"
-    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/greenTrip/mtaTax"
+    data_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/LPLChampion.csv"
+    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA"
     # bajaj
     # reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "CCI5", "MOM10", "ROC5", "RSI8"]
     # reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "CCI5", "MOM10", "ROC5"]
@@ -192,9 +192,16 @@ if __name__ == "__main__":
     #                                 sub_items=16, step=10, nan_items=1, nan_rate=0.1, row_protect=0, start_row=836, id_start=1)  
     # green_tripdata
     # reserve_col = ["lpep_pickup_datetime", "lpep_dropoff_datetime", "RatecodeID", "passengerCount", "tripDistance", "fareAmount", "extra","mtaTax", "tipAmount", "tollsAmount", "improvementSurcharge", "totalAmount", "congestionSurcharge"]
-    reserve_col = ["lpep_pickup_datetime", "lpep_dropoff_datetime", "RatecodeID", "passengerCount", "tripDistance", "fareAmount", "extra", "tipAmount", "tollsAmount", "improvementSurcharge", "totalAmount", "congestionSurcharge"]
+    # reserve_col = ["lpep_pickup_datetime", "lpep_dropoff_datetime", "RatecodeID", "passengerCount", "tripDistance", "fareAmount", "extra", "tipAmount", "tollsAmount", "improvementSurcharge", "totalAmount", "congestionSurcharge"]
     # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
     #                                 sub_items=1, step=10, nan_items=2, row_protect=0, start_row=0, id_start=0)    
+    # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
+    #                                 sub_items=15, step=30, nan_rate=0.1, row_protect=0, start_row=10, id_start=1)  
+    # LPLChampion
+    # reserve_col = ["Champion", "Pos", "GP", "PRate", "BRate", "PRateplusBRate", "WRate", "K", "D", "A", "KDA", "DPM"]
+    reserve_col = ["Champion", "Pos", "GP", "BRate", "PRate", "WRate", "PRateplusBRate", "K", "A", "D", "DPM"]
+    # data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
+    #                                 sub_items=1, step=7, nan_items=2, row_protect=0, start_row=508, id_start=0)    
     data_generator = DataGenerator(data_path=data_path, save_path=save_path, reserve_col=reserve_col,
-                                    sub_items=15, step=30, nan_rate=0.1, row_protect=0, start_row=10, id_start=1)  
+                                    sub_items=6, step=20, nan_items=2, nan_rate=0.1, row_protect=0, start_row=515, id_start=1)  
     print(data_generator.chunk_data_sequence())

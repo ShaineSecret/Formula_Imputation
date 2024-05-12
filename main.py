@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-11 19:10:34
+LastEditTime: 2024-05-12 15:20:45
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -271,8 +271,8 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 
 def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
     dirty_data = pd.read_csv(dirty_data_path)
-    dirty_data["lpep_pickup_datetime"] = dirty_data["lpep_pickup_datetime"].astype(str)
-    dirty_data["lpep_dropoff_datetime"] = dirty_data["lpep_dropoff_datetime"].astype(str)
+    dirty_data["Champion"] = dirty_data["Champion"].astype(str)
+    dirty_data["Pos"] = dirty_data["Pos"].astype(str)
     # dirty_data["Payment"] = dirty_data["Payment"].astype(str)
     try:
         import summary_imputed
@@ -541,7 +541,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    # subdirs = ["Height"]
+    subdirs = ["PRate", "PRateplusBRate"]
     # subdirs.remove("Bmi")
     
     print(subdirs)

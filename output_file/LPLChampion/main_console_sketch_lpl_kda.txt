@@ -1,0 +1,488 @@
+['KDA']
+******************************************* Now runing KDA *******************************************
+result_save_path
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA
+###################### Now extracting rule ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data
+###################### Now runing LPLChampion_dirty_0.csv ######################
+csv file id: 0
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Using the related Columns you find in Step 2, draft the solution for missing value imputation. The solution should be based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Remember the index in Python is 0-based, the fist number start with 0! Generate the rebuilt solution in Python code way. So be Extremly careful with the row index when rebuild your Python code. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Here is the data:
+   Champion      Pos  GP  PRate  BRate PRateplusBRate WRate    K    D    A  \
+0     Karma  Support  27  0.082  0.043          0.125   0.3   16   67  167   
+1  Kassadin   Middle  21  0.064  0.271          0.334  0.57  102   44  110   
+2    Kennen      Top  33    0.1  0.106          0.207  0.48   87  108  161   
+3   Kindred   Jungle   3  0.009  0.112          0.122   1.0   12    2   19   
+4   Kog'Maw      ADC   1  0.003    0.0          0.003   1.0    7    5    4   
+5   LeBlanc   Middle  25  0.076  0.201          0.277  0.52  107   40  127   
+6   Lee Sin   Jungle  54  0.164  0.274          0.441  0.61  177  130  384   
+
+    KDA  DPM  
+0   2.7  235  
+1   4.8  593  
+2   2.3  633  
+3  15.5  403  
+4   NaN  926  
+5   NaN  669  
+6   4.3  314  
+        
+###################### Now generating sketch /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv ######################
+###################### Here is the sketch answer ######################
+Step 1 Finding Missing value:
+
+We can use the pandas library in python to load the CSV file and find the missing values. The isnull() function can be used to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the CSV file
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+
+# Print the rows with missing values
+print(df[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The KDA column is calculated as (Kills + Assists) / Deaths. So, the related columns are 'K', 'D', and 'A'.
+
+Step 3 Drafting Solution:
+
+We can fill the missing values in the KDA column by calculating (Kills + Assists) / Deaths for the respective rows.
+
+Step 4 Calculating Intermediate Values:
+
+There are no unknown variables in the solution.
+
+Step 5 Finding Related Rows:
+
+We can find the values of other rows in the table that are needed in the imputation by using the loc function in pandas.
+
+```python
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Print the values of 'K', 'D', and 'A' columns for these rows
+print(missing_kda_rows[['K', 'D', 'A']])
+```
+
+Step 6 Calculating and Verifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Load the CSV file
+df = pd.read_csv('data.csv')
+
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Calculate the KDA for these rows
+df.loc[df['KDA'].isnull(), 'KDA'] = (missing_kda_rows['K'] + missing_kda_rows['A']) / missing_kda_rows['D']
+
+# Print the dataframe
+print(df)
+```
+###################### Here is the sketch for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv ######################
+Step 1 Finding Missing value:
+
+We can use the pandas library in python to load the CSV file and find the missing values. The isnull() function can be used to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the CSV file
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+
+# Print the rows with missing values
+print(df[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The KDA column is calculated as (Kills + Assists) / Deaths. So, the related columns are 'K', 'D', and 'A'.
+
+Step 3 Drafting Solution:
+
+We can fill the missing values in the KDA column by calculating (Kills + Assists) / Deaths for the respective rows.
+
+Step 4 Calculating Intermediate Values:
+
+There are no unknown variables in the solution.
+
+Step 5 Finding Related Rows:
+
+We can find the values of other rows in the table that are needed in the imputation by using the loc function in pandas.
+
+```python
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Print the values of 'K', 'D', and 'A' columns for these rows
+print(missing_kda_rows[['K', 'D', 'A']])
+```
+
+Step 6 Calculating and Verifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Load the CSV file
+df = pd.read_csv('data.csv')
+
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Calculate the KDA for these rows
+df.loc[df['KDA'].isnull(), 'KDA'] = (missing_kda_rows['K'] + missing_kda_rows['A']) / missing_kda_rows['D']
+
+# Print the dataframe
+print(df)
+```
+###################### Now rewriting code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv
+
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+Here is the python code sketch for you to rewrite:
+Step 1 Finding Missing value:
+
+We can use the pandas library in python to load the CSV file and find the missing values. The isnull() function can be used to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the CSV file
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+
+# Print the rows with missing values
+print(df[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The KDA column is calculated as (Kills + Assists) / Deaths. So, the related columns are 'K', 'D', and 'A'.
+
+Step 3 Drafting Solution:
+
+We can fill the missing values in the KDA column by calculating (Kills + Assists) / Deaths for the respective rows.
+
+Step 4 Calculating Intermediate Values:
+
+There are no unknown variables in the solution.
+
+Step 5 Finding Related Rows:
+
+We can find the values of other rows in the table that are needed in the imputation by using the loc function in pandas.
+
+```python
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Print the values of 'K', 'D', and 'A' columns for these rows
+print(missing_kda_rows[['K', 'D', 'A']])
+```
+
+Step 6 Calculating and Verifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Load the CSV file
+df = pd.read_csv('data.csv')
+
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Calculate the KDA for these rows
+df.loc[df['KDA'].isnull(), 'KDA'] = (missing_kda_rows['K'] + missing_kda_rows['A']) / missing_kda_rows['D']
+
+# Print the dataframe
+print(df)
+```
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+   Champion      Pos  GP  PRate  BRate PRateplusBRate WRate    K    D    A  \
+0     Karma  Support  27  0.082  0.043          0.125   0.3   16   67  167   
+1  Kassadin   Middle  21  0.064  0.271          0.334  0.57  102   44  110   
+2    Kennen      Top  33    0.1  0.106          0.207  0.48   87  108  161   
+3   Kindred   Jungle   3  0.009  0.112          0.122   1.0   12    2   19   
+4   Kog'Maw      ADC   1  0.003    0.0          0.003   1.0    7    5    4   
+5   LeBlanc   Middle  25  0.076  0.201          0.277  0.52  107   40  127   
+6   Lee Sin   Jungle  54  0.164  0.274          0.441  0.61  177  130  384   
+
+    KDA  DPM  
+0   2.7  235  
+1   4.8  593  
+2   2.3  633  
+3  15.5  403  
+4   NaN  926  
+5   NaN  669  
+6   4.3  314  
+            
+{'id': '006b0c4f-7c18-46ed-84b3-452ce9177a95', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-05-12 15:11:29', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Given data\ndata = {'Champion': ['Karma', 'Kassadin', 'Kennen', 'Kindred', 'KogMaw', 'LeBlanc', 'Lee Sin'],\n        'Pos': ['Support', 'Middle', 'Top', 'Jungle', 'ADC', 'Middle', 'Jungle'],\n        'GP': [27, 21, 33, 3, 1, 25, 54],\n        'PRate': [0.082, 0.064, 0.1, 0.009, 0.003, 0.076, 0.164],\n        'BRate': [0.043, 0.271, 0.106, 0.112, 0.0, 0.201, 0.274],\n        'PRateplusBRate': [0.125, 0.334, 0.207, 0.122, 0.003, 0.277, 0.441],\n        'WRate': [0.3, 0.57, 0.48, 1.0, 1.0, 0.52, 0.61],\n        'K': [16, 102, 87, 12, 7, 107, 177],\n        'D': [67, 44, 108, 2, 5, 40, 130],\n        'A': [167, 110, 161, 19, 4, 127, 384],\n        'KDA': [2.7, 4.8, 2.3, 15.5, np.nan, np.nan, 4.3],\n        'DPM': [235, 593, 633, 403, 926, 669, 314]}\n\n# Convert the data to DataFrame\ndf = pd.DataFrame(data)\n\n# Find the rows with missing values in the KDA column\nmissing_kda_rows = df.loc[df['KDA'].isnull()]\n\n# Calculate the KDA for these rows\ndf.loc[df['KDA'].isnull(), 'KDA'] = (missing_kda_rows['K'] + missing_kda_rows['A']) / missing_kda_rows['D']\n\n# Save the dataframe to csv\ndf.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)\n```\n### Python"}}], 'usage': {'completion_tokens': 552, 'prompt_tokens': 1054, 'total_tokens': 1606}}
+###################### Now generating code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv for 0 time ######################
+######################### Here is the rewrited code #################################
+### Python
+```python
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {'Champion': ['Karma', 'Kassadin', 'Kennen', 'Kindred', 'KogMaw', 'LeBlanc', 'Lee Sin'],
+        'Pos': ['Support', 'Middle', 'Top', 'Jungle', 'ADC', 'Middle', 'Jungle'],
+        'GP': [27, 21, 33, 3, 1, 25, 54],
+        'PRate': [0.082, 0.064, 0.1, 0.009, 0.003, 0.076, 0.164],
+        'BRate': [0.043, 0.271, 0.106, 0.112, 0.0, 0.201, 0.274],
+        'PRateplusBRate': [0.125, 0.334, 0.207, 0.122, 0.003, 0.277, 0.441],
+        'WRate': [0.3, 0.57, 0.48, 1.0, 1.0, 0.52, 0.61],
+        'K': [16, 102, 87, 12, 7, 107, 177],
+        'D': [67, 44, 108, 2, 5, 40, 130],
+        'A': [167, 110, 161, 19, 4, 127, 384],
+        'KDA': [2.7, 4.8, 2.3, 15.5, np.nan, np.nan, 4.3],
+        'DPM': [235, 593, 633, 403, 926, 669, 314]}
+
+# Convert the data to DataFrame
+df = pd.DataFrame(data)
+
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Calculate the KDA for these rows
+df.loc[df['KDA'].isnull(), 'KDA'] = (missing_kda_rows['K'] + missing_kda_rows['A']) / missing_kda_rows['D']
+
+# Save the dataframe to csv
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+```
+### Python
+Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/code/LPLChampion_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/code/LPLChampion_dirty_0_imputed.py #########################
+   row_index column_index
+0          4          KDA
+1          5          KDA
+   row_index column_index
+0          4          KDA
+1          5          KDA
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/sketch_data/LPLChampion_dirty_0_imputed.csv
+###################### Extracting Rule Imputation for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv Successful ####################
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0            2.20             2.2
+1            5.85             5.9
+###################### Here is the right rule extracted in Python code ######################
+Imputation Correct 2
+Total: 2
+Accuracy: 1.0
+### Python
+
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {'Champion': ['Karma', 'Kassadin', 'Kennen', 'Kindred', 'KogMaw', 'LeBlanc', 'Lee Sin'],
+        'Pos': ['Support', 'Middle', 'Top', 'Jungle', 'ADC', 'Middle', 'Jungle'],
+        'GP': [27, 21, 33, 3, 1, 25, 54],
+        'PRate': [0.082, 0.064, 0.1, 0.009, 0.003, 0.076, 0.164],
+        'BRate': [0.043, 0.271, 0.106, 0.112, 0.0, 0.201, 0.274],
+        'PRateplusBRate': [0.125, 0.334, 0.207, 0.122, 0.003, 0.277, 0.441],
+        'WRate': [0.3, 0.57, 0.48, 1.0, 1.0, 0.52, 0.61],
+        'K': [16, 102, 87, 12, 7, 107, 177],
+        'D': [67, 44, 108, 2, 5, 40, 130],
+        'A': [167, 110, 161, 19, 4, 127, 384],
+        'KDA': [2.7, 4.8, 2.3, 15.5, np.nan, np.nan, 4.3],
+        'DPM': [235, 593, 633, 403, 926, 669, 314]}
+
+# Convert the data to DataFrame
+df = pd.DataFrame(data)
+
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Calculate the KDA for these rows
+df.loc[df['KDA'].isnull(), 'KDA'] = (missing_kda_rows['K'] + missing_kda_rows['A']) / missing_kda_rows['D']
+
+# Save the dataframe to csv
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+```
+### Python
+###################### Now Summary rule ######################
+######################### Here is the gpt summary query #################################
+
+Assume you are a code rewriter, you are given a code focus on imputation of missing value in a particular dataset. Please rewrite this code into a function, so it can take any dirty dataset with the same structure. The input of the function is the dirty dataset, clean_data_save_path.
+You need to find the missing values index of the dirty data in the python function.
+Here is the requirement:
+The name of the function is "impute_missing_value".
+Give only the Python code for your reply. Do not generate any other information! Do not write any explanation!
+And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+You must turn this data as DadaFrame in your python code. Here is the code:
+### Python
+
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {'Champion': ['Karma', 'Kassadin', 'Kennen', 'Kindred', 'KogMaw', 'LeBlanc', 'Lee Sin'],
+        'Pos': ['Support', 'Middle', 'Top', 'Jungle', 'ADC', 'Middle', 'Jungle'],
+        'GP': [27, 21, 33, 3, 1, 25, 54],
+        'PRate': [0.082, 0.064, 0.1, 0.009, 0.003, 0.076, 0.164],
+        'BRate': [0.043, 0.271, 0.106, 0.112, 0.0, 0.201, 0.274],
+        'PRateplusBRate': [0.125, 0.334, 0.207, 0.122, 0.003, 0.277, 0.441],
+        'WRate': [0.3, 0.57, 0.48, 1.0, 1.0, 0.52, 0.61],
+        'K': [16, 102, 87, 12, 7, 107, 177],
+        'D': [67, 44, 108, 2, 5, 40, 130],
+        'A': [167, 110, 161, 19, 4, 127, 384],
+        'KDA': [2.7, 4.8, 2.3, 15.5, np.nan, np.nan, 4.3],
+        'DPM': [235, 593, 633, 403, 926, 669, 314]}
+
+# Convert the data to DataFrame
+df = pd.DataFrame(data)
+
+# Find the rows with missing values in the KDA column
+missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+# Calculate the KDA for these rows
+df.loc[df['KDA'].isnull(), 'KDA'] = (missing_kda_rows['K'] + missing_kda_rows['A']) / missing_kda_rows['D']
+
+# Save the dataframe to csv
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+```
+### Python
+            
+######################### Here is the summary #################################
+```python
+import pandas as pd
+import numpy as np
+
+def impute_missing_value(dirty_dataset, clean_data_save_path):
+    # Convert the data to DataFrame
+    df = pd.DataFrame(dirty_dataset)
+
+    # Find the rows with missing values in the KDA column
+    missing_kda_rows = df.loc[df['KDA'].isnull()]
+
+    # Calculate the KDA for these rows
+    df.loc[df['KDA'].isnull(), 'KDA'] = (missing_kda_rows['K'] + missing_kda_rows['A']) / missing_kda_rows['D']
+
+    # Save the dataframe to csv
+    df.to_csv(clean_data_save_path, index=False)
+```
+###################### Now runing LPLChampion_dirty_1.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_1.csv
+csv file id: 1
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/sketch_data/LPLChampion_dirty_1_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           2.356             2.4
+1           3.152             3.2
+2           5.078             5.1
+3           2.692             2.7
+4           3.995             4.0
+Result of KDA LPLChampion_dirty_1.csv, acc_num: 5, total: 5, accuracy: 1.0
+Imputation Correct in round KDA LPLChampion_dirty_1.csv: 5
+Total in round KDA LPLChampion_dirty_1.csv: 5
+Accuracy in round KDA LPLChampion_dirty_1.csv: 1.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_2.csv
+csv file id: 2
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/sketch_data/LPLChampion_dirty_2_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           2.250             2.3
+1           4.267             4.3
+2           3.349             3.3
+3           2.429             2.4
+4          10.500            10.5
+5           1.833             1.8
+6           3.000             3.0
+Result of KDA LPLChampion_dirty_2.csv, acc_num: 7, total: 7, accuracy: 1.0
+Imputation Correct in round KDA LPLChampion_dirty_2.csv: 12
+Total in round KDA LPLChampion_dirty_2.csv: 12
+Accuracy in round KDA LPLChampion_dirty_2.csv: 1.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv
+csv file id: 3
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/sketch_data/LPLChampion_dirty_3_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           2.891             2.9
+1           6.000             6.0
+2           3.714             3.7
+3           2.934             2.9
+Result of KDA LPLChampion_dirty_3.csv, acc_num: 4, total: 4, accuracy: 1.0
+Imputation Correct in round KDA LPLChampion_dirty_3.csv: 16
+Total in round KDA LPLChampion_dirty_3.csv: 16
+Accuracy in round KDA LPLChampion_dirty_3.csv: 1.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_4.csv
+csv file id: 4
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/sketch_data/LPLChampion_dirty_4_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           5.500             5.5
+1           1.640             1.6
+2           4.522             4.5
+3           1.200             1.2
+Result of KDA LPLChampion_dirty_4.csv, acc_num: 4, total: 4, accuracy: 1.0
+Imputation Correct in round KDA LPLChampion_dirty_4.csv: 20
+Total in round KDA LPLChampion_dirty_4.csv: 20
+Accuracy in round KDA LPLChampion_dirty_4.csv: 1.0
+All Imputation Correct in KDA: 20
+All Total in KDA: 20
+All Accuracy in KDA : 1.0
+Error ids: []
+Program ran in 66.3248770236969 seconds.
