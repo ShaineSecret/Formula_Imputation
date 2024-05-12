@@ -50,24 +50,19 @@ class UnpromptGeneratorFormula(AnswerGenerator):
 
         prompt_template = """
 You are a data scientist and you have a CSV table with missing values denoted as NaN. 
-The first row is reserved for header with column names. You should give the answer for each missing value.
-Omitting any missing value is not allowed. 
+The first row is reserved for header with column names. Try to find out the missing value.
 
 Here is the data:
 {{data}}
 
-Here is the requirement of output answer:
-You must format answer in JSON style and do not generate extra field.
-1. The "row" field represents the row index of missing value
-2. The "column" field represents the column name of missing value
-3. The "value" field represents your answer, use 0 if no result
-Append more results if you observe more missing values.
-Below is the format:
-### json
-{
-"result_1": {"row": row_index, "column": column_name, "value": answer},
-}
-###
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+Below is a sample:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
 """
         self.unprompt_formula_prompt = PromptTemplate.from_template(template=prompt_template, template_format="jinja2")
 
@@ -119,16 +114,16 @@ Below is the format:
         return unprompt_answer, unprompt_answer_file_path
     
 
-if __name__ == "__main__":
-    llm = UnpromptGeneratorFormula(
-        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
-        API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
-        model="gpt4"
-    )
-    print(llm.run())
+# if __name__ == "__main__":
+#     llm = UnpromptGeneratorFormula(
+#         # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+#         dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+#         API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
+#         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
+#         result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
+#         model="gpt4"
+#     )
+#     print(llm.run())
     # print(llm.prompt_generate())
     # print(llm.query_generate())
     # print(llm.answer())

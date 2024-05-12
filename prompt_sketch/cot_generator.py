@@ -50,25 +50,21 @@ class CotGeneratorFormula(AnswerGenerator):
 
         prompt_template = """        
 You are a data scientist and you have a CSV table with missing values denoted as NaN. 
-The first row is reserved for header with column names. You should give the answer for each missing value.
-Omitting any missing value is not allowed. Always start your answer with "Let's think step by step ..."
+The first row is reserved for header with column names. Try to find out the missing value.
+You must always start your reply with "Let's think step by step"
 
 Here is the data:
 {{data}}
 
-Here is the requirement of output answer:
-You must format answer in JSON style and do not generate extra field.
-1. The "row" field represents the row index of missing value
-2. The "column" field represents the column name of missing value
-3. The "value" field represents your answer, use 0 if no result
-Append more results if you observe more missing values.
-Below is the format:
-### json
-{
-"result_1": {"row": row_index, "column": column_name, "value": answer},
-}
-###
-        """
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+Below is a sample:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+"""
         self.cot_formula_prompt = PromptTemplate.from_template(template=prompt_template, template_format="jinja2")
 
         return self.cot_formula_prompt

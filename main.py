@@ -244,7 +244,7 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
     print(csv_folder)
 
     # 打印当前处理的规则文件名
-    print(f"###################### Now runing {extract_rule_file} ######################")
+    print(f"###################### Now running {extract_rule_file} ######################")
 
     # 根据文件名构建脏数据和原始数据的路径
     dirty_data_path = os.path.join(csv_folder, extract_rule_file)
