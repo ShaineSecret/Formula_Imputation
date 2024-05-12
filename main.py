@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-11 01:17:45
+LastEditTime: 2024-05-11 19:10:34
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -271,9 +271,9 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 
 def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
     dirty_data = pd.read_csv(dirty_data_path)
-    dirty_data["InvoiceID"] = dirty_data["InvoiceID"].astype(str)
-    dirty_data["ProductLine"] = dirty_data["ProductLine"].astype(str)
-    dirty_data["Payment"] = dirty_data["Payment"].astype(str)
+    dirty_data["lpep_pickup_datetime"] = dirty_data["lpep_pickup_datetime"].astype(str)
+    dirty_data["lpep_dropoff_datetime"] = dirty_data["lpep_dropoff_datetime"].astype(str)
+    # dirty_data["Payment"] = dirty_data["Payment"].astype(str)
     try:
         import summary_imputed
         importlib.reload(summary_imputed)
@@ -587,7 +587,7 @@ def main(csv_special_files=None):
             extracted_rule, extracted_rule_path = rule_extract(config, csv_folder, extract_rule_file)
             # print(extracted_rule == None, extracted_rule, '==================')
             if extracted_rule == None:
-                        print(f"!!!!!!!!!!!!!!!!!!! Extract rule failed {sub_variable} !!!!!!!!!!!!!!!!!!!")
+                print(f"!!!!!!!!!!!!!!!!!!! Extract rule failed {sub_variable} !!!!!!!!!!!!!!!!!!!")
             print(f"###################### Now Summary rule ######################")
             extracted_rule = get_summary(config, extracted_rule, initial_result_save_path)
         # if sub_variable == "ema5":

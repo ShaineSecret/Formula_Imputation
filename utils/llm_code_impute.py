@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-14 21:47:16
-LastEditTime: 2024-05-08 01:36:59
+LastEditTime: 2024-05-11 16:25:22
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -362,10 +362,10 @@ You must turn this data as DadaFrame in your python code. Here is the data:
                 print("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
                 print(f"执行失败: {e}")
                 # 代码再次重写
-                rewrite_again = rewrite_code + str(e)
-                print(f"Here is the code need to be rewrited agian {rewrite_again}")
-                self.rewrited_code = self.code_rewrite(rewrite_again)
-                rewrite_code = self.rewrited_code
+                # rewrite_again = rewrite_code + str(e)
+                # print(f"Here is the code need to be rewrited agian {rewrite_again}")
+                # self.rewrited_code = self.code_rewrite(rewrite_again)
+                # rewrite_code = self.rewrited_code
 
         if not script_executed:
             clean_data_path = self.dirty_data_path

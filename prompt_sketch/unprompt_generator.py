@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-19 15:19:38
-LastEditTime: 2024-05-04 20:47:06
+LastEditTime: 2024-05-11 12:10:53
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -94,7 +94,7 @@ Give only the json file for your reply, and follow the format extremly. Do not g
             self.response: The response of COT from the API.
             answer_file_path: The path of the COT answer file.
         """
-        self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
+        # self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
         # Save the response as a JSON file (optional)
         self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
         # Save the response as a JSON file (optional)
