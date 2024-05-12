@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-12 15:20:45
+LastEditTime: 2024-05-12 19:37:50
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -541,7 +541,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    subdirs = ["PRate", "PRateplusBRate"]
+    subdirs = ["K", "D"]
     # subdirs.remove("Bmi")
     
     print(subdirs)
