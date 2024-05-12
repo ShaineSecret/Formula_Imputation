@@ -49,22 +49,25 @@ class CotGeneratorFormula(AnswerGenerator):
         """
 
         prompt_template = """        
-Assume that you are a data scientist and you have a CSV table with missing values denoted as NaN. 
+You are a data scientist and you have a CSV table with missing values denoted as NaN. 
 The first row is reserved for header with column names. You should give the answer for each missing value.
-Omitting any missing value is not allowed.
+Omitting any missing value is not allowed. Always start your answer with "Let's think step by step ..."
 
 Here is the data:
 {{data}}
 
-You must format your answer in JSON style. Do not generate extra field! Do not generate other information!
-Below is the template of format. You must append more results based on number of missing values!
+Here is the requirement of output answer:
+You must format answer in JSON style and do not generate extra field.
+1. The "row" field represents the row index of missing value
+2. The "column" field represents the column name of missing value
+3. The "value" field represents your answer, use 0 if no result
+You should add more results based on the number of missing values you observed.
+Below is the format:
 ### json
 {
-"result_1": {"row": the row index of missing value, "column": the column name of missing value, "value": your answer},
+"result_1": {"row": row_index, "column": column_name, "value": answer},
 }
-### json
-
-Please start your answer with "Let's think step by step"
+###
         """
         self.cot_formula_prompt = PromptTemplate.from_template(template=prompt_template, template_format="jinja2")
 
@@ -129,16 +132,16 @@ Please start your answer with "Let's think step by step"
         return cot_answer, cot_answer_file_path
     
 
-if __name__ == "__main__":
-    llm = CotGeneratorFormula(
-        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
-        API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
-        model="gpt4"
-    )
-    llm.run()
+# if __name__ == "__main__":
+#     llm = CotGeneratorFormula(
+#         # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+#         dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+#         API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
+#         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
+#         result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
+#         model="gpt4"
+#     )
+#     llm.run()
     # print(llm.prompt_generate())
     # print(llm.query_generate())
     # print(llm.answer())

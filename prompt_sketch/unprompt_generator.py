@@ -49,20 +49,25 @@ class UnpromptGeneratorFormula(AnswerGenerator):
         """
 
         prompt_template = """
-Assume that you are a data scientist and you have a CSV table with missing values denoted as NaN. 
+You are a data scientist and you have a CSV table with missing values denoted as NaN. 
 The first row is reserved for header with column names. You should give the answer for each missing value.
-Omitting any missing value is not allowed.
+Omitting any missing value is not allowed. 
 
 Here is the data:
 {{data}}
 
-You must format your answer in JSON style. Do not generate extra field! Do not generate other information!
-Below is the template of format. You must append more results based on number of missing values!
+Here is the requirement of output answer:
+You must format answer in JSON style and do not generate extra field.
+1. The "row" field represents the row index of missing value
+2. The "column" field represents the column name of missing value
+3. The "value" field represents your answer, use 0 if no result
+Append more results if you observe more missing values.
+Below is the format:
 ### json
 {
-"result_1": {"row": the row index of missing value, "column": the column name of missing value, "value": your answer},
+"result_1": {"row": row_index, "column": column_name, "value": answer},
 }
-### json
+###
         """
         self.unprompt_formula_prompt = PromptTemplate.from_template(template=prompt_template, template_format="jinja2")
 
