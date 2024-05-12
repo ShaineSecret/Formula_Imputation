@@ -61,7 +61,7 @@ You must format answer in JSON style and do not generate extra field.
 1. The "row" field represents the row index of missing value
 2. The "column" field represents the column name of missing value
 3. The "value" field represents your answer, use 0 if no result
-You should add more results based on the number of missing values you observed.
+Append more results if you observe more missing values.
 Below is the format:
 ### json
 {
