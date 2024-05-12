@@ -92,7 +92,7 @@ Below is a sample:
             self.response: The response of COT from the API.
             answer_file_path: The path of the COT answer file.
         """
-        # self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
+        self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
         # Save the response as a JSON file (optional)
         response_file_path = autoname_save_file(self.save_answer_path + '/response/unprompt_response', self.dirty_data_path, "json")
         json_data = json.dumps(self.response, indent=4)
