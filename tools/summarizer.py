@@ -40,7 +40,8 @@ Here is the requirement:
 Import the same packages as the original code in the beginning. You must not change any packages! 
 The name of the new function is "impute_missing_value", with two arguments: "dirty_data", "clean_data_save_path".
 At the beginning of the function inside, you should convert "dirty_data" as DataFrame via pd.DataFrame() method.
-Remove the line of codes for unit test and debugging if observed. 
+Remove the line of codes for unit test and debugging if observed.
+Remove lines of code using `print()`  
 
 Here is the original code:
 {code}

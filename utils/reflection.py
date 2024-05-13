@@ -8,7 +8,7 @@ Version:
 '''
 import os
 import json
-import requests
+import re
 import sys
 # sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
 from langchain.prompts import PromptTemplate
@@ -46,6 +46,7 @@ class SketchReflector:
         # self.model = 'gpt4'
         self.response = None
         self.response_file_path = None
+        self.sketch_regex = re.compile(r'### New Sketch\n(.*)\n### New Sketch', flags=re.S)
 
     def prompt_generate(self):
         """
@@ -55,15 +56,16 @@ class SketchReflector:
         """
         prompt_template = """
 You are an advanced reasoning agent that can improve based on self-reflection. 
-You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. 
-You were unsuccessful in imputing missing values in the dirty table for some reason.
+You will be given a previous sketch that build a Python function for missing value imputation on table.
+The Python code output or exception error will be provided for reflection too.
+The previous sketch were unsuccessful for some reason, so you need reflect the failure and write a new sketch.
 
-Here are some hints for your reflection on wrong sketch, code output and error:
-First of all, go through the column names of dirty data and infer what the topic of the table.
-1. Reflect sketch step 1 to see if impute on the correct columns that have missing value.
-2. Reflect sketch step 2 to see if use proper columns. For example, the column with numerical value should be considered. 
-3. Reflect sketch step 3 to sse if formula is too complicated. Make sure it was generated based columns in sketch step 1 and 2 with simple calculation.
-4. Reflect sketch step 4 to see if all the unit tests get passed. Otherwise, you should modify the calculation of formula. 
+Here are some hints for your reflection on failure:
+1. Reflect sketch step 1 to check if impute on the correct columns that have missing value.
+2. Reflect sketch step 2 to check if use proper columns. For example, some columns may be meaningless for formula calculation even though the value is in numeric format, such as Order ID, postcode, Age. 
+3. Reflect sketch step 3 to check if use proper calculation in formula. The formula should work at single row-level. Also, pay attention to proper scaling of field value.
+4. Reflect sketch step 3 again to check if the overall function design is correct. Don't make it complicated by using many conditional logics.
+4. Reflect sketch step 4 to check if all the unit tests get passed. If all tests fail, you must update the function design. If some tests fail, you must update the calculation of formula.
 
 Here is the dirty data:
 {dirty_data}
@@ -71,20 +73,19 @@ Here is the dirty data:
 Here is the wrong sketch to reflect:
 {wrong_sketch}
 
-Here is the running output from code :
+Here is the code output:
 {code_output}
 
 Here is the requirement of writing new sketch:
-Diagnose a possible reason for failure or phrasing discrepancy in a few sentences based on the hints.
-Write a new sketch for the missing value imputation of the dirty data.
-You should always follow the same steps as the wrong sketch when writing new sketch. This is extremely important!
+Write a new sketch for the missing value imputation.
+You should always follow the same steps as the previous sketch when writing new sketch. This is extremely important!
+For each sketch step, you can use determined words to finalize findings based on code output if you think no need edit this step.
 You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! This is important!
 
 You must format your answer as below, do not change any keywords:
-### Diagnosis:
-write your diagnosis here
-### New Sketch:
+### New Sketch
 write your new sketch here
+### New Sketch
 """
         prompt = PromptTemplate.from_template(prompt_template)
         return prompt
@@ -158,9 +159,10 @@ write your new sketch here
         print("###################################### Here is the reflection answer ######################################")
         # self.response = self.response["choices"][0]["message"]["content"]
         print(self.response)
-        parts = self.response.split("New Sketch")
-        if len(parts) > 1:
-            self.response = parts[1]
+        # parts = self.response.split("New Sketch")
+        result = self.sketch_regex.search(self.response)
+        if result:
+            self.response = result.group(0)
         else:
             self.response = self.response.strip()
         # 返回答案和答案文件路径

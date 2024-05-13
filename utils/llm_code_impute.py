@@ -22,7 +22,6 @@ from langchain.prompts import load_prompt
 import pandas as pd
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
-pycode_re = re.compile(r'```(?:python)\n(.*)\n```')
 
 class llmFormulaImputation:
 
@@ -87,10 +86,10 @@ class llmFormulaImputation:
         # 设置rewrite的prompt
         if self.extract_rule == None:
             prompt_template = """
-Assume you are a code rewriter, you are given some python code blocks with descriptions on tabular data imputation task. 
+Assume you are a professional code writer, you are given some python code blocks with descriptions on tabular data imputation task.
+You need to compose code blocks into a single one following the Python coding syntax.
 
 Here is the writing requirement:
-You must trust the original code. Do not change or rename any existing variables.
 You must load CSV data as DataFrame in your python code from path {input_path}
 The Python code need to save the dataset in csv format after imputation to path {save_path}
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here!
@@ -247,7 +246,7 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         # 输出结果
         print(missing_values_locations[['row_index', 'column_index']])
         clean_data = dirty_data
-        print(missing_values_locations[['row_index', 'column_index']])
+        # print(missing_values_locations[['row_index', 'column_index']])
         for item in range(missing_values_locations.shape[0]):
                 row = missing_values_locations.loc[item]['row_index']
                 col = missing_values_locations.loc[item]['column_index']
