@@ -43,6 +43,10 @@ class llmFormulaImputation:
         self.model = model
         self.sketch_response = sketch_response
         self.extract_rule = extract_rule
+
+        # load sketch response
+        self.code_retrieve_allsktech()
+
     def code_retrieve_allsktech(self):
         """
         从指定路径加载并解析sketch响应文件,将解析结果存储在实例变量中。
@@ -70,8 +74,6 @@ class llmFormulaImputation:
         # 从响应中提取并处理sketch的步骤内容（1到7步）
         # self.sketch_step1_to_7 = self.sketch_response["choices"][0]["message"]["content"]
         self.sketch_step1_to_7 = de_escape_char(self.sketch_step1_to_7)  # 对特殊字符进行反转义处理
-
-        return self.sketch_step1_to_7
     
     # 废弃
 
@@ -80,21 +82,21 @@ class llmFormulaImputation:
         # 加载含有缺失值的数据
         # current_path = os.path.dirname(__file__)
         # print(current_path)
-        if rewrite_again != None:
-            self.sketch_step1_to_7 = rewrite_again
+        # if rewrite_again != None:
+        #     self.sketch_step1_to_7 = rewrite_again
         # dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
         # 设置rewrite的prompt
-        if self.extract_rule == None:
-            prompt_template = """
-Assume you are a professional code writer, you are given some python code blocks with descriptions on tabular data imputation task.
-You need to compose code blocks into a single one following the Python coding syntax.
+        # if self.extract_rule == None:
+        prompt_template = """
+You are a professional Python programmer. You are given steps of code blocks with description on tabular data imputation task.
+You need to assemble code blocks into a unified python file. 
 
 Here is the writing requirement:
-You must load CSV data as DataFrame in your python code from path {input_path}
-The Python code need to save the dataset in csv format after imputation to path {save_path}
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here!
+Always read CSV table as DataFrame from path {input_path} in the beginning and use it to build unit test.
+You are not allowed to change the order of steps, or add and remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
  
-Here is the python code blocks for you to rewrite:
+Here is the python code blocks:
 {code}
 
 Here is the output format:
@@ -102,39 +104,36 @@ Here is the output format:
 New python code
 ### Python
             """
-        else:
-            prompt_template = """
-Assume you are a code rewriter, and you are given with a python code for imputation task as a example. You are require to rewrite a new python code for imputation of a new dataset, using the same method as the example. The new python code should take the given data for input and fill in the missing value of it.
-When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value! And pay attention to the change of index in new pythond code for imputation in new dataset.
-You must turn this data as DadaFrame of pandas in your python code.
-The Python code need to save the dataset in csv format after imputation in this path {save_path} .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-Here is the code for you to rewrite:
-{code}
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-{data}
-            """
+#         else:
+#             prompt_template = """
+# Assume you are a code rewriter, and you are given with a python code for imputation task as a example. You are require to rewrite a new python code for imputation of a new dataset, using the same method as the example. The new python code should take the given data for input and fill in the missing value of it.
+# When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value! And pay attention to the change of index in new pythond code for imputation in new dataset.
+# You must turn this data as DadaFrame of pandas in your python code.
+# The Python code need to save the dataset in csv format after imputation in this path {save_path} .
+# Here is the requirement:
+# Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+# ### Python
+# put only your rewrited python code here.
+# ### Python
+#
+# Here is the code for you to rewrite:
+# {code}
+#
+# You must turn this data as DadaFrame in your python code. Here is the data:
+# {data}
+#             """
         prompt = PromptTemplate.from_template(template=prompt_template)
 
-        """
-        使用step1 - step7的rewrite
-        """
         # with open(self.sketch_response_path, 'r') as file:
         #     self.sketch_response = json.load(file)
         # self.sketch_step1_to_7 = self.sketch_response["choices"][0]["message"]["content"]
         # self.sketch_step1_to_7 = de_escape_char(self.sketch_step1_to_7)
 
         # clean_data_save_path = self.result_save_path + '/data'
-        self.temp_data_save_path = autoname_save_file(self.result_save_path+ '/data_temp', self.dirty_data_path, "csv")
-        print(self.temp_data_save_path)
+        # self.temp_data_save_path = autoname_save_file(self.result_save_path+ '/data_temp', self.dirty_data_path, "csv")
+        # print(self.temp_data_save_path)
         # 完成prompt构建，按照上面template
-        self.impute_query = prompt.format(input_path=self.dirty_data_path, code=self.sketch_step1_to_7, save_path=self.temp_data_save_path)
+        self.impute_query = prompt.format(input_path=self.dirty_data_path, code=self.sketch_step1_to_7)
         print(self.impute_query)
 
         # 仅使用step 7的rewrite】
@@ -204,8 +203,11 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         print("######################### code run successfully, code data in path: {} #########################".format(code_save_path))
 
         return code_save_path, code_result
-    
+
+
+
     def get_clean_data(self):
+        # Deprecated Method
         """
         根据临时清洁数据对原始脏数据进行缺失值填补,并将结果保存为CSV文件。
 
@@ -273,8 +275,6 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         """
         # 获取原始草稿代码
         # print(f"###################### Here is the sketch for {self.dirty_data_path} ######################")
-        sketch_code = self.code_retrieve_allsktech()
-        # print(sketch_code)
         print(f"###################### Now rewriting code {self.dirty_data_path} ######################")
         # 代码重写
         rewrite_code = self.code_rewrite()
@@ -295,18 +295,18 @@ You must turn this data as DadaFrame in your python code. Here is the data:
             # self.rewrited_code = self.code_rewrite(rewrite_again)
             # rewrite_code = self.rewrited_code
 
-        if not script_executed:
-            clean_data_path = self.dirty_data_path
-            # raise Exception(f"多次尝试执行Python脚本均失败, 数据源{self.dirty_data_path}")
-        else:
-            # 尝试获取清理后的数据路径
-            try:
-                clean_data_path = self.get_clean_data()
-            except Exception as e:
-                print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to imputate $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
-                print(f"用temp_data填充缺失值失败: {e}")
-                clean_data_path = self.dirty_data_path
-        return clean_data_path, rewrite_code, code_save_path, code_output
+        # if not script_executed:
+        #     clean_data_path = self.dirty_data_path
+        #     # raise Exception(f"多次尝试执行Python脚本均失败, 数据源{self.dirty_data_path}")
+        # else:
+        #     # 尝试获取清理后的数据路径
+        #     try:
+        #         clean_data_path = self.get_clean_data()
+        #     except Exception as e:
+        #         print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to imputate $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+        #         print(f"用temp_data填充缺失值失败: {e}")
+        #         clean_data_path = self.dirty_data_path
+        return rewrite_code, code_save_path, code_output
     # 废弃
     # def code_llm_imputation_formula(self):
     #     """

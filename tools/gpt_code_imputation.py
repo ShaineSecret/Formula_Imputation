@@ -48,7 +48,7 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
     {data}
     """
     prompt = PromptTemplate.from_template(template=prompt_template)
-    dirty_data = load_formula_data(dirty_data_path=dirty_data_path, read_type=str)
+    dirty_data = load_formula_data(dirty_data_path=dirty_data_path)
     missing_value_columns = dirty_data.columns[dirty_data.isnull().any()].tolist()
     data_save_path = autoname_save_file(result_save_path + '/data/code_data', dirty_data_path, "csv")
     impute_query = prompt.format(data=dirty_data.to_string(),

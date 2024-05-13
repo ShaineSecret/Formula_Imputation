@@ -46,7 +46,7 @@ class SketchReflector:
         # self.model = 'gpt4'
         self.response = None
         self.response_file_path = None
-        self.sketch_regex = re.compile(r'### New Sketch\n(.*)\n### New Sketch', flags=re.S)
+        self.sketch_regex = re.compile(r'### New Sketch\n(.*)', flags=re.S)
 
     def prompt_generate(self):
         """
@@ -57,15 +57,20 @@ class SketchReflector:
         prompt_template = """
 You are an advanced reasoning agent that can improve based on self-reflection. 
 You will be given a previous sketch that build a Python function for missing value imputation on table.
-The Python code output or exception error will be provided for reflection too.
+The Python running output will be provided for reflection too.
 The previous sketch were unsuccessful for some reason, so you need reflect the failure and write a new sketch.
 
-Here are some hints for your reflection on failure:
-1. Reflect sketch step 1 to check if impute on the correct columns that have missing value.
-2. Reflect sketch step 2 to check if use proper columns. For example, some columns may be meaningless for formula calculation even though the value is in numeric format, such as Order ID, postcode, Age. 
-3. Reflect sketch step 3 to check if use proper calculation in formula. The formula should work at single row-level. Also, pay attention to proper scaling of field value.
-4. Reflect sketch step 3 again to check if the overall function design is correct. Don't make it complicated by using many conditional logics.
-4. Reflect sketch step 4 to check if all the unit tests get passed. If all tests fail, you must update the function design. If some tests fail, you must update the calculation of formula.
+Here are some hints for your reflection on sketch:
+Reflect sketch step 1 to check if find the target columns that have missing values. You should refer to the code output. 
+Reflect sketch step 2 to check if use proper columns. You can start with two columns to build formula. For example, some columns may be meaningless for calculation even though the value is in numeric format, such as Order ID, postcode, Age. 
+Reflect sketch step 3 to check if the formula is correct. For example, is the formula conflicts to your domain knowledge?
+Reflect sketch step 4 to check if the unit tests are in correct settings. For example, when comparing on floating values, you should round them with a bit error tolerance.
+
+Here are some hints for your reflection on code output:
+If code error occurred, you should suggest where to debug based on error content. 
+If all unit tests fail, you should consider using other columns from dataset or update the function design.
+If some unit tests fail, you should update the calculation of formula to make all tests pass.
+
 
 Here is the dirty data:
 {dirty_data}
@@ -76,11 +81,11 @@ Here is the wrong sketch to reflect:
 Here is the code output:
 {code_output}
 
-Here is the requirement of writing new sketch:
-Write a new sketch for the missing value imputation.
-You should always follow the same steps as the previous sketch when writing new sketch. This is extremely important!
-For each sketch step, you can use determined words to finalize findings based on code output if you think no need edit this step.
+Here is the requirement of writing new sketch: 
 You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! This is important!
+You can clearly specify output after reflection when writing new sketch. For example, specify Step 1 column with missing values and Step 2 related columns based on the code output
+If all unit tests pass in code output, you must write keyword phrase "###TERMINATION###" in new sketch.
+User can not reply you. Do not generate any other information!
 
 You must format your answer as below, do not change any keywords:
 ### New Sketch
@@ -102,7 +107,7 @@ write your new sketch here
         :return: The generated query string that is filled with specific data.
         """
         # Load dirty data from a specified path, convert it into string format
-        dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
+        dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path)
         # Use the prompt template to format the query, incorporating the wrong sketch
         # and the loaded dirty data
 
@@ -160,9 +165,9 @@ write your new sketch here
         # self.response = self.response["choices"][0]["message"]["content"]
         print(self.response)
         # parts = self.response.split("New Sketch")
-        result = self.sketch_regex.search(self.response)
+        result = self.sketch_regex.match(self.response)
         if result:
-            self.response = result.group(0)
+            self.response = result.group(1)
         else:
             self.response = self.response.strip()
         # 返回答案和答案文件路径

@@ -73,7 +73,7 @@ class AnswerGenerator(object):
         """
 
         # 加载脏数据
-        dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
+        dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path)
         # 使用数据填充查询模板
         self.formatted_query = prompt_format.format(data=dirty_data.to_string())
         print(self.formatted_query)
@@ -103,15 +103,15 @@ class AnswerGenerator(object):
         pass
     
 
-if __name__ == "__main__":
-    llm = AnswerGenerator(
-        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt",
-        API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        save_answer_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result/sketch_answer",
-        model="gpt4"
-    )
-    print(llm.prompt_generate())
-    print(llm.query_generate())
-    print(llm.answer())
+# if __name__ == "__main__":
+#     llm = AnswerGenerator(
+#         # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+#         dirty_data_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+#         API_file_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt",
+#         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
+#         save_answer_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result/sketch_answer",
+#         model="gpt4"
+#     )
+#     print(llm.prompt_generate())
+#     print(llm.query_generate())
+#     print(llm.answer())

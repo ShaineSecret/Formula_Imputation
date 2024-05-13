@@ -49,21 +49,20 @@ class SketchGeneratorFormula(AnswerGenerator):
         """
 
         prompt_template = """
-Assume that you are a data scientist and you have a CSV table with some missing values. 
+Assume that you are a data scientist and you have a CSV table with some values are missing. 
 The first row is reserved for header with column names. 
 
 Here is the data and missing value is denoted as NaN:
 {data}
 
 Here is the step instruction:
-Step 1 Detect Column with Missing Value: find the column of missing values and output: `print("Step 1 missing column:", column_with_missing_value)`
-Step 2 Find Related Columns: Find related Columns that helpful for the imputation of missing values based on the column name has missing value in Step 1. Output the column name: `print("Step 2 Related columns:", related_columns)`
-Step 3 Formula Draft: Define a formula function for missing value imputation. You should use arithmetic operators and parentheses to build the formula. Write down the formula in Python function
-Step 4 Validate formula: Design unit test on formula using three rows without any missing values. For each row, the field values of related columns in step 2 is test input and the field value of column in step 1 is the test output.
-use `print` function to show the test input, output and result pass or fail: `print("test input: ..., test output: ..., Pass: ...")`. Do not use `assert` keyword! It is very important.
+Step 1 Detect Column with Missing Value: find the column of missing values and output it.
+Step 2 Find Related Columns: Find related Columns that helpful for the imputation of missing values.
+Step 3 Formula Draft: Write a formula using columns above. You should use arithmetic operators and parentheses, and you must not add any constant in the calculation. You need define a function to implement the drafted formula in code.
+Step 4 Validate function: Prepare unit test using three rows without any missing values. The unit test should consist of the input from row, formula function output, expected output from the same row, and test result that indicate pass or fail. You should compare if the formula output is exactly equal to the expected output. 
 
-Follow all steps and summarize in a Python code with appropriate comments. Omitting any steps is forbidden! 
-Do not ask user for any information. User can not reply to you.
+Follow all steps and summarize in a Python code. Omitting any steps or adding new steps is forbidden! 
+Do not generate fake output in your comments! Do not ask user for any information. User can not reply to you.
 
 Here is the format requirement of Python code:
 ### Python

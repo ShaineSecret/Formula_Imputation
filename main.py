@@ -38,11 +38,11 @@ class Logger(object):
     def __init__(self, filename='default.log', stream=sys.stdout):
         self.terminal = stream
         self.log = open(filename, 'w')
- 
+
     def write(self, message):
         self.terminal.write(message)
         self.log.write(message)
- 
+
     def flush(self):
         pass
 
@@ -86,8 +86,8 @@ def cot_imputation(input_config, dirty_data_path, raw_data_path):
 
     # 初始化评价指标对象，用于评估填充效果
     evaluation = EvaluationFormulaImputation(
-        clean_data_path=cot_clean_data_path, 
-        raw_data_path=raw_data_path, 
+        clean_data_path=cot_clean_data_path,
+        raw_data_path=raw_data_path,
         dirty_data_path=dirty_data_path,
         epsilon=input_config["epsilon"])
     # 加载数据以进行评估
@@ -140,8 +140,8 @@ def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
 
     # 初始化补全结果评估，配置参数包括清洗后数据路径、原始数据路径和脏数据路径
     evaluation = EvaluationFormulaImputation(
-        clean_data_path=unprompt_clean_data_path, 
-        raw_data_path=raw_data_path, 
+        clean_data_path=unprompt_clean_data_path,
+        raw_data_path=raw_data_path,
         dirty_data_path=dirty_data_path,
         epsilon=input_config["epsilon"])
     # 加载数据进行评估
@@ -212,14 +212,14 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 '''
 
 def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
-    dirty_data = pd.read_csv(dirty_data_path)
+    # dirty_data = pd.read_csv(dirty_data_path)
     # dirty_data["date"] = dirty_data["date"].astype(str)
     sys.path.append(result_save_path)
-    print("here is the path", sys.path)
+    # print("here is the path", sys.path)
     try:
         import summary_imputed
         importlib.reload(summary_imputed)
-        summary_imputed.impute_missing_value(dirty_data, clean_data_save_path)
+        summary_imputed.impute_missing_value(dirty_data_path, clean_data_save_path)
         # print("here is the path for next round", sys.path)
         sys.path.pop()
     except Exception as e:
@@ -238,7 +238,7 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
     返回:
     - rewrited_code: extracted rules
     """
-    
+
     # 获取配置中的脏数据目录
     # csv_folder = input_config["dirty_data_dir"]
     print(csv_folder)
@@ -261,14 +261,15 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         model=input_config['model'],
         result_save_path=input_config['result_save_path'],
         temperature=input_config['temperature']
-    )    
+    )
 
     retry = 0
+    max_retry = 3
     # 尝试通过草图填充缺失值，并进行最多三次的重试
     sketch_answer, sketch_answer_path = sketch_gen.run()
     # sketch_answer = sketch_answer["choices"][0]["message"]["content"]
-    rewrite_code = ""
-    while retry < 3:
+
+    while retry < max_retry:
     # while retry < 1:
         # 使用草图回答进行缺失值填充
         llm_imputer = llmFormulaImputation(
@@ -283,24 +284,24 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         )
         # clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
         # try:
-        clean_data_path, rewrite_code, code_save_path, code_output = llm_imputer.run()
-        print(f"###################### Extracting Rule Imputation for {dirty_data_path} Finished ####################")
+        rewrite_code, code_save_path, code_output = llm_imputer.run()
+        # print(f"###################### Extracting Rule Imputation for {dirty_data_path} Finished ####################")
         # except Exception as e:
         #     print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
         #     print(f"执行失败: {e}, in execute code in extraction, Retry: {retry} ")
         #     clean_data_path = ""
 
-        evaluator = EvaluationFormulaImputation(
-            clean_data_path=clean_data_path,
-            raw_data_path=raw_data_path,
-            dirty_data_path=dirty_data_path,
-            epsilon=input_config["epsilon"]
-        )
-        evaluator.load_evaluate_data()
-        imputation_pairs = evaluator.locate_imputation_pair()
-        print("###################### Here is the result of imputation ######################")
-        print(imputation_pairs)
-        acc_item, total, accuracy = evaluator.accuracy()
+        # evaluator = EvaluationFormulaImputation(
+        #     clean_data_path=clean_data_path,
+        #     raw_data_path=raw_data_path,
+        #     dirty_data_path=dirty_data_path,
+        #     epsilon=input_config["epsilon"]
+        # )
+        # evaluator.load_evaluate_data()
+        # imputation_pairs = evaluator.locate_imputation_pair()
+        # print("###################### Here is the result of imputation ######################")
+        # print(imputation_pairs)
+        # acc_item, total, accuracy = evaluator.accuracy()
         # for _ in range(2):  # 最多尝试2次执行
         #     try:
         #         print(f"###################### Now evaluating {dirty_data_path} for {_} time Retry: {retry} ######################")
@@ -315,45 +316,55 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         #         clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
 
         # 如果填充完全正确，则输出结果并终止循环
-        if acc_item == total:
-            print("###################### Here is the right rule extracted in Python code ######################")
-            print(f"Imputation Correct {acc_item}")
-            print(f"Total: {total}")
-            print(f"Accuracy: {accuracy}")
-            break
+        # if acc_item == total:
+        #     print("###################### Here is the right rule extracted in Python code ######################")
+        #     print(f"Imputation Correct {acc_item}")
+        #     print(f"Total: {total}")
+        #     print(f"Accuracy: {accuracy}")
+        #     break
         # rewrite code has error
-        else:
-            if retry == 2:
-                print("!!!!!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!!!!!!!!")
+        # else:
+            # if retry == 4:
                 # print(f"Imputation Correct {acc_item}")
                 # print(f"Total: {total}")
                 # print(f"Accuracy: {accuracy}")
                 # print(rewrite_code["choices"][0]["message"]["content"])
                 # print(rewrite_code)
-                retry += 1
+                # retry += 1
                 # return None, None
-            else:
-                print(f"$$$$$$$$$$$$$$$$$$$$$$ wrong rule extracted in Python code in retry {retry} $$$$$$$$$$$$$$$$$$$$$$")
-                retry += 1
-                # print(f"Imputation Correct {acc_item}")
-                # print(f"Total: {total}")
-                # print(f"Accuracy: {accuracy}")
-                # print(rewrite_code["choices"][0]["message"]["content"])
-                # print(rewrite_code)
-                # 对错误的草图进行反思，以生成新的草图
-                sketch_reflector = SketchReflector(
-                    wrong_sketch=sketch_answer,
-                    code_output=code_output,
-                    dirty_data_path=dirty_data_path,
-                    result_save_path=input_config['result_save_path'],
-                    API_file_path=input_config['API_file_path'],
-                    API_URL=input_config['API_URL'],
-                    temperature=input_config['temperature'],
-                    model=input_config['model'],
-                )
+        # else:
 
-                print(f"###################### Begin reflect for {retry} times ######################")
-                sketch_answer, sketch_answer_path = sketch_reflector.run()
+            # print(f"Imputation Correct {acc_item}")
+            # print(f"Total: {total}")
+            # print(f"Accuracy: {accuracy}")
+            # print(rewrite_code["choices"][0]["message"]["content"])
+            # print(rewrite_code)
+            # 对错误的草图进行反思，以生成新的草图
+        sketch_reflector = SketchReflector(
+            wrong_sketch=sketch_answer,
+            code_output=code_output,
+            dirty_data_path=dirty_data_path,
+            result_save_path=input_config['result_save_path'],
+            API_file_path=input_config['API_file_path'],
+            API_URL=input_config['API_URL'],
+            temperature=input_config['temperature'],
+            model=input_config['model'],
+        )
+
+        print(f"###################### Begin reflect for {retry+1} times ######################")
+        sketch_answer, sketch_answer_path = sketch_reflector.run()
+
+        if "TERMINATION" in sketch_answer:
+            break
+        else:
+            if "Error:Traceback" not in code_output:
+                retry += 1
+                print(f"$$$$$$$$$$$$$$$ wrong rule extracted in Python code in round {retry}/ {max_retry} $$$$$$$$$$$$$$$$")
+            else:
+                print(f"$$$$$$$$$$$$$$$ Error in code, will rewrite $$$$$$$$$$$$$$$$")
+
+    if retry == max_retry:
+        print("!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!")
 
     # 重写代码并返回
     # rewrite_code = rewrite_code["choices"][0]["message"]["content"]
@@ -406,7 +417,7 @@ def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, ex
         raw_data_path=raw_data_path,
         dirty_data_path=dirty_data_path,
         epsilon=config['epsilon']
-    )                      
+    )
     try:
         print(f"###################### Now evaluating {dirty_data_path} ######################")
             # 进行数据填充效果评估
@@ -482,7 +493,7 @@ def main(csv_special_files=None):
     # subdirs.remove("RSI8")
     subdirs = ["Bmi"]
     # subdirs.remove("Bmi")
-    
+
     print(subdirs)
 
     for sub_variable in subdirs:
@@ -496,12 +507,12 @@ def main(csv_special_files=None):
         # print(csv_filenames)
         if csv_special_files != None:
             csv_filenames = csv_special_files
-        
+
         extract_rule_file = csv_filenames[0]
         dirty_csv_filenames = csv_filenames[1:5]
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
-        
+
         # if config["imputation_method"] == "sketch":
         #     print(f"###################### Now extracting rule ######################")
         #     extracted_rule, extracted_rule_path = rule_extract(config, extract_rule_file)
@@ -554,16 +565,16 @@ def main(csv_special_files=None):
                                                                                         raw_data_path=raw_data_path,
                                                                                         extracted_rule=extracted_rule)
                     elif config["imputation_method"] == "cot":
-                        acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config, 
-                                                                                    dirty_data_path=dirty_data_path, 
+                        acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config,
+                                                                                    dirty_data_path=dirty_data_path,
                                                                                     raw_data_path=raw_data_path)
                     elif config["imputation_method"] == "unprompt":
-                        acc_num_temp, total_temp, accuracy_temp = unprompt_imputation(input_config=config, 
-                                                                                    dirty_data_path=dirty_data_path, 
+                        acc_num_temp, total_temp, accuracy_temp = unprompt_imputation(input_config=config,
+                                                                                    dirty_data_path=dirty_data_path,
                                                                                     raw_data_path=raw_data_path)
                     elif config["imputation_method"] == "code_unsketch":
                         acc_num_temp, total_temp, accuracy_temp = code_imputation(input_config=config,
-                                                                                    dirty_data_path=dirty_data_path, 
+                                                                                    dirty_data_path=dirty_data_path,
                                                                                     raw_data_path=raw_data_path)
                     else:
                         raise ValueError("Invalid imputation method")

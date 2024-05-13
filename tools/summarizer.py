@@ -33,15 +33,13 @@ def get_summary(input_config, extract_rule, initial_save_path):
     model = input_config["model"]
 
     prompt_template = """
-You are a Python code optimizer. You are given a code focus on imputation of missing value in a particular dataset.
-Abstract this code into a helpful and generalized code, so it can process the dataset with the same schema. 
+You are a Python code summarizer. You are given a code focus on imputation of missing value in a particular dataset.
+Abstract this code into a helpful and generalized function, so it can process the dataset with the same schema. 
  
 Here is the requirement:
 Import the same packages as the original code in the beginning. You must not change any packages! 
-The name of the new function is "impute_missing_value", with two arguments: "dirty_data", "clean_data_save_path".
-At the beginning of the function inside, you should convert "dirty_data" as DataFrame via pd.DataFrame() method.
-Remove the line of codes for unit test and debugging if observed.
-Remove lines of code using `print()`  
+The name of the new function is "impute_missing_value", with two arguments: "dirty_data_path", "clean_data_save_path".
+Remove the validation or unit testing if observed in code. Remove lines of code using `print()` function.  
 
 Here is the original code:
 {code}
