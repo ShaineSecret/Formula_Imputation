@@ -99,7 +99,7 @@ You should ensemble them as a unified pyton code and generate unit test. You are
 
 Here is the code writing requirement:
 You must read CSV data from {input_path} at the beginning. This is very important!
-Print the test settings and result: pass or fail via `print()` function. Do not use `assert` keyword.
+Print the test settings and result: pass or fail via `print()` function. Do not use `assert` keyword. Round with 2-decimal if run unit test on floating values.
 You are not allowed to change the order of step, add or remove any steps! 
 Give only the Python code for your reply. User can not reply you. Do not generate any other information!
  

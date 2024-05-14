@@ -52,15 +52,15 @@ class SketchGeneratorFormula(AnswerGenerator):
 Assume that you are a data scientist and you have a CSV table with some values are missing. 
 The first row is reserved for header with column names. 
 
-Here is the data and missing value is denoted as NaN:
+Here is the data:
 {data}
 
 Here is the step instruction:
-Step 1 Find Column with Missing Value: find the column of missing values and output it.
-Step 2 Find Related Columns: Find related Columns that helpful for the imputation of missing values. You may start with two columns at first.
-Step 3 Formula Draft: Write a formula using arithmetic operations without any logical operators. Define a function to implement the formula in code. 
-Step 4 Function Validation: build validation test using three row values from table data.The test input consists of the actual value from related columns.
-The expected output consists of actual value from target missing column. Don't use NaA value as expected output.
+Step 1 Find Column with Missing Value: observe the input data and find the column name of missing values denoted as NaN. Retrieve domain knowledge based on the column name.
+Step 2 Find Related Columns: infer the unit of measurement for each column based on the context values. Then, find related columns based on the measure units. 
+Step 3 Formula Draft: write a formula using arithmetic operations without any logical operators. Define a function to implement the formula in code. 
+Step 4 Function Validation: build validation test using three row values from table data. 
+The test data is the actual value from related columns. The expected output is Non-NA value from target missing column. Don't use NaA value as expected output.
 Print the test settings and result: pass or fail via `print()` function. Do not use `assert` keyword!
 
 Follow all steps and summarize in a Python code. Omitting any steps or adding new steps is forbidden! 

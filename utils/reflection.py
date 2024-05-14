@@ -60,11 +60,11 @@ You will be given a previous sketch that build a Python function for missing val
 The Python running output will be provided for reflection too.
 The previous sketch were unsuccessful for some reason, so you need reflect the failure and write a new sketch.
 
-Here are some hints for your reflection on sketch:
-Reflect Step 1 :finalize the target column with missing values based on code output.
-Reflect Step 2 related columns by inferring the measure unit. Some columns may be useless even with numerical values, such as ID, postcode, age.
-Reflect Step 3 the correctness of formula: It should be simple, not a complex formula. 
-Reflect Step 4 unit test sample: The test input consists of the actual value from related columns. The expected output consists of actual value from target missing column. Don't use NaA value as expected output.
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN.
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3 formula: It should be simple and built only with related columns and target column. No constant or conditions. 
+Reflect Step 4 unit test sample: The test should be derived from actual value of input dirty data. Don't use NaA value as expected output.
 
 Here are some hints for your reflection on unit test from code output:
 If all unit tests fail, you should consider using other columns from table or update formula in new sketch .
@@ -82,9 +82,8 @@ Here is the code output:
 
 
 Here is the requirement of writing new sketch:
-You need write a short diagnose in a few sentences based on reflection hints on sketch and code output.
-Try to specify the column name with missing values based on the code output "missing column".
-Try to update the formula function and unit tests based on the specified columns and reflection hints.
+You need write a short diagnose in a few sentences based on reflection hints and code output.
+You must specify the column name with missing values in new sketch if the code output finds "missing column".
 You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! 
 User can not reply you. Do not generate any other information!
 
