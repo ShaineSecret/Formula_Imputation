@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-05-14 11:28:22
-LastEditTime: 2024-05-14 14:36:46
+LastEditTime: 2024-05-14 15:07:12
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -28,11 +28,12 @@ class Logger(object):
     def flush(self):
         pass
 
-def calculate_entropy_loss(imputed_folder_path, raw_folder_path, col_name):
+def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_path, col_name):
     # 1. 读取文件夹下所有文件的名称
     imputed_files = sorted([(f, int(f.split('_')[2].split('.')[0])) for f in os.listdir(imputed_folder_path) if os.path.isfile(os.path.join(imputed_folder_path, f))], key=lambda x: x[1])
     # imputed_files = [f for f in os.listdir(imputed_folder_path) if os.path.isfile(os.path.join(imputed_folder_path, f))]
     raw_files = [f for f in os.listdir(raw_folder_path) if os.path.isfile(os.path.join(raw_folder_path, f))]
+    dirty_files = [f for f in os.listdir(dirty_folder_path) if os.path.isfile(os.path.join(dirty_folder_path, f))]
     
     entropy_loss_list = []  # 用于存储每对文件的交叉熵损失
     rmse_list = []
@@ -45,19 +46,21 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, col_name):
         imputed_file = imputed_file_index[0]
         # 构建对应的raw文件名
         raw_file = next((f for f in raw_files if f.startswith(imputed_file.split('_')[0]) and f.endswith(f"_raw_{index}.csv")), None)
-        
+        dirty_file = next((f for f in dirty_files if f.startswith(imputed_file.split('_')[0]) and f.endswith(f"_dirty_{index}.csv")), None)
         if raw_file is not None:
             # 读取数据
             imputed_df = pd.read_csv(os.path.join(imputed_folder_path, imputed_file))
             raw_df = pd.read_csv(os.path.join(raw_folder_path, raw_file))
+            dirty_df = pd.read_csv(os.path.join(dirty_folder_path, dirty_file))
+            missing_rows = dirty_df[pd.isnull(dirty_df[col_name])].index.tolist()
             print(f"################ calute metric for {imputed_file} and {raw_file} ################")
             
             # 确保列名存在于两个DataFrame中
             if col_name in imputed_df.columns and col_name in raw_df.columns:
                 # 将真实类别标签转换为适合计算交叉熵的格式（例如，对于多分类问题，可能需要进行one-hot编码）
                 # 假设这里直接使用，对于二分类或已处理为正确格式的数据而言
-                y_true = raw_df[col_name]
-                y_pred = imputed_df[col_name]  # 假设该列直接存储的是预测的概率
+                y_true = raw_df.loc[missing_rows, col_name]
+                y_pred = imputed_df.loc[missing_rows, col_name]  # 假设该列直接存储的是预测的概率
                 
                 # 3. 计算交叉熵损失
                 rmse = np.sqrt(np.mean((y_true - y_pred) ** 2))
@@ -80,9 +83,10 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, col_name):
 # 示例调用
 if __name__ == '__main__':
     start_time = time.time()
-    sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/entropy_console.txt', sys.stdout)
+    sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/metric_console.txt', sys.stdout)
     # sys.stderr = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console_err.txt', sys.stderr)
-    imputed_folder = "Formula/Formula_Imputation/result/result_Height/data/unprompt_data"
-    raw_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bmi/Height/raw_data"
-    column_of_interest = "Height"
-    calculate_entropy_loss(imputed_folder, raw_folder, column_of_interest)
+    imputed_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data"
+    raw_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/raw_data"
+    dirty_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data"
+    column_of_interest = "sma5"
+    calculate_entropy_loss(imputed_folder, raw_folder, dirty_folder, column_of_interest)
