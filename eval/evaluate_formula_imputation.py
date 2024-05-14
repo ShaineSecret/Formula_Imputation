@@ -38,7 +38,8 @@ class EvaluationFormulaImputation:
         # 加载含有缺失值的数据
         self.dirty_data = pd.read_csv(self.dirty_data_path).round(3)
         # return self.clean_data, self.raw_data, self.dirty_data
-        return None
+        # return None
+
     def locate_imputation_pair(self):
         """
         构建评估组(evaluation_group) DataFrame《用于比较LLM填充值与原始值

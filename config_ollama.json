@@ -4,9 +4,9 @@
     "API_file_path": "",
     "API_URL": "http://localhost:11434/v1/",
     "model": "llama3",
-    "imputation_method_1": "sketch",
+    "imputation_method": "sketch",
     "imputation_method_2": "unprompt",
-    "imputation_method": "cot",
+    "imputation_method_3": "cot",
     "imputation_method_4": "code_unsketch",
     "temperature": 0.0,
     "epsilon": 1e-2

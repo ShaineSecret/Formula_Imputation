@@ -37,7 +37,7 @@ def gpt4_openai_response(API_file_path, formatted_query, temperature):
     return response.choices[0].message.content
 
 
-def ollama_response(formatted_query, API_URL, model):
+def llama3_8b_response(formatted_query, API_URL, model):
     # powered by ollama
     client = OpenAI(
         base_url=API_URL,
@@ -47,7 +47,7 @@ def ollama_response(formatted_query, API_URL, model):
     response = client.chat.completions.create(
         model=model,
         messages=[
-            {"role": "system", "content": "You are a helpful assistant. Try your best to answer user's query and do not ask for more information, user can not reply"},
+            {"role": "system", "content": "You are a helpful assistant. Try your best to answer user's query"},
             {"role": "user", "content": formatted_query}
         ],
         # response_format={"type": "json_object"},
@@ -191,6 +191,6 @@ def llm_response(API_file_path, formatted_query, API_URL, temperature=0.0, model
     elif model == "gpt4-openai":
         return gpt4_openai_response(API_file_path, formatted_query, temperature)
     elif model == "llama3":
-        return ollama_response(formatted_query, API_URL, model)
+        return llama3_8b_response(formatted_query, API_URL, model)
     else:
         raise ValueError("Invalid model type")

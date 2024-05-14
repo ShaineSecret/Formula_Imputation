@@ -36,23 +36,21 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
     temperature = input_config["temperature"]
     model = input_config["model"]
     prompt_template = """
-    You are required to write a Python function for the missing value imputation of the given data.
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
 
-    Here are the requirements:
-    You must read in the data at {input_path} via pd.read_csv() function
-    You must save the result to {save_path} with index=False via pd.to_csv() function
-    You must reply with the Python code in format ```python``` only. No other information! 
+Here are the requirements:
+You must read CSV data from {input_path} at the beginning. This is very important!
+You must save the output after imputation in csv format to this path {save_path}. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
 
-    Here is the column with missing value: {columns}
-    Here is the input dirty data:
-    {data}
+Here is the input data:
+{data}
     """
     prompt = PromptTemplate.from_template(template=prompt_template)
-    dirty_data = load_formula_data(dirty_data_path=dirty_data_path)
-    missing_value_columns = dirty_data.columns[dirty_data.isnull().any()].tolist()
+    dirty_data = load_formula_data(dirty_data_path)
     data_save_path = autoname_save_file(result_save_path + '/data/code_data', dirty_data_path, "csv")
-    impute_query = prompt.format(data=dirty_data.to_string(),
-                                 columns=missing_value_columns,
+    impute_query = prompt.format(data=dirty_data.to_string(index=False),
                                  input_path=dirty_data_path,
                                  save_path=data_save_path
                                  )
@@ -73,7 +71,7 @@ def code_imputation(input_config, dirty_data_path, raw_data_path):
         _ = execute_python_script(code_save_path)
         print("######################### code run successfully, code in path: {} #########################".format(code_save_path))
     except Exception as e:
-        print("Execution gpt code no sketch failed:", e)
+        raise ValueError(f"Execution code no sketch failed: {e}")
         # 初始化评价指标对象，用于评估填充效果
     evaluation = EvaluationFormulaImputation(
         clean_data_path=data_save_path, 

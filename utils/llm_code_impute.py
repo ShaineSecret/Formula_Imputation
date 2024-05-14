@@ -150,7 +150,7 @@ New python code
         prompt = PromptTemplate.from_template(template=prompt_template)
 
         dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path)
-        self.impute_query = prompt.format(input_data=dirty_data.to_string(),
+        self.impute_query = prompt.format(input_data=dirty_data.to_string(index=False),
                                           input_path=self.dirty_data_path,
                                           sketch_code=self.sketch_response,
                                           code_rewrite=self.rewrited_code,

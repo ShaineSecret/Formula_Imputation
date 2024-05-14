@@ -54,29 +54,28 @@ Here is the new code
     impute_query = prompt.format(code=extract_rule)
     print("######################### Here is the summary query #################################")
     print(impute_query)
-    summary = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
+    summarized_code = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
     # summary = summarize_code["choices"][0]["message"]["content"]
     print("######################### Here is the summary #################################")
-    print(summary)
+    print(summarized_code)
     # impute_code_string = impute_code_string.strip('"')
-    summary = de_escape_char(summary)
+    summarized_code = de_escape_char(summarized_code)
 
-    result = pycode_regex.search(summary)
+    result = pycode_regex.search(summarized_code)
     if result:
-        summary = result.group(0)
+        summarized_code = result.group(0)
     else:
-        summary = summary.strip()
+        summarized_code = summarized_code.strip()
 
     file_save_path = autoname_save_file(result_save_path, 'summary', "txt")
     with open(file_save_path, 'w', encoding='utf-8') as file:
-       file.write(summary)
+        file.write(summarized_code)
 
     code_save_path = autoname_save_file(result_save_path, 'summary', "py")
-    string_to_python_script(code_string=summary, output_path=code_save_path)
+    string_to_python_script(code_string=summarized_code, output_path=code_save_path)
     code_save_path = autoname_save_file(initial_save_path, 'summary', "py")
-    string_to_python_script(code_string=summary, output_path=code_save_path)
+    string_to_python_script(code_string=summarized_code, output_path=code_save_path)
 
-    return summary
 
 # if __name__ == "__main__":
 #     input_config = {

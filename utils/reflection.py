@@ -108,7 +108,7 @@ write your new sketch here
         # and the loaded dirty data
 
         # self.wrong_sketch = de_escape_char(self.wrong_sketch["choices"][0]["message"]["content"])
-        self.formatted_query = prompt_template.format(dirty_data=dirty_data.to_string(),
+        self.formatted_query = prompt_template.format(dirty_data=dirty_data.to_string(index=False),
                                                       wrong_sketch=self.wrong_sketch,
                                                       code_output=self.code_output
                                                       )

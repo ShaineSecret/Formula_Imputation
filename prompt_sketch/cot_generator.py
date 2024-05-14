@@ -49,19 +49,19 @@ class CotGeneratorFormula(AnswerGenerator):
         """
 
         prompt_template = """        
-You are a data scientist and you have a CSV table with missing values denoted as NaN. 
-The first row is reserved for header with column names. Try to find out the missing value.
-You must always start your reply with "Let's think step by step"
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
 
 Here is the data:
 {{data}}
 
-Here is requirement of missing value result:
+Here are the requirements:
+You must always start your reply with "Let's think step by step".
 Write your answer in key-value style: {"row": row_index, "column": column_name, "value": result} 
 The "value" key represents the value to find, use 0 if unknown.
 Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
 
-You must format your answer as below, do not change any keywords:
+Here is the output format:
 ```
 [{"row": row_index, "column": column_name, "value": result}, ...]
 ```

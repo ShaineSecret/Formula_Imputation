@@ -361,7 +361,7 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
     # print(de_escape_char(rewrite_code))
     return rewrite_code
 
-def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, extracted_rule_path=None):
+def rule_execute(config, dirty_data_path, raw_data_path, sub_variable):
         # 初始化变量
     # error_data_ids = []  # 存储发生错误的文件ID列表
     # acc_num = 0  # 记录正确处理的记录数
@@ -390,62 +390,29 @@ def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, ex
     #         # 根据配置选择填充方法
 
     clean_data_path = autoname_save_file(config["result_save_path"] + '/data/sketch_data', dirty_data_path, "csv")
+
     print(f"###################### Now runing code for imputation save in {clean_data_path} ######################")
     try:
-        rule_execute_code(result_save_path=config["result_save_path"], dirty_data_path=dirty_data_path,
-                           clean_data_save_path=clean_data_path)
+        rule_execute_code(result_save_path=config["result_save_path"],
+                          dirty_data_path=dirty_data_path,
+                          clean_data_save_path=clean_data_path)
     except Exception as e:
-        print(f"Executing Error in LLM generated code: {e}")
-        # try:
-        #     clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-        # except Exception as e:
-        #     print(f"Executing Error in LLM generated code: {e}")
+        # print(f"Executing Error in LLM generated code: {e}")
+        raise ValueError(f"Executing Error in LLM generated code: {e}")
+
+    # 进行数据填充效果评估
+    print(f"###################### Now evaluating {dirty_data_path} ######################")
     evaluator = EvaluationFormulaImputation(
         clean_data_path=clean_data_path,
         raw_data_path=raw_data_path,
         dirty_data_path=dirty_data_path,
         epsilon=config['epsilon']
     )
-    try:
-        print(f"###################### Now evaluating {dirty_data_path} ######################")
-            # 进行数据填充效果评估
-        evaluator.load_evaluate_data()
-        imputation_pairs = evaluator.locate_imputation_pair()
-        print(imputation_pairs)
-        acc_num_temp, total_temp, accuracy_temp = evaluator.accuracy()
-    except Exception as e:
-        print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-        print(f"Evaluation Error: {e}")
-        acc_num_temp, total_temp, accuracy_temp = 0, 1, 0
+    evaluator.load_evaluate_data()
+    imputation_pairs = evaluator.locate_imputation_pair()
+    print(imputation_pairs)
+    acc_num_temp, total_temp, accuracy_temp = evaluator.accuracy()
 
-            # # 打印当前文件的处理结果
-            # print(f'Result of {csv_filename}, acc_num: {acc_num_temp}, total: {total_temp}, accuracy: {accuracy_temp}')
-            # acc_num += acc_num_temp
-            # total += total_temp
-            # print(f"Imputation Correct in round {csv_filename}: {acc_num}")
-            # print(f"Total in round {csv_filename}: {total}")
-            # accuracy = acc_num / total
-            # print(f"Accuracy in round {csv_filename}: {accuracy}")
-            # break
-
-    #     except Exception as e:
-    #         print('error', e)
-    #         print(f"Error processing CSV file {dirty_data_path}, retry {retries}/2: {e}")
-    #         retries += 1
-    #         if retries == 1:
-    #             error_data_ids.append(file_num)
-    # # 计算整体准确率
-    # accuracy = acc_num / total
-    # # 输出处理结果
-    # print(f"Imputation Correct {acc_num}")
-    # print(f"Total: {total}")
-    # print(f"Accuracy: {accuracy}")
-
-    # # 如果有文件发生错误，则输出错误文件列表
-    # if error_data_ids:
-    #     print("\nCSV files with errors:")
-    #     for file_num in error_data_ids:
-    #         print(f"  File number: {file_num}")
     return acc_num_temp, total_temp, accuracy_temp
 
 def main(csv_special_files=None):
@@ -479,7 +446,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    # subdirs = ["Bmi"]
+    subdirs = ["Bmi"]
     # subdirs.remove("Bmi")
 
     print(subdirs)
@@ -497,7 +464,7 @@ def main(csv_special_files=None):
             csv_filenames = csv_special_files
 
         extract_rule_file = csv_filenames[0]
-        dirty_csv_filenames = csv_filenames[1:]
+        dirty_csv_filenames = csv_filenames[1:5]
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
 
@@ -528,7 +495,7 @@ def main(csv_special_files=None):
             #     print(f"!!!!!!!!!!!!!!!!!!! Extract rule failed {sub_variable} !!!!!!!!!!!!!!!!!!!")
 
             print(f"###################### Now Summary rule ######################")
-            extracted_rule = get_summary(config, extracted_rule, initial_result_save_path)
+            get_summary(config, extracted_rule, initial_result_save_path)
         # if sub_variable == "ema5":
         #     print("ema5")
         for csv_filename in dirty_csv_filenames:
@@ -549,9 +516,10 @@ def main(csv_special_files=None):
                 try:
                     # 根据配置选择填充方法
                     if config["imputation_method"] == "sketch":
-                        acc_num_temp, total_temp, accuracy_temp = rule_execute(config, dirty_data_path=dirty_data_path,
-                                                                                        raw_data_path=raw_data_path,
-                                                                                        extracted_rule=extracted_rule)
+                        acc_num_temp, total_temp, accuracy_temp = rule_execute(config=config,
+                                                                               dirty_data_path=dirty_data_path,
+                                                                               raw_data_path=raw_data_path,
+                                                                               sub_variable=sub_variable)
                     elif config["imputation_method"] == "cot":
                         acc_num_temp, total_temp, accuracy_temp = cot_imputation(input_config=config,
                                                                                     dirty_data_path=dirty_data_path,
