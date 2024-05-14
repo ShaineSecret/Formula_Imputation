@@ -541,7 +541,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    subdirs = ["K", "D"]
+    subdirs = ["sma5_mul"]
     # subdirs.remove("Bmi")
     
     print(subdirs)

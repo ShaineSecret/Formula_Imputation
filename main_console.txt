@@ -1,1420 +1,1265 @@
-['K', 'D']
-******************************************* Now runing K *******************************************
+['sma5_mul']
+******************************************* Now runing sma5_mul *******************************************
 result_save_path
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K
-###################### Now runing LPLChampion_dirty_1.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv
-csv file id: 1
-######################### Here is the gpt code query #################################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul
+###################### Now extracting rule ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data
+###################### Now runing bajaj_dirty_0.csv ######################
+csv file id: 0
 
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_1_imputed.csv .
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Using the related Columns you find in Step 2, draft the solution for missing value imputation. The solution should be based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Remember the index in Python is 0-based, the fist number start with 0! Generate the rebuilt solution in Python code way. So be Extremly careful with the row index when rebuild your Python code. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1   2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2   2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3   2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4   2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5   2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6   2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7   2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8   2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9   2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+10  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+11  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070   417.24   
+12  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+13  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+14  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+15  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+16  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+17  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420      NaN   
+18  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+19  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1   418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2   418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3   418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4   418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5   418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6   418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7   418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8   418.2295803  -143.3666191  -0.34   0.004784689  47.76642658  
+9   418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+10  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+11  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+12  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+13  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+14  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+15  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+16   415.691866  -148.8164532  -6.62  -0.523939445  28.19139283  
+17   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+18   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+19   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
+        
+###################### Now generating sketch /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv ######################
+###################### Here is the sketch answer ######################
+Step 1 Finding Missing value:
+
+We can use the pandas library in Python to find the missing values. We will first import the data into a pandas DataFrame and then use the isnull() function to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'sma5' column. The 'sma5' column is a simple moving average of the 'close' prices for the last 5 periods. Therefore, the related columns are 'date' and 'close'.
+
+Step 3 Drafting Solution:
+
+We can calculate the 'sma5' value by taking the average of the 'close' prices for the last 5 periods. 
+
+Step 4 Calculating Intermediate Values:
+
+There are no unknown variables in the solution.
+
+Step 5 Finding Related Rows:
+
+We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+
+```python
+related_rows = df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]-1, 'close']
+print(related_rows)
+```
+
+Step 6 Calculating and Varifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Calculate the 'sma5' value
+sma5_value = related_rows.mean()
+
+# Fill in the missing value
+df.loc[df['sma5'].isnull(), 'sma5'] = sma5_value
+
+# Verify the result
+print(df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]+1])
+```
+###################### Here is the sketch for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv ######################
+Step 1 Finding Missing value:
+
+We can use the pandas library in Python to find the missing values. We will first import the data into a pandas DataFrame and then use the isnull() function to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'sma5' column. The 'sma5' column is a simple moving average of the 'close' prices for the last 5 periods. Therefore, the related columns are 'date' and 'close'.
+
+Step 3 Drafting Solution:
+
+We can calculate the 'sma5' value by taking the average of the 'close' prices for the last 5 periods. 
+
+Step 4 Calculating Intermediate Values:
+
+There are no unknown variables in the solution.
+
+Step 5 Finding Related Rows:
+
+We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+
+```python
+related_rows = df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]-1, 'close']
+print(related_rows)
+```
+
+Step 6 Calculating and Varifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Calculate the 'sma5' value
+sma5_value = related_rows.mean()
+
+# Fill in the missing value
+df.loc[df['sma5'].isnull(), 'sma5'] = sma5_value
+
+# Verify the result
+print(df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]+1])
+```
+###################### Now rewriting code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv
+
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
 put only your rewrited python code here.
 ### Python
 
-You must turn this data as DadaFrame in your python code. Here is the data:
-    Champion      Pos  GP  PRate  BRate PRateplusBRate WRate    K   D    A  \
-0     Maokai  Support   2  0.038  0.404          0.885   0.5    5   6   15   
-1      Milio  Support   3  0.058  0.096          0.154  0.67    0   3   26   
-2   Nautilus  Support  29  0.558  0.308          0.865  0.45   22  94  251   
-3      Neeko   Jungle   1  0.019  0.173          0.365   0.0    1   6    5   
-4      Neeko   Middle   9  0.173  0.173          0.365  0.56  NaN  23   62   
-5    Nidalee   Jungle   2  0.038  0.019          0.058   0.5    9   5   15   
-6      Nilah      ADC   1  0.019  0.019          0.038   1.0    8   1   10   
-7   Nocturne   Jungle   7  0.135  0.192          0.327  0.14   14  24   44   
-8       Ornn      Top   5  0.096  0.077          0.173   0.8  NaN   8   40   
-9      Poppy   Jungle   6  0.115  0.231            0.5  0.33   11  20   34   
-10     Poppy      Top   8  0.154  0.231            0.5   0.5  NaN  13   43   
-11     Rakan  Support  11  0.212  0.577          0.788  0.73  NaN  25   90   
-12      Rell   Jungle  10  0.192  0.346          0.885   0.6    9  35  100   
-13      Rell  Support  18  0.346  0.346          0.885  0.28    8  64  136   
-14  Renekton      Top  20  0.385  0.288          0.673  0.55   48  43  100   
-15    Rumble      Top   4  0.077  0.442          0.519  0.25   14  19   24   
-16    Samira      ADC   1  0.019  0.019          0.038   1.0    3   1    4   
-17   Sejuani   Jungle  27  0.519  0.365          0.885  0.52   44  51  233   
-18      Sion      Top   1  0.019    0.0          0.019   0.0    1   3    5   
-19     Sivir      ADC   4  0.077  0.019          0.096   0.5   13   7   14   
+Here is the python code sketch for you to rewrite:
+Step 1 Finding Missing value:
 
-     KDA  DPM  
-0    3.3  286  
-1    8.7   64  
-2    2.9  155  
-3    1.0  493  
-4    3.5  455  
-5    4.8  547  
-6   18.0  626  
-7    2.4  290  
-8    6.3  380  
-9    2.3  219  
-10   4.2  517  
-11   4.0  156  
-12   3.1  201  
-13   2.3  118  
-14   3.4  437  
-15   2.0  635  
-16   7.0  243  
-17   5.4  294  
-18   2.0  373  
-19   3.9  644  
+We can use the pandas library in Python to find the missing values. We will first import the data into a pandas DataFrame and then use the isnull() function to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'sma5' column. The 'sma5' column is a simple moving average of the 'close' prices for the last 5 periods. Therefore, the related columns are 'date' and 'close'.
+
+Step 3 Drafting Solution:
+
+We can calculate the 'sma5' value by taking the average of the 'close' prices for the last 5 periods. 
+
+Step 4 Calculating Intermediate Values:
+
+There are no unknown variables in the solution.
+
+Step 5 Finding Related Rows:
+
+We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+
+```python
+related_rows = df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]-1, 'close']
+print(related_rows)
+```
+
+Step 6 Calculating and Varifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Calculate the 'sma5' value
+sma5_value = related_rows.mean()
+
+# Fill in the missing value
+df.loc[df['sma5'].isnull(), 'sma5'] = sma5_value
+
+# Verify the result
+print(df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]+1])
+```
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1   2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2   2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3   2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4   2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5   2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6   2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7   2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8   2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9   2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+10  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+11  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070   417.24   
+12  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+13  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+14  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+15  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+16  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+17  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420      NaN   
+18  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+19  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1   418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2   418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3   418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4   418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5   418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6   418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7   418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8   418.2295803  -143.3666191  -0.34   0.004784689  47.76642658  
+9   418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+10  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+11  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+12  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+13  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+14  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+15  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+16   415.691866  -148.8164532  -6.62  -0.523939445  28.19139283  
+17   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+18   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+19   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
             
+{'id': 'c43ead48-9692-48a7-bf28-2f203860348d', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-05-12 22:17:00', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Load the data\ndata = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],\n        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],\n        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}\ndf = pd.DataFrame(data)\n\n# Find the missing values\nmissing_values = df.isnull()\n\n# Find the related rows\nrelated_rows = df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]-1, 'close']\n\n# Calculate the 'sma5' value\nsma5_value = related_rows.mean()\n\n# Fill in the missing value\ndf.loc[df['sma5'].isnull(), 'sma5'] = sma5_value\n\n# Save the dataset in csv format after imputation\ndf.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)\n```\n### Python"}}], 'usage': {'completion_tokens': 762, 'prompt_tokens': 2369, 'total_tokens': 3131}}
+###################### Now generating code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv for 0 time ######################
 ######################### Here is the rewrited code #################################
 ### Python
 ```python
 import pandas as pd
-from sklearn.impute import SimpleImputer
+import numpy as np
 
-# Given data
-data = {'Champion': ['Maokai', 'Milio', 'Nautilus', 'Neeko', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Rakan', 'Rell', 'Rell', 'Renekton', 'Rumble', 'Samira', 'Sejuani', 'Sion', 'Sivir'],
-        'Pos': ['Support', 'Support', 'Support', 'Jungle', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support', 'Jungle', 'Support', 'Top', 'Top', 'ADC', 'Jungle', 'Top', 'ADC'],
-        'GP': [2, 3, 29, 1, 9, 2, 1, 7, 5, 6, 8, 11, 10, 18, 20, 4, 1, 27, 1, 4],
-        'PRate': [0.038, 0.058, 0.558, 0.019, 0.173, 0.038, 0.019, 0.135, 0.096, 0.115, 0.154, 0.212, 0.192, 0.346, 0.385, 0.077, 0.019, 0.519, 0.019, 0.077],
-        'BRate': [0.404, 0.096, 0.308, 0.173, 0.173, 0.019, 0.019, 0.192, 0.077, 0.231, 0.231, 0.577, 0.346, 0.346, 0.288, 0.442, 0.019, 0.365, 0.0, 0.019],
-        'PRateplusBRate': [0.885, 0.154, 0.865, 0.365, 0.365, 0.058, 0.038, 0.327, 0.173, 0.5, 0.5, 0.788, 0.885, 0.885, 0.673, 0.519, 0.038, 0.885, 0.019, 0.096],
-        'WRate': ['0.5', '0.67', '0.45', '0.0', '0.56', '0.5', '1.0', '0.14', '0.8', '0.33', '0.5', '0.73', '0.6', '0.28', '0.55', '0.25', '1.0', '0.52', '0.0', '0.5'],
-        'K': [5, 0, 22, 1, None, 9, 8, 14, None, 11, None, None, 9, 8, 48, 14, 3, 44, 1, 13],
-        'D': [6, 3, 94, 6, 23, 5, 1, 24, 8, 20, 13, 25, 35, 64, 43, 19, 1, 51, 3, 7],
-        'A': [15, 26, 251, 5, 62, 15, 10, 44, 40, 34, 43, 90, 100, 136, 100, 24, 4, 233, 5, 14],
-        'KDA': [3.3, 8.7, 2.9, 1.0, 3.5, 4.8, 18.0, 2.4, 6.3, 2.3, 4.2, 4.0, 3.1, 2.3, 3.4, 2.0, 7.0, 5.4, 2.0, 3.9],
-        'DPM': [286, 64, 155, 493, 455, 547, 626, 290, 380, 219, 517, 156, 201, 118, 437, 635, 243, 294, 373, 644]}
-
-# Convert to DataFrame
+# Load the data
+data = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}
 df = pd.DataFrame(data)
 
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
+# Find the missing values
+missing_values = df.isnull()
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
+# Find the related rows
+related_rows = df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]-1, 'close']
+
+# Calculate the 'sma5' value
+sma5_value = related_rows.mean()
+
+# Fill in the missing value
+df.loc[df['sma5'].isnull(), 'sma5'] = sma5_value
+
+# Save the dataset in csv format after imputation
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 ```
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv ######################
+Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/code/bajaj_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/code/bajaj_dirty_0_imputed.py #########################
+   row_index column_index
+0         17         sma5
+   row_index column_index
+0         17         sma5
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_0_imputed.csv
+###################### Extracting Rule Imputation for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv Successful ####################
+###################### Here is the result of imputation ######################
    llm_imputation  raw_data_value
-0          13.125            18.0
-1          13.125            10.0
-2          13.125            11.0
-3          13.125            11.0
-Result of K LPLChampion_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_1.csv: 0
-Total in round K LPLChampion_dirty_1.csv: 4
-Accuracy in round K LPLChampion_dirty_1.csv: 0.0
-###################### Now runing LPLChampion_dirty_2.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv
-csv file id: 2
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_2_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-    Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D    A  \
-0    Skarner   Jungle    2  0.038    0.0          0.038   0.5    0    7   25   
-1   Tristana      ADC    4  0.077  0.481          0.827   0.5   15    8   11   
-2   Tristana   Middle   14  0.269  0.481          0.827  0.57  NaN   40   57   
-3    Trundle   Jungle    1  0.019  0.019          0.038   1.0    3    3   11   
-4      Varus      ADC   15  0.288   0.25          0.538   0.6  NaN   42  110   
-5      Vayne      ADC    1  0.019  0.077          0.096   0.0    4    5    6   
-6         Vi   Jungle    4  0.077  0.538          0.615   0.5   10    9   27   
-7      Viego   Jungle    1  0.019  0.019          0.038   0.0    0    4    5   
-8     Viktor   Middle    1  0.019    0.0          0.019   1.0    2    1    9   
-9     Wukong   Jungle    4  0.077    0.0          0.077   0.5   11    5   22   
-10     Xayah      ADC   27  0.519  0.346          0.865  0.67  117   53  183   
-11      Yone   Middle    2  0.038  0.019          0.058   0.5    9    7   11   
-12      Zeri      ADC    5  0.096  0.019          0.115   0.2   22   11   28   
-13     Ziggs      ADC    4  0.077  0.077          0.154  0.25   12    9    7   
-14    Aatrox      Top    6  0.019  0.003          0.022  0.17  NaN   20   15   
-15      Ahri   Middle  110   0.34  0.182          0.522  0.53  350  197  644   
-16     Akali   Middle   11  0.034  0.028          0.062  0.27   36   29   32   
-17   Alistar  Support   42   0.13   0.08           0.21  0.52   20  159  430   
-18     Annie   Middle  136   0.42  0.228          0.651  0.46  358  380  872   
-19     Annie  Support    1  0.003  0.228          0.651   0.0    1    5    8   
-
-     KDA  DPM  
-0    3.6  104  
-1    3.3  668  
-2    2.6  641  
-3    4.7  211  
-4    4.1  652  
-5    2.0  426  
-6    4.1  303  
-7    1.3  328  
-8   11.0  591  
-9    6.6  282  
-10   5.7  632  
-11   2.9  743  
-12   4.5  628  
-13   2.1  727  
-14   1.5  490  
-15   5.0  518  
-16   2.3  400  
-17   2.8  145  
-18   3.2  559  
-19   1.8  223  
-            
-######################### Here is the rewrited code #################################
+0          416.64           415.6
+$$$$$$$$$$$$$$$$$$$$$$ Here is the wrong rule extracted in Python code in retry 0 $$$$$$$$$$$$$$$$$$$$$$
+Imputation Correct 0
+Total: 1
+Accuracy: 0.0
 ### Python
 ```python
 import pandas as pd
-from sklearn.impute import SimpleImputer
+import numpy as np
 
-# Given data
-data = {'Champion': ['Skarner', 'Tristana', 'Tristana', 'Trundle', 'Varus', 'Vayne', 'Vi', 'Viego', 'Viktor', 'Wukong', 'Xayah', 'Yone', 'Zeri', 'Ziggs', 'Aatrox', 'Ahri', 'Akali', 'Alistar', 'Annie', 'Annie'],
-        'Pos': ['Jungle', 'ADC', 'Middle', 'Jungle', 'ADC', 'ADC', 'Jungle', 'Jungle', 'Middle', 'Jungle', 'ADC', 'Middle', 'ADC', 'ADC', 'Top', 'Middle', 'Middle', 'Support', 'Middle', 'Support'],
-        'GP': [2, 4, 14, 1, 15, 1, 4, 1, 1, 4, 27, 2, 5, 4, 6, 110, 11, 42, 136, 1],
-        'PRate': [0.038, 0.077, 0.269, 0.019, 0.288, 0.019, 0.077, 0.019, 0.019, 0.077, 0.519, 0.038, 0.096, 0.077, 0.019, 0.34, 0.034, 0.13, 0.42, 0.003],
-        'BRate': [0.0, 0.481, 0.481, 0.019, 0.25, 0.077, 0.538, 0.019, 0.0, 0.0, 0.346, 0.019, 0.019, 0.077, 0.003, 0.182, 0.028, 0.08, 0.228, 0.228],
-        'PRateplusBRate': [0.038, 0.827, 0.827, 0.038, 0.538, 0.096, 0.615, 0.038, 0.019, 0.077, 0.865, 0.058, 0.115, 0.154, 0.022, 0.522, 0.062, 0.21, 0.651, 0.651],
-        'WRate': [0.5, 0.5, 0.57, 1.0, 0.6, 0.0, 0.5, 0.0, 1.0, 0.5, 0.67, 0.5, 0.2, 0.25, 0.17, 0.53, 0.27, 0.52, 0.46, 0.0],
-        'K': [0, 15, None, 3, None, 4, 10, 0, 2, 11, 117, 9, 22, 12, None, 350, 36, 20, 358, 1],
-        'D': [7, 8, 40, 3, 42, 5, 9, 4, 1, 5, 53, 7, 11, 9, 20, 197, 29, 159, 380, 5],
-        'A': [25, 11, 57, 11, 110, 6, 27, 5, 9, 22, 183, 11, 28, 7, 15, 644, 32, 430, 872, 8],
-        'KDA': [3.6, 3.3, 2.6, 4.7, 4.1, 2.0, 4.1, 1.3, 11.0, 6.6, 5.7, 2.9, 4.5, 2.1, 1.5, 5.0, 2.3, 2.8, 3.2, 1.8],
-        'DPM': [104, 668, 641, 211, 652, 426, 303, 328, 591, 282, 632, 743, 628, 727, 490, 518, 400, 145, 559, 223]}
-
-# Convert to DataFrame
+# Load the data
+data = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}
 df = pd.DataFrame(data)
 
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
+# Find the missing values
+missing_values = df.isnull()
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_2_imputed.csv', index=False)
+# Find the related rows
+related_rows = df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]-1, 'close']
+
+# Calculate the 'sma5' value
+sma5_value = related_rows.mean()
+
+# Fill in the missing value
+df.loc[df['sma5'].isnull(), 'sma5'] = sma5_value
+
+# Save the dataset in csv format after imputation
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 ```
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv ######################
-   llm_imputation  raw_data_value
-0          57.059            46.0
-1          57.059            61.0
-2          57.059            15.0
-Result of K LPLChampion_dirty_2.csv, acc_num: 0, total: 3, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_2.csv: 0
-Total in round K LPLChampion_dirty_2.csv: 7
-Accuracy in round K LPLChampion_dirty_2.csv: 0.0
-###################### Now runing LPLChampion_dirty_3.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv
-csv file id: 3
-######################### Here is the gpt code query #################################
+###################### Begin reflect for 1 times ######################
+###################################### Here is the reflection query ######################################
 
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
+You are an advanced reasoning agent that can improve based on self-reflection. You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. You were unsuccessful in imputing missing values in the dirty table for some reason.
+Here are some hints for your reflection:
+1. using the wrong solution, try to use your domain knowledge in the field related to this data and fill in the missing value with the calculation based on other variables
+2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation. For example, you should use data from second row to fouth row, but you used data from first row to thrird row.
+3. remember the index in Python is 0-based.
+Here is the wrong sketch to reflect:
+Step 1 Finding Missing value:
 
-You must turn this data as DadaFrame in your python code. Here is the data:
-        Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0       Aphelios      ADC  196  0.605  0.173          0.778  0.49  808  496   
-1           Ashe      ADC   21  0.065  0.056           0.12  0.33   84   63   
-2   Aurelion Sol   Middle    3  0.009  0.009          0.019  0.33    5    5   
-3           Azir   Middle   52   0.16  0.123          0.284   0.5  NaN  101   
-4       Bel'Veth   Jungle    2  0.006    0.0          0.006   1.0   11    3   
-5     Blitzcrank  Support   34  0.105   0.09          0.194  0.56   28  121   
-6          Braum  Support   35  0.108  0.074          0.182   0.4   15  114   
-7        Camille      Top    6  0.019  0.012          0.031   0.5   26   18   
-8       Cho'Gath      Top    1  0.003    0.0          0.003   1.0    3    1   
-9         Darius      Top    4  0.012    0.0          0.012  0.25  NaN   16   
-10         Diana   Jungle    2  0.006  0.003          0.009   0.0    7    6   
-11        Draven      ADC   13   0.04  0.139          0.179  0.54   61   30   
-12         Elise   Jungle    3  0.009  0.012          0.022  0.67    9    9   
-13        Ezreal      ADC    3  0.009  0.003          0.012  0.33   18    8   
-14         Fiora      Top   11  0.034  0.059          0.093  0.55   45   20   
-15         Galio   Middle    1  0.003    0.0          0.006   0.0    2    6   
-16         Galio  Support    1  0.003    0.0          0.006   1.0    1    4   
-17     Gangplank      Top    3  0.009  0.009          0.019  0.33  NaN   15   
-18          Gnar      Top   46  0.142  0.148           0.29  0.48  NaN  127   
-19        Gragas   Middle   19  0.059  0.074          0.296  0.37   31   57   
+We can use the pandas library in Python to find the missing values. We will first import the data into a pandas DataFrame and then use the isnull() function to find the missing values.
 
-      A  KDA  DPM  
-0   849  3.3  625  
-1   132  3.4  576  
-2    13  3.6  490  
-3   282  4.7  623  
-4    11  7.3  479  
-5   266  2.4  170  
-6   323  3.0  139  
-7    29  3.1  539  
-8     5  8.0  428  
-9    10  1.6  418  
-10    9  2.7  446  
-11   54  3.8  550  
-12   18  3.0  448  
-13   10  3.5  639  
-14   33  3.9  597  
-15    5  1.2  228  
-16   14  3.8  246  
-17   12  1.9  816  
-18  149  1.8  463  
-19  109  2.5  408  
-            
-######################### Here is the rewrited code #################################
-### Python
 ```python
 import pandas as pd
-from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Aphelios', 'Ashe', 'Aurelion Sol', 'Azir', 'Bel\'Veth', 'Blitzcrank', 'Braum', 'Camille', 'Cho\'Gath', 'Darius', 'Diana', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Galio', 'Gangplank', 'Gnar', 'Gragas'],
-        'Pos': ['ADC', 'ADC', 'Middle', 'Middle', 'Jungle', 'Support', 'Support', 'Top', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Support', 'Top', 'Top', 'Middle'],
-        'GP': [196, 21, 3, 52, 2, 34, 35, 6, 1, 4, 2, 13, 3, 3, 11, 1, 1, 3, 46, 19],
-        'PRate': [0.605, 0.065, 0.009, 0.16, 0.006, 0.105, 0.108, 0.019, 0.003, 0.012, 0.006, 0.04, 0.009, 0.009, 0.034, 0.003, 0.003, 0.009, 0.142, 0.059],
-        'BRate': [0.173, 0.056, 0.009, 0.123, 0.0, 0.09, 0.074, 0.012, 0.0, 0.0, 0.003, 0.139, 0.012, 0.003, 0.059, 0.0, 0.0, 0.009, 0.148, 0.074],
-        'PRateplusBRate': [0.778, 0.12, 0.019, 0.284, 0.006, 0.194, 0.182, 0.031, 0.003, 0.012, 0.009, 0.179, 0.022, 0.012, 0.093, 0.006, 0.006, 0.019, 0.29, 0.296],
-        'WRate': [0.49, 0.33, 0.33, 0.5, 1.0, 0.56, 0.4, 0.5, 1.0, 0.25, 0.0, 0.54, 0.67, 0.33, 0.55, 0.0, 1.0, 0.33, 0.48, 0.37],
-        'K': [808, 84, 5, None, 11, 28, 15, 26, 3, None, 7, 61, 9, 18, 45, 2, 1, None, None, 31],
-        'D': [496, 63, 5, 101, 3, 121, 114, 18, 1, 16, 6, 30, 9, 8, 20, 6, 4, 15, 127, 57],
-        'A': [849, 132, 13, 282, 11, 266, 323, 29, 5, 10, 9, 54, 18, 10, 33, 5, 14, 12, 149, 109],
-        'KDA': [3.3, 3.4, 3.6, 4.7, 7.3, 2.4, 3.0, 3.1, 8.0, 1.6, 2.7, 3.8, 3.0, 3.5, 3.9, 1.2, 3.8, 1.9, 1.8, 2.5],
-        'DPM': [625, 576, 490, 623, 479, 170, 139, 539, 428, 418, 446, 550, 448, 639, 597, 228, 246, 816, 463, 408]}
+# Load the data
+df = pd.read_csv('data.csv')
 
-# Convert to DataFrame
-df = pd.DataFrame(data)
-
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
-
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
 ```
-### Python
-Error executing Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py': Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
-Execution gpt code no sketch failed: Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
-error [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
-Error processing CSV file K /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv, retry 0/2: [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
-######################### Here is the gpt code query #################################
 
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv .
+Step 2 Finding related Columns:
+
+The missing value is in the 'sma5' column. The 'sma5' column is a simple moving average of the 'close' prices for the last 5 periods. Therefore, the related columns are 'date' and 'close'.
+
+Step 3 Drafting Solution:
+
+We can calculate the 'sma5' value by taking the average of the 'close' prices for the last 5 periods. 
+
+Step 4 Calculating Intermediate Values:
+
+There are no unknown variables in the solution.
+
+Step 5 Finding Related Rows:
+
+We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+
+```python
+related_rows = df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]-1, 'close']
+print(related_rows)
+```
+
+Step 6 Calculating and Varifying the parameters:
+
+There are no unknown or unsure parameters in the solution for missing value imputation.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+# Calculate the 'sma5' value
+sma5_value = related_rows.mean()
+
+# Fill in the missing value
+df.loc[df['sma5'].isnull(), 'sma5'] = sma5_value
+
+# Verify the result
+print(df.loc[df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]+1])
+```
+Here is the dirty data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1   2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2   2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3   2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4   2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5   2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6   2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7   2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8   2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9   2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+10  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+11  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070   417.24   
+12  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+13  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+14  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+15  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+16  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+17  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420      NaN   
+18  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+19  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1   418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2   418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3   418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4   418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5   418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6   418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7   418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8   418.2295803  -143.3666191  -0.34   0.004784689  47.76642658  
+9   418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+10  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+11  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+12  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+13  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+14  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+15  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+16   415.691866  -148.8164532  -6.62  -0.523939445  28.19139283  
+17   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+18   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+19   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
+Requirement:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. Take the hints as examples, and Give a new sketch for the missing value imputation of this dirty table. The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!!
+You MUST Return your answer in this Format:
+### Diagnosis:
+write your diagnosis here
+### New Sketch:
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis:
+The primary issue in the previous sketch is the incorrect indexing when selecting the related rows for calculating the 'sma5' value. The code snippet `df.index[df['sma5'].isnull()][0]-5:df.index[df['sma5'].isnull()][0]-1` does not correctly account for the 0-based indexing in Python and may exclude the necessary rows for the calculation. Additionally, the code does not handle cases where there are multiple missing values in the 'sma5' column, which would require a loop or an apply function to calculate each missing value based on its respective preceding rows.
+
+### New Sketch:
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 5:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-5:index]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Verify the result by printing the rows around the imputed value
+for index in df[df['sma5'].isnull()].index:
+    if index >= 5:
+        print(df.loc[index-5:index+1])
+```
+In this new sketch, we use a for loop to iterate over each row where 'sma5' is missing. We then check if there are at least 5 previous rows to calculate the SMA. If so, we select the previous 5 'close' prices, calculate the mean, and impute the missing 'sma5' value. We also use `df.at[index, 'sma5']` for a more precise assignment of the calculated value to the specific cell in the DataFrame. Finally, we verify the result by printing the rows around the imputed value.
+###################################### Here is the reflection answer without diagnosis ######################################
+###################### Here is the sketch for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv ######################
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 5:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-5:index]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Verify the result by printing the rows around the imputed value
+for index in df[df['sma5'].isnull()].index:
+    if index >= 5:
+        print(df.loc[index-5:index+1])
+```
+In this new sketch, we use a for loop to iterate over each row where 'sma5' is missing. We then check if there are at least 5 previous rows to calculate the SMA. If so, we select the previous 5 'close' prices, calculate the mean, and impute the missing 'sma5' value. We also use `df.at[index, 'sma5']` for a more precise assignment of the calculated value to the specific cell in the DataFrame. Finally, we verify the result by printing the rows around the imputed value.
+###################### Now rewriting code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv
+
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
 put only your rewrited python code here.
 ### Python
 
-You must turn this data as DadaFrame in your python code. Here is the data:
-        Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0       Aphelios      ADC  196  0.605  0.173          0.778  0.49  808  496   
-1           Ashe      ADC   21  0.065  0.056           0.12  0.33   84   63   
-2   Aurelion Sol   Middle    3  0.009  0.009          0.019  0.33    5    5   
-3           Azir   Middle   52   0.16  0.123          0.284   0.5  NaN  101   
-4       Bel'Veth   Jungle    2  0.006    0.0          0.006   1.0   11    3   
-5     Blitzcrank  Support   34  0.105   0.09          0.194  0.56   28  121   
-6          Braum  Support   35  0.108  0.074          0.182   0.4   15  114   
-7        Camille      Top    6  0.019  0.012          0.031   0.5   26   18   
-8       Cho'Gath      Top    1  0.003    0.0          0.003   1.0    3    1   
-9         Darius      Top    4  0.012    0.0          0.012  0.25  NaN   16   
-10         Diana   Jungle    2  0.006  0.003          0.009   0.0    7    6   
-11        Draven      ADC   13   0.04  0.139          0.179  0.54   61   30   
-12         Elise   Jungle    3  0.009  0.012          0.022  0.67    9    9   
-13        Ezreal      ADC    3  0.009  0.003          0.012  0.33   18    8   
-14         Fiora      Top   11  0.034  0.059          0.093  0.55   45   20   
-15         Galio   Middle    1  0.003    0.0          0.006   0.0    2    6   
-16         Galio  Support    1  0.003    0.0          0.006   1.0    1    4   
-17     Gangplank      Top    3  0.009  0.009          0.019  0.33  NaN   15   
-18          Gnar      Top   46  0.142  0.148           0.29  0.48  NaN  127   
-19        Gragas   Middle   19  0.059  0.074          0.296  0.37   31   57   
+Here is the python code sketch for you to rewrite:
 
-      A  KDA  DPM  
-0   849  3.3  625  
-1   132  3.4  576  
-2    13  3.6  490  
-3   282  4.7  623  
-4    11  7.3  479  
-5   266  2.4  170  
-6   323  3.0  139  
-7    29  3.1  539  
-8     5  8.0  428  
-9    10  1.6  418  
-10    9  2.7  446  
-11   54  3.8  550  
-12   18  3.0  448  
-13   10  3.5  639  
-14   33  3.9  597  
-15    5  1.2  228  
-16   14  3.8  246  
-17   12  1.9  816  
-18  149  1.8  463  
-19  109  2.5  408  
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 5:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-5:index]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Verify the result by printing the rows around the imputed value
+for index in df[df['sma5'].isnull()].index:
+    if index >= 5:
+        print(df.loc[index-5:index+1])
+```
+In this new sketch, we use a for loop to iterate over each row where 'sma5' is missing. We then check if there are at least 5 previous rows to calculate the SMA. If so, we select the previous 5 'close' prices, calculate the mean, and impute the missing 'sma5' value. We also use `df.at[index, 'sma5']` for a more precise assignment of the calculated value to the specific cell in the DataFrame. Finally, we verify the result by printing the rows around the imputed value.
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1   2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2   2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3   2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4   2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5   2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6   2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7   2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8   2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9   2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+10  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+11  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070   417.24   
+12  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+13  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+14  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+15  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+16  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+17  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420      NaN   
+18  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+19  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1   418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2   418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3   418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4   418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5   418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6   418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7   418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8   418.2295803  -143.3666191  -0.34   0.004784689  47.76642658  
+9   418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+10  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+11  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+12  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+13  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+14  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+15  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+16   415.691866  -148.8164532  -6.62  -0.523939445  28.19139283  
+17   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+18   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+19   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
             
+{'id': '05dade07-8153-47a2-bb5e-4f2445997f52', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-05-12 22:18:44', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Create the DataFrame\ndata = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],\n        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],\n        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}\ndf = pd.DataFrame(data)\n\n# Find the missing values\nmissing_values = df.isnull()\nprint(df[missing_values.any(axis=1)])\n\n# The missing value is in the 'sma5' column, which is related to the 'close' prices.\n\n# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.\n# We will iterate over the DataFrame and calculate 'sma5' for each missing value.\n\nfor index, row in df[df['sma5'].isnull()].iterrows():\n    # Ensure we have at least 5 previous rows to calculate the SMA\n    if index >= 5:\n        # Select the previous 5 'close' prices\n        related_rows = df['close'][index-5:index]\n        # Calculate the 'sma5' value\n        sma5_value = related_rows.mean()\n        # Fill in the missing value\n        df.at[index, 'sma5'] = sma5_value\n\n# Verify the result by printing the rows around the imputed value\nfor index in df[df['sma5'].isnull()].index:\n    if index >= 5:\n        print(df.loc[index-5:index+1])\n\n# Save the DataFrame to a csv file\ndf.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)\n```\n### Python"}}], 'usage': {'completion_tokens': 903, 'prompt_tokens': 2340, 'total_tokens': 3243}}
+###################### Now generating code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv for 0 time ######################
 ######################### Here is the rewrited code #################################
 ### Python
 ```python
 import pandas as pd
-from sklearn.impute import SimpleImputer
+import numpy as np
 
-# Define the data
-data = {'Champion': ['Aphelios', 'Ashe', 'Aurelion Sol', 'Azir', 'Bel\'Veth', 'Blitzcrank', 'Braum', 'Camille', 'Cho\'Gath', 'Darius', 'Diana', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Galio', 'Gangplank', 'Gnar', 'Gragas'],
-        'Pos': ['ADC', 'ADC', 'Middle', 'Middle', 'Jungle', 'Support', 'Support', 'Top', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Support', 'Top', 'Top', 'Middle'],
-        'GP': [196, 21, 3, 52, 2, 34, 35, 6, 1, 4, 2, 13, 3, 3, 11, 1, 1, 3, 46, 19],
-        'PRate': [0.605, 0.065, 0.009, 0.16, 0.006, 0.105, 0.108, 0.019, 0.003, 0.012, 0.006, 0.04, 0.009, 0.009, 0.034, 0.003, 0.003, 0.009, 0.142, 0.059],
-        'BRate': [0.173, 0.056, 0.009, 0.123, 0.0, 0.09, 0.074, 0.012, 0.0, 0.0, 0.003, 0.139, 0.012, 0.003, 0.059, 0.0, 0.0, 0.009, 0.148, 0.074],
-        'PRateplusBRate': [0.778, 0.12, 0.019, 0.284, 0.006, 0.194, 0.182, 0.031, 0.003, 0.012, 0.009, 0.179, 0.022, 0.012, 0.093, 0.006, 0.006, 0.019, 0.29, 0.296],
-        'WRate': [0.49, 0.33, 0.33, 0.5, 1.0, 0.56, 0.4, 0.5, 1.0, 0.25, 0.0, 0.54, 0.67, 0.33, 0.55, 0.0, 1.0, 0.33, 0.48, 0.37],
-        'K': [808, 84, 5, None, 11, 28, 15, 26, 3, None, 7, 61, 9, 18, 45, 2, 1, None, None, 31],
-        'D': [496, 63, 5, 101, 3, 121, 114, 18, 1, 16, 6, 30, 9, 8, 20, 6, 4, 15, 127, 57],
-        'A': [849, 132, 13, 282, 11, 266, 323, 29, 5, 10, 9, 54, 18, 10, 33, 5, 14, 12, 149, 109],
-        'KDA': [3.3, 3.4, 3.6, 4.7, 7.3, 2.4, 3.0, 3.1, 8.0, 1.6, 2.7, 3.8, 3.0, 3.5, 3.9, 1.2, 3.8, 1.9, 1.8, 2.5],
-        'DPM': [625, 576, 490, 623, 479, 170, 139, 539, 428, 418, 446, 550, 448, 639, 597, 228, 246, 816, 463, 408]}
-
-# Create DataFrame
+# Create the DataFrame
+data = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}
 df = pd.DataFrame(data)
 
-# Define imputer
-imputer = SimpleImputer(strategy='mean')
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
 
-# Perform imputation
-df[['K']] = imputer.fit_transform(df[['K']])
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 5:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-5:index]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Verify the result by printing the rows around the imputed value
+for index in df[df['sma5'].isnull()].index:
+    if index >= 5:
+        print(df.loc[index-5:index+1])
 
 # Save the DataFrame to a csv file
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 ```
 ### Python
-Error executing Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py': Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
-Execution gpt code no sketch failed: Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
-error [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
-Error processing CSV file K /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv, retry 1/2: [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
-###################### No Result for K /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv ######################
-Imputation Correct in round K LPLChampion_dirty_3.csv: 0
-Total in round K LPLChampion_dirty_3.csv: 11
-Accuracy in round K LPLChampion_dirty_3.csv: 0.0
-###################### Now runing LPLChampion_dirty_4.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv
-csv file id: 4
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-        Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0         Gragas      Top   53  0.164  0.074          0.296  0.49   76  114   
-1         Graves   Jungle    5  0.015    0.0          0.015   0.2   26   16   
-2           Gwen      Top   30  0.093  0.269          0.361   0.5   85   76   
-3   Heimerdinger  Support    9  0.028   0.04          0.068  0.56    6   23   
-4         Irelia      Top    2  0.006    0.0          0.006   0.0    6    8   
-5          Ivern   Jungle   11  0.034  0.071          0.105  0.45   16   12   
-6          Janna  Support    3  0.009  0.012          0.022  0.67    1    4   
-7            Jax      Top   74  0.228  0.265          0.494   0.5  209  181   
-8          Jayce   Middle   74  0.228  0.361           0.59  0.64  350  162   
-9           Jinx      ADC   84  0.259  0.065          0.324  0.54  NaN  186   
-10       K'Sante   Middle   11  0.034  0.367           0.88  0.36   24   26   
-11       K'Sante      Top  155  0.478  0.367           0.88  0.54  352  337   
-12        Kai'Sa      ADC   81   0.25  0.179          0.429  0.54  474  187   
-13         Karma  Support    3  0.009  0.003          0.012   0.0    0   14   
-14        Kennen      Top   21  0.065  0.056           0.12  0.33   57   75   
-15       Kha'Zix   Jungle   46  0.142  0.086          0.228  0.48  169  110   
-16       Kindred   Jungle   12  0.037  0.071          0.108  0.42   49   32   
-17       Kog'Maw      ADC    3  0.009    0.0          0.009   0.0  NaN    9   
-18       LeBlanc   Middle   44  0.136  0.414          0.549  0.45  140   72   
-19       Lee Sin   Jungle   13   0.04  0.108          0.148  0.31   40   42   
-
-      A   KDA  DPM  
-0   263   3.0  444  
-1    16   2.6  434  
-2   116   2.6  546  
-3    55   2.7  334  
-4     1   0.9  280  
-5   110  10.5  233  
-6    19   5.0  107  
-7   241   2.5  490  
-8   429   4.8  700  
-9   425   4.0  607  
-10   42   2.5  269  
-11  786   3.4  414  
-12  418   4.8  686  
-13   13   0.9  251  
-14   75   1.8  626  
-15  202   3.4  431  
-16   62   3.5  456  
-17   14   2.0  762  
-18  183   4.5  663  
-19   72   2.7  315  
-            
-######################### Here is the rewrited code #################################
-### Python
-```python
-import pandas as pd
-from sklearn.impute import SimpleImputer
-
-# Given data
-data = {'Champion': ['Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Irelia', 'Ivern', 'Janna', 'Jax', 'Jayce', 'Jinx', "K'Sante", "K'Sante", "Kai'Sa", 'Karma', 'Kennen', "Kha'Zix", 'Kindred', "Kog'Maw", 'LeBlanc', 'Lee Sin'],
-        'Pos': ['Top', 'Jungle', 'Top', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Middle', 'ADC', 'Middle', 'Top', 'ADC', 'Support', 'Top', 'Jungle', 'Jungle', 'ADC', 'Middle', 'Jungle'],
-        'GP': [53, 5, 30, 9, 2, 11, 3, 74, 74, 84, 11, 155, 81, 3, 21, 46, 12, 3, 44, 13],
-        'PRate': [0.164, 0.015, 0.093, 0.028, 0.006, 0.034, 0.009, 0.228, 0.228, 0.259, 0.034, 0.478, 0.25, 0.009, 0.065, 0.142, 0.037, 0.009, 0.136, 0.04],
-        'BRate': [0.074, 0.0, 0.269, 0.04, 0.0, 0.071, 0.012, 0.265, 0.361, 0.065, 0.367, 0.367, 0.179, 0.003, 0.056, 0.086, 0.071, 0.0, 0.414, 0.108],
-        'PRateplusBRate': [0.296, 0.015, 0.361, 0.068, 0.006, 0.105, 0.022, 0.494, 0.59, 0.324, 0.88, 0.88, 0.429, 0.012, 0.12, 0.228, 0.108, 0.009, 0.549, 0.148],
-        'WRate': [0.49, 0.2, 0.5, 0.56, 0.0, 0.45, 0.67, 0.5, 0.64, 0.54, 0.36, 0.54, 0.54, 0.0, 0.33, 0.48, 0.42, 0.0, 0.45, 0.31],
-        'K': [76, 26, 85, 6, 6, 16, 1, 209, 350, None, 24, 352, 474, 0, 57, 169, 49, None, 140, 40],
-        'D': [114, 16, 76, 23, 8, 12, 4, 181, 162, 186, 26, 337, 187, 14, 75, 110, 32, 9, 72, 42],
-        'A': [263, 16, 116, 55, 1, 110, 19, 241, 429, 425, 42, 786, 418, 13, 75, 202, 62, 14, 183, 72],
-        'KDA': [3.0, 2.6, 2.6, 2.7, 0.9, 10.5, 5.0, 2.5, 4.8, 4.0, 2.5, 3.4, 4.8, 0.9, 1.8, 3.4, 3.5, 2.0, 4.5, 2.7],
-        'DPM': [444, 434, 546, 334, 280, 233, 107, 490, 700, 607, 269, 414, 686, 251, 626, 431, 456, 762, 663, 315]}
-
-# Convert to DataFrame
-df = pd.DataFrame(data)
-
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
-
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
-```
-### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv ######################
+Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/code/bajaj_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/code/bajaj_dirty_0_imputed.py #########################
+   row_index column_index
+0         17         sma5
+   row_index column_index
+0         17         sma5
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_0_imputed.csv
+###################### Extracting Rule Imputation for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv Successful ####################
+###################### Here is the result of imputation ######################
    llm_imputation  raw_data_value
-0         115.556           321.0
-1         115.556             4.0
-Result of K LPLChampion_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_4.csv: 0
-Total in round K LPLChampion_dirty_4.csv: 13
-Accuracy in round K LPLChampion_dirty_4.csv: 0.0
-###################### Now runing LPLChampion_dirty_5.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv
-csv file id: 5
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-       Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0         Leona  Support   21  0.065  0.015           0.08  0.62   16   65   
-1        Lillia   Jungle    2  0.006    0.0          0.006   1.0    8    3   
-2     Lissandra   Middle    8  0.025  0.009          0.034   0.5   16   25   
-3        Lucian      ADC   21  0.065  0.235          0.299  0.48   77   45   
-4          Lulu  Support   58  0.179   0.16           0.34  0.45   31  108   
-5      Malphite      Top   22  0.068  0.037          0.105  0.36   29   58   
-6        Maokai   Jungle   83  0.256  0.253          0.509  0.61  160  217   
-7         Milio  Support   48  0.148  0.608          0.756  0.58   15   82   
-8   Mordekaiser      Top    2  0.006  0.003          0.009   0.5  NaN    5   
-9          Nami  Support   20  0.062    0.0          0.062  0.45    9   43   
-10     Nautilus   Jungle    2  0.006  0.191          0.605   1.0    1    2   
-11     Nautilus  Support  132  0.407  0.191          0.605  0.48   93  468   
-12        Neeko   Middle   97  0.299   0.67          0.969  0.52  NaN  245   
-13      Nidalee   Jungle    3  0.009  0.031           0.04   1.0   12    9   
-14        Nilah      ADC    1  0.003  0.006          0.009   0.0    2    8   
-15     Nocturne   Jungle   32  0.099   0.16          0.259   0.5  NaN   78   
-16         Ornn      Top   35  0.108  0.031          0.139  0.69   58   65   
-17        Poppy   Jungle   40  0.123  0.222          0.407  0.55   73  105   
-18        Poppy      Top   20  0.062  0.222          0.407  0.65   22   33   
-19         Pyke  Support    5  0.015    0.0          0.015   0.4   13   20   
-
-       A  KDA  DPM  
-0    191  3.2  116  
-1     21  9.7  891  
-2     51  2.7  382  
-3     75  3.4  736  
-4    454  4.5  122  
-5    102  2.3  423  
-6    672  3.8  430  
-7    460  5.8   63  
-8      5  1.8  475  
-9    151  3.7  171  
-10    16  8.5  197  
-11  1095  2.5  146  
-12   622  3.5  504  
-13    17  3.2  540  
-14     6  1.0  199  
-15   199  3.8  316  
-16   272  5.1  478  
-17   290  3.5  255  
-18   124  4.4  485  
-19    21  1.7  182  
-            
-######################### Here is the rewrited code #################################
+0          416.64           415.6
+$$$$$$$$$$$$$$$$$$$$$$ Here is the wrong rule extracted in Python code in retry 1 $$$$$$$$$$$$$$$$$$$$$$
+Imputation Correct 0
+Total: 1
+Accuracy: 0.0
 ### Python
 ```python
 import pandas as pd
-from sklearn.impute import SimpleImputer
+import numpy as np
 
-# Given data
-data = {'Champion': ['Leona', 'Lillia', 'Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Milio', 'Mordekaiser', 'Nami', 'Nautilus', 'Nautilus', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Pyke'],
-        'Pos': ['Support', 'Jungle', 'Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Support', 'Jungle', 'Support', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support'],
-        'GP': [21, 2, 8, 21, 58, 22, 83, 48, 2, 20, 2, 132, 97, 3, 1, 32, 35, 40, 20, 5],
-        'PRate': [0.065, 0.006, 0.025, 0.065, 0.179, 0.068, 0.256, 0.148, 0.006, 0.062, 0.006, 0.407, 0.299, 0.009, 0.003, 0.099, 0.108, 0.123, 0.062, 0.015],
-        'BRate': [0.015, 0.0, 0.009, 0.235, 0.16, 0.037, 0.253, 0.608, 0.003, 0.0, 0.191, 0.191, 0.67, 0.031, 0.006, 0.16, 0.031, 0.222, 0.222, 0.0],
-        'PRateplusBRate': [0.08, 0.006, 0.034, 0.299, 0.34, 0.105, 0.509, 0.756, 0.009, 0.062, 0.605, 0.605, 0.969, 0.04, 0.009, 0.259, 0.139, 0.407, 0.407, 0.015],
-        'WRate': [0.62, 1.0, 0.5, 0.48, 0.45, 0.36, 0.61, 0.58, 0.5, 0.45, 1.0, 0.48, 0.52, 1.0, 0.0, 0.5, 0.69, 0.55, 0.65, 0.4],
-        'K': [16, 8, 16, 77, 31, 29, 160, 15, None, 9, 1, 93, None, 12, 2, None, 58, 73, 22, 13],
-        'D': [65, 3, 25, 45, 108, 58, 217, 82, 5, 43, 2, 468, 245, 9, 8, 78, 65, 105, 33, 20],
-        'A': [191, 21, 51, 75, 454, 102, 672, 460, 5, 151, 16, 1095, 622, 17, 6, 199, 272, 290, 124, 21],
-        'KDA': [3.2, 9.7, 2.7, 3.4, 4.5, 2.3, 3.8, 5.8, 1.8, 3.7, 8.5, 2.5, 3.5, 3.2, 1.0, 3.8, 5.1, 3.5, 4.4, 1.7],
-        'DPM': [116, 891, 382, 736, 122, 423, 430, 63, 475, 171, 197, 146, 504, 540, 199, 316, 478, 255, 485, 182]}
-
-# Convert data to DataFrame
+# Create the DataFrame
+data = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}
 df = pd.DataFrame(data)
 
-# Create an imputer object that uses the mean imputation strategy
-imp_mean = SimpleImputer(missing_values=np.nan, strategy='mean')
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
 
-# Apply the imputer to the DataFrame
-df[['K']] = imp_mean.fit_transform(df[['K']])
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 5:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-5:index]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Verify the result by printing the rows around the imputed value
+for index in df[df['sma5'].isnull()].index:
+    if index >= 5:
+        print(df.loc[index-5:index+1])
 
 # Save the DataFrame to a csv file
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 ```
 ### Python
-Error executing Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py': Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py']' returned non-zero exit status 1.
-Execution gpt code no sketch failed: Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py']' returned non-zero exit status 1.
-error [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv'
-Error processing CSV file K /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv, retry 0/2: [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv'
-######################### Here is the gpt code query #################################
+###################### Begin reflect for 2 times ######################
+###################################### Here is the reflection query ######################################
 
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv .
+You are an advanced reasoning agent that can improve based on self-reflection. You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. You were unsuccessful in imputing missing values in the dirty table for some reason.
+Here are some hints for your reflection:
+1. using the wrong solution, try to use your domain knowledge in the field related to this data and fill in the missing value with the calculation based on other variables
+2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation. For example, you should use data from second row to fouth row, but you used data from first row to thrird row.
+3. remember the index in Python is 0-based.
+Here is the wrong sketch to reflect:
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 5:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-5:index]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Verify the result by printing the rows around the imputed value
+for index in df[df['sma5'].isnull()].index:
+    if index >= 5:
+        print(df.loc[index-5:index+1])
+```
+In this new sketch, we use a for loop to iterate over each row where 'sma5' is missing. We then check if there are at least 5 previous rows to calculate the SMA. If so, we select the previous 5 'close' prices, calculate the mean, and impute the missing 'sma5' value. We also use `df.at[index, 'sma5']` for a more precise assignment of the calculated value to the specific cell in the DataFrame. Finally, we verify the result by printing the rows around the imputed value.
+Here is the dirty data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1   2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2   2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3   2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4   2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5   2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6   2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7   2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8   2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9   2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+10  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+11  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070   417.24   
+12  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+13  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+14  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+15  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+16  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+17  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420      NaN   
+18  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+19  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1   418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2   418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3   418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4   418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5   418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6   418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7   418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8   418.2295803  -143.3666191  -0.34   0.004784689  47.76642658  
+9   418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+10  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+11  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+12  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+13  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+14  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+15  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+16   415.691866  -148.8164532  -6.62  -0.523939445  28.19139283  
+17   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+18   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+19   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
+Requirement:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. Take the hints as examples, and Give a new sketch for the missing value imputation of this dirty table. The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!!
+You MUST Return your answer in this Format:
+### Diagnosis:
+write your diagnosis here
+### New Sketch:
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis:
+The original sketch has a logical error in the way it selects the rows for calculating the 'sma5' value. It incorrectly uses `index-5:index` to select the previous 5 'close' prices, which actually selects 6 rows due to Python's 0-based indexing. The correct slice should be `index-4:index+1` to include exactly 5 previous 'close' prices. Additionally, the verification step at the end of the sketch is unnecessary and could be removed for clarity.
+
+### New Sketch:
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 4:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-4:index+1]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Save the updated DataFrame
+df.to_csv('data_imputed.csv', index=False)
+```
+In this new sketch, we corrected the slice to `index-4:index+1` to ensure we are using exactly 5 previous 'close' prices to calculate the 'sma5' value. We also removed the verification step to simplify the code. The updated DataFrame is saved to a new CSV file.
+###################################### Here is the reflection answer without diagnosis ######################################
+###################### Here is the sketch for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv ######################
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 4:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-4:index+1]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Save the updated DataFrame
+df.to_csv('data_imputed.csv', index=False)
+```
+In this new sketch, we corrected the slice to `index-4:index+1` to ensure we are using exactly 5 previous 'close' prices to calculate the 'sma5' value. We also removed the verification step to simplify the code. The updated DataFrame is saved to a new CSV file.
+###################### Now rewriting code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv
+
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
 put only your rewrited python code here.
 ### Python
 
-You must turn this data as DadaFrame in your python code. Here is the data:
-       Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0         Leona  Support   21  0.065  0.015           0.08  0.62   16   65   
-1        Lillia   Jungle    2  0.006    0.0          0.006   1.0    8    3   
-2     Lissandra   Middle    8  0.025  0.009          0.034   0.5   16   25   
-3        Lucian      ADC   21  0.065  0.235          0.299  0.48   77   45   
-4          Lulu  Support   58  0.179   0.16           0.34  0.45   31  108   
-5      Malphite      Top   22  0.068  0.037          0.105  0.36   29   58   
-6        Maokai   Jungle   83  0.256  0.253          0.509  0.61  160  217   
-7         Milio  Support   48  0.148  0.608          0.756  0.58   15   82   
-8   Mordekaiser      Top    2  0.006  0.003          0.009   0.5  NaN    5   
-9          Nami  Support   20  0.062    0.0          0.062  0.45    9   43   
-10     Nautilus   Jungle    2  0.006  0.191          0.605   1.0    1    2   
-11     Nautilus  Support  132  0.407  0.191          0.605  0.48   93  468   
-12        Neeko   Middle   97  0.299   0.67          0.969  0.52  NaN  245   
-13      Nidalee   Jungle    3  0.009  0.031           0.04   1.0   12    9   
-14        Nilah      ADC    1  0.003  0.006          0.009   0.0    2    8   
-15     Nocturne   Jungle   32  0.099   0.16          0.259   0.5  NaN   78   
-16         Ornn      Top   35  0.108  0.031          0.139  0.69   58   65   
-17        Poppy   Jungle   40  0.123  0.222          0.407  0.55   73  105   
-18        Poppy      Top   20  0.062  0.222          0.407  0.65   22   33   
-19         Pyke  Support    5  0.015    0.0          0.015   0.4   13   20   
+Here is the python code sketch for you to rewrite:
 
-       A  KDA  DPM  
-0    191  3.2  116  
-1     21  9.7  891  
-2     51  2.7  382  
-3     75  3.4  736  
-4    454  4.5  122  
-5    102  2.3  423  
-6    672  3.8  430  
-7    460  5.8   63  
-8      5  1.8  475  
-9    151  3.7  171  
-10    16  8.5  197  
-11  1095  2.5  146  
-12   622  3.5  504  
-13    17  3.2  540  
-14     6  1.0  199  
-15   199  3.8  316  
-16   272  5.1  478  
-17   290  3.5  255  
-18   124  4.4  485  
-19    21  1.7  182  
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 4:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-4:index+1]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Save the updated DataFrame
+df.to_csv('data_imputed.csv', index=False)
+```
+In this new sketch, we corrected the slice to `index-4:index+1` to ensure we are using exactly 5 previous 'close' prices to calculate the 'sma5' value. We also removed the verification step to simplify the code. The updated DataFrame is saved to a new CSV file.
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1   2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2   2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3   2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4   2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5   2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6   2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7   2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8   2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9   2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+10  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+11  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070   417.24   
+12  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+13  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+14  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+15  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+16  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+17  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420      NaN   
+18  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+19  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1   418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2   418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3   418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4   418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5   418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6   418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7   418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8   418.2295803  -143.3666191  -0.34   0.004784689  47.76642658  
+9   418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+10  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+11  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+12  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+13  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+14  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+15  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+16   415.691866  -148.8164532  -6.62  -0.523939445  28.19139283  
+17   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+18   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+19   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
             
+{'id': '21406630-f56d-463d-8d3c-00b69be97d33', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-05-12 22:19:53', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Create the DataFrame\ndata = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],\n        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],\n        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}\ndf = pd.DataFrame(data)\n\n# Find the missing values\nmissing_values = df.isnull()\nprint(df[missing_values.any(axis=1)])\n\n# The missing value is in the 'sma5' column, which is related to the 'close' prices.\n\n# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.\n# We will iterate over the DataFrame and calculate 'sma5' for each missing value.\n\nfor index, row in df[df['sma5'].isnull()].iterrows():\n    # Ensure we have at least 5 previous rows to calculate the SMA\n    if index >= 4:\n        # Select the previous 5 'close' prices\n        related_rows = df['close'][index-4:index+1]\n        # Calculate the 'sma5' value\n        sma5_value = related_rows.mean()\n        # Fill in the missing value\n        df.at[index, 'sma5'] = sma5_value\n\n# Save the updated DataFrame\ndf.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)\n```\n### Python"}}], 'usage': {'completion_tokens': 855, 'prompt_tokens': 2258, 'total_tokens': 3113}}
+###################### Now generating code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv for 0 time ######################
 ######################### Here is the rewrited code #################################
 ### Python
 ```python
 import pandas as pd
-from sklearn.impute import SimpleImputer
+import numpy as np
 
-# Given data
-data = {'Champion': ['Leona', 'Lillia', 'Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Milio', 'Mordekaiser', 'Nami', 'Nautilus', 'Nautilus', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Pyke'],
-        'Pos': ['Support', 'Jungle', 'Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Support', 'Jungle', 'Support', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support'],
-        'GP': [21, 2, 8, 21, 58, 22, 83, 48, 2, 20, 2, 132, 97, 3, 1, 32, 35, 40, 20, 5],
-        'PRate': [0.065, 0.006, 0.025, 0.065, 0.179, 0.068, 0.256, 0.148, 0.006, 0.062, 0.006, 0.407, 0.299, 0.009, 0.003, 0.099, 0.108, 0.123, 0.062, 0.015],
-        'BRate': [0.015, 0.0, 0.009, 0.235, 0.16, 0.037, 0.253, 0.608, 0.003, 0.0, 0.191, 0.191, 0.67, 0.031, 0.006, 0.16, 0.031, 0.222, 0.222, 0.0],
-        'PRateplusBRate': [0.08, 0.006, 0.034, 0.299, 0.34, 0.105, 0.509, 0.756, 0.009, 0.062, 0.605, 0.605, 0.969, 0.04, 0.009, 0.259, 0.139, 0.407, 0.407, 0.015],
-        'WRate': [0.62, 1.0, 0.5, 0.48, 0.45, 0.36, 0.61, 0.58, 0.5, 0.45, 1.0, 0.48, 0.52, 1.0, 0.0, 0.5, 0.69, 0.55, 0.65, 0.4],
-        'K': [16, 8, 16, 77, 31, 29, 160, 15, None, 9, 1, 93, None, 12, 2, None, 58, 73, 22, 13],
-        'D': [65, 3, 25, 45, 108, 58, 217, 82, 5, 43, 2, 468, 245, 9, 8, 78, 65, 105, 33, 20],
-        'A': [191, 21, 51, 75, 454, 102, 672, 460, 5, 151, 16, 1095, 622, 17, 6, 199, 272, 290, 124, 21],
-        'KDA': [3.2, 9.7, 2.7, 3.4, 4.5, 2.3, 3.8, 5.8, 1.8, 3.7, 8.5, 2.5, 3.5, 3.2, 1.0, 3.8, 5.1, 3.5, 4.4, 1.7],
-        'DPM': [116, 891, 382, 736, 122, 423, 430, 63, 475, 171, 197, 146, 504, 540, 199, 316, 478, 255, 485, 182]}
-
-# Convert to DataFrame
+# Create the DataFrame
+data = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}
 df = pd.DataFrame(data)
 
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 4:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-4:index+1]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Save the updated DataFrame
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 ```
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv ######################
+Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/code/bajaj_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/code/bajaj_dirty_0_imputed.py #########################
+   row_index column_index
+0         17         sma5
+   row_index column_index
+0         17         sma5
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_0_imputed.csv
+###################### Extracting Rule Imputation for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_0.csv Successful ####################
+###################### Here is the result of imputation ######################
    llm_imputation  raw_data_value
-0          37.353             4.0
-1          37.353           229.0
-2          37.353           100.0
-Result of K LPLChampion_dirty_5.csv, acc_num: 0, total: 3, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_5.csv: 0
-Total in round K LPLChampion_dirty_5.csv: 16
-Accuracy in round K LPLChampion_dirty_5.csv: 0.0
-###################### Now runing LPLChampion_dirty_6.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv
-csv file id: 6
-######################### Here is the gpt code query #################################
+0           415.6           415.6
+###################### Here is the right rule extracted in Python code ######################
+Imputation Correct 1
+Total: 1
+Accuracy: 1.0
+### Python
 
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_6_imputed.csv .
+import pandas as pd
+import numpy as np
+
+# Create the DataFrame
+data = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}
+df = pd.DataFrame(data)
+
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
+
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 4:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-4:index+1]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Save the updated DataFrame
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+###################### Now Summary rule ######################
+######################### Here is the gpt summary query #################################
+
+Assume you are a code rewriter, you are given a code focus on imputation of missing value in a particular dataset. Please rewrite this code into a function, so it can take any dirty dataset with the same structure. The input of the function is the dirty dataset, clean_data_save_path.
+You need to find the missing values index of the dirty data in the python function.
 Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+The name of the function is "impute_missing_value".
+Give only the Python code for your reply. Do not generate any other information! Do not write any explanation!
+And write your code in this format:
 ### Python
 put only your rewrited python code here.
 ### Python
 
-You must turn this data as DadaFrame in your python code. Here is the data:
-        Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0         Qiyana   Middle    6  0.019  0.003          0.022  0.67   24   12   
-1          Quinn      Top    1  0.003    0.0          0.003   1.0  NaN    3   
-2          Rakan  Support  127  0.392  0.275          0.667   0.5   77  347   
-3        Rek'Sai   Jungle    2  0.006    0.0          0.006   0.5    7    5   
-4           Rell   Jungle    2  0.006  0.148          0.355   1.0    2    2   
-5           Rell  Support   65  0.201  0.148          0.355  0.52   52  255   
-6   Renata Glasc  Support    6  0.019  0.006          0.025  0.67    2    7   
-7       Renekton      Top   94   0.29  0.231          0.522  0.47  232  297   
-8         Rengar   Jungle    7  0.022  0.056          0.077  0.57   18   18   
-9         Rumble   Jungle    1  0.003  0.093          0.127   1.0  NaN    2   
-10        Rumble      Top   10  0.031  0.093          0.127   0.5   39   19   
-11        Samira      ADC   11  0.034  0.019          0.052  0.36   49   34   
-12       Sejuani   Jungle   96  0.296  0.127          0.423  0.47  162  252   
-13          Sett  Support    1  0.003    0.0          0.003   0.0  NaN    7   
-14          Sion   Jungle    2  0.006  0.062          0.222   0.5    1    2   
-15          Sion      Top   50  0.154  0.062          0.222  0.44   61  126   
-16         Sivir      ADC    2  0.006    0.0          0.006   0.0    8   10   
-17         Sylas   Middle    6  0.019  0.019          0.043  0.17   14   28   
-18         Sylas      Top    2  0.006  0.019          0.043   1.0   12    8   
-19        Syndra   Middle   15  0.046  0.077          0.123  0.47   47   40   
-
-       A   KDA  DPM  
-0     30   4.5  450  
-1      6   4.0  866  
-2   1186   3.6  141  
-3      9   3.2  492  
-4     26  14.0  278  
-5    695   2.9  132  
-6     61   9.0  119  
-7    409   2.2  517  
-8     58   4.2  320  
-9      3   3.5  456  
-10    68   5.6  734  
-11    38   2.6  420  
-12   775   3.7  292  
-13     5   1.0  223  
-14    14   7.5  162  
-15   233   2.3  452  
-16    11   1.9  785  
-17    30   1.6  455  
-18    19   3.9  449  
-19    63   2.8  593  
-            
-######################### Here is the rewrited code #################################
+You must turn this data as DadaFrame in your python code. Here is the code:
 ### Python
-```python
+
 import pandas as pd
-from sklearn.impute import SimpleImputer
+import numpy as np
 
-# Given data
-data = {'Champion': ['Qiyana', 'Quinn', 'Rakan', 'RekSai', 'Rell', 'Rell', 'Renata Glasc', 'Renekton', 'Rengar', 'Rumble', 'Rumble', 'Samira', 'Sejuani', 'Sett', 'Sion', 'Sion', 'Sivir', 'Sylas', 'Sylas', 'Syndra'],
-        'Pos': ['Middle', 'Top', 'Support', 'Jungle', 'Jungle', 'Support', 'Support', 'Top', 'Jungle', 'Jungle', 'Top', 'ADC', 'Jungle', 'Support', 'Jungle', 'Top', 'ADC', 'Middle', 'Top', 'Middle'],
-        'GP': [6, 1, 127, 2, 2, 65, 6, 94, 7, 1, 10, 11, 96, 1, 2, 50, 2, 6, 2, 15],
-        'PRate': [0.019, 0.003, 0.392, 0.006, 0.006, 0.201, 0.019, 0.29, 0.022, 0.003, 0.031, 0.034, 0.296, 0.003, 0.006, 0.154, 0.006, 0.019, 0.006, 0.046],
-        'BRate': [0.003, 0.0, 0.275, 0.0, 0.148, 0.148, 0.006, 0.231, 0.056, 0.093, 0.093, 0.019, 0.127, 0.0, 0.062, 0.062, 0.0, 0.019, 0.019, 0.077],
-        'PRateplusBRate': [0.022, 0.003, 0.667, 0.006, 0.355, 0.355, 0.025, 0.522, 0.077, 0.127, 0.127, 0.052, 0.423, 0.003, 0.222, 0.222, 0.006, 0.043, 0.043, 0.123],
-        'WRate': [0.67, 1.0, 0.5, 0.5, 1.0, 0.52, 0.67, 0.47, 0.57, 1.0, 0.5, 0.36, 0.47, 0.0, 0.5, 0.44, 0.0, 0.17, 1.0, 0.47],
-        'K': [24, None, 77, 7, 2, 52, 2, 232, 18, None, 39, 49, 162, None, 1, 61, 8, 14, 12, 47],
-        'D': [12, 3, 347, 5, 2, 255, 7, 297, 18, 2, 19, 34, 252, 7, 2, 126, 10, 28, 8, 40],
-        'A': [30, 6, 1186, 9, 26, 695, 61, 409, 58, 3, 68, 38, 775, 5, 14, 233, 11, 30, 19, 63],
-        'KDA': [4.5, 4.0, 3.6, 3.2, 14.0, 2.9, 9.0, 2.2, 4.2, 3.5, 5.6, 2.6, 3.7, 1.0, 7.5, 2.3, 1.9, 1.6, 3.9, 2.8],
-        'DPM': [450, 866, 141, 492, 278, 132, 119, 517, 320, 456, 734, 420, 292, 223, 162, 452, 785, 455, 449, 593]}
-
-# Convert to DataFrame
+# Create the DataFrame
+data = {'date': ['2015-02-03 13:25:00+05:30', '2015-02-03 13:35:00+05:30', '2015-02-03 13:45:00+05:30', '2015-02-03 13:55:00+05:30', '2015-02-03 14:05:00+05:30', '2015-02-03 14:15:00+05:30', '2015-02-03 14:25:00+05:30', '2015-02-03 14:35:00+05:30', '2015-02-03 14:45:00+05:30', '2015-02-03 14:55:00+05:30', '2015-02-03 15:05:00+05:30', '2015-02-03 15:15:00+05:30', '2015-02-03 15:25:00+05:30', '2015-02-04 09:15:00+05:30', '2015-02-04 09:25:00+05:30', '2015-02-04 09:35:00+05:30', '2015-02-04 09:45:00+05:30', '2015-02-04 09:55:00+05:30', '2015-02-04 10:05:00+05:30', '2015-02-04 10:15:00+05:30'],
+        'close': [418.96, 418.89, 419.0, 418.0, 418.43, 418.54, 418.62, 418.01, 418.02, 418.0, 418.0, 414.17, 417.5, 417.8, 419.0, 416.9, 412.0, 412.3, 413.5, 410.5],
+        'sma5': [417.838, 418.214, 418.544, 418.472, 418.656, 418.572, 418.518, 418.32, 418.324, 418.238, 418.13, 417.24, 417.138, 417.094, 417.294, 417.074, 416.64, np.nan, 414.74, 413.04]}
 df = pd.DataFrame(data)
 
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
+# Find the missing values
+missing_values = df.isnull()
+print(df[missing_values.any(axis=1)])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+# The missing value is in the 'sma5' column, which is related to the 'close' prices.
+
+# We need the 'close' prices for the last 5 periods to calculate the 'sma5' value.
+# We will iterate over the DataFrame and calculate 'sma5' for each missing value.
+
+for index, row in df[df['sma5'].isnull()].iterrows():
+    # Ensure we have at least 5 previous rows to calculate the SMA
+    if index >= 4:
+        # Select the previous 5 'close' prices
+        related_rows = df['close'][index-4:index+1]
+        # Calculate the 'sma5' value
+        sma5_value = related_rows.mean()
+        # Fill in the missing value
+        df.at[index, 'sma5'] = sma5_value
+
+# Save the updated DataFrame
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 ```
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_6_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_6_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv ######################
-   llm_imputation  raw_data_value
-0          47.471             6.0
-1          47.471             4.0
-2          47.471             2.0
-Result of K LPLChampion_dirty_6.csv, acc_num: 0, total: 3, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_6.csv: 0
-Total in round K LPLChampion_dirty_6.csv: 19
-Accuracy in round K LPLChampion_dirty_6.csv: 0.0
-All Imputation Correct in K: 0
-All Total in K: 19
-All Accuracy in K : 0.0
-CSV files with errors in K :
-  File number in K : 3
-******************************************* Now runing D *******************************************
-result_save_path
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D
-###################### Now runing LPLChampion_dirty_1.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv
+            
+######################### Here is the summary #################################
+```python
+import pandas as pd
+import numpy as np
+
+def impute_missing_value(dirty_dataset, clean_data_save_path):
+    df = pd.DataFrame(dirty_dataset)
+
+    for index, row in df[df['sma5'].isnull()].iterrows():
+        if index >= 4:
+            related_rows = df['close'][index-4:index+1]
+            sma5_value = related_rows.mean()
+            df.at[index, 'sma5'] = sma5_value
+
+    df.to_csv(clean_data_save_path, index=False)
+```
+###################### Now runing bajaj_dirty_1.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_1.csv
 csv file id: 1
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_1_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-      Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0        Varus      ADC   29   0.09   0.17          0.262  0.59  117   77   
-1        Varus   Middle    1  0.003   0.17          0.262   0.0    0  NaN   
-2        Vayne      ADC    3  0.009  0.006          0.015  0.33   10    7   
-3           Vi   Jungle   90  0.278  0.676          0.954  0.54  233  276   
-4        Viego   Jungle   53  0.164  0.086           0.25  0.36  177  144   
-5       Viktor   Middle    2  0.006    0.0          0.006   0.5    5    2   
-6     Volibear   Jungle    2  0.006  0.006          0.012   0.0    0  NaN   
-7       Wukong   Jungle  133   0.41  0.296          0.707  0.48  394  360   
-8        Xayah      ADC  109  0.336  0.176          0.512  0.51  436  253   
-9     Xin Zhao   Jungle    3  0.009    0.0          0.009  0.33    3    6   
-10        Yone   Middle    6  0.019  0.015          0.034  0.67   19   18   
-11       Yuumi  Support   26   0.08  0.269          0.349  0.54   11   39   
-12        Zeri      ADC   41  0.127  0.293           0.42  0.41  154  NaN   
-13       Ziggs      ADC    8  0.025  0.049          0.074  0.75   29   13   
-14        Ahri   Middle   20    0.4    0.2            0.6  0.75   94   34   
-15       Akali   Middle    7   0.14   0.12           0.26  0.43   34   16   
-16       Annie   Middle   17   0.34   0.34           0.74  0.59   37   41   
-17       Annie  Support    3   0.06   0.34           0.74  0.33    2   11   
-18    Aphelios      ADC   34   0.68   0.18           0.86  0.38  110   99   
-19  Blitzcrank  Support    5    0.1   0.14           0.24   0.4    2  NaN   
-
-      A  KDA  DPM  
-0   166  3.7  631  
-1     4  1.3  658  
-2    14  3.4  441  
-3   562  2.9  259  
-4   260  3.0  323  
-5    10  7.5  865  
-6     3  0.4  103  
-7   828  3.4  320  
-8   553  3.9  598  
-9    18  3.5  287  
-10   26  2.5  487  
-11  250  6.7  250  
-12  179  3.8  609  
-13   47  5.8  848  
-14  138  6.8  586  
-15   29  3.9  562  
-16  151  4.6  524  
-17   25  2.5  201  
-18  155  2.7  552  
-19   35  1.8  168  
-            
-######################### Here is the rewrited code #################################
-### Python
-```python
-import pandas as pd
-from sklearn.impute import SimpleImputer
-
-# Given data
-data = {'Champion': ['Varus', 'Varus', 'Vayne', 'Vi', 'Viego', 'Viktor', 'Volibear', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Yuumi', 'Zeri', 'Ziggs', 'Ahri', 'Akali', 'Annie', 'Annie', 'Aphelios', 'Blitzcrank'],
-        'Pos': ['ADC', 'Middle', 'ADC', 'Jungle', 'Jungle', 'Middle', 'Jungle', 'Jungle', 'ADC', 'Jungle', 'Middle', 'Support', 'ADC', 'ADC', 'Middle', 'Middle', 'Middle', 'Support', 'ADC', 'Support'],
-        'GP': [29, 1, 3, 90, 53, 2, 2, 133, 109, 3, 6, 26, 41, 8, 20, 7, 17, 3, 34, 5],
-        'PRate': [0.09, 0.003, 0.009, 0.278, 0.164, 0.006, 0.006, 0.41, 0.336, 0.009, 0.019, 0.08, 0.127, 0.025, 0.4, 0.14, 0.34, 0.06, 0.68, 0.1],
-        'BRate': [0.17, 0.17, 0.006, 0.676, 0.086, 0.0, 0.006, 0.296, 0.176, 0.0, 0.015, 0.269, 0.293, 0.049, 0.2, 0.12, 0.34, 0.34, 0.18, 0.14],
-        'PRateplusBRate': [0.262, 0.262, 0.015, 0.954, 0.25, 0.006, 0.012, 0.707, 0.512, 0.009, 0.034, 0.349, 0.42, 0.074, 0.6, 0.26, 0.74, 0.74, 0.86, 0.24],
-        'WRate': [0.59, 0.0, 0.33, 0.54, 0.36, 0.5, 0.0, 0.48, 0.51, 0.33, 0.67, 0.54, 0.41, 0.75, 0.75, 0.43, 0.59, 0.33, 0.38, 0.4],
-        'K': [117, 0, 10, 233, 177, 5, 0, 394, 436, 3, 19, 11, 154, 29, 94, 34, 37, 2, 110, 2],
-        'D': [77, None, 7, 276, 144, 2, None, 360, 253, 6, 18, 39, None, 13, 34, 16, 41, 11, 99, None],
-        'A': [166, 4, 14, 562, 260, 10, 3, 828, 553, 18, 26, 250, 179, 47, 138, 29, 151, 25, 155, 35],
-        'KDA': [3.7, 1.3, 3.4, 2.9, 3.0, 7.5, 0.4, 3.4, 3.9, 3.5, 2.5, 6.7, 3.8, 5.8, 6.8, 3.9, 4.6, 2.5, 2.7, 1.8],
-        'DPM': [631, 658, 441, 259, 323, 865, 103, 320, 598, 287, 487, 250, 609, 848, 586, 562, 524, 201, 552, 168]}
-
-# Convert to DataFrame
-df = pd.DataFrame(data)
-
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
-
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
-```
-### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_1_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_1.csv ######################
    llm_imputation  raw_data_value
-0           87.25             3.0
-1           87.25             8.0
-2           87.25            87.0
-3           87.25            21.0
-Result of D LPLChampion_dirty_1.csv, acc_num: 1, total: 4, accuracy: 0.25
-Imputation Correct in round D LPLChampion_dirty_1.csv: 1
-Total in round D LPLChampion_dirty_1.csv: 4
-Accuracy in round D LPLChampion_dirty_1.csv: 0.25
-###################### Now runing LPLChampion_dirty_2.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv
+0         411.122         411.122
+Result of sma5_mul bajaj_dirty_1.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_1.csv: 1
+Total in round sma5_mul bajaj_dirty_1.csv: 1
+Accuracy in round sma5_mul bajaj_dirty_1.csv: 1.0
+###################### Now runing bajaj_dirty_2.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_2.csv
 csv file id: 2
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-      Champion      Pos  GP PRate BRate PRateplusBRate WRate   K    D    A  \
-0      Camille      Top   1  0.02  0.02           0.04   0.0   0    3    6   
-1   Cassiopeia   Middle   1  0.02  0.06           0.08   0.0   0    4    4   
-2     Cho'Gath      Top   1  0.02   0.0           0.02   0.0   1  NaN    1   
-3       Draven      ADC   1  0.02  0.06           0.08   0.0   0  NaN    2   
-4        Elise   Jungle   2  0.04  0.06            0.1   0.5   3    4   15   
-5        Fiora      Top   2  0.04   0.3           0.34   0.0   4    3    6   
-6        Galio   Middle   4  0.08   0.1           0.18  0.25   7   10   16   
-7         Gnar      Top   4  0.08  0.46           0.54  0.25  11   11   11   
-8       Gragas      Top   8  0.16  0.18           0.34   0.5  12  NaN   42   
-9         Gwen      Top   7  0.14  0.22           0.36  0.43  25   17   30   
-10   Jarvan IV      Top   1  0.02   0.0           0.02   0.0   2    5    1   
-11         Jax      Top  15   0.3  0.16           0.46  0.47  29   34   55   
-12       Jayce   Middle   4  0.08   0.4           0.48  0.25  15   13   20   
-13        Jinx      ADC   8  0.16  0.08           0.24  0.75  35  NaN   53   
-14     K'Sante      Top  20   0.4   0.1            0.5   0.5  51   45  122   
-15      Kennen      Top  15   0.3   0.6            0.9  0.87  51   48  101   
-16     Kindred   Jungle   5   0.1  0.34           0.44   0.4  14   15   29   
-17     LeBlanc   Middle   8  0.16  0.26           0.42  0.25  27   16   28   
-18     Lee Sin   Jungle  12  0.24  0.38           0.62   0.5  38   33   85   
-19       Leona  Support   8  0.16   0.0           0.16  0.75   4   20   87   
-
-    KDA  DPM  
-0   2.0  367  
-1   1.0  432  
-2   0.7  159  
-3   0.7  172  
-4   4.5  438  
-5   3.3  439  
-6   2.3  277  
-7   2.0  481  
-8   2.8  404  
-9   3.2  577  
-10  0.6  460  
-11  2.5  366  
-12  2.7  773  
-13  6.8  635  
-14  3.8  396  
-15  3.2  600  
-16  2.9  383  
-17  3.4  589  
-18  3.7  312  
-19  4.6  105  
-            
-######################### Here is the rewrited code #################################
-### Python
-```python
-import pandas as pd
-from sklearn.impute import SimpleImputer
-
-# Given data
-data = {'Champion': ['Camille', 'Cassiopeia', "Cho'Gath", 'Draven', 'Elise', 'Fiora', 'Galio', 'Gnar', 'Gragas', 'Gwen', 'Jarvan IV', 'Jax', 'Jayce', 'Jinx', "K'Sante", 'Kennen', 'Kindred', 'LeBlanc', 'Lee Sin', 'Leona'],
-        'Pos': ['Top', 'Middle', 'Top', 'ADC', 'Jungle', 'Top', 'Middle', 'Top', 'Top', 'Top', 'Top', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'Jungle', 'Middle', 'Jungle', 'Support'],
-        'GP': [1, 1, 1, 1, 2, 2, 4, 4, 8, 7, 1, 15, 4, 8, 20, 15, 5, 8, 12, 8],
-        'PRate': [0.02, 0.02, 0.02, 0.02, 0.04, 0.04, 0.08, 0.08, 0.16, 0.14, 0.02, 0.3, 0.08, 0.16, 0.4, 0.3, 0.1, 0.16, 0.24, 0.16],
-        'BRate': [0.02, 0.06, 0.0, 0.06, 0.06, 0.3, 0.1, 0.46, 0.18, 0.22, 0.0, 0.16, 0.4, 0.08, 0.1, 0.6, 0.34, 0.26, 0.38, 0.0],
-        'PRateplusBRate': [0.04, 0.08, 0.02, 0.08, 0.1, 0.34, 0.18, 0.54, 0.34, 0.36, 0.02, 0.46, 0.48, 0.24, 0.5, 0.9, 0.44, 0.42, 0.62, 0.16],
-        'WRate': [0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.25, 0.25, 0.5, 0.43, 0.0, 0.47, 0.25, 0.75, 0.5, 0.87, 0.4, 0.25, 0.5, 0.75],
-        'K': [0, 0, 1, 0, 3, 4, 7, 11, 12, 25, 2, 29, 15, 35, 51, 51, 14, 27, 38, 4],
-        'D': [3, 4, None, None, 4, 3, 10, 11, None, 17, 5, 34, 13, None, 45, 48, 15, 16, 33, 20],
-        'A': [6, 4, 1, 2, 15, 6, 16, 11, 42, 30, 1, 55, 20, 53, 122, 101, 29, 28, 85, 87],
-        'KDA': [2.0, 1.0, 0.7, 0.7, 4.5, 3.3, 2.3, 2.0, 2.8, 3.2, 0.6, 2.5, 2.7, 6.8, 3.8, 3.2, 2.9, 3.4, 3.7, 4.6],
-        'DPM': [367, 432, 159, 172, 438, 439, 277, 481, 404, 577, 460, 366, 773, 635, 396, 600, 383, 589, 312, 105]}
-
-# Convert to DataFrame
-df = pd.DataFrame(data)
-
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
-
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv', index=False)
-```
-### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_2_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_2.csv ######################
    llm_imputation  raw_data_value
-0          17.562             3.0
-1          17.562             3.0
-2          17.562            19.0
-3          17.562            13.0
-Result of D LPLChampion_dirty_2.csv, acc_num: 0, total: 4, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_2.csv: 1
-Total in round D LPLChampion_dirty_2.csv: 8
-Accuracy in round D LPLChampion_dirty_2.csv: 0.125
-###################### Now runing LPLChampion_dirty_3.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv
+0         412.084         412.084
+Result of sma5_mul bajaj_dirty_2.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_2.csv: 2
+Total in round sma5_mul bajaj_dirty_2.csv: 2
+Accuracy in round sma5_mul bajaj_dirty_2.csv: 1.0
+###################### Now runing bajaj_dirty_3.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_3.csv
 csv file id: 3
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_3_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-        Champion      Pos  GP PRate BRate PRateplusBRate WRate   K    D    A  \
-0      Lissandra   Middle   4  0.08  0.16           0.24  0.25   8   15   29   
-1         Lucian      ADC   7  0.14  0.36            0.5  0.57  40  NaN   43   
-2           Lulu  Support  14  0.28   0.2           0.48  0.64   5   37  155   
-3       Malphite      Top   6  0.12  0.14           0.26  0.17  11   19   22   
-4         Maokai   Jungle  10   0.2   0.1            0.3   0.4  14   28   73   
-5           Nami  Support   7  0.14   0.0           0.14  0.57   2  NaN   89   
-6       Nautilus  Support  18  0.36  0.14            0.5  0.39  17   73  134   
-7           Olaf      Top   1  0.02  0.02           0.04   1.0   4    2    6   
-8          Rakan  Support  25   0.5  0.34           0.84  0.52  17   58  243   
-9   Renata Glasc  Support   6  0.12  0.06           0.18  0.33   7   16   36   
-10      Renekton      Top   4  0.08  0.02            0.1   0.5   7   15    9   
-11        Rumble      Top   1  0.02  0.34           0.36   1.0   9    0    7   
-12          Ryze   Middle   3  0.06  0.02           0.08   0.0   3   12    3   
-13       Sejuani   Jungle   8  0.16  0.32           0.48  0.13  16  NaN   58   
-14          Sion      Top  14  0.28  0.22            0.5   0.5  17   49   79   
-15         Sylas   Middle   4  0.08  0.32            0.4  0.75  21   12   21   
-16        Syndra   Middle   3  0.06  0.16           0.22  0.67   7   12   18   
-17    Tahm Kench  Support   2  0.04  0.06            0.1   0.0   3   10    8   
-18       Taliyah   Middle   2  0.04  0.02           0.06   0.0   4    7   14   
-19        Thresh  Support  12  0.24  0.24           0.48   0.5   5  NaN  115   
-
-     KDA  DPM  
-0    2.5  337  
-1    4.6  881  
-2    4.3  115  
-3    1.7  350  
-4    3.1  284  
-5    6.1  182  
-6    2.1  120  
-7    5.0  486  
-8    4.5  134  
-9    2.7  148  
-10   1.1  342  
-11  16.0  808  
-12   0.5  450  
-13   2.2  347  
-14   2.0  423  
-15   3.5  488  
-16   2.1  547  
-17   1.1  154  
-18   2.6  760  
-19   2.8  119  
-            
-######################### Here is the rewrited code #################################
-### Python
-```python
-import pandas as pd
-from sklearn.impute import SimpleImputer
-
-# Given data
-data = {'Champion': ['Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Nami', 'Nautilus', 'Olaf', 'Rakan', 'Renata Glasc', 'Renekton', 'Rumble', 'Ryze', 'Sejuani', 'Sion', 'Sylas', 'Syndra', 'Tahm Kench', 'Taliyah', 'Thresh'],
-        'Pos': ['Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Support', 'Top', 'Support', 'Support', 'Top', 'Top', 'Middle', 'Jungle', 'Top', 'Middle', 'Middle', 'Support', 'Middle', 'Support'],
-        'GP': [4, 7, 14, 6, 10, 7, 18, 1, 25, 6, 4, 1, 3, 8, 14, 4, 3, 2, 2, 12],
-        'PRate': [0.08, 0.14, 0.28, 0.12, 0.2, 0.14, 0.36, 0.02, 0.5, 0.12, 0.08, 0.02, 0.06, 0.16, 0.28, 0.08, 0.06, 0.04, 0.04, 0.24],
-        'BRate': [0.16, 0.36, 0.2, 0.14, 0.1, 0.0, 0.14, 0.02, 0.34, 0.06, 0.02, 0.34, 0.02, 0.32, 0.22, 0.32, 0.16, 0.06, 0.02, 0.24],
-        'PRateplusBRate': [0.24, 0.5, 0.48, 0.26, 0.3, 0.14, 0.5, 0.04, 0.84, 0.18, 0.1, 0.36, 0.08, 0.48, 0.5, 0.4, 0.22, 0.1, 0.06, 0.48],
-        'WRate': [0.25, 0.57, 0.64, 0.17, 0.4, 0.57, 0.39, 1.0, 0.52, 0.33, 0.5, 1.0, 0.0, 0.13, 0.5, 0.75, 0.67, 0.0, 0.0, 0.5],
-        'K': [8, 40, 5, 11, 14, 2, 17, 4, 17, 7, 7, 9, 3, 16, 17, 21, 7, 3, 4, 5],
-        'D': [15, None, 37, 19, 28, None, 73, 2, 58, 16, 15, 0, 12, None, 49, 12, 12, 10, 7, None],
-        'A': [29, 43, 155, 22, 73, 89, 134, 6, 243, 36, 9, 7, 3, 58, 79, 21, 18, 8, 14, 115],
-        'KDA': [2.5, 4.6, 4.3, 1.7, 3.1, 6.1, 2.1, 5.0, 4.5, 2.7, 1.1, 16.0, 0.5, 2.2, 2.0, 3.5, 2.1, 1.1, 2.6, 2.8],
-        'DPM': [337, 881, 115, 350, 284, 182, 120, 486, 134, 148, 342, 808, 450, 347, 423, 488, 547, 154, 760, 119]}
-
-# Convert to DataFrame
-df = pd.DataFrame(data)
-
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
-
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
-```
-### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_3_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_3_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_3_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_3.csv ######################
    llm_imputation  raw_data_value
-0          22.812            18.0
-1          22.812            15.0
-2          22.812            34.0
-3          22.812            43.0
-Result of D LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_3.csv: 1
-Total in round D LPLChampion_dirty_3.csv: 12
-Accuracy in round D LPLChampion_dirty_3.csv: 0.08333333333333333
-###################### Now runing LPLChampion_dirty_4.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv
+0          406.44          406.44
+Result of sma5_mul bajaj_dirty_3.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_3.csv: 3
+Total in round sma5_mul bajaj_dirty_3.csv: 3
+Accuracy in round sma5_mul bajaj_dirty_3.csv: 1.0
+###################### Now runing bajaj_dirty_4.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_4.csv
 csv file id: 4
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_4_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-    Champion      Pos  GP  PRate  BRate PRateplusBRate WRate    K    D    A  \
-0   Tristana   Middle   4   0.08   0.14           0.22   0.5   14   11   14   
-1      Varus      ADC   4   0.08   0.06           0.14  0.25    8  NaN   23   
-2     Veigar   Middle  13   0.26   0.12           0.38  0.54   50  NaN   69   
-3        Vex   Middle   1   0.02   0.02           0.04   1.0    3    2    5   
-4         Vi   Jungle  17   0.34   0.58           0.92  0.59   39   50  112   
-5      Viego   Jungle   9   0.18   0.06           0.24  0.56   37   28   53   
-6     Wukong   Jungle  36   0.72    0.1           0.82  0.58  112  101  254   
-7      Xayah      ADC  21   0.42    0.3           0.72  0.57   95   44  116   
-8   Xin Zhao   Jungle   1   0.02    0.0           0.02   0.0    0  NaN    2   
-9       Yone   Middle   5    0.1   0.18           0.28   0.4    9   13   27   
-10      Zeri      ADC  25    0.5   0.44           0.94  0.56  147   46  124   
-11    Aatrox      Top   7  0.021    0.0          0.021  0.14   16   33   20   
-12      Ahri   Middle  38  0.116  0.094           0.21   0.5  118  NaN  256   
-13     Akali   Middle  55  0.167   0.28          0.453   0.4  219  119  214   
-14     Akali      Top   2  0.006   0.28          0.453   0.5    4    7    9   
-15   Alistar  Support   2  0.006  0.009          0.015   0.0    1   10   14   
-16     Amumu   Jungle   1  0.003    0.0          0.003   0.0    0  NaN    6   
-17     Annie   Middle  24  0.073  0.149           0.34   0.5   62   58  165   
-18     Annie  Support  39  0.119  0.149           0.34  0.54   43   98  329   
-19  Aphelios      ADC  84  0.255   0.07          0.325   0.5  317  198  350   
-
-    KDA  DPM  
-0   2.5  582  
-1   3.9  541  
-2   6.0  548  
-3   4.0  356  
-4   3.0  275  
-5   3.2  363  
-6   3.6  337  
-7   4.8  675  
-8   0.5  233  
-9   2.8  460  
-10  5.9  751  
-11  1.1  454  
-12  5.3  537  
-13  3.6  486  
-14  1.9  374  
-15  1.5   86  
-16  0.8  329  
-17  3.9  555  
-18  3.8  230  
-19  3.4  607  
-            
-######################### Here is the rewrited code #################################
-### Python
-```python
-import pandas as pd
-from sklearn.impute import SimpleImputer
-
-# Given data
-data = {'Champion': ['Tristana', 'Varus', 'Veigar', 'Vex', 'Vi', 'Viego', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Zeri', 'Aatrox', 'Ahri', 'Akali', 'Akali', 'Alistar', 'Amumu', 'Annie', 'Annie', 'Aphelios'],
-        'Pos': ['Middle', 'ADC', 'Middle', 'Middle', 'Jungle', 'Jungle', 'Jungle', 'ADC', 'Jungle', 'Middle', 'ADC', 'Top', 'Middle', 'Middle', 'Top', 'Support', 'Jungle', 'Middle', 'Support', 'ADC'],
-        'GP': [4, 4, 13, 1, 17, 9, 36, 21, 1, 5, 25, 7, 38, 55, 2, 2, 1, 24, 39, 84],
-        'PRate': [0.08, 0.08, 0.26, 0.02, 0.34, 0.18, 0.72, 0.42, 0.02, 0.1, 0.5, 0.021, 0.116, 0.167, 0.006, 0.006, 0.003, 0.073, 0.119, 0.255],
-        'BRate': [0.14, 0.06, 0.12, 0.02, 0.58, 0.06, 0.1, 0.3, 0.0, 0.18, 0.44, 0.0, 0.094, 0.28, 0.28, 0.009, 0.0, 0.149, 0.149, 0.07],
-        'PRateplusBRate': [0.22, 0.14, 0.38, 0.04, 0.92, 0.24, 0.82, 0.72, 0.02, 0.28, 0.94, 0.021, 0.21, 0.453, 0.453, 0.015, 0.003, 0.34, 0.34, 0.325],
-        'WRate': [0.5, 0.25, 0.54, 1.0, 0.59, 0.56, 0.58, 0.57, 0.0, 0.4, 0.56, 0.14, 0.5, 0.4, 0.5, 0.0, 0.0, 0.5, 0.54, 0.5],
-        'K': [14, 8, 50, 3, 39, 37, 112, 95, 0, 9, 147, 16, 118, 219, 4, 1, 0, 62, 43, 317],
-        'D': [11, None, None, 2, 50, 28, 101, 44, None, 13, 46, 33, None, 119, 7, 10, None, 58, 98, 198],
-        'A': [14, 23, 69, 5, 112, 53, 254, 116, 2, 27, 124, 20, 256, 214, 9, 14, 6, 165, 329, 350],
-        'KDA': [2.5, 3.9, 6.0, 4.0, 3.0, 3.2, 3.6, 4.8, 0.5, 2.8, 5.9, 1.1, 5.3, 3.6, 1.9, 1.5, 0.8, 3.9, 3.8, 3.4],
-        'DPM': [582, 541, 548, 356, 275, 363, 337, 675, 233, 460, 751, 454, 537, 486, 374, 86, 329, 555, 230, 607]}
-
-# Convert to DataFrame
-df = pd.DataFrame(data)
-
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
-
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
-```
-### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_4_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_4.csv ######################
    llm_imputation  raw_data_value
-0          54.533             8.0
-1          54.533            20.0
-2          54.533             4.0
-3          54.533            71.0
-4          54.533             8.0
-Result of D LPLChampion_dirty_4.csv, acc_num: 0, total: 5, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_4.csv: 1
-Total in round D LPLChampion_dirty_4.csv: 17
-Accuracy in round D LPLChampion_dirty_4.csv: 0.058823529411764705
-###################### Now runing LPLChampion_dirty_5.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv
+0         407.946         407.946
+Result of sma5_mul bajaj_dirty_4.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_4.csv: 4
+Total in round sma5_mul bajaj_dirty_4.csv: 4
+Accuracy in round sma5_mul bajaj_dirty_4.csv: 1.0
+###################### Now runing bajaj_dirty_5.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_5.csv
 csv file id: 5
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_5_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-        Champion      Pos  GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0           Ashe      ADC   5  0.015  0.365          0.587   0.6   21    5   
-1           Ashe  Support  68  0.207  0.365          0.587  0.47   57  NaN   
-2   Aurelion Sol   Middle   4  0.012  0.024          0.036  0.75   33    6   
-3           Azir   Middle  43  0.131  0.134          0.264  0.44  126  NaN   
-4     Blitzcrank  Support  10   0.03  0.024          0.055   0.8   10   37   
-5          Braum  Support   5  0.015  0.006          0.021   0.6    3   11   
-6        Caitlyn      ADC  32  0.097   0.24           0.35  0.59  127   60   
-7        Caitlyn  Support   4  0.012   0.24           0.35  0.25    5   15   
-8        Camille      Top  24  0.073  0.049          0.122  0.54   79   72   
-9     Cassiopeia   Middle  12  0.036  0.061          0.097   0.5   34   20   
-10      Cho'Gath      ADC   1  0.003  0.003          0.015   0.0    3  NaN   
-11      Cho'Gath      Top   3  0.009  0.003          0.015  0.67    9    5   
-12        Darius      Top   4  0.012  0.021          0.033  0.75   20    5   
-13        Draven      ADC  25  0.076  0.131          0.207  0.36  103   70   
-14         Elise   Jungle  43  0.131  0.438          0.568  0.47   84  108   
-15        Ezreal      ADC   7  0.021  0.015          0.036  0.43   23   15   
-16         Fiora      Top  35  0.106  0.322          0.429  0.46   99  NaN   
-17         Galio   Middle  19  0.058  0.106          0.164  0.58   40   43   
-18     Gangplank      Top   5  0.015  0.003          0.018   0.4    9   12   
-19          Gnar      Top  53  0.161  0.079           0.24  0.47  102  148   
-
-      A  KDA  DPM  
-0    26  9.4  556  
-1   572  3.3  360  
-2    26  9.8  803  
-3   193  2.8  622  
-4   109  3.2  177  
-5    45  4.4  161  
-6   135  4.4  601  
-7    16  1.4  299  
-8   105  2.6  475  
-9    60  4.7  482  
-10    0  1.0  310  
-11   14  4.6  488  
-12   10  6.0  442  
-13   91  2.8  492  
-14  230  2.9  392  
-15   28  3.4  757  
-16   89  2.5  476  
-17  146  4.3  392  
-18   22  2.6  641  
-19  220  2.2  535  
-            
-######################### Here is the rewrited code #################################
-### Python
-```python
-import pandas as pd
-from sklearn.impute import SimpleImputer
-
-# Given data
-data = {'Champion': ['Ashe', 'Ashe', 'Aurelion Sol', 'Azir', 'Blitzcrank', 'Braum', 'Caitlyn', 'Caitlyn', 'Camille', 'Cassiopeia', "Cho'Gath", "Cho'Gath", 'Darius', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Gangplank', 'Gnar'],
-        'Pos': ['ADC', 'Support', 'Middle', 'Middle', 'Support', 'Support', 'ADC', 'Support', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Top', 'Top'],
-        'GP': [5, 68, 4, 43, 10, 5, 32, 4, 24, 12, 1, 3, 4, 25, 43, 7, 35, 19, 5, 53],
-        'PRate': [0.015, 0.207, 0.012, 0.131, 0.03, 0.015, 0.097, 0.012, 0.073, 0.036, 0.003, 0.009, 0.012, 0.076, 0.131, 0.021, 0.106, 0.058, 0.015, 0.161],
-        'BRate': [0.365, 0.365, 0.024, 0.134, 0.024, 0.006, 0.24, 0.24, 0.049, 0.061, 0.003, 0.003, 0.021, 0.131, 0.438, 0.015, 0.322, 0.106, 0.003, 0.079],
-        'PRateplusBRate': [0.587, 0.587, 0.036, 0.264, 0.055, 0.021, 0.35, 0.35, 0.122, 0.097, 0.015, 0.015, 0.033, 0.207, 0.568, 0.036, 0.429, 0.164, 0.018, 0.24],
-        'WRate': [0.6, 0.47, 0.75, 0.44, 0.8, 0.6, 0.59, 0.25, 0.54, 0.5, 0.0, 0.67, 0.75, 0.36, 0.47, 0.43, 0.46, 0.58, 0.4, 0.47],
-        'K': [21, 57, 33, 126, 10, 3, 127, 5, 79, 34, 3, 9, 20, 103, 84, 23, 99, 40, 9, 102],
-        'D': [5, None, 6, None, 37, 11, 60, 15, 72, 20, None, 5, 5, 70, 108, 15, None, 43, 12, 148],
-        'A': [26, 572, 26, 193, 109, 45, 135, 16, 105, 60, 0, 14, 10, 91, 230, 28, 89, 146, 22, 220],
-        'KDA': [9.4, 3.3, 9.8, 2.8, 3.2, 4.4, 4.4, 1.4, 2.6, 4.7, 1.0, 4.6, 6.0, 2.8, 2.9, 3.4, 2.5, 4.3, 2.6, 2.2],
-        'DPM': [556, 360, 803, 622, 177, 161, 601, 299, 475, 482, 310, 488, 442, 492, 392, 757, 476, 392, 641, 535]}
-
-# Convert to DataFrame
-df = pd.DataFrame(data)
-
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
-
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
-```
-### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_5_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_5.csv ######################
    llm_imputation  raw_data_value
-0            39.5           193.0
-1            39.5           113.0
-2            39.5             3.0
-3            39.5            76.0
-Result of D LPLChampion_dirty_5.csv, acc_num: 0, total: 4, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_5.csv: 1
-Total in round D LPLChampion_dirty_5.csv: 21
-Accuracy in round D LPLChampion_dirty_5.csv: 0.047619047619047616
-###################### Now runing LPLChampion_dirty_6.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv
+0         403.994         403.994
+Result of sma5_mul bajaj_dirty_5.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_5.csv: 5
+Total in round sma5_mul bajaj_dirty_5.csv: 5
+Accuracy in round sma5_mul bajaj_dirty_5.csv: 1.0
+###################### Now runing bajaj_dirty_6.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_6.csv
 csv file id: 6
-######################### Here is the gpt code query #################################
-
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-        Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
-0         Gragas   Jungle   15  0.046  0.103          0.261  0.33   39   58   
-1         Gragas   Middle   17  0.052  0.103          0.261  0.47   30  NaN   
-2         Gragas      Top   20  0.061  0.103          0.261  0.65   32   30   
-3         Graves   Jungle    4  0.012  0.012          0.024  0.25   14  NaN   
-4           Gwen      Top   32  0.097  0.106          0.204  0.41   64   96   
-5   Heimerdinger  Support   62  0.188  0.067          0.255  0.48   75  NaN   
-6         Illaoi      Top    1  0.003    0.0          0.003   0.0    2    4   
-7         Irelia   Middle    4  0.012  0.015          0.043  0.25   10   16   
-8         Irelia      Top    5  0.015  0.015          0.043   0.6   18   14   
-9      Jarvan IV   Jungle    8  0.024  0.012          0.036  0.25    9   38   
-10           Jax      Top   73  0.222  0.602          0.824  0.53  211  184   
-11         Jayce   Middle   54  0.164   0.35          0.593  0.63  229  109   
-12         Jayce      Top   26  0.079   0.35          0.593  0.27   64   98   
-13          Jhin      ADC   40  0.122   0.03          0.161   0.4  139   64   
-14          Jhin  Support    3  0.009   0.03          0.161   1.0    5    4   
-15          Jinx      ADC   13   0.04    0.0           0.04  0.38   41   29   
-16       K'Sante      Top  145  0.441  0.228          0.669   0.5  336  371   
-17        Kai'Sa      ADC   15  0.046  0.021          0.067  0.53   62  NaN   
-18       Kalista      ADC    5  0.015  0.033          0.052   0.4   17  NaN   
-19       Kalista  Support    1  0.003  0.033          0.052   0.0    7    6   
-
-      A   KDA  DPM  
-0    82   2.1  466  
-1   114   3.1  441  
-2   109   4.7  529  
-3    21   3.5  475  
-4   118   1.9  588  
-5   416   3.3  351  
-6     0   0.5  803  
-7    15   1.6  513  
-8    15   2.4  476  
-9    73   2.2  241  
-10  296   2.8  469  
-11  277   4.6  717  
-12  123   1.9  709  
-13  241   5.9  569  
-14   35  10.0  275  
-15   53   3.2  638  
-16  659   2.7  418  
-17   63   3.6  520  
-18   26   3.9  375  
-19    3   1.7  371  
-            
-######################### Here is the rewrited code #################################
-### Python
-```python
-import pandas as pd
-from sklearn.impute import SimpleImputer
-
-# Given data
-data = {'Champion': ['Gragas', 'Gragas', 'Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Illaoi', 'Irelia', 'Irelia', 'Jarvan IV', 'Jax', 'Jayce', 'Jayce', 'Jhin', 'Jhin', 'Jinx', "K'Sante", "Kai'Sa", 'Kalista', 'Kalista'],
-        'Pos': ['Jungle', 'Middle', 'Top', 'Jungle', 'Top', 'Support', 'Top', 'Middle', 'Top', 'Jungle', 'Top', 'Middle', 'Top', 'ADC', 'Support', 'ADC', 'Top', 'ADC', 'ADC', 'Support'],
-        'GP': [15, 17, 20, 4, 32, 62, 1, 4, 5, 8, 73, 54, 26, 40, 3, 13, 145, 15, 5, 1],
-        'PRate': [0.046, 0.052, 0.061, 0.012, 0.097, 0.188, 0.003, 0.012, 0.015, 0.024, 0.222, 0.164, 0.079, 0.122, 0.009, 0.04, 0.441, 0.046, 0.015, 0.003],
-        'BRate': [0.103, 0.103, 0.103, 0.012, 0.106, 0.067, 0.0, 0.015, 0.015, 0.012, 0.602, 0.35, 0.35, 0.03, 0.03, 0.0, 0.228, 0.021, 0.033, 0.033],
-        'PRateplusBRate': [0.261, 0.261, 0.261, 0.024, 0.204, 0.255, 0.003, 0.043, 0.043, 0.036, 0.824, 0.593, 0.593, 0.161, 0.161, 0.04, 0.669, 0.067, 0.052, 0.052],
-        'WRate': [0.33, 0.47, 0.65, 0.25, 0.41, 0.48, 0.0, 0.25, 0.6, 0.25, 0.53, 0.63, 0.27, 0.4, 1.0, 0.38, 0.5, 0.53, 0.4, 0.0],
-        'K': [39, 30, 32, 14, 64, 75, 2, 10, 18, 9, 211, 229, 64, 139, 5, 41, 336, 62, 17, 7],
-        'D': [58, None, 30, None, 96, None, 4, 16, 14, 38, 184, 109, 98, 64, 4, 29, 371, None, None, 6],
-        'A': [82, 114, 109, 21, 118, 416, 0, 15, 15, 73, 296, 277, 123, 241, 35, 53, 659, 63, 26, 3],
-        'KDA': [2.1, 3.1, 4.7, 3.5, 1.9, 3.3, 0.5, 1.6, 2.4, 2.2, 2.8, 4.6, 1.9, 5.9, 10.0, 3.2, 2.7, 3.6, 3.9, 1.7],
-        'DPM': [466, 441, 529, 475, 588, 351, 803, 513, 476, 241, 469, 717, 709, 569, 275, 638, 418, 520, 375, 371]}
-
-# Convert to DataFrame
-df = pd.DataFrame(data)
-
-# Impute missing values
-imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
-
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
-```
-### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv ######################
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_6_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_6.csv ######################
    llm_imputation  raw_data_value
-0          74.733            46.0
-1          74.733            10.0
-2          74.733           151.0
-3          74.733            35.0
-4          74.733            11.0
-Result of D LPLChampion_dirty_6.csv, acc_num: 0, total: 5, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_6.csv: 1
-Total in round D LPLChampion_dirty_6.csv: 26
-Accuracy in round D LPLChampion_dirty_6.csv: 0.038461538461538464
-All Imputation Correct in D: 1
-All Total in D: 26
-All Accuracy in D : 0.038461538461538464
+0         400.796         400.796
+Result of sma5_mul bajaj_dirty_6.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_6.csv: 6
+Total in round sma5_mul bajaj_dirty_6.csv: 6
+Accuracy in round sma5_mul bajaj_dirty_6.csv: 1.0
+###################### Now runing bajaj_dirty_7.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_7.csv
+csv file id: 7
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_7_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0          402.75          402.75
+Result of sma5_mul bajaj_dirty_7.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_7.csv: 7
+Total in round sma5_mul bajaj_dirty_7.csv: 7
+Accuracy in round sma5_mul bajaj_dirty_7.csv: 1.0
+###################### Now runing bajaj_dirty_8.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_8.csv
+csv file id: 8
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_8_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0         401.494         401.494
+Result of sma5_mul bajaj_dirty_8.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_8.csv: 8
+Total in round sma5_mul bajaj_dirty_8.csv: 8
+Accuracy in round sma5_mul bajaj_dirty_8.csv: 1.0
+###################### Now runing bajaj_dirty_9.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_9.csv
+csv file id: 9
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_9_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0         400.142         400.142
+Result of sma5_mul bajaj_dirty_9.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_9.csv: 9
+Total in round sma5_mul bajaj_dirty_9.csv: 9
+Accuracy in round sma5_mul bajaj_dirty_9.csv: 1.0
+###################### Now runing bajaj_dirty_10.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_10.csv
+csv file id: 10
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5_mul/data/sketch_data/bajaj_dirty_10_imputed.csv ######################
+Executing Error in LLM generated code: 'Champion'
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5_mul/dirty_data/bajaj_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0         404.206         404.206
+Result of sma5_mul bajaj_dirty_10.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round sma5_mul bajaj_dirty_10.csv: 10
+Total in round sma5_mul bajaj_dirty_10.csv: 10
+Accuracy in round sma5_mul bajaj_dirty_10.csv: 1.0
+All Imputation Correct in sma5_mul: 10
+All Total in sma5_mul: 10
+All Accuracy in sma5_mul : 1.0
 Error ids: []
-Program ran in 909.0407764911652 seconds.
+Program ran in 264.4357838630676 seconds.
