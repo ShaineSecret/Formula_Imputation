@@ -1,0 +1,74 @@
+################ calute metric for bmi_dirty_1_imputed.csv and bmi_raw_1.csv ################
+bmi_dirty_1_imputed.csv RMSE: 0.0031629100524675088, file num: 0
+bmi_dirty_1_imputed.csv MAE: 0.0010199999999999988, file num: 0
+################ calute metric for bmi_dirty_2_imputed.csv and bmi_raw_2.csv ################
+bmi_dirty_2_imputed.csv RMSE: 0.04040688121396542, file num: 1
+bmi_dirty_2_imputed.csv MAE: 0.012777777778000021, file num: 1
+################ calute metric for bmi_dirty_3_imputed.csv and bmi_raw_3.csv ################
+bmi_dirty_3_imputed.csv RMSE: 0.06731718948381615, file num: 2
+bmi_dirty_3_imputed.csv MAE: 0.03502000000000003, file num: 2
+################ calute metric for bmi_dirty_4_imputed.csv and bmi_raw_4.csv ################
+bmi_dirty_4_imputed.csv RMSE: 0.00425440947723651, file num: 3
+bmi_dirty_4_imputed.csv MAE: 0.0018999999999999907, file num: 3
+################ calute metric for bmi_dirty_5_imputed.csv and bmi_raw_5.csv ################
+bmi_dirty_5_imputed.csv RMSE: 0.09305912099305474, file num: 4
+bmi_dirty_5_imputed.csv MAE: 0.03400000000000001, file num: 4
+################ calute metric for bmi_dirty_6_imputed.csv and bmi_raw_6.csv ################
+bmi_dirty_6_imputed.csv RMSE: 0.0, file num: 5
+bmi_dirty_6_imputed.csv MAE: 0.0, file num: 5
+################ calute metric for bmi_dirty_7_imputed.csv and bmi_raw_7.csv ################
+bmi_dirty_7_imputed.csv RMSE: 0.017309072765460332, file num: 6
+bmi_dirty_7_imputed.csv MAE: 0.00798000000000001, file num: 6
+################ calute metric for bmi_dirty_8_imputed.csv and bmi_raw_8.csv ################
+bmi_dirty_8_imputed.csv RMSE: 0.002846049894151579, file num: 7
+bmi_dirty_8_imputed.csv MAE: 0.0009000000000000119, file num: 7
+################ calute metric for bmi_dirty_9_imputed.csv and bmi_raw_9.csv ################
+bmi_dirty_9_imputed.csv RMSE: 0.08025860701507348, file num: 8
+bmi_dirty_9_imputed.csv MAE: 0.025380000000000003, file num: 8
+################ calute metric for bmi_dirty_10_imputed.csv and bmi_raw_10.csv ################
+bmi_dirty_10_imputed.csv RMSE: 0.01786589278485684, file num: 9
+bmi_dirty_10_imputed.csv MAE: 0.007444999999999991, file num: 9
+################ calute metric for bmi_dirty_11_imputed.csv and bmi_raw_11.csv ################
+bmi_dirty_11_imputed.csv RMSE: 0.04950063130910553, file num: 10
+bmi_dirty_11_imputed.csv MAE: 0.01975, file num: 10
+################ calute metric for bmi_dirty_12_imputed.csv and bmi_raw_12.csv ################
+bmi_dirty_12_imputed.csv RMSE: 0.016124515496597113, file num: 11
+bmi_dirty_12_imputed.csv MAE: 0.006000000000000005, file num: 11
+################ calute metric for bmi_dirty_13_imputed.csv and bmi_raw_13.csv ################
+bmi_dirty_13_imputed.csv RMSE: 0.0012649110640673528, file num: 12
+bmi_dirty_13_imputed.csv MAE: 0.00040000000000000034, file num: 12
+################ calute metric for bmi_dirty_14_imputed.csv and bmi_raw_14.csv ################
+bmi_dirty_14_imputed.csv RMSE: 0.03812332619276554, file num: 13
+bmi_dirty_14_imputed.csv MAE: 0.017140000000000023, file num: 13
+################ calute metric for bmi_dirty_15_imputed.csv and bmi_raw_15.csv ################
+bmi_dirty_15_imputed.csv RMSE: 0.003162277660168382, file num: 14
+bmi_dirty_15_imputed.csv MAE: 0.0010000000000000009, file num: 14
+################ calute metric for bmi_dirty_16_imputed.csv and bmi_raw_16.csv ################
+bmi_dirty_16_imputed.csv RMSE: 0.013597793938724078, file num: 15
+bmi_dirty_16_imputed.csv MAE: 0.004300000000000015, file num: 15
+################ calute metric for bmi_dirty_17_imputed.csv and bmi_raw_17.csv ################
+bmi_dirty_17_imputed.csv RMSE: 0.026467196678152435, file num: 16
+bmi_dirty_17_imputed.csv MAE: 0.011450000000000026, file num: 16
+################ calute metric for bmi_dirty_18_imputed.csv and bmi_raw_18.csv ################
+bmi_dirty_18_imputed.csv RMSE: 0.035846896657869824, file num: 17
+bmi_dirty_18_imputed.csv MAE: 0.015999999999999993, file num: 17
+################ calute metric for bmi_dirty_19_imputed.csv and bmi_raw_19.csv ################
+bmi_dirty_19_imputed.csv RMSE: 0.022135943621178676, file num: 18
+bmi_dirty_19_imputed.csv MAE: 0.007000000000000006, file num: 18
+################ calute metric for bmi_dirty_20_imputed.csv and bmi_raw_20.csv ################
+bmi_dirty_20_imputed.csv RMSE: 0.02266151902149448, file num: 19
+bmi_dirty_20_imputed.csv MAE: 0.012433333332000007, file num: 19
+################ calute metric for bmi_dirty_21_imputed.csv and bmi_raw_21.csv ################
+bmi_dirty_21_imputed.csv RMSE: 0.02756628375389043, file num: 20
+bmi_dirty_21_imputed.csv MAE: 0.01150000000000002, file num: 20
+################ calute metric for bmi_dirty_22_imputed.csv and bmi_raw_22.csv ################
+bmi_dirty_22_imputed.csv RMSE: 0.010044899203078153, file num: 21
+bmi_dirty_22_imputed.csv MAE: 0.004299999999999993, file num: 21
+################ calute metric for bmi_dirty_23_imputed.csv and bmi_raw_23.csv ################
+bmi_dirty_23_imputed.csv RMSE: 0.030357865537616466, file num: 22
+bmi_dirty_23_imputed.csv MAE: 0.009600000000000008, file num: 22
+################ calute metric for bmi_dirty_24_imputed.csv and bmi_raw_24.csv ################
+bmi_dirty_24_imputed.csv RMSE: 0.0003162277660168031, file num: 23
+bmi_dirty_24_imputed.csv MAE: 9.999999999998899e-05, file num: 23
+All Average RMSE: 0.025985434232533657, file num: 24
+All Average MAE: 0.010308171296250005, file num: 24

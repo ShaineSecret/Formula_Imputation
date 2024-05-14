@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-19 16:49:19
-LastEditTime: 2024-05-05 01:08:48
+LastEditTime: 2024-05-14 13:25:10
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -138,12 +138,15 @@ class llmRuleImputation:
         # 对规则内容进行预处理和反义处理,剔除json控制格式的prompt
         try:
             imputation_pairs = imputation_pairs[imputation_pairs.index("### json"): ]
+            imputation_pairs = imputation_pairs[: imputation_pairs.rindex("### json")+1]
         except Exception as e:
             imputation_pairs = imputation_pairs[imputation_pairs.index("{"): ]
+            imputation_pairs = imputation_pairs[: imputation_pairs.rindex("}")+1]
         imputation_pairs = imputation_pairs.strip('"')
         imputation_pairs = de_escape_char(imputation_pairs)
         imputation_pairs = imputation_pairs.replace("### json", "")
         imputation_pairs = imputation_pairs.replace("```json", "")
+        imputation_pairs = imputation_pairs.replace("```", "")
         imputation_pairs = ast.literal_eval(imputation_pairs)
         print("###################### Here is the imputation pairs ###############################")
         print(imputation_pairs)
