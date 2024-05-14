@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-05-14 11:28:22
-LastEditTime: 2024-05-14 15:07:12
+LastEditTime: 2024-05-14 20:58:46
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -28,13 +28,17 @@ class Logger(object):
     def flush(self):
         pass
 
-def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_path, col_name):
+def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_path, col_name, method="none"):
     # 1. 读取文件夹下所有文件的名称
+    print(imputed_folder_path)
+    print(raw_folder_path)
+    print(dirty_folder_path)
     imputed_files = sorted([(f, int(f.split('_')[2].split('.')[0])) for f in os.listdir(imputed_folder_path) if os.path.isfile(os.path.join(imputed_folder_path, f))], key=lambda x: x[1])
     # imputed_files = [f for f in os.listdir(imputed_folder_path) if os.path.isfile(os.path.join(imputed_folder_path, f))]
     raw_files = [f for f in os.listdir(raw_folder_path) if os.path.isfile(os.path.join(raw_folder_path, f))]
     dirty_files = [f for f in os.listdir(dirty_folder_path) if os.path.isfile(os.path.join(dirty_folder_path, f))]
-    
+    if method == "sketch":
+        imputed_files.pop(0)
     entropy_loss_list = []  # 用于存储每对文件的交叉熵损失
     rmse_list = []
     mae_list = []
@@ -59,16 +63,22 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
             if col_name in imputed_df.columns and col_name in raw_df.columns:
                 # 将真实类别标签转换为适合计算交叉熵的格式（例如，对于多分类问题，可能需要进行one-hot编码）
                 # 假设这里直接使用，对于二分类或已处理为正确格式的数据而言
-                y_true = raw_df.loc[missing_rows, col_name]
-                y_pred = imputed_df.loc[missing_rows, col_name]  # 假设该列直接存储的是预测的概率
-                
+                try:
+                    y_true = raw_df.loc[missing_rows, col_name]
+                    y_pred = imputed_df.loc[missing_rows, col_name]  # 假设该列直接存储的是预测的概率
+
                 # 3. 计算交叉熵损失
-                rmse = np.sqrt(np.mean((y_true - y_pred) ** 2))
-                mae = np.mean(np.abs(y_true - y_pred))
-                print(f"{imputed_file} RMSE: {rmse}, file num: {len(rmse_list)}")
-                print(f"{imputed_file} MAE: {mae}, file num: {len(mae_list)}")
-                rmse_list.append(rmse)
-                mae_list.append(mae)
+                    rmse = np.sqrt(np.mean((y_true - y_pred) ** 2))
+                    mae = np.mean(np.abs(y_true - y_pred))
+                    print(f"{imputed_file} RMSE: {rmse}, file num: {len(rmse_list)}")
+                    print(f"{imputed_file} MAE: {mae}, file num: {len(mae_list)}")
+                    if np.isnan(rmse) or np.isnan(mae) :
+                        continue
+                    rmse_list.append(rmse)
+                    mae_list.append(mae)
+                except Exception as e:
+                    print(f"Error occurred: {e}")
+                    continue
             else:
                 print(f"Column {col_name} not found in both files: {imputed_file}, {raw_file}")
     
@@ -83,10 +93,11 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
 # 示例调用
 if __name__ == '__main__':
     start_time = time.time()
+    column_of_interest = "GrossIncome"
     sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/metric_console.txt', sys.stdout)
-    # sys.stderr = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console_err.txt', sys.stderr)
-    imputed_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data"
-    raw_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/raw_data"
-    dirty_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data"
-    column_of_interest = "sma5"
-    calculate_entropy_loss(imputed_folder, raw_folder, dirty_folder, column_of_interest)
+    imputed_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_"+column_of_interest+"/data/cot_data"
+    raw_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/supermarket/"+column_of_interest+"/raw_data"
+    dirty_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/supermarket/"+column_of_interest+"/dirty_data"
+    # method = 'sketch'
+    method = 'none'
+    calculate_entropy_loss(imputed_folder, raw_folder, dirty_folder, column_of_interest, method)

@@ -1,0 +1,95 @@
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/data/code_data
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/raw_data
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/dirty_data
+################ calute metric for bajaj_dirty_1_imputed.csv and bajaj_raw_1.csv ################
+bajaj_dirty_1_imputed.csv RMSE: 0.27405071599999997, file num: 0
+bajaj_dirty_1_imputed.csv MAE: 0.27405071599999997, file num: 0
+################ calute metric for bajaj_dirty_2_imputed.csv and bajaj_raw_2.csv ################
+bajaj_dirty_2_imputed.csv RMSE: 0.24673067280789773, file num: 1
+bajaj_dirty_2_imputed.csv MAE: 0.22170852588000006, file num: 1
+################ calute metric for bajaj_dirty_3_imputed.csv and bajaj_raw_3.csv ################
+bajaj_dirty_3_imputed.csv RMSE: 0.5145030257368423, file num: 2
+bajaj_dirty_3_imputed.csv MAE: 0.5145030257368423, file num: 2
+################ calute metric for bajaj_dirty_4_imputed.csv and bajaj_raw_4.csv ################
+bajaj_dirty_4_imputed.csv RMSE: 0.1342492668421052, file num: 3
+bajaj_dirty_4_imputed.csv MAE: 0.1342492668421052, file num: 3
+################ calute metric for bajaj_dirty_5_imputed.csv and bajaj_raw_5.csv ################
+bajaj_dirty_5_imputed.csv RMSE: 0.3076808588526554, file num: 4
+bajaj_dirty_5_imputed.csv MAE: 0.23956223347058825, file num: 4
+################ calute metric for bajaj_dirty_6_imputed.csv and bajaj_raw_6.csv ################
+bajaj_dirty_6_imputed.csv RMSE: 0.11313600115789482, file num: 5
+bajaj_dirty_6_imputed.csv MAE: 0.11313600115789482, file num: 5
+################ calute metric for bajaj_dirty_7_imputed.csv and bajaj_raw_7.csv ################
+bajaj_dirty_7_imputed.csv RMSE: 0.5327364659755142, file num: 6
+bajaj_dirty_7_imputed.csv MAE: 0.48463021534374995, file num: 6
+################ calute metric for bajaj_dirty_8_imputed.csv and bajaj_raw_8.csv ################
+bajaj_dirty_8_imputed.csv RMSE: 0.661049576912611, file num: 7
+bajaj_dirty_8_imputed.csv MAE: 0.6571044299607843, file num: 7
+################ calute metric for bajaj_dirty_9_imputed.csv and bajaj_raw_9.csv ################
+bajaj_dirty_9_imputed.csv RMSE: 0.09772063852631574, file num: 8
+bajaj_dirty_9_imputed.csv MAE: 0.09772063852631574, file num: 8
+################ calute metric for bajaj_dirty_10_imputed.csv and bajaj_raw_10.csv ################
+bajaj_dirty_10_imputed.csv RMSE: 1.4449597781380292, file num: 9
+bajaj_dirty_10_imputed.csv MAE: 1.2110569585, file num: 9
+################ calute metric for bajaj_dirty_11_imputed.csv and bajaj_raw_11.csv ################
+bajaj_dirty_11_imputed.csv RMSE: 0.38134333891156724, file num: 10
+bajaj_dirty_11_imputed.csv MAE: 0.33730000500000007, file num: 10
+################ calute metric for bajaj_dirty_12_imputed.csv and bajaj_raw_12.csv ################
+bajaj_dirty_12_imputed.csv RMSE: 0.5055999051578947, file num: 11
+bajaj_dirty_12_imputed.csv MAE: 0.5055999051578947, file num: 11
+################ calute metric for bajaj_dirty_13_imputed.csv and bajaj_raw_13.csv ################
+bajaj_dirty_13_imputed.csv RMSE: 1.4224670625678657, file num: 12
+bajaj_dirty_13_imputed.csv MAE: 1.4047980718888888, file num: 12
+################ calute metric for bajaj_dirty_14_imputed.csv and bajaj_raw_14.csv ################
+bajaj_dirty_14_imputed.csv RMSE: 1.214694596280695, file num: 13
+bajaj_dirty_14_imputed.csv MAE: 1.1455692310588237, file num: 13
+################ calute metric for bajaj_dirty_15_imputed.csv and bajaj_raw_15.csv ################
+bajaj_dirty_15_imputed.csv RMSE: 0.8428652164274563, file num: 14
+bajaj_dirty_15_imputed.csv MAE: 0.8019965689999999, file num: 14
+################ calute metric for bajaj_dirty_16_imputed.csv and bajaj_raw_16.csv ################
+bajaj_dirty_16_imputed.csv RMSE: 0.3756772841967774, file num: 15
+bajaj_dirty_16_imputed.csv MAE: 0.31597375609803924, file num: 15
+################ calute metric for bajaj_dirty_17_imputed.csv and bajaj_raw_17.csv ################
+bajaj_dirty_17_imputed.csv RMSE: 0.06448962200000002, file num: 16
+bajaj_dirty_17_imputed.csv MAE: 0.06448962200000002, file num: 16
+################ calute metric for bajaj_dirty_18_imputed.csv and bajaj_raw_18.csv ################
+bajaj_dirty_18_imputed.csv RMSE: 0.4786633919999999, file num: 17
+bajaj_dirty_18_imputed.csv MAE: 0.4786633919999999, file num: 17
+################ calute metric for bajaj_dirty_19_imputed.csv and bajaj_raw_19.csv ################
+bajaj_dirty_19_imputed.csv RMSE: 1.6626694674558844, file num: 18
+bajaj_dirty_19_imputed.csv MAE: 1.639392046, file num: 18
+################ calute metric for bajaj_dirty_20_imputed.csv and bajaj_raw_20.csv ################
+bajaj_dirty_20_imputed.csv RMSE: 1.7027830583277466, file num: 19
+bajaj_dirty_20_imputed.csv MAE: 1.6384079060555556, file num: 19
+################ calute metric for bajaj_dirty_21_imputed.csv and bajaj_raw_21.csv ################
+bajaj_dirty_21_imputed.csv RMSE: 0.4367251509083755, file num: 20
+bajaj_dirty_21_imputed.csv MAE: 0.43649878249999996, file num: 20
+################ calute metric for bajaj_dirty_22_imputed.csv and bajaj_raw_22.csv ################
+bajaj_dirty_22_imputed.csv RMSE: 0.906111615181103, file num: 21
+bajaj_dirty_22_imputed.csv MAE: 0.9015217808039216, file num: 21
+################ calute metric for bajaj_dirty_23_imputed.csv and bajaj_raw_23.csv ################
+bajaj_dirty_23_imputed.csv RMSE: 0.7145867730526315, file num: 22
+bajaj_dirty_23_imputed.csv MAE: 0.7145867730526315, file num: 22
+################ calute metric for bajaj_dirty_24_imputed.csv and bajaj_raw_24.csv ################
+bajaj_dirty_24_imputed.csv RMSE: 0.2817823582631578, file num: 23
+bajaj_dirty_24_imputed.csv MAE: 0.2817823582631578, file num: 23
+################ calute metric for bajaj_dirty_25_imputed.csv and bajaj_raw_25.csv ################
+bajaj_dirty_25_imputed.csv RMSE: 0.2657670323818856, file num: 24
+bajaj_dirty_25_imputed.csv MAE: 0.190665711, file num: 24
+################ calute metric for bajaj_dirty_26_imputed.csv and bajaj_raw_26.csv ################
+bajaj_dirty_26_imputed.csv RMSE: 0.6004084441052632, file num: 25
+bajaj_dirty_26_imputed.csv MAE: 0.6004084441052632, file num: 25
+################ calute metric for bajaj_dirty_27_imputed.csv and bajaj_raw_27.csv ################
+bajaj_dirty_27_imputed.csv RMSE: 0.3493374196842105, file num: 26
+bajaj_dirty_27_imputed.csv MAE: 0.3493374196842105, file num: 26
+################ calute metric for bajaj_dirty_28_imputed.csv and bajaj_raw_28.csv ################
+bajaj_dirty_28_imputed.csv RMSE: 0.1287255637536911, file num: 27
+bajaj_dirty_28_imputed.csv MAE: 0.10998199349999999, file num: 27
+################ calute metric for bajaj_dirty_29_imputed.csv and bajaj_raw_29.csv ################
+bajaj_dirty_29_imputed.csv RMSE: 0.07088028963157889, file num: 28
+bajaj_dirty_29_imputed.csv MAE: 0.07088028963157889, file num: 28
+################ calute metric for bajaj_dirty_30_imputed.csv and bajaj_raw_30.csv ################
+bajaj_dirty_30_imputed.csv RMSE: 0.6033746174941326, file num: 29
+bajaj_dirty_30_imputed.csv MAE: 0.54543815204, file num: 29
+All Average RMSE: 0.5778589736243928, file num: 30
+All Average MAE: 0.5493671406752747, file num: 30
