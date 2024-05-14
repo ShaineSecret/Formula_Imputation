@@ -262,16 +262,11 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         result_save_path=input_config['result_save_path'],
         temperature=input_config['temperature']
     )
+    sketch_answer, sketch_answer_path = sketch_gen.run()
 
     retry = 0
     max_retry = 3
-    # 尝试通过草图填充缺失值，并进行最多三次的重试
-    sketch_answer, sketch_answer_path = sketch_gen.run()
-    # sketch_answer = sketch_answer["choices"][0]["message"]["content"]
-
     while retry < max_retry:
-    # while retry < 1:
-        # 使用草图回答进行缺失值填充
         llm_imputer = llmFormulaImputation(
             sketch_response_path=sketch_answer_path,
             dirty_data_path=dirty_data_path,
@@ -282,9 +277,8 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             temperature=input_config['temperature'],
             sketch_response=sketch_answer
         )
-        # clean_data_path, rewrite_code, code_save_path = llm_imputer.run()
-        # try:
-        rewrite_code, code_save_path, code_output = llm_imputer.run()
+
+        rewrited_code, code_output = llm_imputer.run()
         # print(f"###################### Extracting Rule Imputation for {dirty_data_path} Finished ####################")
         # except Exception as e:
         #     print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
@@ -352,26 +346,24 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
         )
 
         print(f"###################### Begin reflect for {retry+1} times ######################")
+        # update sketch_answer with reflector
         sketch_answer, sketch_answer_path = sketch_reflector.run()
 
         if "TERMINATION" in sketch_answer:
             break
         else:
-            if "Error:Traceback" not in code_output:
-                retry += 1
-                print(f"$$$$$$$$$$$$$$$ wrong rule extracted in Python code in round {retry}/ {max_retry} $$$$$$$$$$$$$$$$")
-            else:
-                print(f"$$$$$$$$$$$$$$$ Error in code, will rewrite $$$$$$$$$$$$$$$$")
+            retry += 1
+            print(f"$$$$$$$$$$$$$$$ wrong rule extracted in Python code in round {retry}/ {max_retry} $$$$$$$$$$$$$$$$")
 
     if retry == max_retry:
         print("!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!")
 
     # 重写代码并返回
     # rewrite_code = rewrite_code["choices"][0]["message"]["content"]
-    rewrite_code = de_escape_char(rewrite_code)
+    rewrite_code = de_escape_char(rewrited_code)
     rewrite_code = rewrite_code.replace("```python", "")
     print(de_escape_char(rewrite_code))
-    return rewrite_code, code_save_path
+    return rewrite_code
 
 def rule_execute(config, dirty_data_path, raw_data_path, extracted_rule=None, extracted_rule_path=None):
         # 初始化变量
@@ -534,7 +526,7 @@ def main(csv_special_files=None):
         print(config["result_save_path"])
         if config["imputation_method"] == "sketch":
             print(f"###################### Now extracting rule ######################")
-            extracted_rule, extracted_rule_path = rule_extract(config, csv_folder, extract_rule_file)
+            extracted_rule = rule_extract(config, csv_folder, extract_rule_file)
             # print(extracted_rule == None, extracted_rule, '==================')
             # if extracted_rule == "":
             #     print(f"!!!!!!!!!!!!!!!!!!! Extract rule failed {sub_variable} !!!!!!!!!!!!!!!!!!!")

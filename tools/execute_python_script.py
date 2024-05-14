@@ -12,5 +12,5 @@ def execute_python_script(script_path):
         print(f"Python script '{script_path}' executed successfully.")
         return result.stdout
     except subprocess.CalledProcessError as e:
-        print(f"Error executing Python script '{script_path}': {e.stderr}")
-        raise ValueError(f'Output: {e.stdout}\nError:{e.stderr}')
+        # print(f"Error executing Python script '{script_path}': {e.stderr}")
+        raise ValueError(f'Error:{e.stderr}')

@@ -39,7 +39,8 @@ Abstract this code into a helpful and generalized function, so it can process th
 Here is the requirement:
 Import the same packages as the original code in the beginning. You must not change any packages! 
 The name of the new function is "impute_missing_value", with two arguments: "dirty_data_path", "clean_data_save_path".
-Remove the validation or unit testing if observed in code. Remove lines of code using `print()` function.  
+Remove the validation part with all unit tests if observed in code.
+Remove lines of code using `print()` function.  
 
 Here is the original code:
 {code}

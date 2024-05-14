@@ -44,10 +44,16 @@ class llmFormulaImputation:
         self.sketch_response = sketch_response
         self.extract_rule = extract_rule
 
-        # load sketch response
-        self.code_retrieve_allsktech()
+        self.rewrited_code = None
+        self.code_error = None
+        self.code_save_path = None
 
-    def code_retrieve_allsktech(self):
+
+        # load sketch response
+        # self.code_retrieve_all_sketch()
+
+    # 废弃
+    def code_retrieve_all_sketch(self):
         """
         从指定路径加载并解析sketch响应文件,将解析结果存储在实例变量中。
         输入:
@@ -74,55 +80,60 @@ class llmFormulaImputation:
         # 从响应中提取并处理sketch的步骤内容（1到7步）
         # self.sketch_step1_to_7 = self.sketch_response["choices"][0]["message"]["content"]
         self.sketch_step1_to_7 = de_escape_char(self.sketch_step1_to_7)  # 对特殊字符进行反转义处理
-    
-    # 废弃
 
 
-    def code_rewrite(self, rewrite_again=None):
+
+
+    def code_rewrite(self):
         # 加载含有缺失值的数据
         # current_path = os.path.dirname(__file__)
         # print(current_path)
         # if rewrite_again != None:
         #     self.sketch_step1_to_7 = rewrite_again
-        # dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
-        # 设置rewrite的prompt
-        # if self.extract_rule == None:
-        prompt_template = """
-You are a professional Python programmer. You are given steps of code blocks with description on tabular data imputation task.
-You need to assemble code blocks into a unified python file. 
 
-Here is the writing requirement:
-Always read CSV table as DataFrame from path {input_path} in the beginning and use it to build unit test.
-You are not allowed to change the order of steps, or add and remove any steps! 
+        # 设置rewrite的prompt
+        if not self.rewrited_code:
+            prompt_template = """
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code and generate unit test. You are allowed to use `pandas` package only, don't import other packages!
+
+Here is the code writing requirement:
+You must read CSV data from {input_path} at the beginning. This is very important!
+Print the test settings and result: pass or fail via `print()` function. Do not use `assert` keyword.
+You are not allowed to change the order of step, add or remove any steps! 
 Give only the Python code for your reply. User can not reply you. Do not generate any other information!
  
+Here is the input data:
+{input_data}
+ 
 Here is the python code blocks:
-{code}
+{sketch_code}
 
 Here is the output format:
 ### Python
 New python code
 ### Python
             """
-#         else:
-#             prompt_template = """
-# Assume you are a code rewriter, and you are given with a python code for imputation task as a example. You are require to rewrite a new python code for imputation of a new dataset, using the same method as the example. The new python code should take the given data for input and fill in the missing value of it.
-# When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value! And pay attention to the change of index in new pythond code for imputation in new dataset.
-# You must turn this data as DadaFrame of pandas in your python code.
-# The Python code need to save the dataset in csv format after imputation in this path {save_path} .
-# Here is the requirement:
-# Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-# ### Python
-# put only your rewrited python code here.
-# ### Python
-#
-# Here is the code for you to rewrite:
-# {code}
-#
-# You must turn this data as DadaFrame in your python code. Here is the data:
-# {data}
-#             """
-        prompt = PromptTemplate.from_template(template=prompt_template)
+        else:
+            prompt_template = """
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You are not allowed to change the order of step instructions, add or remove any steps!
+Debug the function part only. Don't change the unit test settings. This is important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the python code for rewrite:
+{code_rewrite}
+
+Here is the code execution error:
+{code_error}
+
+Here is the output format:
+### Python
+New python code
+### Python
+            """
 
         # with open(self.sketch_response_path, 'r') as file:
         #     self.sketch_response = json.load(file)
@@ -133,7 +144,15 @@ New python code
         # self.temp_data_save_path = autoname_save_file(self.result_save_path+ '/data_temp', self.dirty_data_path, "csv")
         # print(self.temp_data_save_path)
         # 完成prompt构建，按照上面template
-        self.impute_query = prompt.format(input_path=self.dirty_data_path, code=self.sketch_step1_to_7)
+
+        prompt = PromptTemplate.from_template(template=prompt_template)
+
+        dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path)
+        self.impute_query = prompt.format(input_data=dirty_data.to_string(),
+                                          input_path=self.dirty_data_path,
+                                          sketch_code=self.sketch_response,
+                                          code_rewrite=self.rewrited_code,
+                                          code_error=self.code_error)
         print(self.impute_query)
 
         # 仅使用step 7的rewrite】
@@ -158,7 +177,7 @@ New python code
             with open(self.rewrite_json_path, "w") as f:
                 json.dump(self.rewrited_code, f)
 
-        return self.rewrited_code
+        # return self.rewrited_code
     
     def code_file_generate(self):
         """
@@ -195,14 +214,14 @@ New python code
         impute_code_string = impute_code_string.replace("```", "")
 
         # code_save_path = self.result_save_path + "/code/code_impute_bajaj.py"
-        code_save_path = autoname_save_file(self.result_save_path + '/code', self.dirty_data_path, "py")
+        self.code_save_path = autoname_save_file(self.result_save_path + '/code', self.dirty_data_path, "py")
         # 3. 将impute_code_string转换为可执行的Python文件并保存
-        string_to_python_script(code_string=impute_code_string, output_path=code_save_path)
+        string_to_python_script(code_string=impute_code_string, output_path=self.code_save_path)
         # 4. 执行Python文件并保存结果到temp_CSV文件
-        code_result = execute_python_script(code_save_path)
-        print("######################### code run successfully, code data in path: {} #########################".format(code_save_path))
+        code_result = execute_python_script(self.code_save_path)
+        print("######################### code run successfully, code data in path: {} #########################".format(self.code_save_path))
 
-        return code_save_path, code_result
+        return code_result
 
 
 
@@ -275,26 +294,32 @@ New python code
         """
         # 获取原始草稿代码
         # print(f"###################### Here is the sketch for {self.dirty_data_path} ######################")
-        print(f"###################### Now rewriting code {self.dirty_data_path} ######################")
+        # print(f"###################### Now rewriting code {self.dirty_data_path} ######################")
         # 代码重写
-        rewrite_code = self.code_rewrite()
-        # print(rewrite_code)
-        
-        code_save_path = ""
-        script_executed = False
-        try:
-            print(f"###################### Now generating code file {self.dirty_data_path}  ######################")
-            code_save_path, code_output = self.code_file_generate()
-            script_executed = True
-            # break
-        except Exception as e:
-            print("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
-            code_output = e
-            # 代码再次重写
-            # print(f"Here is the code need to be rewrote again\n {rewrite_again}")
-            # self.rewrited_code = self.code_rewrite(rewrite_again)
-            # rewrite_code = self.rewrited_code
 
+        # print(rewrite_code)
+
+        MAX_RETRIES = 3
+        code_output = None
+        retry_count = 0
+
+        while retry_count < MAX_RETRIES:
+            try:
+                print(f"###################### Now generating code file {self.dirty_data_path}  ######################")
+                self.code_rewrite()
+                code_output = self.code_file_generate()
+                break
+            except Exception as e:
+                print(f"$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$")
+                self.code_error = e
+                retry_count += 1
+
+        if retry_count == MAX_RETRIES:
+            print("Max number of retries reached, operation failed.")
+        else:
+            print("Code file generated successfully.")
+
+        return self.rewrited_code, code_output
         # if not script_executed:
         #     clean_data_path = self.dirty_data_path
         #     # raise Exception(f"多次尝试执行Python脚本均失败, 数据源{self.dirty_data_path}")
@@ -303,10 +328,10 @@ New python code
         #     try:
         #         clean_data_path = self.get_clean_data()
         #     except Exception as e:
-        #         print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to imputate $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
-        #         print(f"用temp_data填充缺失值失败: {e}")
+        #         print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to impute $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+        #         # print(f"用temp_data填充缺失值失败: {e}")
         #         clean_data_path = self.dirty_data_path
-        return rewrite_code, code_save_path, code_output
+        # return code_output
     # 废弃
     # def code_llm_imputation_formula(self):
     #     """

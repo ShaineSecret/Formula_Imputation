@@ -46,7 +46,7 @@ class SketchReflector:
         # self.model = 'gpt4'
         self.response = None
         self.response_file_path = None
-        self.sketch_regex = re.compile(r'### New Sketch\n(.*)', flags=re.S)
+        self.sketch_regex = re.compile(r'### New Sketch.*', flags=re.S)
 
     def prompt_generate(self):
         """
@@ -61,16 +61,15 @@ The Python running output will be provided for reflection too.
 The previous sketch were unsuccessful for some reason, so you need reflect the failure and write a new sketch.
 
 Here are some hints for your reflection on sketch:
-Reflect sketch step 1 to check if find the target columns that have missing values. You should refer to the code output. 
-Reflect sketch step 2 to check if use proper columns. You can start with two columns to build formula. For example, some columns may be meaningless for calculation even though the value is in numeric format, such as Order ID, postcode, Age. 
-Reflect sketch step 3 to check if the formula is correct. For example, is the formula conflicts to your domain knowledge?
-Reflect sketch step 4 to check if the unit tests are in correct settings. For example, when comparing on floating values, you should round them with a bit error tolerance.
+Reflect Step 1 :finalize the target column with missing values based on code output.
+Reflect Step 2 related columns by inferring the measure unit. Some columns may be useless even with numerical values, such as ID, postcode, age.
+Reflect Step 3 the correctness of formula: It should be simple, not a complex formula. 
+Reflect Step 4 unit test sample: The test input consists of the actual value from related columns. The expected output consists of actual value from target missing column. Don't use NaA value as expected output.
 
-Here are some hints for your reflection on code output:
-If code error occurred, you should suggest where to debug based on error content. 
-If all unit tests fail, you should consider using other columns from dataset or update the function design.
-If some unit tests fail, you should update the calculation of formula to make all tests pass.
-
+Here are some hints for your reflection on unit test from code output:
+If all unit tests fail, you should consider using other columns from table or update formula in new sketch .
+If some unit tests fail, you should update the calculation of formula in new sketch.
+If all unit tests pass, you should write keyword phrase "###TERMINATION###" in the new sketch.
 
 Here is the dirty data:
 {dirty_data}
@@ -81,13 +80,19 @@ Here is the wrong sketch to reflect:
 Here is the code output:
 {code_output}
 
-Here is the requirement of writing new sketch: 
-You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! This is important!
-You can clearly specify output after reflection when writing new sketch. For example, specify Step 1 column with missing values and Step 2 related columns based on the code output
-If all unit tests pass in code output, you must write keyword phrase "###TERMINATION###" in new sketch.
+
+Here is the requirement of writing new sketch:
+You need write a short diagnose in a few sentences based on reflection hints on sketch and code output.
+Try to specify the column name with missing values based on the code output "missing column".
+Try to update the formula function and unit tests based on the specified columns and reflection hints.
+You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! 
 User can not reply you. Do not generate any other information!
 
 You must format your answer as below, do not change any keywords:
+### Diagnose
+write your diagnose here
+### Diagnose
+
 ### New Sketch
 write your new sketch here
 ### New Sketch
@@ -165,9 +170,9 @@ write your new sketch here
         # self.response = self.response["choices"][0]["message"]["content"]
         print(self.response)
         # parts = self.response.split("New Sketch")
-        result = self.sketch_regex.match(self.response)
+        result = self.sketch_regex.search(self.response)
         if result:
-            self.response = result.group(1)
+            self.response = result.group(0)
         else:
             self.response = self.response.strip()
         # 返回答案和答案文件路径

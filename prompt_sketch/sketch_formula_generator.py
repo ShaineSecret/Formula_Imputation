@@ -47,6 +47,7 @@ class SketchGeneratorFormula(AnswerGenerator):
         返回值:
         - self.sketch_formula_prompt: 字典,从指定JSON文件加载的草图公式内容。
         """
+        # TODO: update test validation prompt
 
         prompt_template = """
 Assume that you are a data scientist and you have a CSV table with some values are missing. 
@@ -56,13 +57,15 @@ Here is the data and missing value is denoted as NaN:
 {data}
 
 Here is the step instruction:
-Step 1 Detect Column with Missing Value: find the column of missing values and output it.
-Step 2 Find Related Columns: Find related Columns that helpful for the imputation of missing values.
-Step 3 Formula Draft: Write a formula using columns above. You should use arithmetic operators and parentheses, and you must not add any constant in the calculation. You need define a function to implement the drafted formula in code.
-Step 4 Validate function: Prepare unit test using three rows without any missing values. The unit test should consist of the input from row, formula function output, expected output from the same row, and test result that indicate pass or fail. You should compare if the formula output is exactly equal to the expected output. 
+Step 1 Find Column with Missing Value: find the column of missing values and output it.
+Step 2 Find Related Columns: Find related Columns that helpful for the imputation of missing values. You may start with two columns at first.
+Step 3 Formula Draft: Write a formula using arithmetic operations without any logical operators. Define a function to implement the formula in code. 
+Step 4 Function Validation: build validation test using three row values from table data.The test input consists of the actual value from related columns.
+The expected output consists of actual value from target missing column. Don't use NaA value as expected output.
+Print the test settings and result: pass or fail via `print()` function. Do not use `assert` keyword!
 
 Follow all steps and summarize in a Python code. Omitting any steps or adding new steps is forbidden! 
-Do not generate fake output in your comments! Do not ask user for any information. User can not reply to you.
+Do not ask user for any information. User can not reply to you.
 
 Here is the format requirement of Python code:
 ### Python
