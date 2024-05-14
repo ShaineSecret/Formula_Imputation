@@ -47,7 +47,6 @@ class SketchGeneratorFormula(AnswerGenerator):
         返回值:
         - self.sketch_formula_prompt: 字典,从指定JSON文件加载的草图公式内容。
         """
-        # TODO: update test validation prompt
 
         prompt_template = """
 Assume that you are a data scientist and you have a CSV table with some values are missing. 
