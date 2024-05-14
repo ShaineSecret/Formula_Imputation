@@ -43,10 +43,10 @@ class llmFormulaImputation:
         self.model = model
         self.sketch_response = sketch_response
         self.extract_rule = extract_rule
-
         self.rewrited_code = None
         self.code_error = None
         self.code_save_path = None
+        self.pycode_regex = re.compile(r'### New Python.*', flags=re.S)
 
 
         # load sketch response
@@ -95,11 +95,12 @@ class llmFormulaImputation:
         if not self.rewrited_code:
             prompt_template = """
 You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
-You should ensemble them as a unified pyton code and generate unit test. You are allowed to use `pandas` package only, don't import other packages!
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use `pandas` package only, don't import other packages! 
 
 Here is the code writing requirement:
 You must read CSV data from {input_path} at the beginning. This is very important!
-Print the test settings and result: pass or fail via `print()` function. Do not use `assert` keyword. Round with 2-decimal if run unit test on floating values.
+The Python code need to save the output after imputation in csv format to this path {save_path}. This is very important!
 You are not allowed to change the order of step, add or remove any steps! 
 Give only the Python code for your reply. User can not reply you. Do not generate any other information!
  
@@ -119,8 +120,9 @@ New python code
 You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
 
 Here is the code debug requirement:
+You must read CSV data from {input_path} at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path {save_path}. This is very important!
 You are not allowed to change the order of step instructions, add or remove any steps!
-Debug the function part only. Don't change the unit test settings. This is important!
 Give only the Python code for your reply. User can not reply you. Do not generate any other information!
  
 Here is the python code for rewrite:
@@ -141,7 +143,7 @@ New python code
         # self.sketch_step1_to_7 = de_escape_char(self.sketch_step1_to_7)
 
         # clean_data_save_path = self.result_save_path + '/data'
-        # self.temp_data_save_path = autoname_save_file(self.result_save_path+ '/data_temp', self.dirty_data_path, "csv")
+        self.temp_data_save_path = autoname_save_file(self.result_save_path+'/data_temp', self.dirty_data_path, "csv")
         # print(self.temp_data_save_path)
         # 完成prompt构建，按照上面template
 
@@ -152,7 +154,8 @@ New python code
                                           input_path=self.dirty_data_path,
                                           sketch_code=self.sketch_response,
                                           code_rewrite=self.rewrited_code,
-                                          code_error=self.code_error)
+                                          code_error=self.code_error,
+                                          save_path=self.temp_data_save_path)
         print(self.impute_query)
 
         # 仅使用step 7的rewrite】
@@ -167,7 +170,13 @@ New python code
         #     self.rewrited_code = gpt35_formula_response(self.API_file_path, self.impute_query, self.API_URL, self.temperature)
         # else:
         #     raise ValueError("Unsupported model. Please choose 'gpt4' or 'gpt35'.")
-        
+
+        result = self.pycode_regex.search(self.rewrited_code)
+        if result:
+            self.rewrited_code = result.group(1)
+        else:
+            self.rewrited_code = self.rewrited_code.strip()
+
         # current_path = os.path.dirname(__file__)
         # self.rewrited_pure_code = self.code_rule_retrieve(sketch_response=self.rewrited_code)
         # rewrite_code_path = current_path + "/rewrit_code_bajaj.py"
@@ -206,13 +215,13 @@ New python code
         else:
             impute_code_string = self.rewrited_code
         print("######################### Here is the rewrited code #################################")
-        print(impute_code_string)
         impute_code_string = impute_code_string.strip('"')
         impute_code_string = de_escape_char(impute_code_string)
         impute_code_string = impute_code_string.replace("### Python", "")
         impute_code_string = impute_code_string.replace("```python", "")
         impute_code_string = impute_code_string.replace("```", "")
 
+        print(impute_code_string)
         # code_save_path = self.result_save_path + "/code/code_impute_bajaj.py"
         self.code_save_path = autoname_save_file(self.result_save_path + '/code', self.dirty_data_path, "py")
         # 3. 将impute_code_string转换为可执行的Python文件并保存
@@ -226,7 +235,6 @@ New python code
 
 
     def get_clean_data(self):
-        # Deprecated Method
         """
         根据临时清洁数据对原始脏数据进行缺失值填补,并将结果保存为CSV文件。
 
@@ -316,10 +324,12 @@ New python code
 
         if retry_count == MAX_RETRIES:
             print("Max number of retries reached, operation failed.")
+            clean_data_path = self.dirty_data_path
         else:
             print("Code file generated successfully.")
+            clean_data_path = self.get_clean_data()
 
-        return self.rewrited_code, code_output
+        return clean_data_path, self.rewrited_code, code_output
         # if not script_executed:
         #     clean_data_path = self.dirty_data_path
         #     # raise Exception(f"多次尝试执行Python脚本均失败, 数据源{self.dirty_data_path}")

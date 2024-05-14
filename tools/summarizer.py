@@ -31,14 +31,13 @@ def get_summary(input_config, extract_rule, initial_save_path):
     API_URL = input_config["API_URL"]
     temperature = input_config["temperature"]
     model = input_config["model"]
-
+    pycode_regex = re.compile(r'### New Python.*', flags=re.S)
     prompt_template = """
 You are a Python code summarizer. You are given a code focus on imputation of missing value in a particular dataset.
 Please rewrite this code into a helpful and generalized function, so it can process any dataset with the same structure. 
  
 Here is the requirement:
 The name of the new function is "impute_missing_value", with two arguments: "dirty_data_path", "clean_data_save_path".
-Pay attention to the formula and calculation part. Remove the validation part.
 Give only the Python code for your reply. Do not generate any other information! Do not write any explanation! 
 
 Here is the original code:
@@ -61,13 +60,17 @@ Here is the new code
     print(summary)
     # impute_code_string = impute_code_string.strip('"')
     summary = de_escape_char(summary)
+
+    result = pycode_regex.search(summary)
+    if result:
+        summary = result.group(0)
+    else:
+        summary = summary.strip()
+
     file_save_path = autoname_save_file(result_save_path, 'summary', "txt")
     with open(file_save_path, 'w', encoding='utf-8') as file:
        file.write(summary)
-    summary = summary.strip('"')
-    # summary = summary.replace("### Python", "")
-    summary = summary.replace("```python", "")
-    summary = summary.replace("```", "")
+
     code_save_path = autoname_save_file(result_save_path, 'summary', "py")
     string_to_python_script(code_string=summary, output_path=code_save_path)
     code_save_path = autoname_save_file(initial_save_path, 'summary', "py")

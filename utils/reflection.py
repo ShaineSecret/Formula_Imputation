@@ -56,20 +56,14 @@ class SketchReflector:
         """
         prompt_template = """
 You are an advanced reasoning agent that can improve based on self-reflection. 
-You will be given a previous sketch that build a Python function for missing value imputation on table.
-The Python running output will be provided for reflection too.
-The previous sketch were unsuccessful for some reason, so you need reflect the failure and write a new sketch.
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
 
 Here are some hints for your reflection on writing new sketch:
-Reflect Step 1: The target column should contain missing values denoted by NaN.
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
 Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
-Reflect Step 3 formula: It should be simple and built only with related columns and target column. No constant or conditions. 
-Reflect Step 4 unit test sample: The test should be derived from actual value of input dirty data. Don't use NaA value as expected output.
-
-Here are some hints for your reflection on unit test from code output:
-If all unit tests fail, you should consider using other columns from table or update formula in new sketch .
-If some unit tests fail, you should update the calculation of formula in new sketch.
-If all unit tests pass, you should write keyword phrase "###TERMINATION###" in the new sketch.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. 
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
 
 Here is the dirty data:
 {dirty_data}
@@ -82,19 +76,17 @@ Here is the code output:
 
 
 Here is the requirement of writing new sketch:
-You need write a short diagnose in a few sentences based on reflection hints and code output.
-You must specify the column name with missing values in new sketch if the code output finds "missing column".
-You are not allowed to change the order of steps in the wrong sketch, or add and delete any steps! 
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
 User can not reply you. Do not generate any other information!
 
-You must format your answer as below, do not change any keywords:
-### Diagnose
-write your diagnose here
-### Diagnose
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
 
 ### New Sketch
 write your new sketch here
-### New Sketch
 """
         prompt = PromptTemplate.from_template(prompt_template)
         return prompt

@@ -49,7 +49,7 @@ class SketchGeneratorFormula(AnswerGenerator):
         """
 
         prompt_template = """
-Assume that you are a data scientist and you have a CSV table with some values are missing. 
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
 The first row is reserved for header with column names. 
 
 Here is the data:
@@ -59,11 +59,9 @@ Here is the step instruction:
 Step 1 Find Column with Missing Value: observe the input data and find the column name of missing values denoted as NaN. Retrieve domain knowledge based on the column name.
 Step 2 Find Related Columns: infer the unit of measurement for each column based on the context values. Then, find related columns based on the measure units. 
 Step 3 Formula Draft: write a formula using arithmetic operations without any logical operators. Define a function to implement the formula in code. 
-Step 4 Function Validation: build validation test using three row values from table data. 
-The test data is the actual value from related columns. The expected output is Non-NA value from target missing column. Don't use NaA value as expected output.
-Print the test settings and result: pass or fail via `print()` function. Do not use `assert` keyword!
+Step 4 Impute value: Apply the formula in Step 3 to impute the missing values.  
 
-Follow all steps and summarize in a Python code. Omitting any steps or adding new steps is forbidden! 
+Follow all steps and rebuild the solution in python code. Omitting any steps or adding new steps is forbidden! 
 Do not ask user for any information. User can not reply to you.
 
 Here is the format requirement of Python code:
