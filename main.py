@@ -578,8 +578,9 @@ def main(csv_special_files=None):
 
 if __name__ == '__main__':
     start_time = time.time()
-    sys.stdout = Logger('main_console.txt', sys.stdout)
-    sys.stderr = Logger('./main_console_err.txt', sys.stderr)
+    ct = time.strftime("%H_%M", time.localtime())
+    sys.stdout = Logger(f'main_console_{ct}.txt', sys.stdout)
+    sys.stderr = Logger(f'main_console_err_{ct}.txt', sys.stderr)
     error_ids = main()
     # error_ids = main(['bajaj_dirty_28.csv'])
     print(f"Error ids: {error_ids}")

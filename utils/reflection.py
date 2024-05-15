@@ -62,7 +62,7 @@ The previous sketch were unsuccessful to impute the missing value for some reaso
 Here are some hints for your reflection on writing new sketch:
 Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
 Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
-Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. 
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
 Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
 
 Here is the dirty data:

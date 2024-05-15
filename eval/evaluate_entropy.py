@@ -53,7 +53,7 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
             raw_df = pd.read_csv(os.path.join(raw_folder_path, raw_file))
             dirty_df = pd.read_csv(os.path.join(dirty_folder_path, dirty_file))
             missing_rows = dirty_df[pd.isnull(dirty_df[col_name])].index.tolist()
-            print(f"################ calute metric for {imputed_file} and {raw_file} ################")
+            # print(f"################ calute metric for {imputed_file} and {raw_file} ################")
             
             # 确保列名存在于两个DataFrame中
             if col_name in imputed_df.columns and col_name in raw_df.columns:
@@ -65,28 +65,36 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
                 # 3. 计算交叉熵损失
                 rmse = np.sqrt(np.mean((y_true - y_pred) ** 2))
                 mae = np.mean(np.abs(y_true - y_pred))
-                print(f"{imputed_file} RMSE: {rmse}, file num: {len(rmse_list)}")
-                print(f"{imputed_file} MAE: {mae}, file num: {len(mae_list)}")
+                # print(f"{imputed_file} RMSE: {rmse}, file num: {len(rmse_list)}")
+                # print(f"{imputed_file} MAE: {mae}, file num: {len(mae_list)}")
                 rmse_list.append(rmse)
                 mae_list.append(mae)
             else:
                 print(f"Column {col_name} not found in both files: {imputed_file}, {raw_file}")
     
     # 4. 计算平均交叉熵损失
-    avg_rmse = sum(rmse_list) / len(rmse_list) if rmse_list else None
-    avg_mae = sum(mae_list) / len(mae_list) if mae_list else None
-    print(f"All Average RMSE: {avg_rmse}, file num: {len(rmse_list)}")
-    print(f"All Average MAE: {avg_mae}, file num: {len(mae_list)}")
+    avg_rmse = np.round(np.nanmean(rmse_list), 4) if len(rmse_list) > 0 else None
+    avg_mae = np.round(np.nanmean(mae_list), 4) if len(mae_list) > 0 else None
+    print(f"All Average RMSE: {avg_rmse}, MAE: {avg_mae}, file num: {len(rmse_list)}")
+    # print(f"All Average  file num: {len(mae_list)}")
     # 5. 返回熵损失的个数和平均值
     
 
 # 示例调用
 if __name__ == '__main__':
+    # adjust below two variables
+    domain = "supermarket"
+    columns = ['Tax5', 'Quantity', 'Total', 'CostsOfGoodsSold', 'GrossIncome', 'UnitPrice']
+
+    imputation_method = ["cot", "unprompt", "sketch", "code"]
     start_time = time.time()
-    sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/metric_console.txt', sys.stdout)
+    sys.stdout = Logger(f'metric_console_{domain}.txt', sys.stdout)
     # sys.stderr = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console_err.txt', sys.stderr)
-    imputed_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_sma5/data/sketch_data"
-    raw_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/raw_data"
-    dirty_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/sma5/dirty_data"
-    column_of_interest = "sma5"
-    calculate_entropy_loss(imputed_folder, raw_folder, dirty_folder, column_of_interest)
+    for imputation in imputation_method:
+        for col in columns:
+            raw_folder = f"./dataset/{domain}/{col}/raw_data"
+            dirty_folder = f"./dataset/{domain}/{col}/dirty_data"
+            imputed_folder = f"./result/{domain}/result_{col}/data/{imputation}_data"
+            # column_of_interest = "sma5"
+            print(f"### Entropy Calculation {imputation}_{col} ###")
+            calculate_entropy_loss(imputed_folder, raw_folder, dirty_folder, col)
