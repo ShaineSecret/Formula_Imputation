@@ -446,7 +446,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    subdirs = ["Bmi"]
+    # subdirs = ["Bmi"]
     # subdirs.remove("Bmi")
 
     print(subdirs)
@@ -464,7 +464,7 @@ def main(csv_special_files=None):
             csv_filenames = csv_special_files
 
         extract_rule_file = csv_filenames[0]
-        dirty_csv_filenames = csv_filenames[1:5]
+        dirty_csv_filenames = csv_filenames[1:]
         # print("extract_rule_file:", extract_rule_file)
         # print("dirty_csv_filenames:", dirty_csv_filenames)
 

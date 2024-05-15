@@ -44,13 +44,16 @@ You must read CSV data from {input_path} at the beginning. This is very importan
 You must save the output after imputation in csv format to this path {save_path}. This is very important!
 Give only the Python code for your reply. User can not reply you. Do not generate any other information!
 
+Here is the missing column: {missing_column}
 Here is the input data:
 {data}
     """
     prompt = PromptTemplate.from_template(template=prompt_template)
     dirty_data = load_formula_data(dirty_data_path)
+    missing_column = dirty_data.columns[dirty_data.isnull().any()].tolist()
     data_save_path = autoname_save_file(result_save_path + '/data/code_data', dirty_data_path, "csv")
     impute_query = prompt.format(data=dirty_data.to_string(index=False),
+                                 missing_column=missing_column,
                                  input_path=dirty_data_path,
                                  save_path=data_save_path
                                  )
