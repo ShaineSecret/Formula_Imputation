@@ -56,9 +56,9 @@ Here is the data:
 {data}
 
 Here is the step instruction:
-Step 1 Find Column with Missing Value: observe the input data and find the column name of missing values denoted as NaN. Retrieve domain knowledge based on the column name.
-Step 2 Find Related Columns: infer the unit of measurement for each column based on the context values. Then, find related columns based on the measure units. 
-Step 3 Formula Draft: write a formula using arithmetic operations without any logical operators. Define a function to implement the formula in code. 
+Step 1 Find Column with Missing Value: Observe the input data and find the column name of missing values denoted as NaN. Retrieve domain knowledge based on the column name.
+Step 2 Find Related Columns: Infer the unit of measurement for each column based on the context values. Then, find related columns based on the measure units. 
+Step 3 Formula Draft: Write a formula using arithmetic operations without any logical operators. Define a function to implement the formula in code. 
 Step 4 Impute value: Apply the formula in Step 3 to impute the missing values.  
 
 Follow all steps and rebuild the solution in python code. Omitting any steps or adding new steps is forbidden! 

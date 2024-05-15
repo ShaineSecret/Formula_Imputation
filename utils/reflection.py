@@ -17,7 +17,7 @@ from langchain.prompts import load_prompt
 import pandas as pd
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
-from tools.data_loader import load_formula_data
+from tools.data_loader import load_formula_data, pipe_encode
 from tools.de_escape_char import de_escape_char
 from tools.llm_response import llm_response
 from tools.save_file import autoname_save_file
@@ -108,7 +108,7 @@ write your new sketch here
         # and the loaded dirty data
 
         # self.wrong_sketch = de_escape_char(self.wrong_sketch["choices"][0]["message"]["content"])
-        self.formatted_query = prompt_template.format(dirty_data=dirty_data.to_string(index=False),
+        self.formatted_query = prompt_template.format(dirty_data=pipe_encode(dirty_data),
                                                       wrong_sketch=self.wrong_sketch,
                                                       code_output=self.code_output
                                                       )

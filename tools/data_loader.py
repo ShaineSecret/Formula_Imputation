@@ -25,3 +25,10 @@ def load_formula_data(dirty_data_path):
 
     return df
 
+
+def pipe_encode(df: pd.DataFrame):
+    # inspired by Chain-of-Tables
+    header = "col : " + " | ".join(df.columns)
+    rows = [f"row {i + 1} : " + " | ".join(map(str, row)) for i, row in df.iterrows()]
+    content = header + "\n" + "\n".join(rows)
+    return f"/*\n{content}\n*/"

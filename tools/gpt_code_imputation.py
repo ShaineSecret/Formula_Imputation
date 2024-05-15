@@ -17,7 +17,7 @@ from eval.evaluate_formula_imputation import EvaluationFormulaImputation
 from utils.reflection import SketchReflector
 from tools.de_escape_char import de_escape_char
 from tools.llm_response import llm_response
-from tools.data_loader import load_formula_data
+from tools.data_loader import load_formula_data, pipe_encode
 from tools.save_file import autoname_save_file
 from tools.string_to_python_script import string_to_python_script
 from tools.execute_python_script import execute_python_script
@@ -52,7 +52,7 @@ Here is the input data:
     dirty_data = load_formula_data(dirty_data_path)
     missing_column = dirty_data.columns[dirty_data.isnull().any()].tolist()
     data_save_path = autoname_save_file(result_save_path + '/data/code_data', dirty_data_path, "csv")
-    impute_query = prompt.format(data=dirty_data.to_string(index=False),
+    impute_query = prompt.format(data=pipe_encode(dirty_data),
                                  missing_column=missing_column,
                                  input_path=dirty_data_path,
                                  save_path=data_save_path

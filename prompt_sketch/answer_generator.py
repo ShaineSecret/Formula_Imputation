@@ -26,7 +26,7 @@ from abc import ABCMeta, abstractmethod
 import pandas as pd
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
-from tools.data_loader import load_formula_data
+from tools.data_loader import load_formula_data, pipe_encode
 from tools.llm_response import llm_response
 from tools.save_file import autoname_save_file
 
@@ -75,7 +75,7 @@ class AnswerGenerator(object):
         # 加载脏数据
         dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path)
         # 使用数据填充查询模板
-        self.formatted_query = prompt_format.format(data=dirty_data.to_string(index=False))
+        self.formatted_query = prompt_format.format(data=pipe_encode(dirty_data))
         print(self.formatted_query)
         return self.formatted_query
 
