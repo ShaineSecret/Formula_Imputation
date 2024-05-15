@@ -1,0 +1,48 @@
+### Entropy Calculation cot_congestionSurcharge ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_mtaTax ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_tipAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_tollsAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_totalAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_improvementSurcharge ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_congestionSurcharge ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_mtaTax ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_tipAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_tollsAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_totalAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_improvementSurcharge ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation sketch_congestionSurcharge ###
+All Average RMSE: nan, MAE: nan, file num: 16
+### Entropy Calculation sketch_mtaTax ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation sketch_tipAmount ###
+All Average RMSE: 11.6373, MAE: 7.4645, file num: 16
+### Entropy Calculation sketch_tollsAmount ###
+All Average RMSE: nan, MAE: nan, file num: 16
+### Entropy Calculation sketch_totalAmount ###
+All Average RMSE: 17.5196, MAE: 16.1836, file num: 16
+### Entropy Calculation sketch_improvementSurcharge ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_congestionSurcharge ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_mtaTax ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_tipAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_tollsAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_totalAmount ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_improvementSurcharge ###
+All Average RMSE: None, MAE: None, file num: 0

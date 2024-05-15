@@ -83,8 +83,8 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
 # 示例调用
 if __name__ == '__main__':
     # adjust below two variables
-    domain = "supermarket"
-    columns = ['Tax5', 'Quantity', 'Total', 'CostsOfGoodsSold', 'GrossIncome', 'UnitPrice']
+    domain = "greenTrip"
+    columns = ['congestionSurcharge', 'mtaTax', 'tipAmount', 'tollsAmount', 'totalAmount', 'improvementSurcharge']
 
     imputation_method = ["cot", "unprompt", "sketch", "code"]
     start_time = time.time()
@@ -97,4 +97,8 @@ if __name__ == '__main__':
             imputed_folder = f"./result/{domain}/result_{col}/data/{imputation}_data"
             # column_of_interest = "sma5"
             print(f"### Entropy Calculation {imputation}_{col} ###")
+            if not os.path.isdir(imputed_folder):
+                print("All Average RMSE: None, MAE: None, file num: 0")
+                continue
+
             calculate_entropy_loss(imputed_folder, raw_folder, dirty_folder, col)
