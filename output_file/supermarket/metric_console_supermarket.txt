@@ -1,0 +1,48 @@
+### Entropy Calculation cot_Tax5 ###
+All Average RMSE: 13.6981, MAE: 13.6075, file num: 10
+### Entropy Calculation cot_Quantity ###
+All Average RMSE: 6.6667, MAE: 6.6667, file num: 13
+### Entropy Calculation cot_Total ###
+All Average RMSE: 473.9365, MAE: 450.2225, file num: 13
+### Entropy Calculation cot_CostsOfGoodsSold ###
+All Average RMSE: 231.9143, MAE: 219.2317, file num: 9
+### Entropy Calculation cot_GrossIncome ###
+All Average RMSE: 6.8112, MAE: 6.8112, file num: 12
+### Entropy Calculation cot_UnitPrice ###
+All Average RMSE: nan, MAE: nan, file num: 11
+### Entropy Calculation unprompt_Tax5 ###
+All Average RMSE: 11.8654, MAE: 11.8201, file num: 12
+### Entropy Calculation unprompt_Quantity ###
+All Average RMSE: 5.75, MAE: 5.75, file num: 15
+### Entropy Calculation unprompt_Total ###
+All Average RMSE: 473.5238, MAE: 464.7265, file num: 15
+### Entropy Calculation unprompt_CostsOfGoodsSold ###
+All Average RMSE: 247.4538, MAE: 241.1125, file num: 11
+### Entropy Calculation unprompt_GrossIncome ###
+All Average RMSE: 11.3203, MAE: 11.3203, file num: 9
+### Entropy Calculation unprompt_UnitPrice ###
+All Average RMSE: nan, MAE: nan, file num: 11
+### Entropy Calculation sketch_Tax5 ###
+All Average RMSE: 19.3789, MAE: 18.0043, file num: 17
+### Entropy Calculation sketch_Quantity ###
+All Average RMSE: nan, MAE: nan, file num: 17
+### Entropy Calculation sketch_Total ###
+All Average RMSE: 0.0, MAE: 0.0, file num: 17
+### Entropy Calculation sketch_CostsOfGoodsSold ###
+All Average RMSE: 0.0, MAE: 0.0, file num: 17
+### Entropy Calculation sketch_GrossIncome ###
+All Average RMSE: 14.7896, MAE: 14.1889, file num: 17
+### Entropy Calculation sketch_UnitPrice ###
+All Average RMSE: 62.5767, MAE: 60.0739, file num: 17
+### Entropy Calculation code_Tax5 ###
+All Average RMSE: 12.3807, MAE: 11.0903, file num: 16
+### Entropy Calculation code_Quantity ###
+All Average RMSE: 2.7015, MAE: 2.5471, file num: 16
+### Entropy Calculation code_Total ###
+All Average RMSE: 246.1067, MAE: 233.3795, file num: 16
+### Entropy Calculation code_CostsOfGoodsSold ###
+All Average RMSE: 239.0153, MAE: 217.5147, file num: 16
+### Entropy Calculation code_GrossIncome ###
+All Average RMSE: 8.9878, MAE: 8.4623, file num: 16
+### Entropy Calculation code_UnitPrice ###
+All Average RMSE: 26.6527, MAE: 25.5344, file num: 16

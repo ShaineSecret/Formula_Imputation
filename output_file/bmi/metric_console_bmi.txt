@@ -1,0 +1,24 @@
+### Entropy Calculation cot_Weight ###
+All Average RMSE: 68.5446, MAE: 66.89, file num: 16
+### Entropy Calculation cot_Bmi ###
+All Average RMSE: 25.0382, MAE: 24.9258, file num: 12
+### Entropy Calculation cot_Height ###
+All Average RMSE: 1.7025, MAE: 1.7025, file num: 13
+### Entropy Calculation unprompt_Weight ###
+All Average RMSE: 70.8168, MAE: 68.7875, file num: 18
+### Entropy Calculation unprompt_Bmi ###
+All Average RMSE: 22.8248, MAE: 22.7445, file num: 19
+### Entropy Calculation unprompt_Height ###
+All Average RMSE: 1.366, MAE: 1.366, file num: 20
+### Entropy Calculation sketch_Weight ###
+All Average RMSE: nan, MAE: nan, file num: 1
+### Entropy Calculation sketch_Bmi ###
+All Average RMSE: 0.0, MAE: 0.0, file num: 25
+### Entropy Calculation sketch_Height ###
+All Average RMSE: nan, MAE: nan, file num: 25
+### Entropy Calculation code_Weight ###
+All Average RMSE: 14.9811, MAE: 13.9713, file num: 24
+### Entropy Calculation code_Bmi ###
+All Average RMSE: 6.3218, MAE: 5.701, file num: 24
+### Entropy Calculation code_Height ###
+All Average RMSE: 0.0649, MAE: 0.0603, file num: 24
