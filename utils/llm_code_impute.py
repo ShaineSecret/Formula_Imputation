@@ -11,7 +11,7 @@ import re
 from langchain_core.prompts import PromptTemplate
 import os
 import sys
-from tools.data_loader import load_formula_data
+from tools.data_loader import load_formula_data, pipe_encode
 from tools.de_escape_char import de_escape_char
 from tools.llm_response import llm_response
 from tools.save_file import autoname_save_file
@@ -96,9 +96,9 @@ class llmFormulaImputation:
             prompt_template = """
 You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
 You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
-You are allowed to use `pandas` package only, don't import other packages! 
+You are allowed to use numpy and pandas package only, don't import other packages! 
 
-Here is the code writing requirement:
+Here is the code writing requirement: 
 You must read CSV data from {input_path} at the beginning. This is very important!
 The Python code need to save the output after imputation in csv format to this path {save_path}. This is very important!
 You are not allowed to change the order of step, add or remove any steps! 
@@ -124,6 +124,9 @@ You must read CSV data from {input_path} at the beginning. This is very importan
 The Python code need to save the data after imputation in csv format in this path {save_path}. This is very important!
 You are not allowed to change the order of step instructions, add or remove any steps!
 Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+{input_data}
  
 Here is the python code for rewrite:
 {code_rewrite}
@@ -150,7 +153,7 @@ New python code
         prompt = PromptTemplate.from_template(template=prompt_template)
 
         dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path)
-        self.impute_query = prompt.format(input_data=dirty_data.to_string(index=False),
+        self.impute_query = prompt.format(input_data=pipe_encode(dirty_data),
                                           input_path=self.dirty_data_path,
                                           sketch_code=self.sketch_response,
                                           code_rewrite=self.rewrited_code,
@@ -319,6 +322,7 @@ New python code
                 break
             except Exception as e:
                 print(f"$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$")
+                print(e)
                 self.code_error = e
                 retry_count += 1
 
