@@ -74,7 +74,10 @@ class EvaluationFormulaImputation:
         """
         判断两个浮点数是否近似相等
         """
-        return abs(a - b) < self.epsilon
+        if isinstance(a, float) and isinstance(b, float):
+            return abs(a - b) < self.epsilon
+        else:
+            return False
 
     def accuracy(self):
         """

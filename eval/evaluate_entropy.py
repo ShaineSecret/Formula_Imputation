@@ -63,8 +63,11 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
                 y_pred = imputed_df.loc[missing_rows, col_name]  # 假设该列直接存储的是预测的概率
                 
                 # 3. 计算交叉熵损失
-                rmse = np.sqrt(np.mean((y_true - y_pred) ** 2))
-                mae = np.mean(np.abs(y_true - y_pred))
+                try:
+                    rmse = np.sqrt(np.mean((y_true - y_pred) ** 2))
+                    mae = np.mean(np.abs(y_true - y_pred))
+                except TypeError:
+                    continue
                 # print(f"{imputed_file} RMSE: {rmse}, file num: {len(rmse_list)}")
                 # print(f"{imputed_file} MAE: {mae}, file num: {len(mae_list)}")
                 rmse_list.append(rmse)
@@ -83,8 +86,8 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
 # 示例调用
 if __name__ == '__main__':
     # adjust below two variables
-    domain = "greenTrip"
-    columns = ['congestionSurcharge', 'mtaTax', 'tipAmount', 'tollsAmount', 'totalAmount', 'improvementSurcharge']
+    domain = "LPLChampion"
+    columns = ['K', 'D', 'KDA', 'PRate', 'PRateplusBRate']
 
     imputation_method = ["cot", "unprompt", "sketch", "code"]
     start_time = time.time()

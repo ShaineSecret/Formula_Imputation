@@ -1,0 +1,40 @@
+### Entropy Calculation cot_K ###
+All Average RMSE: 45.0, MAE: 45.0, file num: 6
+### Entropy Calculation cot_D ###
+All Average RMSE: 3.0, MAE: 3.0, file num: 2
+### Entropy Calculation cot_KDA ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_PRate ###
+All Average RMSE: 0.0426, MAE: 0.0387, file num: 5
+### Entropy Calculation cot_PRateplusBRate ###
+All Average RMSE: 0.2752, MAE: 0.2343, file num: 6
+### Entropy Calculation unprompt_K ###
+All Average RMSE: 45.0, MAE: 45.0, file num: 5
+### Entropy Calculation unprompt_D ###
+All Average RMSE: 11.5, MAE: 11.5, file num: 4
+### Entropy Calculation unprompt_KDA ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_PRate ###
+All Average RMSE: 0.0426, MAE: 0.0387, file num: 6
+### Entropy Calculation unprompt_PRateplusBRate ###
+All Average RMSE: 0.3619, MAE: 0.3074, file num: 5
+### Entropy Calculation sketch_K ###
+All Average RMSE: nan, MAE: nan, file num: 7
+### Entropy Calculation sketch_D ###
+All Average RMSE: 51.5791, MAE: 39.0493, file num: 6
+### Entropy Calculation sketch_KDA ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation sketch_PRate ###
+All Average RMSE: 1.1218, MAE: 1.059, file num: 1
+### Entropy Calculation sketch_PRateplusBRate ###
+All Average RMSE: 0.2392, MAE: 0.175, file num: 5
+### Entropy Calculation code_K ###
+All Average RMSE: 71.2392, MAE: 63.3225, file num: 6
+### Entropy Calculation code_D ###
+All Average RMSE: 46.1367, MAE: 40.9735, file num: 6
+### Entropy Calculation code_KDA ###
+All Average RMSE: 1.7919, MAE: 1.3407, file num: 4
+### Entropy Calculation code_PRate ###
+All Average RMSE: 0.0775, MAE: 0.0755, file num: 6
+### Entropy Calculation code_PRateplusBRate ###
+All Average RMSE: 0.2227, MAE: 0.19, file num: 6

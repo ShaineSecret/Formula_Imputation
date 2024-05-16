@@ -1,0 +1,868 @@
+['KDA']
+******************************************* Now runing KDA *******************************************
+./result/LPLChampion/result_KDA
+###################### Now extracting rule ######################
+./dataset/LPLChampion/KDA/dirty_data
+###################### Now running LPLChampion_dirty_0.csv ######################
+csv file id: 0
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Karma | Support | 27 | 0.08 | 0.04 | 0.12 | 0.3 | 16 | 67 | 167 | 2.7 | 235
+row 2 : Kassadin | Middle | 21 | 0.06 | 0.27 | 0.33 | 0.57 | 102 | 44 | 110 | 4.8 | 593
+row 3 : Kennen | Top | 33 | 0.1 | 0.11 | 0.21 | 0.48 | 87 | 108 | 161 | 2.3 | 633
+row 4 : Kindred | Jungle | 3 | 0.01 | 0.11 | 0.12 | 1.0 | 12 | 2 | 19 | 15.5 | 403
+row 5 : Kog'Maw | ADC | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 7 | 5 | 4 | nan | 926
+row 6 : LeBlanc | Middle | 25 | 0.08 | 0.2 | 0.28 | 0.52 | 107 | 40 | 127 | nan | 669
+row 7 : Lee Sin | Jungle | 54 | 0.16 | 0.27 | 0.44 | 0.61 | 177 | 130 | 384 | 4.3 | 314
+*/
+
+Here is the step instruction:
+Step 1 Find Column with Missing Value: Observe the input data and find the column name of missing values denoted as NaN. Retrieve domain knowledge based on the column name.
+Step 2 Find Related Columns: Infer the unit of measurement for each column based on the context values. Then, find related columns based on the measure units. 
+Step 3 Formula Draft: Write a formula using arithmetic operations and parentheses. Don't adjust the calculation with any factor. Define a function to implement the formula in code. 
+Step 4 Impute value: Apply the formula in Step 3 to impute the missing values.  
+
+Follow all steps and rebuild the solution in python code. Omitting any steps or adding new steps is forbidden! 
+Do not ask user for any information. User can not reply to you.
+
+Here is the format requirement of Python code:
+### Python
+your python code
+### Python
+        
+###################### Now generating sketch ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv ######################
+###################### Here is the sketch answer ######################
+### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate']} + {data['BRate']}) / ({data['WRate']} + {data['K']})"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+### Python
+###################### Now generating code file ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Karma | Support | 27 | 0.08 | 0.04 | 0.12 | 0.3 | 16 | 67 | 167 | 2.7 | 235
+row 2 : Kassadin | Middle | 21 | 0.06 | 0.27 | 0.33 | 0.57 | 102 | 44 | 110 | 4.8 | 593
+row 3 : Kennen | Top | 33 | 0.1 | 0.11 | 0.21 | 0.48 | 87 | 108 | 161 | 2.3 | 633
+row 4 : Kindred | Jungle | 3 | 0.01 | 0.11 | 0.12 | 1.0 | 12 | 2 | 19 | 15.5 | 403
+row 5 : Kog'Maw | ADC | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 7 | 5 | 4 | nan | 926
+row 6 : LeBlanc | Middle | 25 | 0.08 | 0.2 | 0.28 | 0.52 | 107 | 40 | 127 | nan | 669
+row 7 : Lee Sin | Jungle | 54 | 0.16 | 0.27 | 0.44 | 0.61 | 177 | 130 | 384 | 4.3 | 314
+*/
+ 
+Here is the python code blocks:
+### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate']} + {data['BRate']}) / ({data['WRate']} + {data['K']})"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+### Python
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate']} + {data['BRate']}) / ({data['WRate']} + {data['K']})"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+# Save the output after imputation in csv format
+data.to_csv("./result/LPLChampion/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+Python script './result/LPLChampion/result_KDA/code/LPLChampion_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: ./result/LPLChampion/result_KDA/code/LPLChampion_dirty_0_imputed.py #########################
+Code file generated successfully.
+   row_index column_index
+0          4          KDA
+1          5          KDA
+data impute successfully, clean data in path: ./result/LPLChampion/result_KDA/data/sketch_data/LPLChampion_dirty_0_imputed.csv
+###################### Here is the result of imputation ######################
+                                     llm_imputation  raw_data_value
+0  <function imputation_function at 0x7fa4301f7250>             2.2
+1  <function imputation_function at 0x7fa4301f7250>             5.9
+###################### Begin reflect for 1 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Karma | Support | 27 | 0.08 | 0.04 | 0.12 | 0.3 | 16 | 67 | 167 | 2.7 | 235
+row 2 : Kassadin | Middle | 21 | 0.06 | 0.27 | 0.33 | 0.57 | 102 | 44 | 110 | 4.8 | 593
+row 3 : Kennen | Top | 33 | 0.1 | 0.11 | 0.21 | 0.48 | 87 | 108 | 161 | 2.3 | 633
+row 4 : Kindred | Jungle | 3 | 0.01 | 0.11 | 0.12 | 1.0 | 12 | 2 | 19 | 15.5 | 403
+row 5 : Kog'Maw | ADC | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 7 | 5 | 4 | nan | 926
+row 6 : LeBlanc | Middle | 25 | 0.08 | 0.2 | 0.28 | 0.52 | 107 | 40 | 127 | nan | 669
+row 7 : Lee Sin | Jungle | 54 | 0.16 | 0.27 | 0.44 | 0.61 | 177 | 130 | 384 | 4.3 | 314
+*/
+
+Here is the wrong sketch to reflect:
+### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate']} + {data['BRate']}) / ({data['WRate']} + {data['K']})"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+### Python
+
+Here is the code output:
+Missing values found in column(s): KDA
+Related columns to KDA: WRate, KDA
+
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the formula used in the imputation function is too complex and may not accurately capture the relationship between the related columns. Additionally, using `eval()` method can be dangerous as it allows arbitrary code execution.
+
+### New Sketch
+Here's a new sketch that follows the same steps:
+
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    return formula
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+###################### Now generating code file ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Karma | Support | 27 | 0.08 | 0.04 | 0.12 | 0.3 | 16 | 67 | 167 | 2.7 | 235
+row 2 : Kassadin | Middle | 21 | 0.06 | 0.27 | 0.33 | 0.57 | 102 | 44 | 110 | 4.8 | 593
+row 3 : Kennen | Top | 33 | 0.1 | 0.11 | 0.21 | 0.48 | 87 | 108 | 161 | 2.3 | 633
+row 4 : Kindred | Jungle | 3 | 0.01 | 0.11 | 0.12 | 1.0 | 12 | 2 | 19 | 15.5 | 403
+row 5 : Kog'Maw | ADC | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 7 | 5 | 4 | nan | 926
+row 6 : LeBlanc | Middle | 25 | 0.08 | 0.2 | 0.28 | 0.52 | 107 | 40 | 127 | nan | 669
+row 7 : Lee Sin | Jungle | 54 | 0.16 | 0.27 | 0.44 | 0.61 | 177 | 130 | 384 | 4.3 | 314
+*/
+ 
+Here is the python code blocks:
+### New Sketch
+Here's a new sketch that follows the same steps:
+
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    return formula
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    return formula
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+# Save the output after imputation in csv format
+data.to_csv("./result/LPLChampion/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+Python script './result/LPLChampion/result_KDA/code/LPLChampion_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: ./result/LPLChampion/result_KDA/code/LPLChampion_dirty_0_imputed.py #########################
+Code file generated successfully.
+   row_index column_index
+0          4          KDA
+1          5          KDA
+data impute successfully, clean data in path: ./result/LPLChampion/result_KDA/data/sketch_data/LPLChampion_dirty_0_imputed.csv
+###################### Here is the result of imputation ######################
+                                     llm_imputation  raw_data_value
+0  <function imputation_function at 0x7fec181f7250>             2.2
+1  <function imputation_function at 0x7fec181f7250>             5.9
+###################### Begin reflect for 2 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Karma | Support | 27 | 0.08 | 0.04 | 0.12 | 0.3 | 16 | 67 | 167 | 2.7 | 235
+row 2 : Kassadin | Middle | 21 | 0.06 | 0.27 | 0.33 | 0.57 | 102 | 44 | 110 | 4.8 | 593
+row 3 : Kennen | Top | 33 | 0.1 | 0.11 | 0.21 | 0.48 | 87 | 108 | 161 | 2.3 | 633
+row 4 : Kindred | Jungle | 3 | 0.01 | 0.11 | 0.12 | 1.0 | 12 | 2 | 19 | 15.5 | 403
+row 5 : Kog'Maw | ADC | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 7 | 5 | 4 | nan | 926
+row 6 : LeBlanc | Middle | 25 | 0.08 | 0.2 | 0.28 | 0.52 | 107 | 40 | 127 | nan | 669
+row 7 : Lee Sin | Jungle | 54 | 0.16 | 0.27 | 0.44 | 0.61 | 177 | 130 | 384 | 4.3 | 314
+*/
+
+Here is the wrong sketch to reflect:
+### New Sketch
+Here's a new sketch that follows the same steps:
+
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    return formula
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+Here is the code output:
+Missing values found in column(s): KDA
+Related columns to KDA: WRate, KDA
+
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the formula used in the imputation function is too complex and may not accurately capture the relationship between the related columns and the target column. Additionally, the code does not handle the case where the imputed value is NaN.
+
+### New Sketch
+Here's a new sketch that follows the same steps:
+
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    if np.isnan(row[domain_knowledge]):
+        return formula.mean()
+    else:
+        return row[domain_knowledge]
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+###################### Now generating code file ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Karma | Support | 27 | 0.08 | 0.04 | 0.12 | 0.3 | 16 | 67 | 167 | 2.7 | 235
+row 2 : Kassadin | Middle | 21 | 0.06 | 0.27 | 0.33 | 0.57 | 102 | 44 | 110 | 4.8 | 593
+row 3 : Kennen | Top | 33 | 0.1 | 0.11 | 0.21 | 0.48 | 87 | 108 | 161 | 2.3 | 633
+row 4 : Kindred | Jungle | 3 | 0.01 | 0.11 | 0.12 | 1.0 | 12 | 2 | 19 | 15.5 | 403
+row 5 : Kog'Maw | ADC | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 7 | 5 | 4 | nan | 926
+row 6 : LeBlanc | Middle | 25 | 0.08 | 0.2 | 0.28 | 0.52 | 107 | 40 | 127 | nan | 669
+row 7 : Lee Sin | Jungle | 54 | 0.16 | 0.27 | 0.44 | 0.61 | 177 | 130 | 384 | 4.3 | 314
+*/
+ 
+Here is the python code blocks:
+### New Sketch
+Here's a new sketch that follows the same steps:
+
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    if np.isnan(row[domain_knowledge]):
+        return formula.mean()
+    else:
+        return row[domain_knowledge]
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    if np.isnan(row[domain_knowledge]):
+        return formula.mean()
+    else:
+        return row[domain_knowledge]
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+Python script './result/LPLChampion/result_KDA/code/LPLChampion_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: ./result/LPLChampion/result_KDA/code/LPLChampion_dirty_0_imputed.py #########################
+Code file generated successfully.
+   row_index column_index
+0          4          KDA
+1          5          KDA
+data impute successfully, clean data in path: ./result/LPLChampion/result_KDA/data/sketch_data/LPLChampion_dirty_0_imputed.csv
+###################### Here is the result of imputation ######################
+                                     llm_imputation  raw_data_value
+0  <function imputation_function at 0x7fc0b01f7250>             2.2
+1  <function imputation_function at 0x7fc0b01f7250>             5.9
+###################### Begin reflect for 3 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Karma | Support | 27 | 0.08 | 0.04 | 0.12 | 0.3 | 16 | 67 | 167 | 2.7 | 235
+row 2 : Kassadin | Middle | 21 | 0.06 | 0.27 | 0.33 | 0.57 | 102 | 44 | 110 | 4.8 | 593
+row 3 : Kennen | Top | 33 | 0.1 | 0.11 | 0.21 | 0.48 | 87 | 108 | 161 | 2.3 | 633
+row 4 : Kindred | Jungle | 3 | 0.01 | 0.11 | 0.12 | 1.0 | 12 | 2 | 19 | 15.5 | 403
+row 5 : Kog'Maw | ADC | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 7 | 5 | 4 | nan | 926
+row 6 : LeBlanc | Middle | 25 | 0.08 | 0.2 | 0.28 | 0.52 | 107 | 40 | 127 | nan | 669
+row 7 : Lee Sin | Jungle | 54 | 0.16 | 0.27 | 0.44 | 0.61 | 177 | 130 | 384 | 4.3 | 314
+*/
+
+Here is the wrong sketch to reflect:
+### New Sketch
+Here's a new sketch that follows the same steps:
+
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    if np.isnan(row[domain_knowledge]):
+        return formula.mean()
+    else:
+        return row[domain_knowledge]
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+Here is the code output:
+Missing values found in column(s): KDA
+Related columns to KDA: WRate, KDA
+
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the imputation function is not correctly handling missing values. The `fillna` method is being used to impute the value, but the imputation function itself is not correctly handling missing values. Additionally, the formula draft does not take into account the intermediate values or use more rows to impute the value.
+
+### New Sketch
+Here's a new sketch that follows the same steps:
+
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    if np.isnan(row[domain_knowledge]):
+        return row['PRate'] * row['WRate'] + row['BRate'] * row['K']
+    else:
+        return row[domain_knowledge]
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!
+###################### Now Summary rule ######################
+######################### Here is the summary query #################################
+
+You are a Python code summarizer. You are given a code focus on imputation of missing value in a particular dataset.
+Please rewrite this code into a helpful and generalized function, so it can process any dataset with the same structure. 
+ 
+Here is the requirement:
+The name of the new function is "impute_missing_value", with two arguments: "dirty_data_path", "clean_data_save_path".
+Give only the Python code for your reply. Do not generate any other information! Do not write any explanation! 
+
+Here is the original code:
+```
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming KDA is the column with missing values)
+domain_knowledge = "KDA"
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+
+# Define a function to implement the formula
+def imputation_function(row):
+    if np.isnan(row[domain_knowledge]):
+        return formula.mean()
+    else:
+        return row[domain_knowledge]
+
+# Step 4: Impute value
+data[domain_knowledge].fillna(imputation_function, inplace=True)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_KDA/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+```
+
+Write your code in below format:
+### Python
+Here is the new code
+### Python
+
+######################### Here is the summary #################################
+### Python
+def impute_missing_value(dirty_data_path, clean_data_save_path):
+    import pandas as pd
+    import numpy as np
+    
+    data = pd.read_csv(dirty_data_path)
+    
+    missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+    print(f"Missing values found in column(s): {', '.join(missing_column)}")
+    
+    domain_knowledge = missing_column[0]
+    
+    related_columns = [col for col in data.columns if data[col].dtype == 'float64' and data[col].corr(data[domain_knowledge]) > 0.5]
+    print(f"Related columns to {domain_knowledge}: {', '.join(related_columns)}")
+    
+    formula = (data['PRate'] + data['BRate']) / (data['WRate'] + data['K'])
+    
+    def imputation_function(row):
+        if np.isnan(row[domain_knowledge]):
+            return formula.mean()
+        else:
+            return row[domain_knowledge]
+    
+    data[domain_knowledge].fillna(imputation_function, inplace=True)
+    
+    data.to_csv(clean_data_save_path, index=False)
+###################### Now runing LPLChampion_dirty_1.csv ######################
+./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_1.csv
+csv file id: 1
+###################### Now runing code for imputation save in ./result/LPLChampion/result_KDA/data/sketch_data/LPLChampion_dirty_1_imputed.csv ######################
+Missing values found in column(s): KDA
+Related columns to KDA: WRate, KDA
+###################### Now evaluating ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_1.csv ######################
+                                      llm_imputation  raw_data_value
+0  <function impute_missing_value.<locals>.imputa...             2.4
+1  <function impute_missing_value.<locals>.imputa...             3.2
+2  <function impute_missing_value.<locals>.imputa...             5.1
+3  <function impute_missing_value.<locals>.imputa...             2.7
+4  <function impute_missing_value.<locals>.imputa...             4.0
+Result of KDA LPLChampion_dirty_1.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round KDA LPLChampion_dirty_1.csv: 0
+Total in round KDA LPLChampion_dirty_1.csv: 5
+Accuracy in round KDA LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_2.csv
+csv file id: 2
+###################### Now runing code for imputation save in ./result/LPLChampion/result_KDA/data/sketch_data/LPLChampion_dirty_2_imputed.csv ######################
+Missing values found in column(s): KDA
+Related columns to KDA: WRate, KDA
+###################### Now evaluating ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_2.csv ######################
+                                      llm_imputation  raw_data_value
+0  <function impute_missing_value.<locals>.imputa...             2.3
+1  <function impute_missing_value.<locals>.imputa...             4.3
+2  <function impute_missing_value.<locals>.imputa...             3.3
+3  <function impute_missing_value.<locals>.imputa...             2.4
+4  <function impute_missing_value.<locals>.imputa...            10.5
+5  <function impute_missing_value.<locals>.imputa...             1.8
+6  <function impute_missing_value.<locals>.imputa...             3.0
+Result of KDA LPLChampion_dirty_2.csv, acc_num: 0, total: 7, accuracy: 0.0
+Imputation Correct in round KDA LPLChampion_dirty_2.csv: 0
+Total in round KDA LPLChampion_dirty_2.csv: 12
+Accuracy in round KDA LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv
+csv file id: 3
+###################### Now runing code for imputation save in ./result/LPLChampion/result_KDA/data/sketch_data/LPLChampion_dirty_3_imputed.csv ######################
+Missing values found in column(s): KDA
+Related columns to KDA: KDA
+###################### Now evaluating ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv ######################
+                                      llm_imputation  raw_data_value
+0  <function impute_missing_value.<locals>.imputa...             2.9
+1  <function impute_missing_value.<locals>.imputa...             6.0
+2  <function impute_missing_value.<locals>.imputa...             3.7
+3  <function impute_missing_value.<locals>.imputa...             2.9
+Result of KDA LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round KDA LPLChampion_dirty_3.csv: 0
+Total in round KDA LPLChampion_dirty_3.csv: 16
+Accuracy in round KDA LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_4.csv
+csv file id: 4
+###################### Now runing code for imputation save in ./result/LPLChampion/result_KDA/data/sketch_data/LPLChampion_dirty_4_imputed.csv ######################
+Missing values found in column(s): KDA
+Related columns to KDA: BRate, KDA
+###################### Now evaluating ./dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_4.csv ######################
+                                      llm_imputation  raw_data_value
+0  <function impute_missing_value.<locals>.imputa...             5.5
+1  <function impute_missing_value.<locals>.imputa...             1.6
+2  <function impute_missing_value.<locals>.imputa...             4.5
+3  <function impute_missing_value.<locals>.imputa...             1.2
+Result of KDA LPLChampion_dirty_4.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round KDA LPLChampion_dirty_4.csv: 0
+Total in round KDA LPLChampion_dirty_4.csv: 20
+Accuracy in round KDA LPLChampion_dirty_4.csv: 0.0
+All Imputation Correct in KDA: 0
+All Total in KDA: 20
+All Accuracy in KDA : 0.0
+Error ids: []
+Program ran in 91.75625991821289 seconds.
