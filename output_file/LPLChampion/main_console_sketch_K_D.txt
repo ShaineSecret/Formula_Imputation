@@ -1,0 +1,2863 @@
+['K', 'D']
+******************************************* Now runing K *******************************************
+./result/LPLChampion/result_K
+###################### Now extracting rule ######################
+./dataset/LPLChampion/K/dirty_data
+###################### Now running LPLChampion_dirty_0.csv ######################
+csv file id: 0
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+
+Here is the step instruction:
+Step 1 Find Column with Missing Value: Observe the input data and find the column name of missing values denoted as NaN. Retrieve domain knowledge based on the column name.
+Step 2 Find Related Columns: Infer the unit of measurement for each column based on the context values. Then, find related columns based on the measure units. 
+Step 3 Formula Draft: Write a formula using arithmetic operations and parentheses. Don't adjust the calculation with any factor. Define a function to implement the formula in code. 
+Step 4 Impute value: Apply the formula in Step 3 to impute the missing values.  
+
+Follow all steps and rebuild the solution in python code. Omitting any steps or adding new steps is forbidden! 
+Do not ask user for any information. User can not reply to you.
+
+Here is the format requirement of Python code:
+### Python
+your python code
+### Python
+        
+###################### Now generating sketch ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv ######################
+###################### Here is the sketch answer ######################
+### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row['K']
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data['K'] = data.apply(imputation_function, axis=1)
+
+### Python
+###################### Now generating code file ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+ 
+Here is the python code blocks:
+### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row['K']
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data['K'] = data.apply(imputation_function, axis=1)
+
+### Python
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row['K']
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data['K'] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 30, in <module>
+    data['K'] = data.apply(imputation_function, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 27, in imputation_function
+    return (prate + brate) / k
+ZeroDivisionError: float division by zero
+
+###################### Now generating code file ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+ 
+Here is the python code for rewrite:
+```
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row['K']
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data['K'] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 30, in <module>
+    data['K'] = data.apply(imputation_function, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 27, in imputation_function
+    return (prate + brate) / k
+ZeroDivisionError: float division by zero
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row['K'] if not np.isnan(row['K']) else 1.0  # Replace NaN with 1.0 for division
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data['K'] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 30, in <module>
+    data['K'] = data.apply(imputation_function, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 27, in imputation_function
+    return (prate + brate) / k
+ZeroDivisionError: float division by zero
+
+###################### Now generating code file ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+ 
+Here is the python code for rewrite:
+```
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row['K'] if not np.isnan(row['K']) else 1.0  # Replace NaN with 1.0 for division
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data['K'] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 30, in <module>
+    data['K'] = data.apply(imputation_function, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 27, in imputation_function
+    return (prate + brate) / k
+ZeroDivisionError: float division by zero
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row['K'] if not np.isnan(row['K']) else 1.0  # Replace NaN with 1.0 for division
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data['K'].fillna(data.apply(imputation_function, axis=1), inplace=True)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 30, in <module>
+    data['K'].fillna(data.apply(imputation_function, axis=1), inplace=True)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 27, in imputation_function
+    return (prate + brate) / k
+ZeroDivisionError: float division by zero
+
+Max number of retries reached, operation failed.
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0             NaN            54.0
+1             NaN            23.0
+###################### Begin reflect for 1 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+
+Here is the wrong sketch to reflect:
+### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].dtype == 'float64' and np.isnan(data[col]).any()]
+print(f"Missing values found in column(s): {', '.join(missing_column)}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row['K']
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data['K'] = data.apply(imputation_function, axis=1)
+
+### Python
+
+Here is the code output:
+None
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the code did not specify the column name correctly. The target column should contain missing values denoted by NaN, but the code did not specify this column name in the formula draft step.
+
+### New Sketch
+#### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["PRate", "BRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row[missing_column]
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+###################### Now generating code file ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+ 
+Here is the python code blocks:
+### New Sketch
+#### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["PRate", "BRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row[missing_column]
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["PRate", "BRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row[missing_column]
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 30, in <module>
+    data[missing_column] = data.apply(imputation_function, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 27, in imputation_function
+    return (prate + brate) / k
+ZeroDivisionError: float division by zero
+
+###################### Now generating code file ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+ 
+Here is the python code for rewrite:
+```
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["PRate", "BRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row[missing_column]
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 30, in <module>
+    data[missing_column] = data.apply(imputation_function, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py", line 27, in imputation_function
+    return (prate + brate) / k
+ZeroDivisionError: float division by zero
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["PRate", "BRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row[missing_column]
+    
+    if pd.isna(k):
+        return (prate + brate) / 1.0
+    else:
+        return k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+Python script './result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: ./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py #########################
+Code file generated successfully.
+   row_index column_index
+0          0            K
+1          1            K
+data impute successfully, clean data in path: ./result/LPLChampion/result_K/data/sketch_data/LPLChampion_dirty_0_imputed.csv
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0           0.942            54.0
+1           0.192            23.0
+###################### Begin reflect for 2 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+
+Here is the wrong sketch to reflect:
+### New Sketch
+#### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["PRate", "BRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "(PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row[missing_column]
+    return (prate + brate) / k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+Here is the code output:
+Missing values found in column K
+Related columns: PRate, BRate
+
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the formula draft does not take into account the domain knowledge provided, which states that the unit of measurement for column K is games played. The formula `(PRate + BRate) / K` may not be suitable for imputing missing values in column K because it does not consider the fact that K represents games played.
+
+### New Sketch
+#### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["GP", "PRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "GP * (PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    gp = row['GP']
+    prate = row['PRate']
+    k = row[missing_column]
+    return gp * (prate + brate) / k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+###################### Now generating code file ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+ 
+Here is the python code blocks:
+### New Sketch
+#### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["GP", "PRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "GP * (PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    gp = row['GP']
+    prate = row['PRate']
+    k = row[missing_column]
+    return gp * (prate + brate) / k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["GP", "PRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "GP * (PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    gp = row['GP']
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row[missing_column]
+    return gp * (prate + brate) / k if pd.isna(k) else k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+Python script './result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: ./result/LPLChampion/result_K/code/LPLChampion_dirty_0_imputed.py #########################
+Code file generated successfully.
+   row_index column_index
+0          0            K
+1          1            K
+data impute successfully, clean data in path: ./result/LPLChampion/result_K/data/sketch_data/LPLChampion_dirty_0_imputed.csv
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0             NaN            54.0
+1             NaN            23.0
+###################### Begin reflect for 3 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : LeBlanc | Middle | 13 | 0.25 | 0.69 | 0.94 | 0.69 | nan | 19 | 72 | 6.6 | 769
+row 2 : Lee Sin | Jungle | 6 | 0.12 | 0.08 | 0.19 | 0.5 | nan | 21 | 36 | 2.8 | 363
+row 3 : Leona | Support | 11 | 0.21 | 0.06 | 0.27 | 0.64 | 4.0 | 42 | 106 | 2.6 | 112
+row 4 : Lillia | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 8.0 | 3 | 11 | 6.3 | 554
+row 5 : Lucian | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6.0 | 1 | 3 | 9.0 | 618
+row 6 : Malphite | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0.0 | 3 | 5 | 1.7 | 631
+row 7 : Maokai | Jungle | 23 | 0.44 | 0.4 | 0.88 | 0.57 | 42.0 | 54 | 192 | 4.3 | 499
+*/
+
+Here is the wrong sketch to reflect:
+### New Sketch
+#### Python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["GP", "PRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "GP * (PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    gp = row['GP']
+    prate = row['PRate']
+    k = row[missing_column]
+    return gp * (prate + brate) / k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+Here is the code output:
+Missing values found in column K
+Related columns: GP, PRate
+
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the formula used in the imputation function is too complex and may not accurately capture the relationship between the related columns. Additionally, the use of `apply` method with a custom function can be slow and inefficient.
+
+### New Sketch
+#### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Step 2: Find related columns
+related_columns = ["GP", "PRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "PRateplusBRate * GP / (PRate + BRate)"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    prateplusbrate = row["PRateplusBRate"]
+    gp = row["GP"]
+    prate = row["PRate"]
+    return prateplusbrate * gp / (prate + prate)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!
+###################### Now Summary rule ######################
+######################### Here is the summary query #################################
+
+You are a Python code summarizer. You are given a code focus on imputation of missing value in a particular dataset.
+Please rewrite this code into a helpful and generalized function, so it can process any dataset with the same structure. 
+ 
+Here is the requirement:
+The name of the new function is "impute_missing_value", with two arguments: "dirty_data_path", "clean_data_save_path".
+Give only the Python code for your reply. Do not generate any other information! Do not write any explanation! 
+
+Here is the original code:
+```
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Specify the column with missing values (K)
+missing_column = "K"
+print(f"Missing values found in column {missing_column}")
+
+# Domain knowledge based on the column name (assuming K is the column with missing values)
+domain_knowledge = "The unit of measurement for this column is games played."
+
+# Step 2: Find related columns
+related_columns = ["GP", "PRate"]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula draft
+formula = "GP * (PRate + BRate) / K"
+
+# Define a function to implement the formula
+def imputation_function(row):
+    gp = row['GP']
+    prate = row['PRate']
+    brate = row['BRate']
+    k = row[missing_column]
+    return gp * (prate + brate) / k if pd.isna(k) else k
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_function, axis=1)
+
+# Save the output after imputation in csv format to this path
+data.to_csv("./result/LPLChampion/result_K/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+```
+
+Write your code in below format:
+### Python
+Here is the new code
+### Python
+
+######################### Here is the summary #################################
+### Python
+import pandas as pd
+import numpy as np
+
+def impute_missing_value(dirty_data_path, clean_data_save_path):
+    data = pd.read_csv(dirty_data_path)
+    
+    missing_column = "K"
+    print(f"Missing values found in column {missing_column}")
+    
+    related_columns = ["GP", "PRate"]
+    print(f"Related columns: {', '.join(related_columns)}")
+    
+    formula = "GP * (PRate + BRate) / K"
+    
+    def imputation_function(row):
+        gp = row['GP']
+        prate = row['PRate']
+        brate = row['BRate']
+        k = row[missing_column]
+        return gp * (prate + brate) / k if pd.isna(k) else k
+    
+    data[missing_column] = data.apply(imputation_function, axis=1)
+    
+    data.to_csv(clean_data_save_path, index=False)
+
+### Python
+###################### Now runing LPLChampion_dirty_1.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv
+csv file id: 1
+###################### Now runing code for imputation save in ./result/LPLChampion/result_K/data/sketch_data/LPLChampion_dirty_1_imputed.csv ######################
+Missing values found in column K
+Related columns: GP, PRate
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0             NaN            18.0
+1             NaN            10.0
+2             NaN            11.0
+3             NaN            11.0
+Result of K LPLChampion_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_1.csv: 0
+Total in round K LPLChampion_dirty_1.csv: 4
+Accuracy in round K LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv
+csv file id: 2
+###################### Now runing code for imputation save in ./result/LPLChampion/result_K/data/sketch_data/LPLChampion_dirty_2_imputed.csv ######################
+Missing values found in column K
+Related columns: GP, PRate
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0             NaN            46.0
+1             NaN            61.0
+2             NaN            15.0
+Result of K LPLChampion_dirty_2.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_2.csv: 0
+Total in round K LPLChampion_dirty_2.csv: 7
+Accuracy in round K LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv
+csv file id: 3
+###################### Now runing code for imputation save in ./result/LPLChampion/result_K/data/sketch_data/LPLChampion_dirty_3_imputed.csv ######################
+Missing values found in column K
+Related columns: GP, PRate
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0             NaN           192.0
+1             NaN            15.0
+2             NaN            16.0
+3             NaN            79.0
+Result of K LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_3.csv: 0
+Total in round K LPLChampion_dirty_3.csv: 11
+Accuracy in round K LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv
+csv file id: 4
+###################### Now runing code for imputation save in ./result/LPLChampion/result_K/data/sketch_data/LPLChampion_dirty_4_imputed.csv ######################
+Missing values found in column K
+Related columns: GP, PRate
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0             NaN           321.0
+1             NaN             4.0
+Result of K LPLChampion_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_4.csv: 0
+Total in round K LPLChampion_dirty_4.csv: 13
+Accuracy in round K LPLChampion_dirty_4.csv: 0.0
+###################### Now runing LPLChampion_dirty_5.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv
+csv file id: 5
+###################### Now runing code for imputation save in ./result/LPLChampion/result_K/data/sketch_data/LPLChampion_dirty_5_imputed.csv ######################
+Missing values found in column K
+Related columns: GP, PRate
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0             NaN             4.0
+1             NaN           229.0
+2             NaN           100.0
+Result of K LPLChampion_dirty_5.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_5.csv: 0
+Total in round K LPLChampion_dirty_5.csv: 16
+Accuracy in round K LPLChampion_dirty_5.csv: 0.0
+###################### Now runing LPLChampion_dirty_6.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv
+csv file id: 6
+###################### Now runing code for imputation save in ./result/LPLChampion/result_K/data/sketch_data/LPLChampion_dirty_6_imputed.csv ######################
+Missing values found in column K
+Related columns: GP, PRate
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0             NaN             6.0
+1             NaN             4.0
+2             NaN             2.0
+Result of K LPLChampion_dirty_6.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_6.csv: 0
+Total in round K LPLChampion_dirty_6.csv: 19
+Accuracy in round K LPLChampion_dirty_6.csv: 0.0
+All Imputation Correct in K: 0
+All Total in K: 19
+All Accuracy in K : 0.0
+******************************************* Now runing D *******************************************
+./result/LPLChampion/result_D
+###################### Now extracting rule ######################
+./dataset/LPLChampion/D/dirty_data
+###################### Now running LPLChampion_dirty_0.csv ######################
+csv file id: 0
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+
+Here is the step instruction:
+Step 1 Find Column with Missing Value: Observe the input data and find the column name of missing values denoted as NaN. Retrieve domain knowledge based on the column name.
+Step 2 Find Related Columns: Infer the unit of measurement for each column based on the context values. Then, find related columns based on the measure units. 
+Step 3 Formula Draft: Write a formula using arithmetic operations and parentheses. Don't adjust the calculation with any factor. Define a function to implement the formula in code. 
+Step 4 Impute value: Apply the formula in Step 3 to impute the missing values.  
+
+Follow all steps and rebuild the solution in python code. Omitting any steps or adding new steps is forbidden! 
+Do not ask user for any information. User can not reply to you.
+
+Here is the format requirement of Python code:
+### Python
+your python code
+### Python
+        
+###################### Now generating sketch ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv ######################
+###################### Here is the sketch answer ######################
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+
+# Domain knowledge based on the column name (assuming it's related to game statistics)
+domain_knowledge = "The missing value is likely a measure of damage or harm dealt by the champion."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate'].mean() + data['BRate'].mean()}) * (1 - data['WRate'])"
+
+# Define a function to implement the formula
+def imputation_formula(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+### Python
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code blocks:
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+
+# Domain knowledge based on the column name (assuming it's related to game statistics)
+domain_knowledge = "The missing value is likely a measure of damage or harm dealt by the champion."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate'].mean() + data['BRate'].mean()}) * (1 - data['WRate'])"
+
+# Define a function to implement the formula
+def imputation_formula(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+### Python
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+domain_knowledge = "The missing value is likely a measure of damage or harm dealt by the champion."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate'].mean() + data['BRate'].mean()}) * (1 - data['WRate'])"
+
+# Define a function to implement the formula
+def imputation_formula(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format
+data.to_csv("./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 25, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4301, in __setitem__
+    self._set_item_frame_value(key, value)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4429, in _set_item_frame_value
+    raise ValueError("Columns must be same length as key")
+ValueError: Columns must be same length as key
+
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code for rewrite:
+```
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+domain_knowledge = "The missing value is likely a measure of damage or harm dealt by the champion."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate'].mean() + data['BRate'].mean()}) * (1 - data['WRate'])"
+
+# Define a function to implement the formula
+def imputation_formula(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format
+data.to_csv("./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 25, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4301, in __setitem__
+    self._set_item_frame_value(key, value)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4429, in _set_item_frame_value
+    raise ValueError("Columns must be same length as key")
+ValueError: Columns must be same length as key
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+domain_knowledge = "The missing value is likely a measure of damage or harm dealt by the champion."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate'].mean() + data['BRate'].mean()}) * (1 - data['WRate'])"
+
+# Define a function to implement the formula
+def imputation_formula(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_formula, axis=1).values
+
+# Save the output after imputation in csv format
+data.to_csv("./result/LPLChampion/Dirty/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 6, in <module>
+    data = pd.read_csv("./dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: './dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv'
+
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code for rewrite:
+```
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+domain_knowledge = "The missing value is likely a measure of damage or harm dealt by the champion."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate'].mean() + data['BRate'].mean()}) * (1 - data['WRate'])"
+
+# Define a function to implement the formula
+def imputation_formula(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_formula, axis=1).values
+
+# Save the output after imputation in csv format
+data.to_csv("./result/LPLChampion/Dirty/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 6, in <module>
+    data = pd.read_csv("./dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: './dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv'
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv("./dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+domain_knowledge = "The missing value is likely a measure of damage or harm dealt by the champion."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate'].mean() + data['BRate'].mean()}) * (1 - data['WRate'])"
+
+# Define a function to implement the formula
+def imputation_formula(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_formula, axis=1).values
+
+# Save the output after imputation in csv format
+data.to_csv("./result/LPLChampion/Dirty/data_temp/LPLChampion_dirty_0_imputed.csv", index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 6, in <module>
+    data = pd.read_csv("./dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: './dataset/LPLChampion/Dirty/LPLChampion_dirty_0.csv'
+
+Max number of retries reached, operation failed.
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0             NaN            10.0
+1             NaN             5.0
+###################### Begin reflect for 1 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+
+Here is the wrong sketch to reflect:
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv("data.csv")
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+
+# Domain knowledge based on the column name (assuming it's related to game statistics)
+domain_knowledge = "The missing value is likely a measure of damage or harm dealt by the champion."
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if data[col].dtype == 'float64' and domain_knowledge in str(data[col])]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"({data['PRate'].mean() + data['BRate'].mean()}) * (1 - data['WRate'])"
+
+# Define a function to implement the formula
+def imputation_formula(row):
+    return eval(formula)
+
+# Step 4: Impute value
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+### Python
+
+Here is the code output:
+None
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the `imputation_formula` function is not correctly implemented. The `eval()` method is not a safe way to evaluate a formula, as it can execute arbitrary Python code. Additionally, the formula itself seems to be based on unrelated columns and does not take into account the target column's values.
+
+### New Sketch
+Here is a new sketch that follows the same steps:
+
+### Step 1: Find Column with Missing Value
+```
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+```
+
+### Step 2: Find Related Columns
+```
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+```
+
+### Step 3: Formula Draft
+```
+formula = f"{data['PRate'].mean() * (1 - data['WRate']) + data['BRate'].mean() * (1 - data['WRate'])}"
+```
+
+### Step 4: Impute value
+```
+def imputation_formula(row):
+    return eval(formula)
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+```
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code blocks:
+### New Sketch
+Here is a new sketch that follows the same steps:
+
+### Step 1: Find Column with Missing Value
+```
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+```
+
+### Step 2: Find Related Columns
+```
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+```
+
+### Step 3: Formula Draft
+```
+formula = f"{data['PRate'].mean() * (1 - data['WRate']) + data['BRate'].mean() * (1 - data['WRate'])}"
+```
+
+### Step 4: Impute value
+```
+def imputation_formula(row):
+    return eval(formula)
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+```
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"{data['PRate'].mean() * (1 - data['WRate']) + data['BRate'].mean() * (1 - data['WRate'])}"
+
+# Step 4: Impute value
+def imputation_formula(row):
+    return eval(formula)
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 23, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 21, in imputation_formula
+    return eval(formula)
+  File "<string>", line 1
+    0    0.05750
+         ^^^^^^^
+SyntaxError: invalid syntax
+
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code for rewrite:
+```
+import pandas as pd
+import numpy as np
+
+# Read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"{data['PRate'].mean() * (1 - data['WRate']) + data['BRate'].mean() * (1 - data['WRate'])}"
+
+# Step 4: Impute value
+def imputation_formula(row):
+    return eval(formula)
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 23, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 21, in imputation_formula
+    return eval(formula)
+  File "<string>", line 1
+    0    0.05750
+         ^^^^^^^
+SyntaxError: invalid syntax
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+
+import pandas as pd
+import numpy as np
+
+# Read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.") 
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"{data['PRate'].mean() * (1 - data['WRate']) + data['BRate'].mean() * (1 - data['WRate'])}"
+
+# Step 4: Impute value
+def imputation_formula(row):
+    return eval(formula)
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 24, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 22, in imputation_formula
+    return eval(formula)
+  File "<string>", line 1
+    0    0.05750
+         ^^^^^^^
+SyntaxError: invalid syntax
+
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code for rewrite:
+```
+### Python
+import pandas as pd
+import numpy as np
+
+# Read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.") 
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"{data['PRate'].mean() * (1 - data['WRate']) + data['BRate'].mean() * (1 - data['WRate'])}"
+
+# Step 4: Impute value
+def imputation_formula(row):
+    return eval(formula)
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 24, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 22, in imputation_formula
+    return eval(formula)
+  File "<string>", line 1
+    0    0.05750
+         ^^^^^^^
+SyntaxError: invalid syntax
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+
+import pandas as pd
+import numpy as np
+
+# Read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+# Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.") 
+
+# Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+# Step 3: Formula Draft
+formula = f"{data['PRate'].mean() * (1 - data['WRate']) + data['BRate'].mean() * (1 - data['WRate'])}"
+
+# Step 4: Impute value
+def imputation_formula(row):
+    return eval(formula)
+imputed_data = data.copy()
+imputed_data[missing_column] = imputed_data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+imputed_data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 24, in <module>
+    imputed_data[missing_column] = imputed_data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 22, in imputation_formula
+    return eval(formula)
+  File "<string>", line 1
+    0    0.05750
+         ^^^^^^^
+SyntaxError: invalid syntax
+
+Max number of retries reached, operation failed.
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0             NaN            10.0
+1             NaN             5.0
+###################### Begin reflect for 2 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+
+Here is the wrong sketch to reflect:
+### New Sketch
+Here is a new sketch that follows the same steps:
+
+### Step 1: Find Column with Missing Value
+```
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+```
+
+### Step 2: Find Related Columns
+```
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+```
+
+### Step 3: Formula Draft
+```
+formula = f"{data['PRate'].mean() * (1 - data['WRate']) + data['BRate'].mean() * (1 - data['WRate'])}"
+```
+
+### Step 4: Impute value
+```
+def imputation_formula(row):
+    return eval(formula)
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+```
+
+Here is the code output:
+None
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the `imputation_formula` function is using `eval()` method which can be dangerous and may lead to unexpected results. Additionally, the formula draft does not take into account other related columns that could be useful in imputing the missing value.
+
+### New Sketch
+Here is a new sketch that follows the same steps:
+
+### Step 1: Find Column with Missing Value
+```
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+```
+
+### Step 2: Find Related Columns
+```
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+```
+
+### Step 3: Formula Draft
+```
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+```
+
+### Step 4: Impute value
+```
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+```
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python programmer. You are given some code blocks with description on tabular data imputation task.
+You should ensemble them as a unified pyton code. The new python code should take the given data for input and fill in the missing value of it.
+You are allowed to use numpy and pandas package only, don't import other packages! 
+
+Here is the code writing requirement: 
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the output after imputation in csv format to this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step, add or remove any steps! 
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+ 
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code blocks:
+### New Sketch
+Here is a new sketch that follows the same steps:
+
+### Step 1: Find Column with Missing Value
+```
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+```
+
+### Step 2: Find Related Columns
+```
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+```
+
+### Step 3: Formula Draft
+```
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+```
+
+### Step 4: Impute value
+```
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+```
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+### Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+
+### Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+### Step 3: Formula Draft
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+
+### Step 4: Impute value
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 23, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4301, in __setitem__
+    self._set_item_frame_value(key, value)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4429, in _set_item_frame_value
+    raise ValueError("Columns must be same length as key")
+ValueError: Columns must be same length as key
+
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code for rewrite:
+```
+import pandas as pd
+import numpy as np
+
+# Read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+### Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+
+### Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+### Step 3: Formula Draft
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+
+### Step 4: Impute value
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 23, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4301, in __setitem__
+    self._set_item_frame_value(key, value)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4429, in _set_item_frame_value
+    raise ValueError("Columns must be same length as key")
+ValueError: Columns must be same length as key
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Read CSV data from  ./dataset/ LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+### Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.") 
+
+### Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+### Step 3: Formula Draft
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+
+### Step 4: Impute value
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 23, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4301, in __setitem__
+    self._set_item_frame_value(key, value)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4429, in _set_item_frame_value
+    raise ValueError("Columns must be same length as key")
+ValueError: Columns must be same length as key
+
+###################### Now generating code file ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv  ######################
+
+You are a professional Python Code debugger. You are given a Python file with execution failure for some reason.
+
+Here is the code debug requirement:
+You must read CSV data from ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv at the beginning. This is very important!
+The Python code need to save the data after imputation in csv format in this path ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv. This is very important!
+You are not allowed to change the order of step instructions, add or remove any steps!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+ 
+Here is the python code for rewrite:
+```
+import pandas as pd
+import numpy as np
+
+# Read CSV data from  ./dataset/ LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+### Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.") 
+
+### Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+### Step 3: Formula Draft
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+
+### Step 4: Impute value
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+```
+
+Here is the code execution error:
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 23, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4301, in __setitem__
+    self._set_item_frame_value(key, value)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4429, in _set_item_frame_value
+    raise ValueError("Columns must be same length as key")
+ValueError: Columns must be same length as key
+
+
+Here is the output format:
+### Python
+New python code
+### Python
+            
+######################### Here is the rewrited code #################################
+
+import pandas as pd
+import numpy as np
+
+# Read CSV data from   ./dataset/ LPLChampion/ D/dirty_ data/ LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+### Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.") 
+
+### Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+### Step 3: Formula Draft
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+
+### Step 4: Impute value
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+
+$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$
+Error:Traceback (most recent call last):
+  File "/Users/tigerli/Desktop/Code Space/Formula_Imputation/./result/LPLChampion/result_D/code/LPLChampion_dirty_0_imputed.py", line 23, in <module>
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4301, in __setitem__
+    self._set_item_frame_value(key, value)
+  File "/Users/tigerli/miniconda3/envs/llm-sketch/lib/python3.10/site-packages/pandas/core/frame.py", line 4429, in _set_item_frame_value
+    raise ValueError("Columns must be same length as key")
+ValueError: Columns must be same length as key
+
+Max number of retries reached, operation failed.
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0             NaN            10.0
+1             NaN             5.0
+###################### Begin reflect for 3 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. 
+You will be given a previous sketch that build a Python code for missing value imputation on table. The Python code running output will be provided for reflection too.
+The previous sketch were unsuccessful to impute the missing value for some reason, so you need reflect the failure and write a new sketch.
+
+Here are some hints for your reflection on writing new sketch:
+Reflect Step 1: The target column should contain missing values denoted by NaN. You must specify the column name in new sketch if the code output finds "missing column".
+Reflect Step 2: Don't use columns that could be useless even it has numerical values, such as ID, postcode when generating formula.
+Reflect Step 3: The formula should be simple and built only with related columns and target column. No constant or conditions. Don't use `eval()` method in function, choose other methods in new sketch.
+Reflect Step 4: You may consider intermediate values or use more rows to impute the value.
+
+Here is the dirty data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tahm Kench | Support | 4 | 0.01 | 0.02 | 0.04 | 0.5 | 2 | nan | 37 | 3.9 | 170
+row 2 : Taliyah | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5 | 9.0 | 20 | 2.8 | 395
+row 3 : Thresh | Support | 7 | 0.02 | 0.03 | 0.05 | 0.29 | 6 | 27.0 | 67 | 2.7 | 148
+row 4 : Tristana | ADC | 22 | 0.07 | 0.25 | 0.44 | 0.55 | 105 | 51.0 | 73 | 3.5 | 615
+row 5 : Tristana | Middle | 40 | 0.12 | 0.25 | 0.44 | 0.58 | 190 | 97.0 | 186 | 3.9 | 619
+row 6 : Trundle | Jungle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2 | 1.0 | 5 | 7.0 | 280
+row 7 : Twisted Fate | Middle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 9 | nan | 11 | 4.0 | 550
+*/
+
+Here is the wrong sketch to reflect:
+### New Sketch
+Here is a new sketch that follows the same steps:
+
+### Step 1: Find Column with Missing Value
+```
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+```
+
+### Step 2: Find Related Columns
+```
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+```
+
+### Step 3: Formula Draft
+```
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+```
+
+### Step 4: Impute value
+```
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+```
+
+Here is the code output:
+None
+
+
+Here is the requirement of writing new sketch:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. 
+Take the hints as examples, and give a new sketch for the missing value imputation of this dirty table. 
+The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!! 
+User can not reply you. Do not generate any other information!
+
+You MUST format your answer as below:
+### Diagnosis
+write your diagnosis here
+
+### New Sketch
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis
+The possible reason for failure or phrasing discrepancy is that the `imputation_formula` function is not being applied correctly to each row in the dataset. The `apply` method requires a function that takes a Series (a single column of data) as input and returns a value, but the `imputation_formula` function does not take any arguments.
+
+### New Sketch
+Here is a new sketch that follows the same steps:
+
+### Step 1: Find Column with Missing Value
+```
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.")
+```
+
+### Step 2: Find Related Columns
+```
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+```
+
+### Step 3: Formula Draft
+```
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+```
+
+### Step 4: Impute value
+```
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(lambda row: imputation_formula(), axis=1)
+```
+!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!
+###################### Now Summary rule ######################
+######################### Here is the summary query #################################
+
+You are a Python code summarizer. You are given a code focus on imputation of missing value in a particular dataset.
+Please rewrite this code into a helpful and generalized function, so it can process any dataset with the same structure. 
+ 
+Here is the requirement:
+The name of the new function is "impute_missing_value", with two arguments: "dirty_data_path", "clean_data_save_path".
+Give only the Python code for your reply. Do not generate any other information! Do not write any explanation! 
+
+Here is the original code:
+```
+import pandas as pd
+import numpy as np
+
+# Read CSV data from   ./dataset/ LPLChampion/ D/dirty_ data/ LPLChampion_dirty_0.csv
+data = pd.read_csv('./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_0.csv')
+
+### Step 1: Find Column with Missing Value
+missing_column = [col for col in data.columns if data[col].isna().any()][0]
+print(f"Missing values found in column '{missing_column}'.") 
+
+### Step 2: Find Related Columns
+related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+print(f"Related columns: {', '.join(related_columns)}")
+
+### Step 3: Formula Draft
+formula = (data['PRate'].mean() * (1 - data['WRate'])) + (data['BRate'].mean() * (1 - data['WRate']))
+
+### Step 4: Impute value
+def imputation_formula(row):
+    return formula
+
+data[missing_column] = data.apply(imputation_formula, axis=1)
+
+# Save the output after imputation in csv format to ./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv
+data.to_csv('./result/LPLChampion/result_D/data_temp/LPLChampion_dirty_0_imputed.csv', index=False)
+```
+
+Write your code in below format:
+### Python
+Here is the new code
+### Python
+
+######################### Here is the summary #################################
+### Python
+import pandas as pd
+import numpy as np
+
+def impute_missing_value(dirty_data_path, clean_data_save_path):
+    data = pd.read_csv(dirty_data_path)
+    
+    missing_column = [col for col in data.columns if data[col].isna().any()][0]
+    print(f"Missing values found in column '{missing_column}'.") 
+
+    related_columns = [col for col in data.columns if 'Rate' in str(col) and col != missing_column]
+    print(f"Related columns: {', '.join(related_columns)}")
+
+    formula = (data[[col for col in related_columns if 'PRate' in str(col)]].mean().mean() * (1 - data[[col for col in related_columns if 'WRate' in str(col)]].mean().mean())) + (data[[col for col in related_columns if 'BRate' in str(col)]].mean().mean() * (1 - data[[col for col in related_columns if 'WRate' in str(col)]].mean().mean()))
+
+    def imputation_formula(row):
+        return formula
+
+    data[missing_column] = data.apply(imputation_formula, axis=1)
+
+    data.to_csv(clean_data_save_path, index=False)
+###################### Now runing LPLChampion_dirty_1.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv
+csv file id: 1
+###################### Now runing code for imputation save in ./result/LPLChampion/result_D/data/sketch_data/LPLChampion_dirty_1_imputed.csv ######################
+Missing values found in column 'D'.
+Related columns: PRate, BRate, PRateplusBRate, WRate
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           0.298             3.0
+1           0.298             8.0
+2           0.298            87.0
+3           0.298            21.0
+Result of D LPLChampion_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_1.csv: 0
+Total in round D LPLChampion_dirty_1.csv: 4
+Accuracy in round D LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv
+csv file id: 2
+###################### Now runing code for imputation save in ./result/LPLChampion/result_D/data/sketch_data/LPLChampion_dirty_2_imputed.csv ######################
+Missing values found in column 'D'.
+Related columns: PRate, BRate, PRateplusBRate, WRate
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           0.316             3.0
+1           0.316             3.0
+2           0.316            19.0
+3           0.316            13.0
+Result of D LPLChampion_dirty_2.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_2.csv: 0
+Total in round D LPLChampion_dirty_2.csv: 8
+Accuracy in round D LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv
+csv file id: 3
+###################### Now runing code for imputation save in ./result/LPLChampion/result_D/data/sketch_data/LPLChampion_dirty_3_imputed.csv ######################
+Missing values found in column 'D'.
+Related columns: PRate, BRate, PRateplusBRate, WRate
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           0.261            18.0
+1           0.261            15.0
+2           0.261            34.0
+3           0.261            43.0
+Result of D LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_3.csv: 0
+Total in round D LPLChampion_dirty_3.csv: 12
+Accuracy in round D LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv
+csv file id: 4
+###################### Now runing code for imputation save in ./result/LPLChampion/result_D/data/sketch_data/LPLChampion_dirty_4_imputed.csv ######################
+Missing values found in column 'D'.
+Related columns: PRate, BRate, PRateplusBRate, WRate
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           0.288             8.0
+1           0.288            20.0
+2           0.288             4.0
+3           0.288            71.0
+4           0.288             8.0
+Result of D LPLChampion_dirty_4.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_4.csv: 0
+Total in round D LPLChampion_dirty_4.csv: 17
+Accuracy in round D LPLChampion_dirty_4.csv: 0.0
+###################### Now runing LPLChampion_dirty_5.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv
+csv file id: 5
+###################### Now runing code for imputation save in ./result/LPLChampion/result_D/data/sketch_data/LPLChampion_dirty_5_imputed.csv ######################
+Missing values found in column 'D'.
+Related columns: PRate, BRate, PRateplusBRate, WRate
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           0.151           193.0
+1           0.151           113.0
+2           0.151             3.0
+3           0.151            76.0
+Result of D LPLChampion_dirty_5.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_5.csv: 0
+Total in round D LPLChampion_dirty_5.csv: 21
+Accuracy in round D LPLChampion_dirty_5.csv: 0.0
+###################### Now runing LPLChampion_dirty_6.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv
+csv file id: 6
+###################### Now runing code for imputation save in ./result/LPLChampion/result_D/data/sketch_data/LPLChampion_dirty_6_imputed.csv ######################
+Missing values found in column 'D'.
+Related columns: PRate, BRate, PRateplusBRate, WRate
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0           0.191            46.0
+1           0.191            10.0
+2           0.191           151.0
+3           0.191            35.0
+4           0.191            11.0
+Result of D LPLChampion_dirty_6.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_6.csv: 0
+Total in round D LPLChampion_dirty_6.csv: 26
+Accuracy in round D LPLChampion_dirty_6.csv: 0.0
+All Imputation Correct in D: 0
+All Total in D: 26
+All Accuracy in D : 0.0
+Error ids: []
+Program ran in 292.31699204444885 seconds.

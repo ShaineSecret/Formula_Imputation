@@ -1,0 +1,1021 @@
+['K', 'D']
+******************************************* Now runing K *******************************************
+./result/LPLChampion/result_K
+###################### Now runing LPLChampion_dirty_1.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv
+csv file id: 1
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Maokai | Support | 2 | 0.04 | 0.4 | 0.88 | 0.5 | 5.0 | 6 | 15 | 3.3 | 286
+row 2 : Milio | Support | 3 | 0.06 | 0.1 | 0.15 | 0.67 | 0.0 | 3 | 26 | 8.7 | 64
+row 3 : Nautilus | Support | 29 | 0.56 | 0.31 | 0.86 | 0.45 | 22.0 | 94 | 251 | 2.9 | 155
+row 4 : Neeko | Jungle | 1 | 0.02 | 0.17 | 0.36 | 0.0 | 1.0 | 6 | 5 | 1.0 | 493
+row 5 : Neeko | Middle | 9 | 0.17 | 0.17 | 0.36 | 0.56 | nan | 23 | 62 | 3.5 | 455
+row 6 : Nidalee | Jungle | 2 | 0.04 | 0.02 | 0.06 | 0.5 | 9.0 | 5 | 15 | 4.8 | 547
+row 7 : Nilah | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 8.0 | 1 | 10 | 18.0 | 626
+row 8 : Nocturne | Jungle | 7 | 0.14 | 0.19 | 0.33 | 0.14 | 14.0 | 24 | 44 | 2.4 | 290
+row 9 : Ornn | Top | 5 | 0.1 | 0.08 | 0.17 | 0.8 | nan | 8 | 40 | 6.3 | 380
+row 10 : Poppy | Jungle | 6 | 0.12 | 0.23 | 0.5 | 0.33 | 11.0 | 20 | 34 | 2.3 | 219
+row 11 : Poppy | Top | 8 | 0.15 | 0.23 | 0.5 | 0.5 | nan | 13 | 43 | 4.2 | 517
+row 12 : Rakan | Support | 11 | 0.21 | 0.58 | 0.79 | 0.73 | nan | 25 | 90 | 4.0 | 156
+row 13 : Rell | Jungle | 10 | 0.19 | 0.35 | 0.88 | 0.6 | 9.0 | 35 | 100 | 3.1 | 201
+row 14 : Rell | Support | 18 | 0.35 | 0.35 | 0.88 | 0.28 | 8.0 | 64 | 136 | 2.3 | 118
+row 15 : Renekton | Top | 20 | 0.38 | 0.29 | 0.67 | 0.55 | 48.0 | 43 | 100 | 3.4 | 437
+row 16 : Rumble | Top | 4 | 0.08 | 0.44 | 0.52 | 0.25 | 14.0 | 19 | 24 | 2.0 | 635
+row 17 : Samira | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 3.0 | 1 | 4 | 7.0 | 243
+row 18 : Sejuani | Jungle | 27 | 0.52 | 0.36 | 0.88 | 0.52 | 44.0 | 51 | 233 | 5.4 | 294
+row 19 : Sion | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1.0 | 3 | 5 | 2.0 | 373
+row 20 : Sivir | ADC | 4 | 0.08 | 0.02 | 0.1 | 0.5 | 13.0 | 7 | 14 | 3.9 | 644
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv ######################
+###################### Here is the unprompt answer ######################
+I can help with that! Based on your CSV table, I've identified some missing values and formatted them according to your requirements. Here's the output:
+
+```
+[
+    {"row": 5, "column": "K", "value": 0},
+    {"row": 9, "column": "K", "value": 0},
+    {"row": 11, "column": "K", "value": 0},
+    {"row": 12, "column": "K", "value": 0},
+    {"row": 16, "column": "K", "value": 0},
+    {"row": 9, "column": "D", "value": 0},
+    {"row": 11, "column": "D", "value": 0},
+    {"row": 12, "column": "D", "value": 0}
+]
+```
+
+These are the missing values I found in your CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 5, 'column': 'K', 'value': 0}, {'row': 9, 'column': 'K', 'value': 0}, {'row': 11, 'column': 'K', 'value': 0}, {'row': 12, 'column': 'K', 'value': 0}, {'row': 16, 'column': 'K', 'value': 0}, {'row': 9, 'column': 'D', 'value': 0}, {'row': 11, 'column': 'D', 'value': 0}, {'row': 12, 'column': 'D', 'value': 0}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_K/data/unprompt_data/LPLChampion_dirty_1_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0             NaN            18.0
+1             NaN            10.0
+2             NaN            11.0
+3             0.0            11.0
+Result of K LPLChampion_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_1.csv: 0
+Total in round K LPLChampion_dirty_1.csv: 4
+Accuracy in round K LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv
+csv file id: 2
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Skarner | Jungle | 2 | 0.04 | 0.0 | 0.04 | 0.5 | 0.0 | 7 | 25 | 3.6 | 104
+row 2 : Tristana | ADC | 4 | 0.08 | 0.48 | 0.83 | 0.5 | 15.0 | 8 | 11 | 3.3 | 668
+row 3 : Tristana | Middle | 14 | 0.27 | 0.48 | 0.83 | 0.57 | nan | 40 | 57 | 2.6 | 641
+row 4 : Trundle | Jungle | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 3.0 | 3 | 11 | 4.7 | 211
+row 5 : Varus | ADC | 15 | 0.29 | 0.25 | 0.54 | 0.6 | nan | 42 | 110 | 4.1 | 652
+row 6 : Vayne | ADC | 1 | 0.02 | 0.08 | 0.1 | 0.0 | 4.0 | 5 | 6 | 2.0 | 426
+row 7 : Vi | Jungle | 4 | 0.08 | 0.54 | 0.62 | 0.5 | 10.0 | 9 | 27 | 4.1 | 303
+row 8 : Viego | Jungle | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 0.0 | 4 | 5 | 1.3 | 328
+row 9 : Viktor | Middle | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 2.0 | 1 | 9 | 11.0 | 591
+row 10 : Wukong | Jungle | 4 | 0.08 | 0.0 | 0.08 | 0.5 | 11.0 | 5 | 22 | 6.6 | 282
+row 11 : Xayah | ADC | 27 | 0.52 | 0.35 | 0.86 | 0.67 | 117.0 | 53 | 183 | 5.7 | 632
+row 12 : Yone | Middle | 2 | 0.04 | 0.02 | 0.06 | 0.5 | 9.0 | 7 | 11 | 2.9 | 743
+row 13 : Zeri | ADC | 5 | 0.1 | 0.02 | 0.12 | 0.2 | 22.0 | 11 | 28 | 4.5 | 628
+row 14 : Ziggs | ADC | 4 | 0.08 | 0.08 | 0.15 | 0.25 | 12.0 | 9 | 7 | 2.1 | 727
+row 15 : Aatrox | Top | 6 | 0.02 | 0.0 | 0.02 | 0.17 | nan | 20 | 15 | 1.5 | 490
+row 16 : Ahri | Middle | 110 | 0.34 | 0.18 | 0.52 | 0.53 | 350.0 | 197 | 644 | 5.0 | 518
+row 17 : Akali | Middle | 11 | 0.03 | 0.03 | 0.06 | 0.27 | 36.0 | 29 | 32 | 2.3 | 400
+row 18 : Alistar | Support | 42 | 0.13 | 0.08 | 0.21 | 0.52 | 20.0 | 159 | 430 | 2.8 | 145
+row 19 : Annie | Middle | 136 | 0.42 | 0.23 | 0.65 | 0.46 | 358.0 | 380 | 872 | 3.2 | 559
+row 20 : Annie | Support | 1 | 0.0 | 0.23 | 0.65 | 0.0 | 1.0 | 5 | 8 | 1.8 | 223
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv ######################
+###################### Here is the unprompt answer ######################
+Based on the provided CSV table, I have identified the missing values and formatted them according to your requirement.
+
+Here are the results:
+
+```
+[
+    {"row": 3, "column": "K", "value": 0.0},
+    {"row": 5, "column": "K", "value": 0.0},
+    {"row": 15, "column": "K", "value": 0.0},
+    {"row": 20, "column": "PRateplusBRate", "value": 0.65}
+]
+```
+
+These are the missing values I found in the CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 3, 'column': 'K', 'value': 0.0}, {'row': 5, 'column': 'K', 'value': 0.0}, {'row': 15, 'column': 'K', 'value': 0.0}, {'row': 20, 'column': 'PRateplusBRate', 'value': 0.65}]
+error iloc cannot enlarge its target object
+Error processing CSV file K ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv, retry 0/2: iloc cannot enlarge its target object
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Skarner | Jungle | 2 | 0.04 | 0.0 | 0.04 | 0.5 | 0.0 | 7 | 25 | 3.6 | 104
+row 2 : Tristana | ADC | 4 | 0.08 | 0.48 | 0.83 | 0.5 | 15.0 | 8 | 11 | 3.3 | 668
+row 3 : Tristana | Middle | 14 | 0.27 | 0.48 | 0.83 | 0.57 | nan | 40 | 57 | 2.6 | 641
+row 4 : Trundle | Jungle | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 3.0 | 3 | 11 | 4.7 | 211
+row 5 : Varus | ADC | 15 | 0.29 | 0.25 | 0.54 | 0.6 | nan | 42 | 110 | 4.1 | 652
+row 6 : Vayne | ADC | 1 | 0.02 | 0.08 | 0.1 | 0.0 | 4.0 | 5 | 6 | 2.0 | 426
+row 7 : Vi | Jungle | 4 | 0.08 | 0.54 | 0.62 | 0.5 | 10.0 | 9 | 27 | 4.1 | 303
+row 8 : Viego | Jungle | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 0.0 | 4 | 5 | 1.3 | 328
+row 9 : Viktor | Middle | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 2.0 | 1 | 9 | 11.0 | 591
+row 10 : Wukong | Jungle | 4 | 0.08 | 0.0 | 0.08 | 0.5 | 11.0 | 5 | 22 | 6.6 | 282
+row 11 : Xayah | ADC | 27 | 0.52 | 0.35 | 0.86 | 0.67 | 117.0 | 53 | 183 | 5.7 | 632
+row 12 : Yone | Middle | 2 | 0.04 | 0.02 | 0.06 | 0.5 | 9.0 | 7 | 11 | 2.9 | 743
+row 13 : Zeri | ADC | 5 | 0.1 | 0.02 | 0.12 | 0.2 | 22.0 | 11 | 28 | 4.5 | 628
+row 14 : Ziggs | ADC | 4 | 0.08 | 0.08 | 0.15 | 0.25 | 12.0 | 9 | 7 | 2.1 | 727
+row 15 : Aatrox | Top | 6 | 0.02 | 0.0 | 0.02 | 0.17 | nan | 20 | 15 | 1.5 | 490
+row 16 : Ahri | Middle | 110 | 0.34 | 0.18 | 0.52 | 0.53 | 350.0 | 197 | 644 | 5.0 | 518
+row 17 : Akali | Middle | 11 | 0.03 | 0.03 | 0.06 | 0.27 | 36.0 | 29 | 32 | 2.3 | 400
+row 18 : Alistar | Support | 42 | 0.13 | 0.08 | 0.21 | 0.52 | 20.0 | 159 | 430 | 2.8 | 145
+row 19 : Annie | Middle | 136 | 0.42 | 0.23 | 0.65 | 0.46 | 358.0 | 380 | 872 | 3.2 | 559
+row 20 : Annie | Support | 1 | 0.0 | 0.23 | 0.65 | 0.0 | 1.0 | 5 | 8 | 1.8 | 223
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv ######################
+###################### Here is the unprompt answer ######################
+Based on the provided CSV table, I have identified the missing values and formatted them according to your requirement.
+
+Here are the results:
+
+```
+[
+    {"row": 3, "column": "K", "value": 0.0},
+    {"row": 5, "column": "K", "value": 0.0},
+    {"row": 15, "column": "K", "value": 0.0},
+    {"row": 20, "column": "PRateplusBRate", "value": 0.65}
+]
+```
+
+These are the missing values I found in the CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 3, 'column': 'K', 'value': 0.0}, {'row': 5, 'column': 'K', 'value': 0.0}, {'row': 15, 'column': 'K', 'value': 0.0}, {'row': 20, 'column': 'PRateplusBRate', 'value': 0.65}]
+error iloc cannot enlarge its target object
+Error processing CSV file K ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv, retry 1/2: iloc cannot enlarge its target object
+###################### No Result for K ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv ######################
+Imputation Correct in round K LPLChampion_dirty_2.csv: 0
+Total in round K LPLChampion_dirty_2.csv: 7
+Accuracy in round K LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv
+csv file id: 3
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Aphelios | ADC | 196 | 0.6 | 0.17 | 0.78 | 0.49 | 808.0 | 496 | 849 | 3.3 | 625
+row 2 : Ashe | ADC | 21 | 0.06 | 0.06 | 0.12 | 0.33 | 84.0 | 63 | 132 | 3.4 | 576
+row 3 : Aurelion Sol | Middle | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 5.0 | 5 | 13 | 3.6 | 490
+row 4 : Azir | Middle | 52 | 0.16 | 0.12 | 0.28 | 0.5 | nan | 101 | 282 | 4.7 | 623
+row 5 : Bel'Veth | Jungle | 2 | 0.01 | 0.0 | 0.01 | 1.0 | 11.0 | 3 | 11 | 7.3 | 479
+row 6 : Blitzcrank | Support | 34 | 0.1 | 0.09 | 0.19 | 0.56 | 28.0 | 121 | 266 | 2.4 | 170
+row 7 : Braum | Support | 35 | 0.11 | 0.07 | 0.18 | 0.4 | 15.0 | 114 | 323 | 3.0 | 139
+row 8 : Camille | Top | 6 | 0.02 | 0.01 | 0.03 | 0.5 | 26.0 | 18 | 29 | 3.1 | 539
+row 9 : Cho'Gath | Top | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 3.0 | 1 | 5 | 8.0 | 428
+row 10 : Darius | Top | 4 | 0.01 | 0.0 | 0.01 | 0.25 | nan | 16 | 10 | 1.6 | 418
+row 11 : Diana | Jungle | 2 | 0.01 | 0.0 | 0.01 | 0.0 | 7.0 | 6 | 9 | 2.7 | 446
+row 12 : Draven | ADC | 13 | 0.04 | 0.14 | 0.18 | 0.54 | 61.0 | 30 | 54 | 3.8 | 550
+row 13 : Elise | Jungle | 3 | 0.01 | 0.01 | 0.02 | 0.67 | 9.0 | 9 | 18 | 3.0 | 448
+row 14 : Ezreal | ADC | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 18.0 | 8 | 10 | 3.5 | 639
+row 15 : Fiora | Top | 11 | 0.03 | 0.06 | 0.09 | 0.55 | 45.0 | 20 | 33 | 3.9 | 597
+row 16 : Galio | Middle | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 2.0 | 6 | 5 | 1.2 | 228
+row 17 : Galio | Support | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 1.0 | 4 | 14 | 3.8 | 246
+row 18 : Gangplank | Top | 3 | 0.01 | 0.01 | 0.02 | 0.33 | nan | 15 | 12 | 1.9 | 816
+row 19 : Gnar | Top | 46 | 0.14 | 0.15 | 0.29 | 0.48 | nan | 127 | 149 | 1.8 | 463
+row 20 : Gragas | Middle | 19 | 0.06 | 0.07 | 0.3 | 0.37 | 31.0 | 57 | 109 | 2.5 | 408
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv ######################
+###################### Here is the unprompt answer ######################
+Based on the provided CSV table, I have identified the missing values and formatted them according to your requirement.
+
+Here are the results:
+
+```
+[
+    {"row": 4, "column": "K", "value": 0},
+    {"row": 8, "column": "DPM", "value": 0},
+    {"row": 9, "column": "DPM", "value": 0},
+    {"row": 10, "column": "K", "value": 0},
+    {"row": 11, "column": "DPM", "value": 0},
+    {"row": 17, "column": "DPM", "value": 0},
+    {"row": 18, "column": "K", "value": 0},
+    {"row": 19, "column": "K", "value": 0}
+]
+```
+
+These are the missing values in the CSV table.
+###################### Here is the imputation pairs ###############################
+[{'row': 4, 'column': 'K', 'value': 0}, {'row': 8, 'column': 'DPM', 'value': 0}, {'row': 9, 'column': 'DPM', 'value': 0}, {'row': 10, 'column': 'K', 'value': 0}, {'row': 11, 'column': 'DPM', 'value': 0}, {'row': 17, 'column': 'DPM', 'value': 0}, {'row': 18, 'column': 'K', 'value': 0}, {'row': 19, 'column': 'K', 'value': 0}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_K/data/unprompt_data/LPLChampion_dirty_3_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0             NaN           192.0
+1             NaN            15.0
+2             NaN            16.0
+3             0.0            79.0
+Result of K LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_3.csv: 0
+Total in round K LPLChampion_dirty_3.csv: 11
+Accuracy in round K LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv
+csv file id: 4
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Gragas | Top | 53 | 0.16 | 0.07 | 0.3 | 0.49 | 76.0 | 114 | 263 | 3.0 | 444
+row 2 : Graves | Jungle | 5 | 0.02 | 0.0 | 0.02 | 0.2 | 26.0 | 16 | 16 | 2.6 | 434
+row 3 : Gwen | Top | 30 | 0.09 | 0.27 | 0.36 | 0.5 | 85.0 | 76 | 116 | 2.6 | 546
+row 4 : Heimerdinger | Support | 9 | 0.03 | 0.04 | 0.07 | 0.56 | 6.0 | 23 | 55 | 2.7 | 334
+row 5 : Irelia | Top | 2 | 0.01 | 0.0 | 0.01 | 0.0 | 6.0 | 8 | 1 | 0.9 | 280
+row 6 : Ivern | Jungle | 11 | 0.03 | 0.07 | 0.1 | 0.45 | 16.0 | 12 | 110 | 10.5 | 233
+row 7 : Janna | Support | 3 | 0.01 | 0.01 | 0.02 | 0.67 | 1.0 | 4 | 19 | 5.0 | 107
+row 8 : Jax | Top | 74 | 0.23 | 0.26 | 0.49 | 0.5 | 209.0 | 181 | 241 | 2.5 | 490
+row 9 : Jayce | Middle | 74 | 0.23 | 0.36 | 0.59 | 0.64 | 350.0 | 162 | 429 | 4.8 | 700
+row 10 : Jinx | ADC | 84 | 0.26 | 0.06 | 0.32 | 0.54 | nan | 186 | 425 | 4.0 | 607
+row 11 : K'Sante | Middle | 11 | 0.03 | 0.37 | 0.88 | 0.36 | 24.0 | 26 | 42 | 2.5 | 269
+row 12 : K'Sante | Top | 155 | 0.48 | 0.37 | 0.88 | 0.54 | 352.0 | 337 | 786 | 3.4 | 414
+row 13 : Kai'Sa | ADC | 81 | 0.25 | 0.18 | 0.43 | 0.54 | 474.0 | 187 | 418 | 4.8 | 686
+row 14 : Karma | Support | 3 | 0.01 | 0.0 | 0.01 | 0.0 | 0.0 | 14 | 13 | 0.9 | 251
+row 15 : Kennen | Top | 21 | 0.06 | 0.06 | 0.12 | 0.33 | 57.0 | 75 | 75 | 1.8 | 626
+row 16 : Kha'Zix | Jungle | 46 | 0.14 | 0.09 | 0.23 | 0.48 | 169.0 | 110 | 202 | 3.4 | 431
+row 17 : Kindred | Jungle | 12 | 0.04 | 0.07 | 0.11 | 0.42 | 49.0 | 32 | 62 | 3.5 | 456
+row 18 : Kog'Maw | ADC | 3 | 0.01 | 0.0 | 0.01 | 0.0 | nan | 9 | 14 | 2.0 | 762
+row 19 : LeBlanc | Middle | 44 | 0.14 | 0.41 | 0.55 | 0.45 | 140.0 | 72 | 183 | 4.5 | 663
+row 20 : Lee Sin | Jungle | 13 | 0.04 | 0.11 | 0.15 | 0.31 | 40.0 | 42 | 72 | 2.7 | 315
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv ######################
+###################### Here is the unprompt answer ######################
+After analyzing the CSV table, I found that there are several missing values denoted as NaN. Here's the list of missing value results in the required format:
+
+```
+[
+    {"row": 10, "column": "D", "value": 0},
+    {"row": 10, "column": "KDA", "value": 0}
+]
+```
+
+These are the only two missing values I found in the table.
+###################### Here is the imputation pairs ###############################
+[{'row': 10, 'column': 'D', 'value': 0}, {'row': 10, 'column': 'KDA', 'value': 0}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_K/data/unprompt_data/LPLChampion_dirty_4_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0             NaN           321.0
+1             NaN             4.0
+Result of K LPLChampion_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_4.csv: 0
+Total in round K LPLChampion_dirty_4.csv: 13
+Accuracy in round K LPLChampion_dirty_4.csv: 0.0
+###################### Now runing LPLChampion_dirty_5.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv
+csv file id: 5
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Leona | Support | 21 | 0.06 | 0.02 | 0.08 | 0.62 | 16.0 | 65 | 191 | 3.2 | 116
+row 2 : Lillia | Jungle | 2 | 0.01 | 0.0 | 0.01 | 1.0 | 8.0 | 3 | 21 | 9.7 | 891
+row 3 : Lissandra | Middle | 8 | 0.02 | 0.01 | 0.03 | 0.5 | 16.0 | 25 | 51 | 2.7 | 382
+row 4 : Lucian | ADC | 21 | 0.06 | 0.24 | 0.3 | 0.48 | 77.0 | 45 | 75 | 3.4 | 736
+row 5 : Lulu | Support | 58 | 0.18 | 0.16 | 0.34 | 0.45 | 31.0 | 108 | 454 | 4.5 | 122
+row 6 : Malphite | Top | 22 | 0.07 | 0.04 | 0.1 | 0.36 | 29.0 | 58 | 102 | 2.3 | 423
+row 7 : Maokai | Jungle | 83 | 0.26 | 0.25 | 0.51 | 0.61 | 160.0 | 217 | 672 | 3.8 | 430
+row 8 : Milio | Support | 48 | 0.15 | 0.61 | 0.76 | 0.58 | 15.0 | 82 | 460 | 5.8 | 63
+row 9 : Mordekaiser | Top | 2 | 0.01 | 0.0 | 0.01 | 0.5 | nan | 5 | 5 | 1.8 | 475
+row 10 : Nami | Support | 20 | 0.06 | 0.0 | 0.06 | 0.45 | 9.0 | 43 | 151 | 3.7 | 171
+row 11 : Nautilus | Jungle | 2 | 0.01 | 0.19 | 0.6 | 1.0 | 1.0 | 2 | 16 | 8.5 | 197
+row 12 : Nautilus | Support | 132 | 0.41 | 0.19 | 0.6 | 0.48 | 93.0 | 468 | 1095 | 2.5 | 146
+row 13 : Neeko | Middle | 97 | 0.3 | 0.67 | 0.97 | 0.52 | nan | 245 | 622 | 3.5 | 504
+row 14 : Nidalee | Jungle | 3 | 0.01 | 0.03 | 0.04 | 1.0 | 12.0 | 9 | 17 | 3.2 | 540
+row 15 : Nilah | ADC | 1 | 0.0 | 0.01 | 0.01 | 0.0 | 2.0 | 8 | 6 | 1.0 | 199
+row 16 : Nocturne | Jungle | 32 | 0.1 | 0.16 | 0.26 | 0.5 | nan | 78 | 199 | 3.8 | 316
+row 17 : Ornn | Top | 35 | 0.11 | 0.03 | 0.14 | 0.69 | 58.0 | 65 | 272 | 5.1 | 478
+row 18 : Poppy | Jungle | 40 | 0.12 | 0.22 | 0.41 | 0.55 | 73.0 | 105 | 290 | 3.5 | 255
+row 19 : Poppy | Top | 20 | 0.06 | 0.22 | 0.41 | 0.65 | 22.0 | 33 | 124 | 4.4 | 485
+row 20 : Pyke | Support | 5 | 0.02 | 0.0 | 0.02 | 0.4 | 13.0 | 20 | 21 | 1.7 | 182
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv ######################
+###################### Here is the unprompt answer ######################
+I can help with that! Based on your CSV table, I've identified some missing values denoted as NaN. Here's the list of missing value results in the required format:
+
+```
+[
+    {"row": 9, "column": "D", "value": 5},
+    {"row": 9, "column": "A", "value": 5},
+    {"row": 13, "column": "D", "value": 245},
+    {"row": 13, "column": "A", "value": 622},
+    {"row": 16, "column": "D", "value": 78},
+    {"row": 16, "column": "A", "value": 199}
+]
+```
+
+These missing values are in the columns 'K', 'D', and 'A' for rows 9, 13, and 16.
+###################### Here is the imputation pairs ###############################
+[{'row': 9, 'column': 'D', 'value': 5}, {'row': 9, 'column': 'A', 'value': 5}, {'row': 13, 'column': 'D', 'value': 245}, {'row': 13, 'column': 'A', 'value': 622}, {'row': 16, 'column': 'D', 'value': 78}, {'row': 16, 'column': 'A', 'value': 199}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_K/data/unprompt_data/LPLChampion_dirty_5_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0             NaN             4.0
+1             NaN           229.0
+2             NaN           100.0
+Result of K LPLChampion_dirty_5.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_5.csv: 0
+Total in round K LPLChampion_dirty_5.csv: 16
+Accuracy in round K LPLChampion_dirty_5.csv: 0.0
+###################### Now runing LPLChampion_dirty_6.csv ######################
+./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv
+csv file id: 6
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Qiyana | Middle | 6 | 0.02 | 0.0 | 0.02 | 0.67 | 24.0 | 12 | 30 | 4.5 | 450
+row 2 : Quinn | Top | 1 | 0.0 | 0.0 | 0.0 | 1.0 | nan | 3 | 6 | 4.0 | 866
+row 3 : Rakan | Support | 127 | 0.39 | 0.28 | 0.67 | 0.5 | 77.0 | 347 | 1186 | 3.6 | 141
+row 4 : Rek'Sai | Jungle | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 7.0 | 5 | 9 | 3.2 | 492
+row 5 : Rell | Jungle | 2 | 0.01 | 0.15 | 0.36 | 1.0 | 2.0 | 2 | 26 | 14.0 | 278
+row 6 : Rell | Support | 65 | 0.2 | 0.15 | 0.36 | 0.52 | 52.0 | 255 | 695 | 2.9 | 132
+row 7 : Renata Glasc | Support | 6 | 0.02 | 0.01 | 0.02 | 0.67 | 2.0 | 7 | 61 | 9.0 | 119
+row 8 : Renekton | Top | 94 | 0.29 | 0.23 | 0.52 | 0.47 | 232.0 | 297 | 409 | 2.2 | 517
+row 9 : Rengar | Jungle | 7 | 0.02 | 0.06 | 0.08 | 0.57 | 18.0 | 18 | 58 | 4.2 | 320
+row 10 : Rumble | Jungle | 1 | 0.0 | 0.09 | 0.13 | 1.0 | nan | 2 | 3 | 3.5 | 456
+row 11 : Rumble | Top | 10 | 0.03 | 0.09 | 0.13 | 0.5 | 39.0 | 19 | 68 | 5.6 | 734
+row 12 : Samira | ADC | 11 | 0.03 | 0.02 | 0.05 | 0.36 | 49.0 | 34 | 38 | 2.6 | 420
+row 13 : Sejuani | Jungle | 96 | 0.3 | 0.13 | 0.42 | 0.47 | 162.0 | 252 | 775 | 3.7 | 292
+row 14 : Sett | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | nan | 7 | 5 | 1.0 | 223
+row 15 : Sion | Jungle | 2 | 0.01 | 0.06 | 0.22 | 0.5 | 1.0 | 2 | 14 | 7.5 | 162
+row 16 : Sion | Top | 50 | 0.15 | 0.06 | 0.22 | 0.44 | 61.0 | 126 | 233 | 2.3 | 452
+row 17 : Sivir | ADC | 2 | 0.01 | 0.0 | 0.01 | 0.0 | 8.0 | 10 | 11 | 1.9 | 785
+row 18 : Sylas | Middle | 6 | 0.02 | 0.02 | 0.04 | 0.17 | 14.0 | 28 | 30 | 1.6 | 455
+row 19 : Sylas | Top | 2 | 0.01 | 0.02 | 0.04 | 1.0 | 12.0 | 8 | 19 | 3.9 | 449
+row 20 : Syndra | Middle | 15 | 0.05 | 0.08 | 0.12 | 0.47 | 47.0 | 40 | 63 | 2.8 | 593
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv ######################
+###################### Here is the unprompt answer ######################
+I can help with that! Based on your CSV table, I've identified some missing values and formatted them according to your requirement. Here's the output:
+
+```
+[
+    {"row": 2, "column": "K", "value": 0},
+    {"row": 9, "column": "DPM", "value": 0},
+    {"row": 10, "column": "K", "value": 0},
+    {"row": 11, "column": "DPM", "value": 0},
+    {"row": 14, "column": "K", "value": 0},
+    {"row": 15, "column": "DPM", "value": 0}
+]
+```
+
+These are the missing values I found in your CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 2, 'column': 'K', 'value': 0}, {'row': 9, 'column': 'DPM', 'value': 0}, {'row': 10, 'column': 'K', 'value': 0}, {'row': 11, 'column': 'DPM', 'value': 0}, {'row': 14, 'column': 'K', 'value': 0}, {'row': 15, 'column': 'DPM', 'value': 0}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_K/data/unprompt_data/LPLChampion_dirty_6_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0             NaN             6.0
+1             NaN             4.0
+2             NaN             2.0
+Result of K LPLChampion_dirty_6.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_6.csv: 0
+Total in round K LPLChampion_dirty_6.csv: 19
+Accuracy in round K LPLChampion_dirty_6.csv: 0.0
+All Imputation Correct in K: 0
+All Total in K: 19
+All Accuracy in K : 0.0
+CSV files with errors in K :
+  File number in K : 2
+******************************************* Now runing D *******************************************
+./result/LPLChampion/result_D
+###################### Now runing LPLChampion_dirty_1.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv
+csv file id: 1
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Varus | ADC | 29 | 0.09 | 0.17 | 0.26 | 0.59 | 117 | 77.0 | 166 | 3.7 | 631
+row 2 : Varus | Middle | 1 | 0.0 | 0.17 | 0.26 | 0.0 | 0 | nan | 4 | 1.3 | 658
+row 3 : Vayne | ADC | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 10 | 7.0 | 14 | 3.4 | 441
+row 4 : Vi | Jungle | 90 | 0.28 | 0.68 | 0.95 | 0.54 | 233 | 276.0 | 562 | 2.9 | 259
+row 5 : Viego | Jungle | 53 | 0.16 | 0.09 | 0.25 | 0.36 | 177 | 144.0 | 260 | 3.0 | 323
+row 6 : Viktor | Middle | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 5 | 2.0 | 10 | 7.5 | 865
+row 7 : Volibear | Jungle | 2 | 0.01 | 0.01 | 0.01 | 0.0 | 0 | nan | 3 | 0.4 | 103
+row 8 : Wukong | Jungle | 133 | 0.41 | 0.3 | 0.71 | 0.48 | 394 | 360.0 | 828 | 3.4 | 320
+row 9 : Xayah | ADC | 109 | 0.34 | 0.18 | 0.51 | 0.51 | 436 | 253.0 | 553 | 3.9 | 598
+row 10 : Xin Zhao | Jungle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 3 | 6.0 | 18 | 3.5 | 287
+row 11 : Yone | Middle | 6 | 0.02 | 0.02 | 0.03 | 0.67 | 19 | 18.0 | 26 | 2.5 | 487
+row 12 : Yuumi | Support | 26 | 0.08 | 0.27 | 0.35 | 0.54 | 11 | 39.0 | 250 | 6.7 | 250
+row 13 : Zeri | ADC | 41 | 0.13 | 0.29 | 0.42 | 0.41 | 154 | nan | 179 | 3.8 | 609
+row 14 : Ziggs | ADC | 8 | 0.02 | 0.05 | 0.07 | 0.75 | 29 | 13.0 | 47 | 5.8 | 848
+row 15 : Ahri | Middle | 20 | 0.4 | 0.2 | 0.6 | 0.75 | 94 | 34.0 | 138 | 6.8 | 586
+row 16 : Akali | Middle | 7 | 0.14 | 0.12 | 0.26 | 0.43 | 34 | 16.0 | 29 | 3.9 | 562
+row 17 : Annie | Middle | 17 | 0.34 | 0.34 | 0.74 | 0.59 | 37 | 41.0 | 151 | 4.6 | 524
+row 18 : Annie | Support | 3 | 0.06 | 0.34 | 0.74 | 0.33 | 2 | 11.0 | 25 | 2.5 | 201
+row 19 : Aphelios | ADC | 34 | 0.68 | 0.18 | 0.86 | 0.38 | 110 | 99.0 | 155 | 2.7 | 552
+row 20 : Blitzcrank | Support | 5 | 0.1 | 0.14 | 0.24 | 0.4 | 2 | nan | 35 | 1.8 | 168
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv ######################
+###################### Here is the unprompt answer ######################
+After analyzing the CSV table, I found some missing values denoted as NaN. Here are the results:
+
+```
+[
+    {"row": 2, "column": "D", "value": 0},
+    {"row": 2, "column": "KDA", "value": 0},
+    {"row": 7, "column": "D", "value": 0},
+    {"row": 7, "column": "KDA", "value": 0},
+    {"row": 13, "column": "D", "value": 0},
+    {"row": 13, "column": "KDA", "value": 0},
+    {"row": 20, "column": "D", "value": 0},
+    {"row": 20, "column": "KDA", "value": 0}
+]
+```
+
+These are the missing values I found in the CSV table. Let me know if you have any further questions!
+###################### Here is the imputation pairs ###############################
+[{'row': 2, 'column': 'D', 'value': 0}, {'row': 2, 'column': 'KDA', 'value': 0}, {'row': 7, 'column': 'D', 'value': 0}, {'row': 7, 'column': 'KDA', 'value': 0}, {'row': 13, 'column': 'D', 'value': 0}, {'row': 13, 'column': 'KDA', 'value': 0}, {'row': 20, 'column': 'D', 'value': 0}, {'row': 20, 'column': 'KDA', 'value': 0}]
+error iloc cannot enlarge its target object
+Error processing CSV file D ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv, retry 0/2: iloc cannot enlarge its target object
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Varus | ADC | 29 | 0.09 | 0.17 | 0.26 | 0.59 | 117 | 77.0 | 166 | 3.7 | 631
+row 2 : Varus | Middle | 1 | 0.0 | 0.17 | 0.26 | 0.0 | 0 | nan | 4 | 1.3 | 658
+row 3 : Vayne | ADC | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 10 | 7.0 | 14 | 3.4 | 441
+row 4 : Vi | Jungle | 90 | 0.28 | 0.68 | 0.95 | 0.54 | 233 | 276.0 | 562 | 2.9 | 259
+row 5 : Viego | Jungle | 53 | 0.16 | 0.09 | 0.25 | 0.36 | 177 | 144.0 | 260 | 3.0 | 323
+row 6 : Viktor | Middle | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 5 | 2.0 | 10 | 7.5 | 865
+row 7 : Volibear | Jungle | 2 | 0.01 | 0.01 | 0.01 | 0.0 | 0 | nan | 3 | 0.4 | 103
+row 8 : Wukong | Jungle | 133 | 0.41 | 0.3 | 0.71 | 0.48 | 394 | 360.0 | 828 | 3.4 | 320
+row 9 : Xayah | ADC | 109 | 0.34 | 0.18 | 0.51 | 0.51 | 436 | 253.0 | 553 | 3.9 | 598
+row 10 : Xin Zhao | Jungle | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 3 | 6.0 | 18 | 3.5 | 287
+row 11 : Yone | Middle | 6 | 0.02 | 0.02 | 0.03 | 0.67 | 19 | 18.0 | 26 | 2.5 | 487
+row 12 : Yuumi | Support | 26 | 0.08 | 0.27 | 0.35 | 0.54 | 11 | 39.0 | 250 | 6.7 | 250
+row 13 : Zeri | ADC | 41 | 0.13 | 0.29 | 0.42 | 0.41 | 154 | nan | 179 | 3.8 | 609
+row 14 : Ziggs | ADC | 8 | 0.02 | 0.05 | 0.07 | 0.75 | 29 | 13.0 | 47 | 5.8 | 848
+row 15 : Ahri | Middle | 20 | 0.4 | 0.2 | 0.6 | 0.75 | 94 | 34.0 | 138 | 6.8 | 586
+row 16 : Akali | Middle | 7 | 0.14 | 0.12 | 0.26 | 0.43 | 34 | 16.0 | 29 | 3.9 | 562
+row 17 : Annie | Middle | 17 | 0.34 | 0.34 | 0.74 | 0.59 | 37 | 41.0 | 151 | 4.6 | 524
+row 18 : Annie | Support | 3 | 0.06 | 0.34 | 0.74 | 0.33 | 2 | 11.0 | 25 | 2.5 | 201
+row 19 : Aphelios | ADC | 34 | 0.68 | 0.18 | 0.86 | 0.38 | 110 | 99.0 | 155 | 2.7 | 552
+row 20 : Blitzcrank | Support | 5 | 0.1 | 0.14 | 0.24 | 0.4 | 2 | nan | 35 | 1.8 | 168
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv ######################
+###################### Here is the unprompt answer ######################
+After analyzing the CSV table, I found some missing values denoted as NaN. Here are the results:
+
+```
+[
+    {"row": 2, "column": "D", "value": 0},
+    {"row": 2, "column": "KDA", "value": 0},
+    {"row": 7, "column": "D", "value": 0},
+    {"row": 7, "column": "KDA", "value": 0},
+    {"row": 13, "column": "D", "value": 0},
+    {"row": 13, "column": "KDA", "value": 0},
+    {"row": 20, "column": "D", "value": 0},
+    {"row": 20, "column": "KDA", "value": 0}
+]
+```
+
+These are the missing values I found in the CSV table. Let me know if you have any further questions!
+###################### Here is the imputation pairs ###############################
+[{'row': 2, 'column': 'D', 'value': 0}, {'row': 2, 'column': 'KDA', 'value': 0}, {'row': 7, 'column': 'D', 'value': 0}, {'row': 7, 'column': 'KDA', 'value': 0}, {'row': 13, 'column': 'D', 'value': 0}, {'row': 13, 'column': 'KDA', 'value': 0}, {'row': 20, 'column': 'D', 'value': 0}, {'row': 20, 'column': 'KDA', 'value': 0}]
+error iloc cannot enlarge its target object
+Error processing CSV file D ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv, retry 1/2: iloc cannot enlarge its target object
+###################### No Result for D ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv ######################
+Imputation Correct in round D LPLChampion_dirty_1.csv: 0
+Total in round D LPLChampion_dirty_1.csv: 4
+Accuracy in round D LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv
+csv file id: 2
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Camille | Top | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 0 | 3.0 | 6 | 2.0 | 367
+row 2 : Cassiopeia | Middle | 1 | 0.02 | 0.06 | 0.08 | 0.0 | 0 | 4.0 | 4 | 1.0 | 432
+row 3 : Cho'Gath | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | nan | 1 | 0.7 | 159
+row 4 : Draven | ADC | 1 | 0.02 | 0.06 | 0.08 | 0.0 | 0 | nan | 2 | 0.7 | 172
+row 5 : Elise | Jungle | 2 | 0.04 | 0.06 | 0.1 | 0.5 | 3 | 4.0 | 15 | 4.5 | 438
+row 6 : Fiora | Top | 2 | 0.04 | 0.3 | 0.34 | 0.0 | 4 | 3.0 | 6 | 3.3 | 439
+row 7 : Galio | Middle | 4 | 0.08 | 0.1 | 0.18 | 0.25 | 7 | 10.0 | 16 | 2.3 | 277
+row 8 : Gnar | Top | 4 | 0.08 | 0.46 | 0.54 | 0.25 | 11 | 11.0 | 11 | 2.0 | 481
+row 9 : Gragas | Top | 8 | 0.16 | 0.18 | 0.34 | 0.5 | 12 | nan | 42 | 2.8 | 404
+row 10 : Gwen | Top | 7 | 0.14 | 0.22 | 0.36 | 0.43 | 25 | 17.0 | 30 | 3.2 | 577
+row 11 : Jarvan IV | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 2 | 5.0 | 1 | 0.6 | 460
+row 12 : Jax | Top | 15 | 0.3 | 0.16 | 0.46 | 0.47 | 29 | 34.0 | 55 | 2.5 | 366
+row 13 : Jayce | Middle | 4 | 0.08 | 0.4 | 0.48 | 0.25 | 15 | 13.0 | 20 | 2.7 | 773
+row 14 : Jinx | ADC | 8 | 0.16 | 0.08 | 0.24 | 0.75 | 35 | nan | 53 | 6.8 | 635
+row 15 : K'Sante | Top | 20 | 0.4 | 0.1 | 0.5 | 0.5 | 51 | 45.0 | 122 | 3.8 | 396
+row 16 : Kennen | Top | 15 | 0.3 | 0.6 | 0.9 | 0.87 | 51 | 48.0 | 101 | 3.2 | 600
+row 17 : Kindred | Jungle | 5 | 0.1 | 0.34 | 0.44 | 0.4 | 14 | 15.0 | 29 | 2.9 | 383
+row 18 : LeBlanc | Middle | 8 | 0.16 | 0.26 | 0.42 | 0.25 | 27 | 16.0 | 28 | 3.4 | 589
+row 19 : Lee Sin | Jungle | 12 | 0.24 | 0.38 | 0.62 | 0.5 | 38 | 33.0 | 85 | 3.7 | 312
+row 20 : Leona | Support | 8 | 0.16 | 0.0 | 0.16 | 0.75 | 4 | 20.0 | 87 | 4.6 | 105
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv ######################
+###################### Here is the unprompt answer ######################
+I can help with that! Based on the provided CSV table, I've identified the missing values and formatted them according to your requirements. Here's the output:
+
+```
+[
+    {"row": 3, "column": "D", "value": 0},
+    {"row": 4, "column": "D", "value": 0},
+    {"row": 9, "column": "K", "value": 0},
+    {"row": 9, "column": "D", "value": 0}
+]
+```
+
+These are the missing values I found in the CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 3, 'column': 'D', 'value': 0}, {'row': 4, 'column': 'D', 'value': 0}, {'row': 9, 'column': 'K', 'value': 0}, {'row': 9, 'column': 'D', 'value': 0}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_D/data/unprompt_data/LPLChampion_dirty_2_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0             NaN             3.0
+1             0.0             3.0
+2             NaN            19.0
+3             NaN            13.0
+Result of D LPLChampion_dirty_2.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_2.csv: 0
+Total in round D LPLChampion_dirty_2.csv: 8
+Accuracy in round D LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv
+csv file id: 3
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Lissandra | Middle | 4 | 0.08 | 0.16 | 0.24 | 0.25 | 8 | 15.0 | 29 | 2.5 | 337
+row 2 : Lucian | ADC | 7 | 0.14 | 0.36 | 0.5 | 0.57 | 40 | nan | 43 | 4.6 | 881
+row 3 : Lulu | Support | 14 | 0.28 | 0.2 | 0.48 | 0.64 | 5 | 37.0 | 155 | 4.3 | 115
+row 4 : Malphite | Top | 6 | 0.12 | 0.14 | 0.26 | 0.17 | 11 | 19.0 | 22 | 1.7 | 350
+row 5 : Maokai | Jungle | 10 | 0.2 | 0.1 | 0.3 | 0.4 | 14 | 28.0 | 73 | 3.1 | 284
+row 6 : Nami | Support | 7 | 0.14 | 0.0 | 0.14 | 0.57 | 2 | nan | 89 | 6.1 | 182
+row 7 : Nautilus | Support | 18 | 0.36 | 0.14 | 0.5 | 0.39 | 17 | 73.0 | 134 | 2.1 | 120
+row 8 : Olaf | Top | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 4 | 2.0 | 6 | 5.0 | 486
+row 9 : Rakan | Support | 25 | 0.5 | 0.34 | 0.84 | 0.52 | 17 | 58.0 | 243 | 4.5 | 134
+row 10 : Renata Glasc | Support | 6 | 0.12 | 0.06 | 0.18 | 0.33 | 7 | 16.0 | 36 | 2.7 | 148
+row 11 : Renekton | Top | 4 | 0.08 | 0.02 | 0.1 | 0.5 | 7 | 15.0 | 9 | 1.1 | 342
+row 12 : Rumble | Top | 1 | 0.02 | 0.34 | 0.36 | 1.0 | 9 | 0.0 | 7 | 16.0 | 808
+row 13 : Ryze | Middle | 3 | 0.06 | 0.02 | 0.08 | 0.0 | 3 | 12.0 | 3 | 0.5 | 450
+row 14 : Sejuani | Jungle | 8 | 0.16 | 0.32 | 0.48 | 0.13 | 16 | nan | 58 | 2.2 | 347
+row 15 : Sion | Top | 14 | 0.28 | 0.22 | 0.5 | 0.5 | 17 | 49.0 | 79 | 2.0 | 423
+row 16 : Sylas | Middle | 4 | 0.08 | 0.32 | 0.4 | 0.75 | 21 | 12.0 | 21 | 3.5 | 488
+row 17 : Syndra | Middle | 3 | 0.06 | 0.16 | 0.22 | 0.67 | 7 | 12.0 | 18 | 2.1 | 547
+row 18 : Tahm Kench | Support | 2 | 0.04 | 0.06 | 0.1 | 0.0 | 3 | 10.0 | 8 | 1.1 | 154
+row 19 : Taliyah | Middle | 2 | 0.04 | 0.02 | 0.06 | 0.0 | 4 | 7.0 | 14 | 2.6 | 760
+row 20 : Thresh | Support | 12 | 0.24 | 0.24 | 0.48 | 0.5 | 5 | nan | 115 | 2.8 | 119
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv ######################
+###################### Here is the unprompt answer ######################
+Based on the provided CSV table, I have identified the missing values and formatted them according to your requirement.
+
+Here are the results:
+
+```
+[
+    {"row": 2, "column": "D", "value": 0},
+    {"row": 6, "column": "K", "value": 0},
+    {"row": 11, "column": "A", "value": 0},
+    {"row": 14, "column": "K", "value": 0},
+    {"row": 20, "column": "K", "value": 0}
+]
+```
+
+These are the missing values I found in the CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 2, 'column': 'D', 'value': 0}, {'row': 6, 'column': 'K', 'value': 0}, {'row': 11, 'column': 'A', 'value': 0}, {'row': 14, 'column': 'K', 'value': 0}, {'row': 20, 'column': 'K', 'value': 0}]
+error iloc cannot enlarge its target object
+Error processing CSV file D ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv, retry 0/2: iloc cannot enlarge its target object
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Lissandra | Middle | 4 | 0.08 | 0.16 | 0.24 | 0.25 | 8 | 15.0 | 29 | 2.5 | 337
+row 2 : Lucian | ADC | 7 | 0.14 | 0.36 | 0.5 | 0.57 | 40 | nan | 43 | 4.6 | 881
+row 3 : Lulu | Support | 14 | 0.28 | 0.2 | 0.48 | 0.64 | 5 | 37.0 | 155 | 4.3 | 115
+row 4 : Malphite | Top | 6 | 0.12 | 0.14 | 0.26 | 0.17 | 11 | 19.0 | 22 | 1.7 | 350
+row 5 : Maokai | Jungle | 10 | 0.2 | 0.1 | 0.3 | 0.4 | 14 | 28.0 | 73 | 3.1 | 284
+row 6 : Nami | Support | 7 | 0.14 | 0.0 | 0.14 | 0.57 | 2 | nan | 89 | 6.1 | 182
+row 7 : Nautilus | Support | 18 | 0.36 | 0.14 | 0.5 | 0.39 | 17 | 73.0 | 134 | 2.1 | 120
+row 8 : Olaf | Top | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 4 | 2.0 | 6 | 5.0 | 486
+row 9 : Rakan | Support | 25 | 0.5 | 0.34 | 0.84 | 0.52 | 17 | 58.0 | 243 | 4.5 | 134
+row 10 : Renata Glasc | Support | 6 | 0.12 | 0.06 | 0.18 | 0.33 | 7 | 16.0 | 36 | 2.7 | 148
+row 11 : Renekton | Top | 4 | 0.08 | 0.02 | 0.1 | 0.5 | 7 | 15.0 | 9 | 1.1 | 342
+row 12 : Rumble | Top | 1 | 0.02 | 0.34 | 0.36 | 1.0 | 9 | 0.0 | 7 | 16.0 | 808
+row 13 : Ryze | Middle | 3 | 0.06 | 0.02 | 0.08 | 0.0 | 3 | 12.0 | 3 | 0.5 | 450
+row 14 : Sejuani | Jungle | 8 | 0.16 | 0.32 | 0.48 | 0.13 | 16 | nan | 58 | 2.2 | 347
+row 15 : Sion | Top | 14 | 0.28 | 0.22 | 0.5 | 0.5 | 17 | 49.0 | 79 | 2.0 | 423
+row 16 : Sylas | Middle | 4 | 0.08 | 0.32 | 0.4 | 0.75 | 21 | 12.0 | 21 | 3.5 | 488
+row 17 : Syndra | Middle | 3 | 0.06 | 0.16 | 0.22 | 0.67 | 7 | 12.0 | 18 | 2.1 | 547
+row 18 : Tahm Kench | Support | 2 | 0.04 | 0.06 | 0.1 | 0.0 | 3 | 10.0 | 8 | 1.1 | 154
+row 19 : Taliyah | Middle | 2 | 0.04 | 0.02 | 0.06 | 0.0 | 4 | 7.0 | 14 | 2.6 | 760
+row 20 : Thresh | Support | 12 | 0.24 | 0.24 | 0.48 | 0.5 | 5 | nan | 115 | 2.8 | 119
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv ######################
+###################### Here is the unprompt answer ######################
+Based on the provided CSV table, I have identified the missing values and formatted them according to your requirement.
+
+Here are the results:
+
+```
+[
+    {"row": 2, "column": "D", "value": 0},
+    {"row": 6, "column": "K", "value": 0},
+    {"row": 11, "column": "A", "value": 0},
+    {"row": 14, "column": "K", "value": 0},
+    {"row": 20, "column": "K", "value": 0}
+]
+```
+
+These are the missing values I found in the CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 2, 'column': 'D', 'value': 0}, {'row': 6, 'column': 'K', 'value': 0}, {'row': 11, 'column': 'A', 'value': 0}, {'row': 14, 'column': 'K', 'value': 0}, {'row': 20, 'column': 'K', 'value': 0}]
+error iloc cannot enlarge its target object
+Error processing CSV file D ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv, retry 1/2: iloc cannot enlarge its target object
+###################### No Result for D ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv ######################
+Imputation Correct in round D LPLChampion_dirty_3.csv: 0
+Total in round D LPLChampion_dirty_3.csv: 12
+Accuracy in round D LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv
+csv file id: 4
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Tristana | Middle | 4 | 0.08 | 0.14 | 0.22 | 0.5 | 14 | 11.0 | 14 | 2.5 | 582
+row 2 : Varus | ADC | 4 | 0.08 | 0.06 | 0.14 | 0.25 | 8 | nan | 23 | 3.9 | 541
+row 3 : Veigar | Middle | 13 | 0.26 | 0.12 | 0.38 | 0.54 | 50 | nan | 69 | 6.0 | 548
+row 4 : Vex | Middle | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 3 | 2.0 | 5 | 4.0 | 356
+row 5 : Vi | Jungle | 17 | 0.34 | 0.58 | 0.92 | 0.59 | 39 | 50.0 | 112 | 3.0 | 275
+row 6 : Viego | Jungle | 9 | 0.18 | 0.06 | 0.24 | 0.56 | 37 | 28.0 | 53 | 3.2 | 363
+row 7 : Wukong | Jungle | 36 | 0.72 | 0.1 | 0.82 | 0.58 | 112 | 101.0 | 254 | 3.6 | 337
+row 8 : Xayah | ADC | 21 | 0.42 | 0.3 | 0.72 | 0.57 | 95 | 44.0 | 116 | 4.8 | 675
+row 9 : Xin Zhao | Jungle | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | nan | 2 | 0.5 | 233
+row 10 : Yone | Middle | 5 | 0.1 | 0.18 | 0.28 | 0.4 | 9 | 13.0 | 27 | 2.8 | 460
+row 11 : Zeri | ADC | 25 | 0.5 | 0.44 | 0.94 | 0.56 | 147 | 46.0 | 124 | 5.9 | 751
+row 12 : Aatrox | Top | 7 | 0.02 | 0.0 | 0.02 | 0.14 | 16 | 33.0 | 20 | 1.1 | 454
+row 13 : Ahri | Middle | 38 | 0.12 | 0.09 | 0.21 | 0.5 | 118 | nan | 256 | 5.3 | 537
+row 14 : Akali | Middle | 55 | 0.17 | 0.28 | 0.45 | 0.4 | 219 | 119.0 | 214 | 3.6 | 486
+row 15 : Akali | Top | 2 | 0.01 | 0.28 | 0.45 | 0.5 | 4 | 7.0 | 9 | 1.9 | 374
+row 16 : Alistar | Support | 2 | 0.01 | 0.01 | 0.02 | 0.0 | 1 | 10.0 | 14 | 1.5 | 86
+row 17 : Amumu | Jungle | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | nan | 6 | 0.8 | 329
+row 18 : Annie | Middle | 24 | 0.07 | 0.15 | 0.34 | 0.5 | 62 | 58.0 | 165 | 3.9 | 555
+row 19 : Annie | Support | 39 | 0.12 | 0.15 | 0.34 | 0.54 | 43 | 98.0 | 329 | 3.8 | 230
+row 20 : Aphelios | ADC | 84 | 0.26 | 0.07 | 0.32 | 0.5 | 317 | 198.0 | 350 | 3.4 | 607
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv ######################
+###################### Here is the unprompt answer ######################
+Based on the provided CSV table, I have identified the missing values and formatted them according to your requirement.
+
+Here are the results:
+
+```
+[
+    {"row": 2, "column": "D", "value": 0},
+    {"row": 3, "column": "D", "value": 0},
+    {"row": 9, "column": "K", "value": 0},
+    {"row": 9, "column": "D", "value": 0},
+    {"row": 9, "column": "A", "value": 0.5},
+    {"row": 11, "column": "K", "value": 0}
+]
+```
+
+These are the missing values I found in the CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 2, 'column': 'D', 'value': 0}, {'row': 3, 'column': 'D', 'value': 0}, {'row': 9, 'column': 'K', 'value': 0}, {'row': 9, 'column': 'D', 'value': 0}, {'row': 9, 'column': 'A', 'value': 0.5}, {'row': 11, 'column': 'K', 'value': 0}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_D/data/unprompt_data/LPLChampion_dirty_4_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0             NaN             8.0
+1             0.0            20.0
+2             NaN             4.0
+3             NaN            71.0
+4             NaN             8.0
+Result of D LPLChampion_dirty_4.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_4.csv: 0
+Total in round D LPLChampion_dirty_4.csv: 17
+Accuracy in round D LPLChampion_dirty_4.csv: 0.0
+###################### Now runing LPLChampion_dirty_5.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv
+csv file id: 5
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Ashe | ADC | 5 | 0.02 | 0.36 | 0.59 | 0.6 | 21 | 5.0 | 26 | 9.4 | 556
+row 2 : Ashe | Support | 68 | 0.21 | 0.36 | 0.59 | 0.47 | 57 | nan | 572 | 3.3 | 360
+row 3 : Aurelion Sol | Middle | 4 | 0.01 | 0.02 | 0.04 | 0.75 | 33 | 6.0 | 26 | 9.8 | 803
+row 4 : Azir | Middle | 43 | 0.13 | 0.13 | 0.26 | 0.44 | 126 | nan | 193 | 2.8 | 622
+row 5 : Blitzcrank | Support | 10 | 0.03 | 0.02 | 0.06 | 0.8 | 10 | 37.0 | 109 | 3.2 | 177
+row 6 : Braum | Support | 5 | 0.02 | 0.01 | 0.02 | 0.6 | 3 | 11.0 | 45 | 4.4 | 161
+row 7 : Caitlyn | ADC | 32 | 0.1 | 0.24 | 0.35 | 0.59 | 127 | 60.0 | 135 | 4.4 | 601
+row 8 : Caitlyn | Support | 4 | 0.01 | 0.24 | 0.35 | 0.25 | 5 | 15.0 | 16 | 1.4 | 299
+row 9 : Camille | Top | 24 | 0.07 | 0.05 | 0.12 | 0.54 | 79 | 72.0 | 105 | 2.6 | 475
+row 10 : Cassiopeia | Middle | 12 | 0.04 | 0.06 | 0.1 | 0.5 | 34 | 20.0 | 60 | 4.7 | 482
+row 11 : Cho'Gath | ADC | 1 | 0.0 | 0.0 | 0.02 | 0.0 | 3 | nan | 0 | 1.0 | 310
+row 12 : Cho'Gath | Top | 3 | 0.01 | 0.0 | 0.02 | 0.67 | 9 | 5.0 | 14 | 4.6 | 488
+row 13 : Darius | Top | 4 | 0.01 | 0.02 | 0.03 | 0.75 | 20 | 5.0 | 10 | 6.0 | 442
+row 14 : Draven | ADC | 25 | 0.08 | 0.13 | 0.21 | 0.36 | 103 | 70.0 | 91 | 2.8 | 492
+row 15 : Elise | Jungle | 43 | 0.13 | 0.44 | 0.57 | 0.47 | 84 | 108.0 | 230 | 2.9 | 392
+row 16 : Ezreal | ADC | 7 | 0.02 | 0.02 | 0.04 | 0.43 | 23 | 15.0 | 28 | 3.4 | 757
+row 17 : Fiora | Top | 35 | 0.11 | 0.32 | 0.43 | 0.46 | 99 | nan | 89 | 2.5 | 476
+row 18 : Galio | Middle | 19 | 0.06 | 0.11 | 0.16 | 0.58 | 40 | 43.0 | 146 | 4.3 | 392
+row 19 : Gangplank | Top | 5 | 0.02 | 0.0 | 0.02 | 0.4 | 9 | 12.0 | 22 | 2.6 | 641
+row 20 : Gnar | Top | 53 | 0.16 | 0.08 | 0.24 | 0.47 | 102 | 148.0 | 220 | 2.2 | 535
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv ######################
+###################### Here is the unprompt answer ######################
+I can help with that! Based on your CSV table, I've identified some missing values and formatted them according to your requirement. Here's the output:
+
+```
+[
+    {"row": 2, "column": "D", "value": 0},
+    {"row": 2, "column": "KDA", "value": 0},
+    {"row": 4, "column": "D", "value": 0},
+    {"row": 11, "column": "D", "value": 0},
+    {"row": 11, "column": "KDA", "value": 1.0},
+    {"row": 14, "column": "D", "value": 0}
+]
+```
+
+These are the missing values I found in your CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 2, 'column': 'D', 'value': 0}, {'row': 2, 'column': 'KDA', 'value': 0}, {'row': 4, 'column': 'D', 'value': 0}, {'row': 11, 'column': 'D', 'value': 0}, {'row': 11, 'column': 'KDA', 'value': 1.0}, {'row': 14, 'column': 'D', 'value': 0}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_D/data/unprompt_data/LPLChampion_dirty_5_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0             NaN           193.0
+1             NaN           113.0
+2             NaN             3.0
+3             NaN            76.0
+Result of D LPLChampion_dirty_5.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_5.csv: 0
+Total in round D LPLChampion_dirty_5.csv: 21
+Accuracy in round D LPLChampion_dirty_5.csv: 0.0
+###################### Now runing LPLChampion_dirty_6.csv ######################
+./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv
+csv file id: 6
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here is the data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Gragas | Jungle | 15 | 0.05 | 0.1 | 0.26 | 0.33 | 39 | 58.0 | 82 | 2.1 | 466
+row 2 : Gragas | Middle | 17 | 0.05 | 0.1 | 0.26 | 0.47 | 30 | nan | 114 | 3.1 | 441
+row 3 : Gragas | Top | 20 | 0.06 | 0.1 | 0.26 | 0.65 | 32 | 30.0 | 109 | 4.7 | 529
+row 4 : Graves | Jungle | 4 | 0.01 | 0.01 | 0.02 | 0.25 | 14 | nan | 21 | 3.5 | 475
+row 5 : Gwen | Top | 32 | 0.1 | 0.11 | 0.2 | 0.41 | 64 | 96.0 | 118 | 1.9 | 588
+row 6 : Heimerdinger | Support | 62 | 0.19 | 0.07 | 0.26 | 0.48 | 75 | nan | 416 | 3.3 | 351
+row 7 : Illaoi | Top | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 2 | 4.0 | 0 | 0.5 | 803
+row 8 : Irelia | Middle | 4 | 0.01 | 0.02 | 0.04 | 0.25 | 10 | 16.0 | 15 | 1.6 | 513
+row 9 : Irelia | Top | 5 | 0.02 | 0.02 | 0.04 | 0.6 | 18 | 14.0 | 15 | 2.4 | 476
+row 10 : Jarvan IV | Jungle | 8 | 0.02 | 0.01 | 0.04 | 0.25 | 9 | 38.0 | 73 | 2.2 | 241
+row 11 : Jax | Top | 73 | 0.22 | 0.6 | 0.82 | 0.53 | 211 | 184.0 | 296 | 2.8 | 469
+row 12 : Jayce | Middle | 54 | 0.16 | 0.35 | 0.59 | 0.63 | 229 | 109.0 | 277 | 4.6 | 717
+row 13 : Jayce | Top | 26 | 0.08 | 0.35 | 0.59 | 0.27 | 64 | 98.0 | 123 | 1.9 | 709
+row 14 : Jhin | ADC | 40 | 0.12 | 0.03 | 0.16 | 0.4 | 139 | 64.0 | 241 | 5.9 | 569
+row 15 : Jhin | Support | 3 | 0.01 | 0.03 | 0.16 | 1.0 | 5 | 4.0 | 35 | 10.0 | 275
+row 16 : Jinx | ADC | 13 | 0.04 | 0.0 | 0.04 | 0.38 | 41 | 29.0 | 53 | 3.2 | 638
+row 17 : K'Sante | Top | 145 | 0.44 | 0.23 | 0.67 | 0.5 | 336 | 371.0 | 659 | 2.7 | 418
+row 18 : Kai'Sa | ADC | 15 | 0.05 | 0.02 | 0.07 | 0.53 | 62 | nan | 63 | 3.6 | 520
+row 19 : Kalista | ADC | 5 | 0.02 | 0.03 | 0.05 | 0.4 | 17 | nan | 26 | 3.9 | 375
+row 20 : Kalista | Support | 1 | 0.0 | 0.03 | 0.05 | 0.0 | 7 | 6.0 | 3 | 1.7 | 371
+*/
+
+Here is requirement of missing value result:
+Format your answer as {"row": row_index, "column": column_name, "value": result},
+The "value" key represents the value to find, use 0 if unknown.
+Append more dict object if you observe more missing values. Omitting any missing value is not allowed.
+
+Here is the output format:
+```
+[{"row": row_index, "column": column_name, "value": result}, ...]
+```
+###################### Now generating unprompt ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv ######################
+###################### Here is the unprompt answer ######################
+I can help with that! Based on your CSV table, I've identified some missing values denoted as NaN. Here's the list of missing value results in the required format:
+
+```
+[
+    {"row": 2, "column": "D", "value": 0},
+    {"row": 4, "column": "KDA", "value": 0},
+    {"row": 6, "column": "D", "value": 0},
+    {"row": 15, "column": "K", "value": 0}
+]
+```
+
+These are the missing values I found in your CSV table. Let me know if you have any further questions or concerns!
+###################### Here is the imputation pairs ###############################
+[{'row': 2, 'column': 'D', 'value': 0}, {'row': 4, 'column': 'KDA', 'value': 0}, {'row': 6, 'column': 'D', 'value': 0}, {'row': 15, 'column': 'K', 'value': 0}]
+Data imputed successfully, clean data in path: ./result/LPLChampion/result_D/data/unprompt_data/LPLChampion_dirty_6_imputed.csv
+###################### Now evaluating ./dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0             NaN            46.0
+1             NaN            10.0
+2             NaN           151.0
+3             NaN            35.0
+4             NaN            11.0
+Result of D LPLChampion_dirty_6.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_6.csv: 0
+Total in round D LPLChampion_dirty_6.csv: 26
+Accuracy in round D LPLChampion_dirty_6.csv: 0.0
+All Imputation Correct in D: 0
+All Total in D: 26
+All Accuracy in D : 0.0
+CSV files with errors in D :
+  File number in D : 1
+  File number in D : 3
+Error ids: [1, 3]
+Program ran in 340.5312979221344 seconds.

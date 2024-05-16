@@ -1,0 +1,1635 @@
+['PRate', 'PRateplusBRate']
+******************************************* Now runing PRate *******************************************
+./result/LPLChampion/result_PRate
+###################### Now runing LPLChampion_dirty_1.csv ######################
+./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv
+csv file id: 1
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_1_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Aurelion Sol | Middle | 5 | 0.1 | 0.04 | 0.14 | 0.6 | 22 | 10 | 38 | 6.0 | 867
+row 2 : Azir | Middle | 25 | 0.49 | 0.2 | 0.69 | 0.44 | 64 | 70 | 130 | 2.8 | 702
+row 3 : Bard | Support | 2 | 0.04 | 0.12 | 0.16 | 0.5 | 0 | 5 | 13 | 2.6 | 181
+row 4 : Blitzcrank | Support | 1 | 0.02 | 0.08 | 0.1 | 0.0 | 0 | 6 | 3 | 0.5 | 153
+row 5 : Brand | Jungle | 2 | 0.04 | 0.0 | 0.04 | 0.5 | 1 | 4 | 9 | 2.5 | 721
+row 6 : Caitlyn | ADC | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 2 | 2 | 3 | 2.5 | 520
+row 7 : Camille | Support | 1 | 0.02 | 0.04 | 0.06 | 1.0 | 3 | 5 | 11 | 2.8 | 489
+row 8 : Corki | Middle | 4 | 0.08 | 0.0 | 0.08 | 0.0 | 6 | 13 | 12 | 1.4 | 883
+row 9 : Diana | Jungle | 1 | nan | 0.0 | 0.04 | 1.0 | 2 | 2 | 12 | 7.0 | 534
+row 10 : Diana | Middle | 1 | nan | 0.0 | 0.04 | 0.0 | 0 | 5 | 4 | 0.8 | 424
+row 11 : Dr. Mundo | Jungle | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 1 | 0 | 6 | 7.0 | 403
+row 12 : Draven | ADC | 8 | 0.16 | 0.0 | 0.16 | 0.63 | 42 | 26 | 44 | 3.3 | 600
+row 13 : Gnar | Top | 1 | nan | 0.0 | 0.02 | 1.0 | 2 | 5 | 8 | 2.0 | 414
+row 14 : Gragas | Top | 4 | 0.08 | 0.0 | 0.08 | 0.75 | 5 | 10 | 22 | 2.7 | 611
+row 15 : Heimerdinger | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 6 | 4 | 0.8 | 272
+row 16 : Hwei | Middle | 6 | 0.12 | 0.02 | 0.14 | 0.0 | 12 | 16 | 7 | 1.2 | 897
+row 17 : Irelia | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 4 | 1 | 0.3 | 409
+row 18 : Janna | Support | 3 | 0.06 | 0.0 | 0.06 | 0.33 | 0 | 10 | 17 | 1.7 | 225
+row 19 : Jax | Jungle | 3 | 0.06 | 0.24 | 0.33 | 0.67 | 4 | 6 | 15 | 3.2 | 285
+row 20 : Jax | Top | 2 | 0.04 | 0.24 | 0.33 | 0.5 | 3 | 3 | 7 | 3.3 | 457
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data from the specified path
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv')
+
+# Identify the column with missing values (NaN)
+missing_column = 'PRate'
+
+# Impute missing values using mean imputation
+imputer = SimpleImputer(strategy='mean')
+df[missing_column] = imputer.fit_transform(df[[missing_column]]).flatten()
+
+# Save the output after imputation in CSV format to the specified path
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           0.081            0.02
+1           0.081            0.02
+2           0.081            0.02
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_1_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Aurelion Sol | Middle | 5 | 0.1 | 0.04 | 0.14 | 0.6 | 22 | 10 | 38 | 6.0 | 867
+row 2 : Azir | Middle | 25 | 0.49 | 0.2 | 0.69 | 0.44 | 64 | 70 | 130 | 2.8 | 702
+row 3 : Bard | Support | 2 | 0.04 | 0.12 | 0.16 | 0.5 | 0 | 5 | 13 | 2.6 | 181
+row 4 : Blitzcrank | Support | 1 | 0.02 | 0.08 | 0.1 | 0.0 | 0 | 6 | 3 | 0.5 | 153
+row 5 : Brand | Jungle | 2 | 0.04 | 0.0 | 0.04 | 0.5 | 1 | 4 | 9 | 2.5 | 721
+row 6 : Caitlyn | ADC | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 2 | 2 | 3 | 2.5 | 520
+row 7 : Camille | Support | 1 | 0.02 | 0.04 | 0.06 | 1.0 | 3 | 5 | 11 | 2.8 | 489
+row 8 : Corki | Middle | 4 | 0.08 | 0.0 | 0.08 | 0.0 | 6 | 13 | 12 | 1.4 | 883
+row 9 : Diana | Jungle | 1 | nan | 0.0 | 0.04 | 1.0 | 2 | 2 | 12 | 7.0 | 534
+row 10 : Diana | Middle | 1 | nan | 0.0 | 0.04 | 0.0 | 0 | 5 | 4 | 0.8 | 424
+row 11 : Dr. Mundo | Jungle | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 1 | 0 | 6 | 7.0 | 403
+row 12 : Draven | ADC | 8 | 0.16 | 0.0 | 0.16 | 0.63 | 42 | 26 | 44 | 3.3 | 600
+row 13 : Gnar | Top | 1 | nan | 0.0 | 0.02 | 1.0 | 2 | 5 | 8 | 2.0 | 414
+row 14 : Gragas | Top | 4 | 0.08 | 0.0 | 0.08 | 0.75 | 5 | 10 | 22 | 2.7 | 611
+row 15 : Heimerdinger | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 6 | 4 | 0.8 | 272
+row 16 : Hwei | Middle | 6 | 0.12 | 0.02 | 0.14 | 0.0 | 12 | 16 | 7 | 1.2 | 897
+row 17 : Irelia | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 4 | 1 | 0.3 | 409
+row 18 : Janna | Support | 3 | 0.06 | 0.0 | 0.06 | 0.33 | 0 | 10 | 17 | 1.7 | 225
+row 19 : Jax | Jungle | 3 | 0.06 | 0.24 | 0.33 | 0.67 | 4 | 6 | 15 | 3.2 | 285
+row 20 : Jax | Top | 2 | 0.04 | 0.24 | 0.33 | 0.5 | 3 | 3 | 7 | 3.3 | 457
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data from the specified path
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv')
+
+# Identify the column with missing values (NaN)
+missing_column = 'PRate'
+
+# Impute missing values using mean imputation
+imputer = SimpleImputer(strategy='mean')
+df[missing_column] = imputer.fit_transform(df[[missing_column]]).flatten()
+
+# Save the output after imputation in CSV format to the specified path
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           0.081            0.02
+1           0.081            0.02
+2           0.081            0.02
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_1.csv ######################
+Imputation Correct in round PRate LPLChampion_dirty_1.csv: 0
+Total in round PRate LPLChampion_dirty_1.csv: 3
+Accuracy in round PRate LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv
+csv file id: 2
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_2_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Jayce | Top | 1 | nan | 0.02 | 0.04 | 0.0 | 1 | 4 | 7 | 2.0 | 961
+row 2 : Jhin | ADC | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 3 | 3 | 1.0 | 570
+row 3 : Jinx | ADC | 12 | 0.24 | 0.08 | 0.31 | 0.42 | 63 | 28 | 61 | 4.4 | 742
+row 4 : K'Sante | Top | 10 | 0.2 | 0.16 | 0.35 | 0.4 | 21 | 30 | 40 | 2.0 | 416
+row 5 : Kai'Sa | ADC | 1 | 0.02 | 0.08 | 0.1 | 0.0 | 1 | 1 | 2 | 3.0 | 616
+row 6 : Kalista | ADC | 14 | 0.28 | 0.28 | 0.57 | 0.5 | 62 | 26 | 67 | 5.0 | 515
+row 7 : Kalista | Support | 1 | 0.02 | 0.28 | 0.57 | 0.0 | 3 | 9 | 13 | 1.8 | 590
+row 8 : Karma | Middle | 4 | 0.08 | 0.04 | 0.12 | 0.5 | 5 | 11 | 20 | 2.3 | 554
+row 9 : Kindred | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 5 | 4 | 14 | 4.8 | 492
+row 10 : LeBlanc | Middle | 2 | 0.04 | 0.14 | 0.18 | 1.0 | 9 | 2 | 21 | 15.0 | 709
+row 11 : Lee Sin | Jungle | 12 | 0.24 | 0.14 | 0.37 | 0.25 | 33 | 40 | 50 | 2.1 | 310
+row 12 : Leona | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 3 | 8 | 3.0 | 153
+row 13 : Lucian | ADC | 11 | nan | 0.33 | 0.55 | 0.55 | 32 | 27 | 45 | 2.9 | 841
+row 14 : Lulu | Support | 3 | 0.06 | 0.0 | 0.06 | 0.33 | 1 | 7 | 30 | 4.4 | 216
+row 15 : Lux | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 2 | 2 | 1.0 | 212
+row 16 : Maokai | Jungle | 12 | nan | 0.33 | 0.57 | 0.75 | 11 | 23 | 143 | 6.7 | 355
+row 17 : Milio | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 2 | 0 | 0.5 | 87
+row 18 : Nami | Support | 11 | nan | 0.0 | 0.22 | 0.55 | 6 | 31 | 95 | 3.3 | 253
+row 19 : Nasus | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 3 | 2 | 3 | 3.0 | 385
+row 20 : Nautilus | Support | 15 | 0.29 | 0.65 | 0.94 | 0.4 | 9 | 49 | 120 | 2.6 | 147
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv')
+
+# Identify the column with missing values
+missing_column = 'PRate'
+
+# Impute missing values using mean imputation
+imputer = SimpleImputer(strategy='mean')
+df[missing_column] = imputer.fit_transform(df[[missing_column]]).flatten()
+
+# Save the output after imputation to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_2_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           0.099           0.020
+1           0.099           0.216
+2           0.099           0.235
+3           0.099           0.216
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_2_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Jayce | Top | 1 | nan | 0.02 | 0.04 | 0.0 | 1 | 4 | 7 | 2.0 | 961
+row 2 : Jhin | ADC | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 3 | 3 | 1.0 | 570
+row 3 : Jinx | ADC | 12 | 0.24 | 0.08 | 0.31 | 0.42 | 63 | 28 | 61 | 4.4 | 742
+row 4 : K'Sante | Top | 10 | 0.2 | 0.16 | 0.35 | 0.4 | 21 | 30 | 40 | 2.0 | 416
+row 5 : Kai'Sa | ADC | 1 | 0.02 | 0.08 | 0.1 | 0.0 | 1 | 1 | 2 | 3.0 | 616
+row 6 : Kalista | ADC | 14 | 0.28 | 0.28 | 0.57 | 0.5 | 62 | 26 | 67 | 5.0 | 515
+row 7 : Kalista | Support | 1 | 0.02 | 0.28 | 0.57 | 0.0 | 3 | 9 | 13 | 1.8 | 590
+row 8 : Karma | Middle | 4 | 0.08 | 0.04 | 0.12 | 0.5 | 5 | 11 | 20 | 2.3 | 554
+row 9 : Kindred | Jungle | 2 | 0.04 | 0.08 | 0.12 | 0.5 | 5 | 4 | 14 | 4.8 | 492
+row 10 : LeBlanc | Middle | 2 | 0.04 | 0.14 | 0.18 | 1.0 | 9 | 2 | 21 | 15.0 | 709
+row 11 : Lee Sin | Jungle | 12 | 0.24 | 0.14 | 0.37 | 0.25 | 33 | 40 | 50 | 2.1 | 310
+row 12 : Leona | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 3 | 8 | 3.0 | 153
+row 13 : Lucian | ADC | 11 | nan | 0.33 | 0.55 | 0.55 | 32 | 27 | 45 | 2.9 | 841
+row 14 : Lulu | Support | 3 | 0.06 | 0.0 | 0.06 | 0.33 | 1 | 7 | 30 | 4.4 | 216
+row 15 : Lux | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 2 | 2 | 1.0 | 212
+row 16 : Maokai | Jungle | 12 | nan | 0.33 | 0.57 | 0.75 | 11 | 23 | 143 | 6.7 | 355
+row 17 : Milio | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 2 | 0 | 0.5 | 87
+row 18 : Nami | Support | 11 | nan | 0.0 | 0.22 | 0.55 | 6 | 31 | 95 | 3.3 | 253
+row 19 : Nasus | Top | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 3 | 2 | 3 | 3.0 | 385
+row 20 : Nautilus | Support | 15 | 0.29 | 0.65 | 0.94 | 0.4 | 9 | 49 | 120 | 2.6 | 147
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv')
+
+# Identify the column with missing values
+missing_column = 'PRate'
+
+# Impute missing values using mean imputation
+imputer = SimpleImputer(strategy='mean')
+df[missing_column] = imputer.fit_transform(df[[missing_column]]).flatten()
+
+# Save the output after imputation to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_2_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           0.099           0.020
+1           0.099           0.216
+2           0.099           0.235
+3           0.099           0.216
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_2.csv ######################
+Imputation Correct in round PRate LPLChampion_dirty_2.csv: 0
+Total in round PRate LPLChampion_dirty_2.csv: 7
+Accuracy in round PRate LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv
+csv file id: 3
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_3_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Neeko | Middle | 2 | 0.04 | 0.37 | 0.49 | 0.5 | 3 | 5 | 16 | 3.8 | 626
+row 2 : Neeko | Support | 4 | 0.08 | 0.37 | 0.49 | 0.75 | 4 | 6 | 27 | 5.2 | 393
+row 3 : Nidalee | Jungle | 2 | nan | 0.02 | 0.06 | 1.0 | 8 | 1 | 13 | 21.0 | 439
+row 4 : Nocturne | Jungle | 7 | 0.14 | 0.12 | 0.26 | 0.71 | 17 | 12 | 50 | 5.6 | 277
+row 5 : Orianna | Middle | 2 | 0.04 | 0.02 | 0.06 | 1.0 | 12 | 4 | 21 | 8.3 | 873
+row 6 : Ornn | Support | 1 | 0.02 | 0.0 | 0.12 | 1.0 | 3 | 2 | 12 | 7.5 | 339
+row 7 : Ornn | Top | 5 | 0.1 | 0.0 | 0.12 | 0.4 | 2 | 11 | 39 | 3.7 | 531
+row 8 : Poppy | Jungle | 5 | nan | 0.33 | 0.45 | 0.4 | 10 | 13 | 26 | 2.8 | 241
+row 9 : Poppy | Top | 1 | nan | 0.33 | 0.45 | 0.0 | 2 | 5 | 5 | 1.4 | 741
+row 10 : Pyke | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 3 | 5 | 2.0 | 125
+row 11 : Quinn | Top | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 1 | 4 | 0 | 0.3 | 609
+row 12 : Rakan | Support | 18 | 0.35 | 0.24 | 0.59 | 0.78 | 9 | 36 | 176 | 5.1 | 135
+row 13 : Rek'Sai | Jungle | 1 | 0.02 | 0.37 | 0.86 | 0.0 | 4 | 5 | 6 | 2.0 | 301
+row 14 : Rek'Sai | Top | 24 | 0.47 | 0.37 | 0.86 | 0.63 | 54 | 50 | 132 | 3.7 | 473
+row 15 : Rell | Jungle | 5 | nan | 0.0 | 0.2 | 0.2 | 3 | 24 | 27 | 1.3 | 166
+row 16 : Rell | Support | 5 | nan | 0.0 | 0.2 | 0.2 | 6 | 23 | 36 | 1.8 | 112
+row 17 : Renata Glasc | Support | 5 | 0.1 | 0.22 | 0.31 | 0.4 | 3 | 8 | 47 | 6.3 | 207
+row 18 : Renekton | Top | 19 | 0.37 | 0.14 | 0.51 | 0.47 | 32 | 47 | 72 | 2.2 | 497
+row 19 : Rengar | Jungle | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 2 | 4 | 2 | 1.0 | 182
+row 20 : Rumble | Support | 5 | 0.1 | 0.71 | 0.94 | 0.6 | 17 | 14 | 44 | 4.4 | 488
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1))
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_3_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_3_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           0.126           0.039
+1           0.126           0.098
+2           0.126           0.020
+3           0.126           0.098
+4           0.126           0.098
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_3_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Neeko | Middle | 2 | 0.04 | 0.37 | 0.49 | 0.5 | 3 | 5 | 16 | 3.8 | 626
+row 2 : Neeko | Support | 4 | 0.08 | 0.37 | 0.49 | 0.75 | 4 | 6 | 27 | 5.2 | 393
+row 3 : Nidalee | Jungle | 2 | nan | 0.02 | 0.06 | 1.0 | 8 | 1 | 13 | 21.0 | 439
+row 4 : Nocturne | Jungle | 7 | 0.14 | 0.12 | 0.26 | 0.71 | 17 | 12 | 50 | 5.6 | 277
+row 5 : Orianna | Middle | 2 | 0.04 | 0.02 | 0.06 | 1.0 | 12 | 4 | 21 | 8.3 | 873
+row 6 : Ornn | Support | 1 | 0.02 | 0.0 | 0.12 | 1.0 | 3 | 2 | 12 | 7.5 | 339
+row 7 : Ornn | Top | 5 | 0.1 | 0.0 | 0.12 | 0.4 | 2 | 11 | 39 | 3.7 | 531
+row 8 : Poppy | Jungle | 5 | nan | 0.33 | 0.45 | 0.4 | 10 | 13 | 26 | 2.8 | 241
+row 9 : Poppy | Top | 1 | nan | 0.33 | 0.45 | 0.0 | 2 | 5 | 5 | 1.4 | 741
+row 10 : Pyke | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 3 | 5 | 2.0 | 125
+row 11 : Quinn | Top | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 1 | 4 | 0 | 0.3 | 609
+row 12 : Rakan | Support | 18 | 0.35 | 0.24 | 0.59 | 0.78 | 9 | 36 | 176 | 5.1 | 135
+row 13 : Rek'Sai | Jungle | 1 | 0.02 | 0.37 | 0.86 | 0.0 | 4 | 5 | 6 | 2.0 | 301
+row 14 : Rek'Sai | Top | 24 | 0.47 | 0.37 | 0.86 | 0.63 | 54 | 50 | 132 | 3.7 | 473
+row 15 : Rell | Jungle | 5 | nan | 0.0 | 0.2 | 0.2 | 3 | 24 | 27 | 1.3 | 166
+row 16 : Rell | Support | 5 | nan | 0.0 | 0.2 | 0.2 | 6 | 23 | 36 | 1.8 | 112
+row 17 : Renata Glasc | Support | 5 | 0.1 | 0.22 | 0.31 | 0.4 | 3 | 8 | 47 | 6.3 | 207
+row 18 : Renekton | Top | 19 | 0.37 | 0.14 | 0.51 | 0.47 | 32 | 47 | 72 | 2.2 | 497
+row 19 : Rengar | Jungle | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 2 | 4 | 2 | 1.0 | 182
+row 20 : Rumble | Support | 5 | 0.1 | 0.71 | 0.94 | 0.6 | 17 | 14 | 44 | 4.4 | 488
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1))
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_3_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_3_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           0.126           0.039
+1           0.126           0.098
+2           0.126           0.020
+3           0.126           0.098
+4           0.126           0.098
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_3.csv ######################
+Imputation Correct in round PRate LPLChampion_dirty_3.csv: 0
+Total in round PRate LPLChampion_dirty_3.csv: 12
+Accuracy in round PRate LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv
+csv file id: 4
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_4_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Rumble | Top | 7 | 0.14 | 0.71 | 0.94 | 0.43 | 24 | 19 | 28 | 2.7 | 791
+row 2 : Sejuani | Jungle | 9 | 0.18 | 0.12 | 0.29 | 0.56 | 15 | 15 | 68 | 5.5 | 241
+row 3 : Senna | ADC | 6 | 0.12 | 0.26 | 0.37 | 0.67 | 24 | 8 | 62 | 10.8 | 628
+row 4 : Syndra | Middle | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 5 | 2 | 8 | 6.5 | 655
+row 5 : Tahm Kench | Support | 6 | 0.12 | 0.04 | 0.16 | 0.33 | 5 | 12 | 41 | 3.8 | 158
+row 6 : Taliyah | Middle | 21 | 0.41 | 0.33 | 0.74 | 0.43 | 51 | 54 | 119 | 3.1 | 630
+row 7 : Thresh | Support | 4 | 0.08 | 0.02 | 0.1 | 0.5 | 3 | 9 | 46 | 5.4 | 172
+row 8 : Tristana | ADC | 3 | 0.06 | 0.33 | 0.61 | 0.67 | 15 | 5 | 19 | 6.8 | 785
+row 9 : Tristana | Middle | 11 | nan | 0.33 | 0.61 | 0.82 | 66 | 16 | 30 | 6.0 | 656
+row 10 : Trundle | Jungle | 2 | 0.04 | 0.0 | 0.04 | 0.5 | 1 | 3 | 12 | 4.3 | 170
+row 11 : Twisted Fate | Top | 7 | 0.14 | 0.24 | 0.39 | 0.57 | 29 | 17 | 28 | 3.4 | 553
+row 12 : Twitch | ADC | 1 | 0.02 | 0.04 | 0.06 | 0.0 | 0 | 4 | 3 | 0.8 | 597
+row 13 : Udyr | Top | 7 | 0.14 | 0.08 | 0.22 | 0.43 | 20 | 17 | 44 | 3.8 | 602
+row 14 : Urgot | Top | 3 | 0.06 | 0.02 | 0.08 | 0.67 | 13 | 4 | 15 | 7.0 | 771
+row 15 : Varus | ADC | 18 | 0.35 | 0.53 | 0.9 | 0.5 | 78 | 48 | 85 | 3.4 | 675
+row 16 : Varus | Top | 1 | 0.02 | 0.53 | 0.9 | 0.0 | 2 | 3 | 1 | 1.0 | 657
+row 17 : Veigar | Middle | 3 | 0.06 | 0.02 | 0.08 | 0.33 | 6 | 5 | 14 | 4.0 | 493
+row 18 : Vi | Jungle | 15 | 0.29 | 0.49 | 0.78 | 0.47 | 29 | 45 | 94 | 2.7 | 274
+row 19 : Viego | Jungle | 4 | 0.08 | 0.14 | 0.22 | 0.25 | 9 | 13 | 16 | 1.9 | 303
+row 20 : Volibear | Jungle | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 3 | 6 | 2.3 | 204
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1))
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           0.123           0.216
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_4_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Rumble | Top | 7 | 0.14 | 0.71 | 0.94 | 0.43 | 24 | 19 | 28 | 2.7 | 791
+row 2 : Sejuani | Jungle | 9 | 0.18 | 0.12 | 0.29 | 0.56 | 15 | 15 | 68 | 5.5 | 241
+row 3 : Senna | ADC | 6 | 0.12 | 0.26 | 0.37 | 0.67 | 24 | 8 | 62 | 10.8 | 628
+row 4 : Syndra | Middle | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 5 | 2 | 8 | 6.5 | 655
+row 5 : Tahm Kench | Support | 6 | 0.12 | 0.04 | 0.16 | 0.33 | 5 | 12 | 41 | 3.8 | 158
+row 6 : Taliyah | Middle | 21 | 0.41 | 0.33 | 0.74 | 0.43 | 51 | 54 | 119 | 3.1 | 630
+row 7 : Thresh | Support | 4 | 0.08 | 0.02 | 0.1 | 0.5 | 3 | 9 | 46 | 5.4 | 172
+row 8 : Tristana | ADC | 3 | 0.06 | 0.33 | 0.61 | 0.67 | 15 | 5 | 19 | 6.8 | 785
+row 9 : Tristana | Middle | 11 | nan | 0.33 | 0.61 | 0.82 | 66 | 16 | 30 | 6.0 | 656
+row 10 : Trundle | Jungle | 2 | 0.04 | 0.0 | 0.04 | 0.5 | 1 | 3 | 12 | 4.3 | 170
+row 11 : Twisted Fate | Top | 7 | 0.14 | 0.24 | 0.39 | 0.57 | 29 | 17 | 28 | 3.4 | 553
+row 12 : Twitch | ADC | 1 | 0.02 | 0.04 | 0.06 | 0.0 | 0 | 4 | 3 | 0.8 | 597
+row 13 : Udyr | Top | 7 | 0.14 | 0.08 | 0.22 | 0.43 | 20 | 17 | 44 | 3.8 | 602
+row 14 : Urgot | Top | 3 | 0.06 | 0.02 | 0.08 | 0.67 | 13 | 4 | 15 | 7.0 | 771
+row 15 : Varus | ADC | 18 | 0.35 | 0.53 | 0.9 | 0.5 | 78 | 48 | 85 | 3.4 | 675
+row 16 : Varus | Top | 1 | 0.02 | 0.53 | 0.9 | 0.0 | 2 | 3 | 1 | 1.0 | 657
+row 17 : Veigar | Middle | 3 | 0.06 | 0.02 | 0.08 | 0.33 | 6 | 5 | 14 | 4.0 | 493
+row 18 : Vi | Jungle | 15 | 0.29 | 0.49 | 0.78 | 0.47 | 29 | 45 | 94 | 2.7 | 274
+row 19 : Viego | Jungle | 4 | 0.08 | 0.14 | 0.22 | 0.25 | 9 | 13 | 16 | 1.9 | 303
+row 20 : Volibear | Jungle | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 1 | 3 | 6 | 2.3 | 204
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1))
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           0.123           0.216
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_4.csv ######################
+Imputation Correct in round PRate LPLChampion_dirty_4.csv: 0
+Total in round PRate LPLChampion_dirty_4.csv: 13
+Accuracy in round PRate LPLChampion_dirty_4.csv: 0.0
+###################### Now runing LPLChampion_dirty_5.csv ######################
+./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv
+csv file id: 5
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_5_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Wukong | Jungle | 6 | 0.12 | 0.04 | 0.16 | 0.67 | 24 | 13 | 48 | 5.5 | 365
+row 2 : Xayah | ADC | 2 | 0.04 | 0.02 | 0.06 | 1.0 | 3 | 0 | 15 | 18.0 | 783
+row 3 : Xin Zhao | Jungle | 11 | nan | 0.31 | 0.53 | 0.45 | 22 | 28 | 77 | 3.5 | 358
+row 4 : Yasuo | Middle | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 5 | 1 | 8 | 13.0 | 518
+row 5 : Yone | Middle | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 2 | 2 | 1 | 1.5 | 514
+row 6 : Yuumi | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 2 | 3 | 1.5 | 226
+row 7 : Zeri | ADC | 23 | 0.45 | 0.1 | 0.55 | 0.48 | 87 | 60 | 94 | 3.0 | 633
+row 8 : Aatrox | Top | 108 | 0.33 | 0.09 | 0.42 | 0.48 | 335 | 295 | 423 | 2.6 | 540
+row 9 : Ahri | Middle | 65 | 0.2 | 0.07 | 0.27 | 0.51 | 254 | 114 | 414 | 5.9 | 605
+row 10 : Akali | Middle | 34 | 0.1 | 0.17 | 0.27 | 0.41 | 164 | 84 | 103 | 3.2 | 523
+row 11 : Alistar | Support | 33 | 0.1 | 0.06 | 0.16 | 0.52 | 15 | 136 | 323 | 2.5 | 126
+row 12 : Amumu | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 5 | 1.0 | 135
+row 13 : Annie | Middle | 11 | 0.03 | 0.02 | 0.05 | 0.55 | 29 | 34 | 103 | 3.9 | 583
+row 14 : Aphelios | ADC | 27 | 0.08 | 0.03 | 0.12 | 0.26 | 65 | 80 | 76 | 1.8 | 627
+row 15 : Ashe | ADC | 2 | nan | 0.6 | 0.69 | 1.0 | 10 | 3 | 21 | 10.3 | 640
+row 16 : Ashe | Support | 27 | 0.08 | 0.6 | 0.69 | 0.41 | 23 | 84 | 238 | 3.1 | 386
+row 17 : Aurelion Sol | Middle | 4 | nan | 0.01 | 0.02 | 0.5 | 27 | 5 | 17 | 8.8 | 839
+row 18 : Azir | Middle | 101 | 0.31 | 0.24 | 0.55 | 0.52 | 318 | 219 | 480 | 3.6 | 668
+row 19 : Bard | Support | 12 | nan | 0.03 | 0.07 | 0.58 | 4 | 20 | 133 | 6.9 | 195
+row 20 : Bel'Veth | Jungle | 2 | 0.01 | 0.01 | 0.01 | 0.5 | 7 | 6 | 18 | 4.2 | 324
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1))
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           0.121           0.216
+1           0.121           0.006
+2           0.121           0.012
+3           0.121           0.037
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_5_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Wukong | Jungle | 6 | 0.12 | 0.04 | 0.16 | 0.67 | 24 | 13 | 48 | 5.5 | 365
+row 2 : Xayah | ADC | 2 | 0.04 | 0.02 | 0.06 | 1.0 | 3 | 0 | 15 | 18.0 | 783
+row 3 : Xin Zhao | Jungle | 11 | nan | 0.31 | 0.53 | 0.45 | 22 | 28 | 77 | 3.5 | 358
+row 4 : Yasuo | Middle | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 5 | 1 | 8 | 13.0 | 518
+row 5 : Yone | Middle | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 2 | 2 | 1 | 1.5 | 514
+row 6 : Yuumi | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 2 | 3 | 1.5 | 226
+row 7 : Zeri | ADC | 23 | 0.45 | 0.1 | 0.55 | 0.48 | 87 | 60 | 94 | 3.0 | 633
+row 8 : Aatrox | Top | 108 | 0.33 | 0.09 | 0.42 | 0.48 | 335 | 295 | 423 | 2.6 | 540
+row 9 : Ahri | Middle | 65 | 0.2 | 0.07 | 0.27 | 0.51 | 254 | 114 | 414 | 5.9 | 605
+row 10 : Akali | Middle | 34 | 0.1 | 0.17 | 0.27 | 0.41 | 164 | 84 | 103 | 3.2 | 523
+row 11 : Alistar | Support | 33 | 0.1 | 0.06 | 0.16 | 0.52 | 15 | 136 | 323 | 2.5 | 126
+row 12 : Amumu | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 5 | 5 | 1.0 | 135
+row 13 : Annie | Middle | 11 | 0.03 | 0.02 | 0.05 | 0.55 | 29 | 34 | 103 | 3.9 | 583
+row 14 : Aphelios | ADC | 27 | 0.08 | 0.03 | 0.12 | 0.26 | 65 | 80 | 76 | 1.8 | 627
+row 15 : Ashe | ADC | 2 | nan | 0.6 | 0.69 | 1.0 | 10 | 3 | 21 | 10.3 | 640
+row 16 : Ashe | Support | 27 | 0.08 | 0.6 | 0.69 | 0.41 | 23 | 84 | 238 | 3.1 | 386
+row 17 : Aurelion Sol | Middle | 4 | nan | 0.01 | 0.02 | 0.5 | 27 | 5 | 17 | 8.8 | 839
+row 18 : Azir | Middle | 101 | 0.31 | 0.24 | 0.55 | 0.52 | 318 | 219 | 480 | 3.6 | 668
+row 19 : Bard | Support | 12 | nan | 0.03 | 0.07 | 0.58 | 4 | 20 | 133 | 6.9 | 195
+row 20 : Bel'Veth | Jungle | 2 | 0.01 | 0.01 | 0.01 | 0.5 | 7 | 6 | 18 | 4.2 | 324
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1))
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           0.121           0.216
+1           0.121           0.006
+2           0.121           0.012
+3           0.121           0.037
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_5.csv ######################
+Imputation Correct in round PRate LPLChampion_dirty_5.csv: 0
+Total in round PRate LPLChampion_dirty_5.csv: 17
+Accuracy in round PRate LPLChampion_dirty_5.csv: 0.0
+###################### Now runing LPLChampion_dirty_6.csv ######################
+./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv
+csv file id: 6
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_6_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Blitzcrank | Support | 7 | 0.02 | 0.02 | 0.04 | 0.57 | 5 | 23 | 73 | 3.4 | 183
+row 2 : Brand | Jungle | 21 | nan | 0.08 | 0.14 | 0.48 | 70 | 73 | 132 | 2.8 | 667
+row 3 : Braum | Support | 9 | 0.03 | 0.02 | 0.05 | 0.44 | 4 | 29 | 88 | 3.2 | 153
+row 4 : Caitlyn | ADC | 9 | 0.03 | 0.02 | 0.05 | 0.22 | 19 | 20 | 25 | 2.2 | 664
+row 5 : Camille | Support | 1 | 0.0 | 0.02 | 0.06 | 0.0 | 0 | 6 | 3 | 0.5 | 244
+row 6 : Camille | Top | 12 | 0.04 | 0.02 | 0.06 | 0.5 | 39 | 34 | 39 | 2.3 | 520
+row 7 : Corki | Middle | 28 | 0.09 | 0.04 | 0.13 | 0.21 | 81 | 55 | 95 | 3.2 | 782
+row 8 : Darius | Top | 8 | 0.02 | 0.05 | 0.07 | 0.75 | 32 | 23 | 33 | 2.8 | 462
+row 9 : Diana | Jungle | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 8 | 2 | 7 | 7.5 | 479
+row 10 : Dr. Mundo | Jungle | 3 | 0.01 | 0.0 | 0.01 | 0.67 | 4 | 9 | 19 | 2.6 | 347
+row 11 : Draven | ADC | 17 | 0.05 | 0.1 | 0.15 | 0.47 | 88 | 48 | 76 | 3.4 | 534
+row 12 : Ezreal | ADC | 20 | nan | 0.04 | 0.11 | 0.35 | 51 | 49 | 94 | 3.0 | 729
+row 13 : Ezreal | Support | 2 | 0.01 | 0.04 | 0.11 | 1.0 | 6 | 5 | 30 | 7.2 | 546
+row 14 : Fiora | Top | 4 | 0.01 | 0.01 | 0.02 | 0.5 | 6 | 15 | 9 | 1.0 | 569
+row 15 : Gangplank | Top | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 0 | 4 | 2 | 0.5 | 774
+row 16 : Gnar | Top | 34 | 0.1 | 0.07 | 0.18 | 0.56 | 67 | 101 | 144 | 2.1 | 589
+row 17 : Gragas | Top | 5 | 0.02 | 0.01 | 0.02 | 0.4 | 8 | 12 | 28 | 3.0 | 636
+row 18 : Graves | Jungle | 30 | 0.09 | 0.07 | 0.16 | 0.53 | 123 | 72 | 171 | 4.1 | 525
+row 19 : Gwen | Top | 10 | 0.03 | 0.01 | 0.04 | 0.4 | 33 | 28 | 25 | 2.1 | 617
+row 20 : Heimerdinger | Support | 7 | 0.02 | 0.01 | 0.03 | 0.71 | 11 | 22 | 52 | 2.9 | 394
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv')
+
+# Identify the column with missing values
+missing_column = 'PRate'
+
+# Impute missing values using mean imputation
+imputer = SimpleImputer(strategy='mean')
+df[missing_column] = imputer.fit_transform(df[[missing_column]]).flatten()
+
+# Save the output after imputation to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_6_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_6_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0           0.032           0.065
+1           0.032           0.062
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_6_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Blitzcrank | Support | 7 | 0.02 | 0.02 | 0.04 | 0.57 | 5 | 23 | 73 | 3.4 | 183
+row 2 : Brand | Jungle | 21 | nan | 0.08 | 0.14 | 0.48 | 70 | 73 | 132 | 2.8 | 667
+row 3 : Braum | Support | 9 | 0.03 | 0.02 | 0.05 | 0.44 | 4 | 29 | 88 | 3.2 | 153
+row 4 : Caitlyn | ADC | 9 | 0.03 | 0.02 | 0.05 | 0.22 | 19 | 20 | 25 | 2.2 | 664
+row 5 : Camille | Support | 1 | 0.0 | 0.02 | 0.06 | 0.0 | 0 | 6 | 3 | 0.5 | 244
+row 6 : Camille | Top | 12 | 0.04 | 0.02 | 0.06 | 0.5 | 39 | 34 | 39 | 2.3 | 520
+row 7 : Corki | Middle | 28 | 0.09 | 0.04 | 0.13 | 0.21 | 81 | 55 | 95 | 3.2 | 782
+row 8 : Darius | Top | 8 | 0.02 | 0.05 | 0.07 | 0.75 | 32 | 23 | 33 | 2.8 | 462
+row 9 : Diana | Jungle | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 8 | 2 | 7 | 7.5 | 479
+row 10 : Dr. Mundo | Jungle | 3 | 0.01 | 0.0 | 0.01 | 0.67 | 4 | 9 | 19 | 2.6 | 347
+row 11 : Draven | ADC | 17 | 0.05 | 0.1 | 0.15 | 0.47 | 88 | 48 | 76 | 3.4 | 534
+row 12 : Ezreal | ADC | 20 | nan | 0.04 | 0.11 | 0.35 | 51 | 49 | 94 | 3.0 | 729
+row 13 : Ezreal | Support | 2 | 0.01 | 0.04 | 0.11 | 1.0 | 6 | 5 | 30 | 7.2 | 546
+row 14 : Fiora | Top | 4 | 0.01 | 0.01 | 0.02 | 0.5 | 6 | 15 | 9 | 1.0 | 569
+row 15 : Gangplank | Top | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 0 | 4 | 2 | 0.5 | 774
+row 16 : Gnar | Top | 34 | 0.1 | 0.07 | 0.18 | 0.56 | 67 | 101 | 144 | 2.1 | 589
+row 17 : Gragas | Top | 5 | 0.02 | 0.01 | 0.02 | 0.4 | 8 | 12 | 28 | 3.0 | 636
+row 18 : Graves | Jungle | 30 | 0.09 | 0.07 | 0.16 | 0.53 | 123 | 72 | 171 | 4.1 | 525
+row 19 : Gwen | Top | 10 | 0.03 | 0.01 | 0.04 | 0.4 | 33 | 28 | 25 | 2.1 | 617
+row 20 : Heimerdinger | Support | 7 | 0.02 | 0.01 | 0.03 | 0.71 | 11 | 22 | 52 | 2.9 | 394
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv')
+
+# Identify the column with missing values
+missing_column = 'PRate'
+
+# Impute missing values using mean imputation
+imputer = SimpleImputer(strategy='mean')
+df[missing_column] = imputer.fit_transform(df[[missing_column]]).flatten()
+
+# Save the output after imputation to a CSV file
+df.to_csv('./result/LPLChampion/result_PRate/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_6_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRate/code_unsketch/LPLChampion_dirty_6_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0           0.032           0.065
+1           0.032           0.062
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRate ./dataset/LPLChampion/PRate/dirty_data/LPLChampion_dirty_6.csv ######################
+Imputation Correct in round PRate LPLChampion_dirty_6.csv: 0
+Total in round PRate LPLChampion_dirty_6.csv: 19
+Accuracy in round PRate LPLChampion_dirty_6.csv: 0.0
+All Imputation Correct in PRate: 0
+All Total in PRate: 19
+All Accuracy in PRate : 0.0
+CSV files with errors in PRate :
+  File number in PRate : 1
+  File number in PRate : 2
+  File number in PRate : 3
+  File number in PRate : 4
+  File number in PRate : 5
+  File number in PRate : 6
+******************************************* Now runing PRateplusBRate *******************************************
+./result/LPLChampion/result_PRateplusBRate
+###################### Now runing LPLChampion_dirty_1.csv ######################
+./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv
+csv file id: 1
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_1_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Jhin | ADC | 9 | 0.03 | 0.01 | 0.03 | 0.44 | 28 | 18 | 36 | 3.6 | 461
+row 2 : Jinx | ADC | 15 | 0.05 | 0.01 | 0.06 | 0.47 | 85 | 34 | 65 | 4.4 | 719
+row 3 : K'Sante | Top | 184 | 0.57 | 0.22 | 0.78 | 0.56 | 419 | 366 | 948 | 3.7 | 428
+row 4 : Kai'Sa | ADC | 22 | 0.07 | 0.04 | 0.11 | 0.41 | 118 | 56 | 84 | 3.6 | 591
+row 5 : Kalista | ADC | 68 | 0.21 | 0.61 | 0.82 | 0.47 | 252 | 184 | 279 | 2.9 | 474
+row 6 : Karma | Middle | 85 | 0.26 | 0.4 | 0.67 | 0.61 | 199 | 177 | 644 | 4.8 | 680
+row 7 : Karma | Support | 3 | 0.01 | 0.4 | nan | 0.33 | 3 | 4 | 12 | 3.8 | 290
+row 8 : Kennen | Top | 4 | 0.01 | 0.0 | nan | 1.0 | 8 | 8 | 31 | 4.9 | 675
+row 9 : Kha'Zix | Jungle | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 2 | 1 | 1 | 3.0 | 270
+row 10 : Kindred | Jungle | 19 | 0.06 | 0.08 | nan | 0.68 | 99 | 51 | 116 | 4.2 | 507
+row 11 : LeBlanc | Middle | 18 | 0.06 | 0.22 | 0.28 | 0.56 | 56 | 18 | 68 | 6.9 | 727
+row 12 : Lee Sin | Jungle | 79 | 0.24 | 0.16 | 0.4 | 0.52 | 254 | 194 | 553 | 4.2 | 347
+row 13 : Leona | Support | 1 | 0.0 | 0.01 | 0.01 | 1.0 | 1 | 7 | 19 | 2.9 | 202
+row 14 : Lillia | Jungle | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 4 | 4 | 6 | 2.5 | 342
+row 15 : Lillia | Top | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 1 | 4 | 4 | 1.3 | 421
+row 16 : Lissandra | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 1 | 4 | 2 | 0.8 | 190
+row 17 : Lucian | ADC | 78 | 0.24 | 0.45 | 0.69 | 0.59 | 285 | 152 | 331 | 4.1 | 722
+row 18 : Lulu | Support | 11 | 0.03 | 0.01 | 0.04 | 0.36 | 4 | 22 | 74 | 3.5 | 173
+row 19 : Lux | Support | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 2 | 4 | 21 | 5.8 | 250
+row 20 : Malphite | Top | 2 | 0.01 | 0.0 | nan | 0.5 | 2 | 10 | 13 | 1.5 | 484
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           0.246           0.667
+1           0.246           0.015
+2           0.246           0.139
+3           0.246           0.006
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_1_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Jhin | ADC | 9 | 0.03 | 0.01 | 0.03 | 0.44 | 28 | 18 | 36 | 3.6 | 461
+row 2 : Jinx | ADC | 15 | 0.05 | 0.01 | 0.06 | 0.47 | 85 | 34 | 65 | 4.4 | 719
+row 3 : K'Sante | Top | 184 | 0.57 | 0.22 | 0.78 | 0.56 | 419 | 366 | 948 | 3.7 | 428
+row 4 : Kai'Sa | ADC | 22 | 0.07 | 0.04 | 0.11 | 0.41 | 118 | 56 | 84 | 3.6 | 591
+row 5 : Kalista | ADC | 68 | 0.21 | 0.61 | 0.82 | 0.47 | 252 | 184 | 279 | 2.9 | 474
+row 6 : Karma | Middle | 85 | 0.26 | 0.4 | 0.67 | 0.61 | 199 | 177 | 644 | 4.8 | 680
+row 7 : Karma | Support | 3 | 0.01 | 0.4 | nan | 0.33 | 3 | 4 | 12 | 3.8 | 290
+row 8 : Kennen | Top | 4 | 0.01 | 0.0 | nan | 1.0 | 8 | 8 | 31 | 4.9 | 675
+row 9 : Kha'Zix | Jungle | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 2 | 1 | 1 | 3.0 | 270
+row 10 : Kindred | Jungle | 19 | 0.06 | 0.08 | nan | 0.68 | 99 | 51 | 116 | 4.2 | 507
+row 11 : LeBlanc | Middle | 18 | 0.06 | 0.22 | 0.28 | 0.56 | 56 | 18 | 68 | 6.9 | 727
+row 12 : Lee Sin | Jungle | 79 | 0.24 | 0.16 | 0.4 | 0.52 | 254 | 194 | 553 | 4.2 | 347
+row 13 : Leona | Support | 1 | 0.0 | 0.01 | 0.01 | 1.0 | 1 | 7 | 19 | 2.9 | 202
+row 14 : Lillia | Jungle | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 4 | 4 | 6 | 2.5 | 342
+row 15 : Lillia | Top | 1 | 0.0 | 0.0 | 0.01 | 0.0 | 1 | 4 | 4 | 1.3 | 421
+row 16 : Lissandra | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 1 | 4 | 2 | 0.8 | 190
+row 17 : Lucian | ADC | 78 | 0.24 | 0.45 | 0.69 | 0.59 | 285 | 152 | 331 | 4.1 | 722
+row 18 : Lulu | Support | 11 | 0.03 | 0.01 | 0.04 | 0.36 | 4 | 22 | 74 | 3.5 | 173
+row 19 : Lux | Support | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 2 | 4 | 21 | 5.8 | 250
+row 20 : Malphite | Top | 2 | 0.01 | 0.0 | nan | 0.5 | 2 | 10 | 13 | 1.5 | 484
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           0.246           0.667
+1           0.246           0.015
+2           0.246           0.139
+3           0.246           0.006
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_1.csv ######################
+Imputation Correct in round PRateplusBRate LPLChampion_dirty_1.csv: 0
+Total in round PRateplusBRate LPLChampion_dirty_1.csv: 4
+Accuracy in round PRateplusBRate LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv
+csv file id: 2
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_2_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Maokai | Jungle | 57 | 0.18 | 0.21 | 0.5 | 0.56 | 65 | 137 | 419 | 3.5 | 330
+row 2 : Maokai | Support | 38 | 0.12 | 0.21 | 0.5 | 0.45 | 25 | 148 | 277 | 2.0 | 257
+row 3 : Milio | Support | 65 | 0.2 | 0.09 | 0.29 | 0.38 | 20 | 103 | 494 | 5.0 | 112
+row 4 : Miss Fortune | ADC | 4 | 0.01 | 0.01 | 0.02 | 0.75 | 23 | 2 | 15 | 19.0 | 569
+row 5 : Nami | Support | 43 | 0.13 | 0.0 | 0.13 | 0.67 | 20 | 66 | 397 | 6.3 | 234
+row 6 : Nautilus | Support | 125 | 0.39 | 0.31 | 0.69 | 0.55 | 86 | 450 | 1084 | 2.6 | 169
+row 7 : Neeko | Middle | 51 | 0.16 | 0.28 | 0.46 | 0.53 | 111 | 151 | 356 | 3.1 | 508
+row 8 : Neeko | Support | 7 | 0.02 | 0.28 | 0.46 | 0.14 | 7 | 23 | 54 | 2.7 | 329
+row 9 : Nidalee | Jungle | 8 | 0.02 | 0.02 | 0.05 | 0.5 | 32 | 18 | 52 | 4.7 | 554
+row 10 : Nilah | ADC | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 2 | 5 | 9 | 2.2 | 253
+row 11 : Nocturne | Jungle | 17 | 0.05 | 0.17 | nan | 0.24 | 30 | 68 | 108 | 2.0 | 301
+row 12 : Orianna | Middle | 52 | 0.16 | 0.14 | 0.3 | 0.25 | 137 | 147 | 299 | 3.0 | 566
+row 13 : Ornn | Support | 5 | 0.02 | 0.01 | 0.04 | 0.6 | 8 | 15 | 32 | 2.7 | 272
+row 14 : Ornn | Top | 4 | 0.01 | 0.01 | nan | 1.0 | 6 | 4 | 29 | 8.8 | 360
+row 15 : Poppy | Jungle | 27 | 0.08 | 0.24 | nan | 0.52 | 46 | 61 | 193 | 3.9 | 244
+row 16 : Poppy | Top | 11 | 0.03 | 0.24 | 0.35 | 0.55 | 22 | 20 | 54 | 3.8 | 500
+row 17 : Pyke | Support | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 6 | 7 | 13 | 2.7 | 165
+row 18 : Quinn | Top | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 6 | 5 | 5 | 2.2 | 1320
+row 19 : Rakan | Support | 88 | 0.27 | 0.19 | nan | 0.56 | 56 | 227 | 896 | 4.2 | 162
+row 20 : Rammus | ADC | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 4 | 2 | 0.5 | 168
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_2_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           0.239           0.225
+1           0.239           0.037
+2           0.239           0.352
+3           0.239           0.463
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_2_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Maokai | Jungle | 57 | 0.18 | 0.21 | 0.5 | 0.56 | 65 | 137 | 419 | 3.5 | 330
+row 2 : Maokai | Support | 38 | 0.12 | 0.21 | 0.5 | 0.45 | 25 | 148 | 277 | 2.0 | 257
+row 3 : Milio | Support | 65 | 0.2 | 0.09 | 0.29 | 0.38 | 20 | 103 | 494 | 5.0 | 112
+row 4 : Miss Fortune | ADC | 4 | 0.01 | 0.01 | 0.02 | 0.75 | 23 | 2 | 15 | 19.0 | 569
+row 5 : Nami | Support | 43 | 0.13 | 0.0 | 0.13 | 0.67 | 20 | 66 | 397 | 6.3 | 234
+row 6 : Nautilus | Support | 125 | 0.39 | 0.31 | 0.69 | 0.55 | 86 | 450 | 1084 | 2.6 | 169
+row 7 : Neeko | Middle | 51 | 0.16 | 0.28 | 0.46 | 0.53 | 111 | 151 | 356 | 3.1 | 508
+row 8 : Neeko | Support | 7 | 0.02 | 0.28 | 0.46 | 0.14 | 7 | 23 | 54 | 2.7 | 329
+row 9 : Nidalee | Jungle | 8 | 0.02 | 0.02 | 0.05 | 0.5 | 32 | 18 | 52 | 4.7 | 554
+row 10 : Nilah | ADC | 3 | 0.01 | 0.0 | 0.01 | 0.33 | 2 | 5 | 9 | 2.2 | 253
+row 11 : Nocturne | Jungle | 17 | 0.05 | 0.17 | nan | 0.24 | 30 | 68 | 108 | 2.0 | 301
+row 12 : Orianna | Middle | 52 | 0.16 | 0.14 | 0.3 | 0.25 | 137 | 147 | 299 | 3.0 | 566
+row 13 : Ornn | Support | 5 | 0.02 | 0.01 | 0.04 | 0.6 | 8 | 15 | 32 | 2.7 | 272
+row 14 : Ornn | Top | 4 | 0.01 | 0.01 | nan | 1.0 | 6 | 4 | 29 | 8.8 | 360
+row 15 : Poppy | Jungle | 27 | 0.08 | 0.24 | nan | 0.52 | 46 | 61 | 193 | 3.9 | 244
+row 16 : Poppy | Top | 11 | 0.03 | 0.24 | 0.35 | 0.55 | 22 | 20 | 54 | 3.8 | 500
+row 17 : Pyke | Support | 3 | 0.01 | 0.01 | 0.02 | 0.33 | 6 | 7 | 13 | 2.7 | 165
+row 18 : Quinn | Top | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 6 | 5 | 5 | 2.2 | 1320
+row 19 : Rakan | Support | 88 | 0.27 | 0.19 | nan | 0.56 | 56 | 227 | 896 | 4.2 | 162
+row 20 : Rammus | ADC | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 4 | 2 | 0.5 | 168
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_2_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           0.239           0.225
+1           0.239           0.037
+2           0.239           0.352
+3           0.239           0.463
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_2.csv ######################
+Imputation Correct in round PRateplusBRate LPLChampion_dirty_2.csv: 0
+Total in round PRateplusBRate LPLChampion_dirty_2.csv: 8
+Accuracy in round PRateplusBRate LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv
+csv file id: 3
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_3_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Rek'Sai | Top | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 4 | 8 | 2.0 | 528
+row 2 : Rell | Jungle | 49 | 0.15 | 0.11 | 0.34 | 0.53 | 44 | 141 | 416 | 3.3 | 174
+row 3 : Rell | Support | 24 | 0.07 | 0.11 | 0.34 | 0.25 | 18 | 114 | 195 | 1.9 | 125
+row 4 : Renata Glasc | Support | 72 | 0.22 | 0.25 | 0.47 | 0.54 | 61 | 184 | 668 | 4.0 | 191
+row 5 : Renekton | Middle | 1 | 0.0 | 0.11 | nan | 0.0 | 1 | 2 | 1 | 1.0 | 315
+row 6 : Renekton | Top | 55 | 0.17 | 0.11 | 0.29 | 0.58 | 145 | 156 | 289 | 2.8 | 522
+row 7 : Rumble | Jungle | 1 | 0.0 | 0.18 | 0.31 | 0.0 | 9 | 3 | 2 | 3.7 | 670
+row 8 : Rumble | Support | 7 | 0.02 | 0.18 | 0.31 | 0.86 | 15 | 19 | 78 | 4.9 | 589
+row 9 : Rumble | Top | 31 | 0.1 | 0.18 | 0.31 | 0.42 | 83 | 93 | 134 | 2.3 | 653
+row 10 : Samira | ADC | 4 | 0.01 | 0.0 | nan | 0.0 | 12 | 24 | 13 | 1.0 | 504
+row 11 : Sejuani | Jungle | 31 | 0.1 | 0.02 | 0.12 | 0.42 | 44 | 71 | 226 | 3.8 | 247
+row 12 : Sejuani | Support | 1 | 0.0 | 0.02 | 0.12 | 0.0 | 0 | 6 | 0 | 0.0 | 277
+row 13 : Senna | ADC | 80 | 0.25 | 0.46 | 0.71 | 0.5 | 210 | 199 | 675 | 4.4 | 606
+row 14 : Senna | Support | 3 | 0.01 | 0.46 | 0.71 | 0.67 | 1 | 5 | 27 | 5.6 | 343
+row 15 : Seraphine | Support | 1 | 0.0 | 0.0 | nan | 0.0 | 2 | 5 | 7 | 1.8 | 390
+row 16 : Sett | Support | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 3 | 8 | 2.7 | 136
+row 17 : Sion | Top | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 1 | 4 | 1 | 0.5 | 396
+row 18 : Sivir | ADC | 4 | 0.01 | 0.0 | 0.01 | 0.5 | 12 | 10 | 14 | 2.6 | 629
+row 19 : Smolder | ADC | 50 | 0.15 | 0.13 | 0.29 | 0.5 | 264 | 94 | 174 | 4.7 | 776
+row 20 : Smolder | Top | 1 | 0.0 | 0.13 | 0.29 | 0.0 | 1 | 4 | 4 | 1.3 | 1000
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_3_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_3_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           0.271           0.287
+1           0.271           0.015
+2           0.271           0.003
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_3_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Rek'Sai | Top | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 4 | 8 | 2.0 | 528
+row 2 : Rell | Jungle | 49 | 0.15 | 0.11 | 0.34 | 0.53 | 44 | 141 | 416 | 3.3 | 174
+row 3 : Rell | Support | 24 | 0.07 | 0.11 | 0.34 | 0.25 | 18 | 114 | 195 | 1.9 | 125
+row 4 : Renata Glasc | Support | 72 | 0.22 | 0.25 | 0.47 | 0.54 | 61 | 184 | 668 | 4.0 | 191
+row 5 : Renekton | Middle | 1 | 0.0 | 0.11 | nan | 0.0 | 1 | 2 | 1 | 1.0 | 315
+row 6 : Renekton | Top | 55 | 0.17 | 0.11 | 0.29 | 0.58 | 145 | 156 | 289 | 2.8 | 522
+row 7 : Rumble | Jungle | 1 | 0.0 | 0.18 | 0.31 | 0.0 | 9 | 3 | 2 | 3.7 | 670
+row 8 : Rumble | Support | 7 | 0.02 | 0.18 | 0.31 | 0.86 | 15 | 19 | 78 | 4.9 | 589
+row 9 : Rumble | Top | 31 | 0.1 | 0.18 | 0.31 | 0.42 | 83 | 93 | 134 | 2.3 | 653
+row 10 : Samira | ADC | 4 | 0.01 | 0.0 | nan | 0.0 | 12 | 24 | 13 | 1.0 | 504
+row 11 : Sejuani | Jungle | 31 | 0.1 | 0.02 | 0.12 | 0.42 | 44 | 71 | 226 | 3.8 | 247
+row 12 : Sejuani | Support | 1 | 0.0 | 0.02 | 0.12 | 0.0 | 0 | 6 | 0 | 0.0 | 277
+row 13 : Senna | ADC | 80 | 0.25 | 0.46 | 0.71 | 0.5 | 210 | 199 | 675 | 4.4 | 606
+row 14 : Senna | Support | 3 | 0.01 | 0.46 | 0.71 | 0.67 | 1 | 5 | 27 | 5.6 | 343
+row 15 : Seraphine | Support | 1 | 0.0 | 0.0 | nan | 0.0 | 2 | 5 | 7 | 1.8 | 390
+row 16 : Sett | Support | 1 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 3 | 8 | 2.7 | 136
+row 17 : Sion | Top | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 1 | 4 | 1 | 0.5 | 396
+row 18 : Sivir | ADC | 4 | 0.01 | 0.0 | 0.01 | 0.5 | 12 | 10 | 14 | 2.6 | 629
+row 19 : Smolder | ADC | 50 | 0.15 | 0.13 | 0.29 | 0.5 | 264 | 94 | 174 | 4.7 | 776
+row 20 : Smolder | Top | 1 | 0.0 | 0.13 | 0.29 | 0.0 | 1 | 4 | 4 | 1.3 | 1000
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_3_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_3_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           0.271           0.287
+1           0.271           0.015
+2           0.271           0.003
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_3.csv ######################
+Imputation Correct in round PRateplusBRate LPLChampion_dirty_3.csv: 0
+Total in round PRateplusBRate LPLChampion_dirty_3.csv: 11
+Accuracy in round PRateplusBRate LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv
+csv file id: 4
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_4_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Soraka | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 1 | 3 | 4 | 1.7 | 164
+row 2 : Swain | ADC | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 2 | 6 | 10 | 2.0 | 288
+row 3 : Sylas | Middle | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 7 | 0 | 2 | 9.0 | 479
+row 4 : Syndra | Middle | 1 | 0.0 | 0.0 | nan | 1.0 | 8 | 1 | 8 | 16.0 | 666
+row 5 : Tahm Kench | Support | 42 | 0.13 | 0.02 | 0.15 | 0.43 | 24 | 109 | 315 | 3.1 | 201
+row 6 : Taliyah | Middle | 69 | 0.21 | 0.21 | 0.43 | 0.55 | 212 | 148 | 474 | 4.6 | 611
+row 7 : Thresh | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 2 | 8 | 6 | 1.0 | 91
+row 8 : Tristana | ADC | 13 | 0.04 | 0.28 | 0.44 | 0.85 | 59 | 16 | 58 | 7.3 | 526
+row 9 : Tristana | Middle | 40 | 0.12 | 0.28 | nan | 0.55 | 152 | 84 | 165 | 3.8 | 557
+row 10 : Tristana | Top | 1 | 0.0 | 0.28 | 0.44 | 1.0 | 1 | 0 | 4 | 5.0 | 421
+row 11 : Trundle | Jungle | 5 | 0.02 | 0.01 | 0.02 | 0.2 | 7 | 12 | 35 | 3.5 | 221
+row 12 : Twisted Fate | ADC | 10 | 0.03 | 0.12 | nan | 0.6 | 48 | 19 | 88 | 7.2 | 684
+row 13 : Twisted Fate | Middle | 5 | 0.02 | 0.12 | 0.21 | 0.8 | 26 | 4 | 44 | 17.5 | 661
+row 14 : Twisted Fate | Top | 13 | 0.04 | 0.12 | 0.21 | 0.62 | 32 | 32 | 81 | 3.5 | 544
+row 15 : Twitch | ADC | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 7 | 6 | 12 | 3.2 | 1373
+row 16 : Udyr | Top | 84 | 0.26 | 0.25 | 0.51 | 0.44 | 112 | 209 | 424 | 2.6 | 440
+row 17 : Varus | ADC | 131 | 0.4 | 0.4 | 0.81 | 0.56 | 532 | 309 | 741 | 4.1 | 680
+row 18 : Varus | Support | 1 | 0.0 | 0.4 | 0.81 | 0.0 | 0 | 4 | 5 | 1.3 | 328
+row 19 : Veigar | Middle | 1 | 0.0 | 0.0 | nan | 1.0 | 4 | 2 | 11 | 7.5 | 824
+row 20 : Vi | Jungle | 43 | 0.13 | 0.39 | 0.52 | 0.44 | 96 | 133 | 241 | 2.5 | 228
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           0.286           0.006
+1           0.286           0.444
+2           0.286           0.210
+3           0.286           0.003
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_4_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Soraka | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 1 | 3 | 4 | 1.7 | 164
+row 2 : Swain | ADC | 2 | 0.01 | 0.0 | 0.01 | 0.5 | 2 | 6 | 10 | 2.0 | 288
+row 3 : Sylas | Middle | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 7 | 0 | 2 | 9.0 | 479
+row 4 : Syndra | Middle | 1 | 0.0 | 0.0 | nan | 1.0 | 8 | 1 | 8 | 16.0 | 666
+row 5 : Tahm Kench | Support | 42 | 0.13 | 0.02 | 0.15 | 0.43 | 24 | 109 | 315 | 3.1 | 201
+row 6 : Taliyah | Middle | 69 | 0.21 | 0.21 | 0.43 | 0.55 | 212 | 148 | 474 | 4.6 | 611
+row 7 : Thresh | Support | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 2 | 8 | 6 | 1.0 | 91
+row 8 : Tristana | ADC | 13 | 0.04 | 0.28 | 0.44 | 0.85 | 59 | 16 | 58 | 7.3 | 526
+row 9 : Tristana | Middle | 40 | 0.12 | 0.28 | nan | 0.55 | 152 | 84 | 165 | 3.8 | 557
+row 10 : Tristana | Top | 1 | 0.0 | 0.28 | 0.44 | 1.0 | 1 | 0 | 4 | 5.0 | 421
+row 11 : Trundle | Jungle | 5 | 0.02 | 0.01 | 0.02 | 0.2 | 7 | 12 | 35 | 3.5 | 221
+row 12 : Twisted Fate | ADC | 10 | 0.03 | 0.12 | nan | 0.6 | 48 | 19 | 88 | 7.2 | 684
+row 13 : Twisted Fate | Middle | 5 | 0.02 | 0.12 | 0.21 | 0.8 | 26 | 4 | 44 | 17.5 | 661
+row 14 : Twisted Fate | Top | 13 | 0.04 | 0.12 | 0.21 | 0.62 | 32 | 32 | 81 | 3.5 | 544
+row 15 : Twitch | ADC | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 7 | 6 | 12 | 3.2 | 1373
+row 16 : Udyr | Top | 84 | 0.26 | 0.25 | 0.51 | 0.44 | 112 | 209 | 424 | 2.6 | 440
+row 17 : Varus | ADC | 131 | 0.4 | 0.4 | 0.81 | 0.56 | 532 | 309 | 741 | 4.1 | 680
+row 18 : Varus | Support | 1 | 0.0 | 0.4 | 0.81 | 0.0 | 0 | 4 | 5 | 1.3 | 328
+row 19 : Veigar | Middle | 1 | 0.0 | 0.0 | nan | 1.0 | 4 | 2 | 11 | 7.5 | 824
+row 20 : Vi | Jungle | 43 | 0.13 | 0.39 | 0.52 | 0.44 | 96 | 133 | 241 | 2.5 | 228
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           0.286           0.006
+1           0.286           0.444
+2           0.286           0.210
+3           0.286           0.003
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_4.csv ######################
+Imputation Correct in round PRateplusBRate LPLChampion_dirty_4.csv: 0
+Total in round PRateplusBRate LPLChampion_dirty_4.csv: 15
+Accuracy in round PRateplusBRate LPLChampion_dirty_4.csv: 0.0
+###################### Now runing LPLChampion_dirty_5.csv ######################
+./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv
+csv file id: 5
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_5_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Viego | Jungle | 46 | 0.14 | 0.11 | 0.26 | 0.52 | 188 | 108 | 277 | 4.3 | 349
+row 2 : Volibear | Jungle | 13 | 0.04 | 0.07 | 0.11 | 0.38 | 19 | 26 | 93 | 4.3 | 267
+row 3 : Volibear | Top | 1 | 0.0 | 0.07 | 0.11 | 0.0 | 1 | 6 | 0 | 0.2 | 446
+row 4 : Wukong | Jungle | 9 | 0.03 | 0.01 | 0.04 | 0.44 | 20 | 21 | 67 | 4.1 | 294
+row 5 : Xayah | ADC | 39 | 0.12 | 0.05 | nan | 0.54 | 171 | 71 | 179 | 4.9 | 586
+row 6 : Xin Zhao | Jungle | 145 | 0.45 | 0.28 | nan | 0.49 | 368 | 414 | 903 | 3.1 | 360
+row 7 : Yasuo | Top | 1 | 0.0 | 0.01 | nan | 0.0 | 2 | 3 | 1 | 1.0 | 403
+row 8 : Yone | Middle | 4 | 0.01 | 0.03 | 0.07 | 0.25 | 13 | 11 | 18 | 2.8 | 504
+row 9 : Yone | Top | 10 | 0.03 | 0.03 | 0.07 | 0.2 | 17 | 33 | 27 | 1.3 | 554
+row 10 : Yuumi | Support | 2 | 0.01 | 0.0 | 0.01 | 0.0 | 3 | 5 | 6 | 1.8 | 359
+row 11 : Zac | Top | 2 | 0.01 | 0.0 | nan | 0.0 | 7 | 8 | 16 | 2.9 | 772
+row 12 : Zeri | ADC | 33 | 0.1 | 0.02 | 0.13 | 0.36 | 127 | 78 | 135 | 3.4 | 615
+row 13 : Ziggs | ADC | 6 | 0.02 | 0.02 | 0.04 | 0.67 | 12 | 13 | 49 | 4.7 | 761
+row 14 : Zyra | Support | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 0 | 3 | 8 | 2.7 | 475
+row 15 : Ahri | Middle | 7 | 0.14 | 0.04 | 0.17 | 0.57 | 36 | 14 | 52 | 6.3 | 617
+row 16 : Akali | Middle | 2 | 0.04 | 0.0 | 0.04 | 0.0 | 6 | 5 | 4 | 2.0 | 396
+row 17 : Alistar | Support | 15 | 0.29 | 0.27 | 0.56 | 0.6 | 3 | 54 | 121 | 2.3 | 126
+row 18 : Annie | Middle | 4 | 0.08 | 0.1 | 0.17 | 0.0 | 6 | 17 | 22 | 1.6 | 534
+row 19 : Aphelios | ADC | 10 | 0.19 | 0.06 | 0.25 | 0.3 | 28 | 24 | 35 | 2.6 | 561
+row 20 : Azir | Middle | 26 | 0.5 | 0.27 | 0.77 | 0.38 | 101 | 68 | 144 | 3.6 | 659
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           0.175           0.173
+1           0.175           0.731
+2           0.175           0.012
+3           0.175           0.006
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_5_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Viego | Jungle | 46 | 0.14 | 0.11 | 0.26 | 0.52 | 188 | 108 | 277 | 4.3 | 349
+row 2 : Volibear | Jungle | 13 | 0.04 | 0.07 | 0.11 | 0.38 | 19 | 26 | 93 | 4.3 | 267
+row 3 : Volibear | Top | 1 | 0.0 | 0.07 | 0.11 | 0.0 | 1 | 6 | 0 | 0.2 | 446
+row 4 : Wukong | Jungle | 9 | 0.03 | 0.01 | 0.04 | 0.44 | 20 | 21 | 67 | 4.1 | 294
+row 5 : Xayah | ADC | 39 | 0.12 | 0.05 | nan | 0.54 | 171 | 71 | 179 | 4.9 | 586
+row 6 : Xin Zhao | Jungle | 145 | 0.45 | 0.28 | nan | 0.49 | 368 | 414 | 903 | 3.1 | 360
+row 7 : Yasuo | Top | 1 | 0.0 | 0.01 | nan | 0.0 | 2 | 3 | 1 | 1.0 | 403
+row 8 : Yone | Middle | 4 | 0.01 | 0.03 | 0.07 | 0.25 | 13 | 11 | 18 | 2.8 | 504
+row 9 : Yone | Top | 10 | 0.03 | 0.03 | 0.07 | 0.2 | 17 | 33 | 27 | 1.3 | 554
+row 10 : Yuumi | Support | 2 | 0.01 | 0.0 | 0.01 | 0.0 | 3 | 5 | 6 | 1.8 | 359
+row 11 : Zac | Top | 2 | 0.01 | 0.0 | nan | 0.0 | 7 | 8 | 16 | 2.9 | 772
+row 12 : Zeri | ADC | 33 | 0.1 | 0.02 | 0.13 | 0.36 | 127 | 78 | 135 | 3.4 | 615
+row 13 : Ziggs | ADC | 6 | 0.02 | 0.02 | 0.04 | 0.67 | 12 | 13 | 49 | 4.7 | 761
+row 14 : Zyra | Support | 1 | 0.0 | 0.0 | 0.01 | 1.0 | 0 | 3 | 8 | 2.7 | 475
+row 15 : Ahri | Middle | 7 | 0.14 | 0.04 | 0.17 | 0.57 | 36 | 14 | 52 | 6.3 | 617
+row 16 : Akali | Middle | 2 | 0.04 | 0.0 | 0.04 | 0.0 | 6 | 5 | 4 | 2.0 | 396
+row 17 : Alistar | Support | 15 | 0.29 | 0.27 | 0.56 | 0.6 | 3 | 54 | 121 | 2.3 | 126
+row 18 : Annie | Middle | 4 | 0.08 | 0.1 | 0.17 | 0.0 | 6 | 17 | 22 | 1.6 | 534
+row 19 : Aphelios | ADC | 10 | 0.19 | 0.06 | 0.25 | 0.3 | 28 | 24 | 35 | 2.6 | 561
+row 20 : Azir | Middle | 26 | 0.5 | 0.27 | 0.77 | 0.38 | 101 | 68 | 144 | 3.6 | 659
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           0.175           0.173
+1           0.175           0.731
+2           0.175           0.012
+3           0.175           0.006
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_5.csv ######################
+Imputation Correct in round PRateplusBRate LPLChampion_dirty_5.csv: 0
+Total in round PRateplusBRate LPLChampion_dirty_5.csv: 19
+Accuracy in round PRateplusBRate LPLChampion_dirty_5.csv: 0.0
+###################### Now runing LPLChampion_dirty_6.csv ######################
+./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv
+csv file id: 6
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_6_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Blitzcrank | Support | 3 | 0.06 | 0.02 | 0.08 | 0.0 | 3 | 10 | 17 | 2.0 | 173
+row 2 : Braum | Support | 10 | 0.19 | 0.08 | 0.27 | 0.6 | 3 | 37 | 113 | 3.1 | 176
+row 3 : Camille | Top | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 1 | 2 | 1 | 1.0 | 237
+row 4 : Ezreal | ADC | 7 | 0.14 | 0.1 | 0.23 | 0.29 | 18 | 13 | 29 | 3.6 | 589
+row 5 : Fiora | Top | 6 | 0.12 | 0.06 | 0.17 | 0.17 | 15 | 10 | 12 | 2.7 | 454
+row 6 : Galio | Support | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 0 | 0 | 10 | 10.0 | 205
+row 7 : Gnar | Top | 7 | 0.14 | 0.08 | nan | 0.57 | 16 | 15 | 38 | 3.6 | 506
+row 8 : Gragas | Top | 4 | 0.08 | 0.02 | nan | 0.75 | 4 | 3 | 16 | 6.7 | 465
+row 9 : Gwen | Top | 4 | 0.08 | 0.12 | nan | 0.75 | 12 | 3 | 23 | 11.7 | 388
+row 10 : Ivern | Jungle | 7 | 0.14 | 0.17 | nan | 0.71 | 12 | 16 | 70 | 5.1 | 246
+row 11 : Janna | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 2 | 7 | 3.5 | 167
+row 12 : Jax | Top | 10 | 0.19 | 0.64 | 0.83 | 0.6 | 33 | 19 | 39 | 3.8 | 482
+row 13 : Jayce | Middle | 25 | 0.48 | 0.38 | 0.86 | 0.56 | 122 | 52 | 118 | 4.6 | 702
+row 14 : Jinx | ADC | 6 | 0.12 | 0.04 | 0.15 | 0.17 | 19 | 21 | 23 | 2.0 | 604
+row 15 : K'Sante | Top | 30 | 0.58 | 0.21 | 0.79 | 0.47 | 59 | 85 | 143 | 2.4 | 412
+row 16 : Kai'Sa | ADC | 17 | 0.33 | 0.65 | 1.0 | 0.53 | 90 | 38 | 82 | 4.5 | 658
+row 17 : Kai'Sa | Middle | 1 | 0.02 | 0.65 | 1.0 | 0.0 | 7 | 3 | 2 | 3.0 | 1020
+row 18 : Kalista | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6 | 0 | 5 | 11.0 | 392
+row 19 : Kennen | Top | 3 | 0.06 | 0.04 | 0.1 | 0.33 | 9 | 11 | 5 | 1.3 | 487
+row 20 : Kha'Zix | Jungle | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 4 | 4 | 6 | 2.5 | 433
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_6_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_6_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0           0.352           0.212
+1           0.352           0.096
+2           0.352           0.192
+3           0.352           0.308
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv, retry 0/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+######################### Here is the gpt code query #################################
+
+Assume that you are a data scientist and you have a CSV table with some missing values denoted as NaN.
+The first row is reserved for header with column names. 
+
+Here are the requirements:
+You must read CSV data from ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv at the beginning. This is very important!
+You must save the output after imputation in csv format to this path ./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_6_imputed.csv. This is very important!
+Give only the Python code for your reply. User can not reply you. Do not generate any other information!
+
+Here is the missing column: ['PRateplusBRate']
+Here is the input data:
+/*
+col : Champion | Pos | GP | PRate | BRate | PRateplusBRate | WRate | K | D | A | KDA | DPM
+row 1 : Blitzcrank | Support | 3 | 0.06 | 0.02 | 0.08 | 0.0 | 3 | 10 | 17 | 2.0 | 173
+row 2 : Braum | Support | 10 | 0.19 | 0.08 | 0.27 | 0.6 | 3 | 37 | 113 | 3.1 | 176
+row 3 : Camille | Top | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 1 | 2 | 1 | 1.0 | 237
+row 4 : Ezreal | ADC | 7 | 0.14 | 0.1 | 0.23 | 0.29 | 18 | 13 | 29 | 3.6 | 589
+row 5 : Fiora | Top | 6 | 0.12 | 0.06 | 0.17 | 0.17 | 15 | 10 | 12 | 2.7 | 454
+row 6 : Galio | Support | 1 | 0.02 | 0.0 | 0.02 | 1.0 | 0 | 0 | 10 | 10.0 | 205
+row 7 : Gnar | Top | 7 | 0.14 | 0.08 | nan | 0.57 | 16 | 15 | 38 | 3.6 | 506
+row 8 : Gragas | Top | 4 | 0.08 | 0.02 | nan | 0.75 | 4 | 3 | 16 | 6.7 | 465
+row 9 : Gwen | Top | 4 | 0.08 | 0.12 | nan | 0.75 | 12 | 3 | 23 | 11.7 | 388
+row 10 : Ivern | Jungle | 7 | 0.14 | 0.17 | nan | 0.71 | 12 | 16 | 70 | 5.1 | 246
+row 11 : Janna | Support | 1 | 0.02 | 0.0 | 0.02 | 0.0 | 0 | 2 | 7 | 3.5 | 167
+row 12 : Jax | Top | 10 | 0.19 | 0.64 | 0.83 | 0.6 | 33 | 19 | 39 | 3.8 | 482
+row 13 : Jayce | Middle | 25 | 0.48 | 0.38 | 0.86 | 0.56 | 122 | 52 | 118 | 4.6 | 702
+row 14 : Jinx | ADC | 6 | 0.12 | 0.04 | 0.15 | 0.17 | 19 | 21 | 23 | 2.0 | 604
+row 15 : K'Sante | Top | 30 | 0.58 | 0.21 | 0.79 | 0.47 | 59 | 85 | 143 | 2.4 | 412
+row 16 : Kai'Sa | ADC | 17 | 0.33 | 0.65 | 1.0 | 0.53 | 90 | 38 | 82 | 4.5 | 658
+row 17 : Kai'Sa | Middle | 1 | 0.02 | 0.65 | 1.0 | 0.0 | 7 | 3 | 2 | 3.0 | 1020
+row 18 : Kalista | ADC | 1 | 0.02 | 0.02 | 0.04 | 1.0 | 6 | 0 | 5 | 11.0 | 392
+row 19 : Kennen | Top | 3 | 0.06 | 0.04 | 0.1 | 0.33 | 9 | 11 | 5 | 1.3 | 487
+row 20 : Kha'Zix | Jungle | 1 | 0.02 | 0.02 | 0.04 | 0.0 | 4 | 4 | 6 | 2.5 | 433
+*/
+    
+######################### Here is the rewrited code #################################
+```
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Read CSV data
+df = pd.read_csv('./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv')
+
+# Define the missing column and imputation strategy
+missing_column = 'PRateplusBRate'
+imputer = SimpleImputer(strategy='mean')
+
+# Impute the missing values
+df[missing_column] = imputer.fit_transform(df[missing_column].values.reshape(-1, 1)).flatten()
+
+# Save the output to a CSV file
+df.to_csv('./result/LPLChampion/result_PRateplusBRate/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+```
+Python script './result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_6_imputed.py' executed successfully.
+######################### code run successfully, code in path: ./result/LPLChampion/result_PRateplusBRate/code_unsketch/LPLChampion_dirty_6_imputed.py #########################
+###################### Now evaluating ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0           0.352           0.212
+1           0.352           0.096
+2           0.352           0.192
+3           0.352           0.308
+error int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Error processing CSV file PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv, retry 1/2: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+###################### No Result for PRateplusBRate ./dataset/LPLChampion/PRateplusBRate/dirty_data/LPLChampion_dirty_6.csv ######################
+Imputation Correct in round PRateplusBRate LPLChampion_dirty_6.csv: 0
+Total in round PRateplusBRate LPLChampion_dirty_6.csv: 23
+Accuracy in round PRateplusBRate LPLChampion_dirty_6.csv: 0.0
+All Imputation Correct in PRateplusBRate: 0
+All Total in PRateplusBRate: 23
+All Accuracy in PRateplusBRate : 0.0
+CSV files with errors in PRateplusBRate :
+  File number in PRateplusBRate : 1
+  File number in PRateplusBRate : 2
+  File number in PRateplusBRate : 3
+  File number in PRateplusBRate : 4
+  File number in PRateplusBRate : 5
+  File number in PRateplusBRate : 6
+Error ids: [1, 2, 3, 4, 5, 6]
+Program ran in 492.9381191730499 seconds.
