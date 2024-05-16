@@ -1,0 +1,48 @@
+### Entropy Calculation cot_RSI8 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_CCI5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_ROC5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_ema5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_MOM10 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation cot_sma5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_RSI8 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_CCI5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_ROC5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_ema5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation unprompt_MOM10 ###
+All Average RMSE: nan, MAE: nan, file num: 1
+### Entropy Calculation unprompt_sma5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation sketch_RSI8 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation sketch_CCI5 ###
+All Average RMSE: 76.1961, MAE: 72.3594, file num: 30
+### Entropy Calculation sketch_ROC5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation sketch_ema5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation sketch_MOM10 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation sketch_sma5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_RSI8 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_CCI5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_ROC5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_ema5 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_MOM10 ###
+All Average RMSE: None, MAE: None, file num: 0
+### Entropy Calculation code_sma5 ###
+All Average RMSE: None, MAE: None, file num: 0

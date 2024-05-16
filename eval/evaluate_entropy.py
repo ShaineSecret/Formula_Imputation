@@ -86,8 +86,8 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
 # 示例调用
 if __name__ == '__main__':
     # adjust below two variables
-    domain = "LPLChampion"
-    columns = ['K', 'D', 'KDA', 'PRate', 'PRateplusBRate']
+    domain = "bajaj"
+    columns = ['RSI8', 'CCI5', 'ROC5', 'ema5', 'MOM10', 'sma5']
 
     imputation_method = ["cot", "unprompt", "sketch", "code"]
     start_time = time.time()

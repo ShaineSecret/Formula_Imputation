@@ -1,6 +1,6 @@
 {
-    "dirty_data_dir": "./dataset/greenTrip",
-    "result_save_path": "./result/greenTrip",
+    "dirty_data_dir": "./dataset/bajaj",
+    "result_save_path": "./result/bajaj",
     "API_file_path": "",
     "API_URL": "http://localhost:11434/v1/",
     "model": "llama3",
@@ -9,5 +9,5 @@
     "imputation_method_3": "cot",
     "imputation_method_4": "code_unsketch",
     "temperature": 0.0,
-    "epsilon": 1e-2
+    "epsilon": 1e-3
 }
