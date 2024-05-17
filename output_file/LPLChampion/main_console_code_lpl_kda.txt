@@ -294,7 +294,7 @@ df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['KDA']] = imputer.fit_transform(df[['KDA']])
+df['KDA'] = imputer.fit_transform(df[['KDA']])
 
 # Save to csv
 df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
@@ -365,7 +365,7 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
+# Create DataFrame
 data = {'Champion': ['Viego', 'Viktor', 'Viktor', 'Vladimir', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Yone', 'Yuumi', 'Zac', 'Zeri', 'Ziggs', 'Zoe'],
         'Pos': ['Jungle', 'Middle', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'Middle', 'Top', 'Support', 'Jungle', 'ADC', 'ADC', 'Middle'],
         'GP': [25, 21, 1, 1, 124, 46, 13, 35, 1, 57, 3, 137, 11, 3],
@@ -378,17 +378,13 @@ data = {'Champion': ['Viego', 'Viktor', 'Viktor', 'Vladimir', 'Wukong', 'Xayah',
         'A': [120, 115, 8, 2, 704, 228, 62, 180, 5, 619, 14, 713, 73, 7],
         'KDA': [2.7, 3.5, None, 0.8, 2.6, 4.1, None, 4.2, 3.0, 8.6, 2.2, 5.4, None, None],
         'DPM': [282, 672, 579, 426, 306, 621, 324, 544, 590, 259, 203, 639, 822, 434]}
-
-# Convert data to DataFrame
 df = pd.DataFrame(data)
 
-# Create SimpleImputer object
-imputer = SimpleImputer()
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['KDA'] = imputer.fit_transform(df['KDA'].values.reshape(-1,1))[:,0]
 
-# Perform imputation on 'KDA' column
-df['KDA'] = imputer.fit_transform(df['KDA'].values.reshape(-1, 1))
-
-# Save the DataFrame to a csv file
+# Save DataFrame to csv
 df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
 ```
 ### Python
@@ -408,4 +404,4 @@ All Imputation Correct in KDA: 1
 All Total in KDA: 20
 All Accuracy in KDA : 0.05
 Error ids: []
-Program ran in 279.4279317855835 seconds.
+Program ran in 289.4261417388916 seconds.

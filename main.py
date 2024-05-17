@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-04-18 23:17:04
-LastEditTime: 2024-05-14 14:50:55
+LastEditTime: 2024-05-15 10:48:08
 LastEditors: ShaineSecret
 Version: 3 method imputation edition
 '''
@@ -273,11 +273,15 @@ def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
     dirty_data = pd.read_csv(dirty_data_path)
     # dirty_data["date"] = dirty_data["date"].astype(str)
     # dirty_data["BmiClass"] = dirty_data["BmiClass"].astype(str)
-    dirty_data["InvoiceID"] = dirty_data["InvoiceID"].astype(str)
-    dirty_data["ProductLine"] = dirty_data["ProductLine"].astype(str)
-    dirty_data["Payment"] = dirty_data["Payment"].astype(str)
+    # dirty_data["InvoiceID"] = dirty_data["InvoiceID"].astype(str)
+    # dirty_data["ProductLine"] = dirty_data["ProductLine"].astype(str)
+    # dirty_data["Payment"] = dirty_data["Payment"].astype(str)
+    dirty_data["lpep_pickup_datetime"] = dirty_data["lpep_pickup_datetime"].astype(str)
+    dirty_data["lpep_dropoff_datetime"] = dirty_data["lpep_dropoff_datetime"].astype(str)
     # dirty_data["Pos"] = dirty_data["Pos"].astype(str)
     # dirty_data["Payment"] = dirty_data["Payment"].astype(str)
+    # dirty_data["Champion"] = dirty_data["Champion"].astype(str)
+    # dirty_data["Pos"] = dirty_data["Pos"].astype(str)
     try:
         import summary_imputed
         importlib.reload(summary_imputed)
@@ -545,7 +549,7 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    # subdirs = ["sma5_mul"]
+    subdirs = ["mtaTax", "improvementSurcharge"]
     # subdirs.remove("Bmi")
     
     print(subdirs)

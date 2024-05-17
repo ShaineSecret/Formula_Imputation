@@ -69,19 +69,17 @@ Give only the json file for your reply. Do not generate any other information! G
         
 ###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_1.csv ######################
 ###################### Here is the cot answer ######################
-Let's think step by step. 
+Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill-Death-Assist) ratio is a common statistic used in games, especially MOBAs like League of Legends. It's calculated as (Kills + Assists) / Deaths. If Deaths are 0, the KDA is considered perfect and is often denoted as Infinity. 
 
-The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered perfect and is usually denoted as Infinity. 
+Let's calculate the missing values:
 
-Let's calculate the KDA for each row with missing values:
+For row 0, KDA = (16 + 229) / 104 = 2.35
+For row 4, KDA = (322 + 343) / 211 = 3.15
+For row 5, KDA = (32 + 618) / 128 = 5.08
+For row 7, KDA = (8 + 27) / 13 = 2.69
+For row 12, KDA = (47 + 708) / 189 = 3.99
 
-- Row 0: KDA = (16 + 229) / 104 = 2.35
-- Row 4: KDA = (322 + 343) / 211 = 3.15
-- Row 5: KDA = (32 + 618) / 128 = 5.08
-- Row 7: KDA = (8 + 27) / 13 = 2.69
-- Row 12: KDA = (47 + 708) / 189 = 3.99
-
-So, the JSON file would look like this:
+So, the JSON file would be:
 
 ### json
 {
@@ -92,19 +90,17 @@ So, the JSON file would look like this:
 "missing value 5": {"row": 12, "column": "KDA", "value": 3.99}
 }
 ### json
-Let's think step by step. 
+Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill-Death-Assist) ratio is a common statistic used in games, especially MOBAs like League of Legends. It's calculated as (Kills + Assists) / Deaths. If Deaths are 0, the KDA is considered perfect and is often denoted as Infinity. 
 
-The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered perfect and is usually denoted as Infinity. 
+Let's calculate the missing values:
 
-Let's calculate the KDA for each row with missing values:
+For row 0, KDA = (16 + 229) / 104 = 2.35
+For row 4, KDA = (322 + 343) / 211 = 3.15
+For row 5, KDA = (32 + 618) / 128 = 5.08
+For row 7, KDA = (8 + 27) / 13 = 2.69
+For row 12, KDA = (47 + 708) / 189 = 3.99
 
-- Row 0: KDA = (16 + 229) / 104 = 2.35
-- Row 4: KDA = (322 + 343) / 211 = 3.15
-- Row 5: KDA = (32 + 618) / 128 = 5.08
-- Row 7: KDA = (8 + 27) / 13 = 2.69
-- Row 12: KDA = (47 + 708) / 189 = 3.99
-
-So, the JSON file would look like this:
+So, the JSON file would be:
 
 ### json
 {
@@ -196,9 +192,9 @@ Give only the json file for your reply. Do not generate any other information! G
         
 ###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_2.csv ######################
 ###################### Here is the cot answer ######################
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is usually considered as infinity. However, in this case, none of the rows with missing KDA values have Deaths equal to zero. Therefore, we can calculate the KDA for each row using the given formula.
+Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered perfect and is often denoted as Infinity. 
 
-Here are the calculated values:
+Let's calculate the KDA for each row with missing values:
 
 - Row 0: KDA = (13 + 14) / 12 = 2.25
 - Row 2: KDA = (50 + 462) / 120 = 4.27
@@ -221,9 +217,9 @@ So, the JSON file would look like this:
 "missing value 7": {"row": 19, "column": "KDA", "value": 3.0}
 }
 ### json
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is usually considered as infinity. However, in this case, none of the rows with missing KDA values have Deaths equal to zero. Therefore, we can calculate the KDA for each row using the given formula.
+Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered perfect and is often denoted as Infinity. 
 
-Here are the calculated values:
+Let's calculate the KDA for each row with missing values:
 
 - Row 0: KDA = (13 + 14) / 12 = 2.25
 - Row 2: KDA = (50 + 462) / 120 = 4.27
@@ -329,57 +325,57 @@ Give only the json file for your reply. Do not generate any other information! G
         
 ###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv ######################
 ###################### Here is the cot answer ######################
-Let's think step by step. 
+Let's think step by step. The missing values are in the 'KDA' column. The KDA is a ratio that is calculated by adding the number of kills and assists and dividing by the number of deaths. If a player has no deaths, the KDA is considered perfect and is displayed as 'Infinity'. 
 
-The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered as infinity. 
+However, in this case, we can see that none of the players with missing KDA values have 0 deaths, so we can calculate the KDA by using the formula (K+A)/D. 
 
-Let's calculate the KDA for each row with missing values:
+Here are the calculated values for each missing value:
 
-- For row 2, KDA = (210 + 293) / 174 = 2.89
-- For row 8, KDA = (1 + 5) / 1 = 6.0
-- For row 9, KDA = (13 + 13) / 7 = 3.71
-- For row 19, KDA = (308 + 854) / 396 = 2.93
+- For row 2, KDA = (210+293)/174 = 2.896551724137931
+- For row 8, KDA = (1+5)/1 = 6.0
+- For row 9, KDA = (13+13)/7 = 3.7142857142857144
+- For row 19, KDA = (308+854)/396 = 2.929292929292929
 
-So, the JSON file would be:
+So, the JSON file would look like this:
 
 ### json
 {
-"missing value 1": {"row": 2, "column": "KDA", "value": 2.89},
+"missing value 1": {"row": 2, "column": "KDA", "value": 2.896551724137931},
 "missing value 2": {"row": 8, "column": "KDA", "value": 6.0},
-"missing value 3": {"row": 9, "column": "KDA", "value": 3.71},
-"missing value 4": {"row": 19, "column": "KDA", "value": 2.93}
+"missing value 3": {"row": 9, "column": "KDA", "value": 3.7142857142857144},
+"missing value 4": {"row": 19, "column": "KDA", "value": 2.929292929292929}
 }
 ### json
-Let's think step by step. 
+Let's think step by step. The missing values are in the 'KDA' column. The KDA is a ratio that is calculated by adding the number of kills and assists and dividing by the number of deaths. If a player has no deaths, the KDA is considered perfect and is displayed as 'Infinity'. 
 
-The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered as infinity. 
+However, in this case, we can see that none of the players with missing KDA values have 0 deaths, so we can calculate the KDA by using the formula (K+A)/D. 
 
-Let's calculate the KDA for each row with missing values:
+Here are the calculated values for each missing value:
 
-- For row 2, KDA = (210 + 293) / 174 = 2.89
-- For row 8, KDA = (1 + 5) / 1 = 6.0
-- For row 9, KDA = (13 + 13) / 7 = 3.71
-- For row 19, KDA = (308 + 854) / 396 = 2.93
+- For row 2, KDA = (210+293)/174 = 2.896551724137931
+- For row 8, KDA = (1+5)/1 = 6.0
+- For row 9, KDA = (13+13)/7 = 3.7142857142857144
+- For row 19, KDA = (308+854)/396 = 2.929292929292929
 
-So, the JSON file would be:
+So, the JSON file would look like this:
 
 ### json
 {
-"missing value 1": {"row": 2, "column": "KDA", "value": 2.89},
+"missing value 1": {"row": 2, "column": "KDA", "value": 2.896551724137931},
 "missing value 2": {"row": 8, "column": "KDA", "value": 6.0},
-"missing value 3": {"row": 9, "column": "KDA", "value": 3.71},
-"missing value 4": {"row": 19, "column": "KDA", "value": 2.93}
+"missing value 3": {"row": 9, "column": "KDA", "value": 3.7142857142857144},
+"missing value 4": {"row": 19, "column": "KDA", "value": 2.929292929292929}
 }
 ### json
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 2, 'column': 'KDA', 'value': 2.89}, 'missing value 2': {'row': 8, 'column': 'KDA', 'value': 6.0}, 'missing value 3': {'row': 9, 'column': 'KDA', 'value': 3.71}, 'missing value 4': {'row': 19, 'column': 'KDA', 'value': 2.93}}
+{'missing value 1': {'row': 2, 'column': 'KDA', 'value': 2.896551724137931}, 'missing value 2': {'row': 8, 'column': 'KDA', 'value': 6.0}, 'missing value 3': {'row': 9, 'column': 'KDA', 'value': 3.7142857142857144}, 'missing value 4': {'row': 19, 'column': 'KDA', 'value': 2.929292929292929}}
 Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_3_imputed.csv
 ###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv ######################
    llm_imputation  raw_data_value
-0            2.89             2.9
-1            6.00             6.0
-2            3.71             3.7
-3            2.93             2.9
+0           2.897             2.9
+1           6.000             6.0
+2           3.714             3.7
+3           2.929             2.9
 Result of KDA LPLChampion_dirty_3.csv, acc_num: 4, total: 4, accuracy: 1.0
 Imputation Correct in round KDA LPLChampion_dirty_3.csv: 16
 Total in round KDA LPLChampion_dirty_3.csv: 16
@@ -439,16 +435,14 @@ Give only the json file for your reply. Do not generate any other information! G
         
 ###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_4.csv ######################
 ###################### Here is the cot answer ######################
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered as infinity. 
+Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths is zero, the KDA is usually considered as infinity. However, in this case, none of the rows with missing KDA values have zero Deaths, so we can calculate the KDA using the given formula.
 
-Here are the missing values:
+For row 2, the KDA would be (3 + 8) / 2 = 5.5.
+For row 6, the KDA would be (20 + 62) / 50 = 1.64.
+For row 12, the KDA would be (31 + 73) / 23 = 4.52.
+For row 13, the KDA would be (5 + 7) / 10 = 1.2.
 
-- Row 2: KDA is missing for Viktor in the Top position. The Kills are 3, Deaths are 2, and Assists are 8. So, the KDA is (3+8)/2 = 5.5.
-- Row 6: KDA is missing for Xin Zhao in the Jungle position. The Kills are 20, Deaths are 50, and Assists are 62. So, the KDA is (20+62)/50 = 1.64.
-- Row 12: KDA is missing for Ziggs in the ADC position. The Kills are 31, Deaths are 23, and Assists are 73. So, the KDA is (31+73)/23 = 4.52.
-- Row 13: KDA is missing for Zoe in the Middle position. The Kills are 5, Deaths are 10, and Assists are 7. So, the KDA is (5+7)/10 = 1.2.
-
-So, the JSON file would look like this:
+So, the JSON file would be:
 
 ### json
 {
@@ -458,16 +452,14 @@ So, the JSON file would look like this:
 "missing value 4": {"row": 13, "column": "KDA", "value": 1.2}
 }
 ### json
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered as infinity. 
+Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths is zero, the KDA is usually considered as infinity. However, in this case, none of the rows with missing KDA values have zero Deaths, so we can calculate the KDA using the given formula.
 
-Here are the missing values:
+For row 2, the KDA would be (3 + 8) / 2 = 5.5.
+For row 6, the KDA would be (20 + 62) / 50 = 1.64.
+For row 12, the KDA would be (31 + 73) / 23 = 4.52.
+For row 13, the KDA would be (5 + 7) / 10 = 1.2.
 
-- Row 2: KDA is missing for Viktor in the Top position. The Kills are 3, Deaths are 2, and Assists are 8. So, the KDA is (3+8)/2 = 5.5.
-- Row 6: KDA is missing for Xin Zhao in the Jungle position. The Kills are 20, Deaths are 50, and Assists are 62. So, the KDA is (20+62)/50 = 1.64.
-- Row 12: KDA is missing for Ziggs in the ADC position. The Kills are 31, Deaths are 23, and Assists are 73. So, the KDA is (31+73)/23 = 4.52.
-- Row 13: KDA is missing for Zoe in the Middle position. The Kills are 5, Deaths are 10, and Assists are 7. So, the KDA is (5+7)/10 = 1.2.
-
-So, the JSON file would look like this:
+So, the JSON file would be:
 
 ### json
 {
@@ -494,4 +486,4 @@ All Imputation Correct in KDA: 20
 All Total in KDA: 20
 All Accuracy in KDA : 1.0
 Error ids: []
-Program ran in 105.62100768089294 seconds.
+Program ran in 126.69772577285767 seconds.

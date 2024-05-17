@@ -2,7 +2,7 @@
 FileDesc: 
 Author: ShaineSecret
 Date: 2024-05-14 11:28:22
-LastEditTime: 2024-05-14 20:58:46
+LastEditTime: 2024-05-15 10:34:35
 LastEditors: ShaineSecret
 Version: 
 '''
@@ -93,11 +93,11 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
 # 示例调用
 if __name__ == '__main__':
     start_time = time.time()
-    column_of_interest = "GrossIncome"
+    column_of_interest = "PRate"
     sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/metric_console.txt', sys.stdout)
-    imputed_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_"+column_of_interest+"/data/cot_data"
-    raw_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/supermarket/"+column_of_interest+"/raw_data"
-    dirty_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/supermarket/"+column_of_interest+"/dirty_data"
-    # method = 'sketch'
-    method = 'none'
+    imputed_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_"+column_of_interest+"/data/code_data"
+    raw_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/"+column_of_interest+"/raw_data"
+    dirty_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/"+column_of_interest+"/dirty_data"
+    method = 'sketch'
+    # method = 'none'
     calculate_entropy_loss(imputed_folder, raw_folder, dirty_folder, column_of_interest, method)

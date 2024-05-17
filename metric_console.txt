@@ -1,53 +1,14 @@
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_GrossIncome/data/cot_data
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/supermarket/GrossIncome/raw_data
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data
-################ calute metric for supermarket_dirty_1_imputed.csv and supermarket_raw_1.csv ################
-supermarket_dirty_1_imputed.csv RMSE: 178.9206819266705, file num: 0
-supermarket_dirty_1_imputed.csv MAE: 134.21302, file num: 0
-################ calute metric for supermarket_dirty_2_imputed.csv and supermarket_raw_2.csv ################
-supermarket_dirty_2_imputed.csv RMSE: 349.1084754908182, file num: 1
-supermarket_dirty_2_imputed.csv MAE: 322.11396, file num: 1
-################ calute metric for supermarket_dirty_3_imputed.csv and supermarket_raw_3.csv ################
-supermarket_dirty_3_imputed.csv RMSE: 0.2787608006876148, file num: 2
-supermarket_dirty_3_imputed.csv MAE: 0.27048000000000005, file num: 2
-################ calute metric for supermarket_dirty_4_imputed.csv and supermarket_raw_4.csv ################
-supermarket_dirty_4_imputed.csv RMSE: 14.160320000000002, file num: 3
-supermarket_dirty_4_imputed.csv MAE: 14.160320000000002, file num: 3
-################ calute metric for supermarket_dirty_5_imputed.csv and supermarket_raw_5.csv ################
-supermarket_dirty_5_imputed.csv RMSE: nan, file num: 4
-supermarket_dirty_5_imputed.csv MAE: nan, file num: 4
-################ calute metric for supermarket_dirty_6_imputed.csv and supermarket_raw_6.csv ################
-supermarket_dirty_6_imputed.csv RMSE: 0.0, file num: 4
-supermarket_dirty_6_imputed.csv MAE: 0.0, file num: 4
-################ calute metric for supermarket_dirty_7_imputed.csv and supermarket_raw_7.csv ################
-supermarket_dirty_7_imputed.csv RMSE: 494.5906499676321, file num: 5
-supermarket_dirty_7_imputed.csv MAE: 487.60488, file num: 5
-################ calute metric for supermarket_dirty_8_imputed.csv and supermarket_raw_8.csv ################
-supermarket_dirty_8_imputed.csv RMSE: 0.8214400000000026, file num: 6
-supermarket_dirty_8_imputed.csv MAE: 0.8214400000000026, file num: 6
-################ calute metric for supermarket_dirty_9_imputed.csv and supermarket_raw_9.csv ################
-supermarket_dirty_9_imputed.csv RMSE: 0.07048878066756441, file num: 7
-supermarket_dirty_9_imputed.csv MAE: 0.06830999999999998, file num: 7
-################ calute metric for supermarket_dirty_10_imputed.csv and supermarket_raw_10.csv ################
-supermarket_dirty_10_imputed.csv RMSE: nan, file num: 8
-supermarket_dirty_10_imputed.csv MAE: nan, file num: 8
-################ calute metric for supermarket_dirty_11_imputed.csv and supermarket_raw_11.csv ################
-supermarket_dirty_11_imputed.csv RMSE: nan, file num: 8
-supermarket_dirty_11_imputed.csv MAE: nan, file num: 8
-################ calute metric for supermarket_dirty_12_imputed.csv and supermarket_raw_12.csv ################
-supermarket_dirty_12_imputed.csv RMSE: nan, file num: 8
-supermarket_dirty_12_imputed.csv MAE: nan, file num: 8
-################ calute metric for supermarket_dirty_13_imputed.csv and supermarket_raw_13.csv ################
-supermarket_dirty_13_imputed.csv RMSE: 298.6808099864308, file num: 8
-supermarket_dirty_13_imputed.csv MAE: 257.52552000000003, file num: 8
-################ calute metric for supermarket_dirty_14_imputed.csv and supermarket_raw_14.csv ################
-supermarket_dirty_14_imputed.csv RMSE: 0.4233805854468689, file num: 9
-supermarket_dirty_14_imputed.csv MAE: 0.39896666666666675, file num: 9
-################ calute metric for supermarket_dirty_15_imputed.csv and supermarket_raw_15.csv ################
-supermarket_dirty_15_imputed.csv RMSE: 1.754640000000002, file num: 10
-supermarket_dirty_15_imputed.csv MAE: 1.754640000000002, file num: 10
-################ calute metric for supermarket_dirty_16_imputed.csv and supermarket_raw_16.csv ################
-supermarket_dirty_16_imputed.csv RMSE: 0.9920000000000009, file num: 11
-supermarket_dirty_16_imputed.csv MAE: 0.9920000000000009, file num: 11
-All Average RMSE: 111.65013729486282, file num: 12
-All Average MAE: 101.66029472222225, file num: 12
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_PRate/data/code_data
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/PRate/raw_data
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/PRate/dirty_data
+################ calute metric for LPLChampion_dirty_3_imputed.csv and LPLChampion_raw_3.csv ################
+LPLChampion_dirty_3_imputed.csv RMSE: 0.06470888656127533, file num: 0
+LPLChampion_dirty_3_imputed.csv MAE: 0.05499999999999998, file num: 0
+################ calute metric for LPLChampion_dirty_4_imputed.csv and LPLChampion_raw_4.csv ################
+LPLChampion_dirty_4_imputed.csv RMSE: 0.0931578947368422, file num: 1
+LPLChampion_dirty_4_imputed.csv MAE: 0.0931578947368422, file num: 1
+################ calute metric for LPLChampion_dirty_6_imputed.csv and LPLChampion_raw_6.csv ################
+LPLChampion_dirty_6_imputed.csv RMSE: 0.03131372514914268, file num: 2
+LPLChampion_dirty_6_imputed.csv MAE: 0.0312777777777778, file num: 2
+All Average RMSE: 0.06306016881575341, file num: 3
+All Average MAE: 0.059811890838206656, file num: 3

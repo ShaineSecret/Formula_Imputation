@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 
 # Given data
-data_dict = {
+data = {
     'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
     'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
     'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
@@ -19,26 +19,31 @@ data_dict = {
     'RSI8': [27.13248236, 27.38484951, 34.86180043, 32.30555224, 30.97444197, 30.33169795, 30.33169795, 37.48554996, 37.86930077, 37.60547819, 37.85288271, 37.85288271, 37.85288271, 38.21855751, 45.21791471, 48.71290942, 52.19823865, 45.48611243, 49.0339681, 52.9244519]
 }
 
-# Convert the data to a DataFrame
-data = pd.DataFrame(data_dict)
+# Convert the data to a pandas DataFrame
+df = pd.DataFrame(data)
 
-# Step 1: Calculate the Typical Price
-data['TP'] = (data['high'] + data['low'] + data['close']) / 3
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
 
-# Step 2: Calculate the Mean Deviation for each row, considering the past 20 periods
-# Ensure that we have at least 20 periods before calculating the Mean Deviation
-data['MD'] = None
-for i in range(20, len(data)):  # Start from the 20th index
-    tp_window = data['TP'][i-20:i]  # Get the last 20 Typical Prices
-    current_sma5 = data.at[i, 'sma5']  # Use the current sma5 value
-    md = (tp_window - current_sma5).abs().mean()  # Calculate Mean Deviation
-    data.at[i, 'MD'] = md
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
 
-# Step 3: Calculate the missing 'CCI5' values using the formula
-for i in range(len(data)):
-    if pd.isnull(data.at[i, 'CCI5']) and data.at[i, 'MD'] is not None:  # Check if 'CCI5' is missing and 'MD' is available
-        data.at[i, 'CCI5'] = (data.at[i, 'TP'] - data.at[i, 'sma5']) / (0.015 * data.at[i, 'MD'])
+# Find the missing values
+missing_values = df['CCI5'].isnull()
 
-# Save the data with imputed values
-data.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+# Calculate the CCI value for rows where it is missing
+for index, row in df[missing_values].iterrows():
+    # Ensure we do not go below the 0th index
+    start_index = max(index - 4, 0)
+    # Calculate the mean deviation using the correct range of rows
+    MD_for_row = df.loc[start_index:index, 'MD'].mean()
+    # Check if MD_for_row is not zero to avoid division by zero
+    if MD_for_row != 0:
+        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+    else:
+        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+# Save the dataframe with imputed values
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
 
