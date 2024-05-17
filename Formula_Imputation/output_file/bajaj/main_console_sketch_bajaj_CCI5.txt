@@ -1,0 +1,1778 @@
+['CCI5']
+******************************************* Now runing CCI5 *******************************************
+result_save_path
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5
+###################### Now extracting rule ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data
+###################### Now runing bajaj_dirty_0.csv ######################
+csv file id: 0
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Using the related Columns you find in Step 2, draft the solution for missing value imputation. The solution should be based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Remember the index in Python is 0-based, the fist number start with 0! Generate the rebuilt solution in Python code way. So be Extremly careful with the row index when rebuild your Python code. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-23 11:25:00+05:30  397.29  400.39  397.23   397.8   4130   398.48   
+1   2015-03-23 11:35:00+05:30  397.31  398.11  397.23  397.24   6820  397.942   
+2   2015-03-23 11:45:00+05:30  397.89  397.99  397.31  397.31   1140  397.658   
+3   2015-03-23 11:55:00+05:30   397.5  398.01  397.33  397.33   1910  397.558   
+4   2015-03-23 12:05:00+05:30   397.3   397.9  397.21   397.7   4430  397.458   
+5   2015-03-23 12:15:00+05:30  397.21  397.51  397.21   397.3   2980  397.442   
+6   2015-03-23 12:25:00+05:30  397.21   397.5  397.21  397.21   6080  397.422   
+7   2015-03-23 12:35:00+05:30  397.59   397.7  397.21  397.21   2920  397.362   
+8   2015-03-23 12:45:00+05:30  397.61  397.92  397.58  397.59   1170  397.384   
+9   2015-03-23 12:55:00+05:30  397.59  397.61  397.58  397.61   2050  397.442   
+10  2015-03-23 13:05:00+05:30   397.6  397.89  397.59  397.61   1440   397.52   
+11  2015-03-23 13:15:00+05:30   397.6   397.8  397.58   397.6   2840  397.598   
+12  2015-03-23 13:25:00+05:30   397.6   397.8   397.6   397.6   1000    397.6   
+13  2015-03-23 13:35:00+05:30  397.61  398.69  397.59   397.8  88320    397.6   
+14  2015-03-23 13:45:00+05:30   397.8   398.0  397.58  397.61  55730  397.642   
+15  2015-03-23 13:55:00+05:30   397.9   398.0  397.61   397.8  13800  397.702   
+16  2015-03-23 14:05:00+05:30   398.0   398.0  397.71  397.75  13110  397.782   
+17  2015-03-23 14:15:00+05:30  397.81   398.0  397.65  397.91  17030  397.824   
+18  2015-03-23 14:25:00+05:30   397.9   398.0  397.77  397.87  14770  397.882   
+19  2015-03-23 14:35:00+05:30   398.0   398.0  397.77   398.0  24470  397.922   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   398.3589554  -40.43620923  -3.32  -0.826260609  27.13248236  
+1   398.0093036  -79.11965455  -3.29       -0.6725  27.38484951  
+2   397.9695357  -30.91852855  -2.72  -0.355613433  34.86180043  
+3   397.8130238  -35.32396565  -3.89  -0.125628141  32.30555224  
+4   397.6420159  -76.99805068  -3.73  -0.125691302  30.97444197  
+5   397.4980106  -129.4162826  -3.39  -0.020136424  30.33169795  
+6   397.4020071  -80.49072412  -2.79  -0.025169263  30.33169795  
+7   397.4646714   37.97468354  -1.72  -0.075397723  37.48554996  
+8   397.5131142   136.5998515  -0.39   0.027672956  37.86930077  
+9   397.5387428   52.89993627  -0.21   0.072992701  37.60547819  
+10  397.5591619   71.58119658   0.31   0.098184839  37.85288271  
+11  397.5727746          30.0   0.29   0.098184839  37.85288271  
+12  397.5818497   7.575757576  -0.29   0.002515154  37.85288271  
+13  397.5912332   166.6666667   0.11           0.0  38.21855751  
+14  397.6608221   25.74525745    0.5    0.05281823  45.21791471  
+15  397.7405481   36.37200737   0.69   0.075452716  48.71290942  
+16   397.827032           NaN   0.79   0.100603622  52.19823865  
+17  397.8213547  -51.58730159   0.22   0.052816901  45.48611243  
+18  397.8475698   71.75925926   0.29   0.072935791   49.0339681  
+19  397.8983799   87.52997602   0.41   0.050276521   52.9244519  
+        
+###################### Now generating sketch /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv ######################
+###################### Here is the sketch answer ######################
+Step 1 Finding Missing value:
+
+We can use the pandas library in python to find the missing values. We will first load the data into a pandas dataframe and then use the isnull() function to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(missing_values)
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'CCI5' column. The 'CCI5' column is a technical indicator used in the stock market. It is calculated using the typical price (TP = (High + Low + Close)/3), the simple moving average of the typical price (SMA), and the mean deviation (MD). Therefore, the related columns are 'high', 'low', 'close', and 'sma5'.
+
+Step 3 Drafting Solution:
+
+We can calculate the missing value in the 'CCI5' column using the formula for the Commodity Channel Index (CCI):
+
+CCI = (TP - SMA) / (0.015 * MD)
+
+where:
+- TP is the typical price, calculated as (High + Low + Close) / 3
+- SMA is the simple moving average of the typical price
+- MD is the mean deviation, calculated as the average of the absolute differences between the typical price and the SMA
+
+Step 4 Calculating Intermediate Values:
+
+We need to calculate the typical price (TP) and the mean deviation (MD).
+
+```python
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+```
+
+Step 5 Finding Related Rows:
+
+We need the values of the 'high', 'low', 'close', and 'sma5' columns in the same row as the missing value.
+
+```python
+# Find the related rows
+related_rows = df[missing_values['CCI5']]
+print(related_rows)
+```
+
+Step 6 Calculating and Varifying the parameters:
+
+We need to calculate the CCI value for the row with the missing value.
+
+```python
+# Calculate the CCI value
+df.loc[missing_values['CCI5'], 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+```
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+
+# Calculate the CCI value
+df.loc[missing_values['CCI5'], 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+
+# Print the dataframe
+print(df)
+```
+###################### Here is the sketch for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv ######################
+Step 1 Finding Missing value:
+
+We can use the pandas library in python to find the missing values. We will first load the data into a pandas dataframe and then use the isnull() function to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(missing_values)
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'CCI5' column. The 'CCI5' column is a technical indicator used in the stock market. It is calculated using the typical price (TP = (High + Low + Close)/3), the simple moving average of the typical price (SMA), and the mean deviation (MD). Therefore, the related columns are 'high', 'low', 'close', and 'sma5'.
+
+Step 3 Drafting Solution:
+
+We can calculate the missing value in the 'CCI5' column using the formula for the Commodity Channel Index (CCI):
+
+CCI = (TP - SMA) / (0.015 * MD)
+
+where:
+- TP is the typical price, calculated as (High + Low + Close) / 3
+- SMA is the simple moving average of the typical price
+- MD is the mean deviation, calculated as the average of the absolute differences between the typical price and the SMA
+
+Step 4 Calculating Intermediate Values:
+
+We need to calculate the typical price (TP) and the mean deviation (MD).
+
+```python
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+```
+
+Step 5 Finding Related Rows:
+
+We need the values of the 'high', 'low', 'close', and 'sma5' columns in the same row as the missing value.
+
+```python
+# Find the related rows
+related_rows = df[missing_values['CCI5']]
+print(related_rows)
+```
+
+Step 6 Calculating and Varifying the parameters:
+
+We need to calculate the CCI value for the row with the missing value.
+
+```python
+# Calculate the CCI value
+df.loc[missing_values['CCI5'], 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+```
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+
+# Calculate the CCI value
+df.loc[missing_values['CCI5'], 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+
+# Print the dataframe
+print(df)
+```
+###################### Now rewriting code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv
+
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+Here is the python code sketch for you to rewrite:
+Step 1 Finding Missing value:
+
+We can use the pandas library in python to find the missing values. We will first load the data into a pandas dataframe and then use the isnull() function to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(missing_values)
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'CCI5' column. The 'CCI5' column is a technical indicator used in the stock market. It is calculated using the typical price (TP = (High + Low + Close)/3), the simple moving average of the typical price (SMA), and the mean deviation (MD). Therefore, the related columns are 'high', 'low', 'close', and 'sma5'.
+
+Step 3 Drafting Solution:
+
+We can calculate the missing value in the 'CCI5' column using the formula for the Commodity Channel Index (CCI):
+
+CCI = (TP - SMA) / (0.015 * MD)
+
+where:
+- TP is the typical price, calculated as (High + Low + Close) / 3
+- SMA is the simple moving average of the typical price
+- MD is the mean deviation, calculated as the average of the absolute differences between the typical price and the SMA
+
+Step 4 Calculating Intermediate Values:
+
+We need to calculate the typical price (TP) and the mean deviation (MD).
+
+```python
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+```
+
+Step 5 Finding Related Rows:
+
+We need the values of the 'high', 'low', 'close', and 'sma5' columns in the same row as the missing value.
+
+```python
+# Find the related rows
+related_rows = df[missing_values['CCI5']]
+print(related_rows)
+```
+
+Step 6 Calculating and Varifying the parameters:
+
+We need to calculate the CCI value for the row with the missing value.
+
+```python
+# Calculate the CCI value
+df.loc[missing_values['CCI5'], 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+```
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+
+# Calculate the CCI value
+df.loc[missing_values['CCI5'], 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+
+# Print the dataframe
+print(df)
+```
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-23 11:25:00+05:30  397.29  400.39  397.23   397.8   4130   398.48   
+1   2015-03-23 11:35:00+05:30  397.31  398.11  397.23  397.24   6820  397.942   
+2   2015-03-23 11:45:00+05:30  397.89  397.99  397.31  397.31   1140  397.658   
+3   2015-03-23 11:55:00+05:30   397.5  398.01  397.33  397.33   1910  397.558   
+4   2015-03-23 12:05:00+05:30   397.3   397.9  397.21   397.7   4430  397.458   
+5   2015-03-23 12:15:00+05:30  397.21  397.51  397.21   397.3   2980  397.442   
+6   2015-03-23 12:25:00+05:30  397.21   397.5  397.21  397.21   6080  397.422   
+7   2015-03-23 12:35:00+05:30  397.59   397.7  397.21  397.21   2920  397.362   
+8   2015-03-23 12:45:00+05:30  397.61  397.92  397.58  397.59   1170  397.384   
+9   2015-03-23 12:55:00+05:30  397.59  397.61  397.58  397.61   2050  397.442   
+10  2015-03-23 13:05:00+05:30   397.6  397.89  397.59  397.61   1440   397.52   
+11  2015-03-23 13:15:00+05:30   397.6   397.8  397.58   397.6   2840  397.598   
+12  2015-03-23 13:25:00+05:30   397.6   397.8   397.6   397.6   1000    397.6   
+13  2015-03-23 13:35:00+05:30  397.61  398.69  397.59   397.8  88320    397.6   
+14  2015-03-23 13:45:00+05:30   397.8   398.0  397.58  397.61  55730  397.642   
+15  2015-03-23 13:55:00+05:30   397.9   398.0  397.61   397.8  13800  397.702   
+16  2015-03-23 14:05:00+05:30   398.0   398.0  397.71  397.75  13110  397.782   
+17  2015-03-23 14:15:00+05:30  397.81   398.0  397.65  397.91  17030  397.824   
+18  2015-03-23 14:25:00+05:30   397.9   398.0  397.77  397.87  14770  397.882   
+19  2015-03-23 14:35:00+05:30   398.0   398.0  397.77   398.0  24470  397.922   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   398.3589554  -40.43620923  -3.32  -0.826260609  27.13248236  
+1   398.0093036  -79.11965455  -3.29       -0.6725  27.38484951  
+2   397.9695357  -30.91852855  -2.72  -0.355613433  34.86180043  
+3   397.8130238  -35.32396565  -3.89  -0.125628141  32.30555224  
+4   397.6420159  -76.99805068  -3.73  -0.125691302  30.97444197  
+5   397.4980106  -129.4162826  -3.39  -0.020136424  30.33169795  
+6   397.4020071  -80.49072412  -2.79  -0.025169263  30.33169795  
+7   397.4646714   37.97468354  -1.72  -0.075397723  37.48554996  
+8   397.5131142   136.5998515  -0.39   0.027672956  37.86930077  
+9   397.5387428   52.89993627  -0.21   0.072992701  37.60547819  
+10  397.5591619   71.58119658   0.31   0.098184839  37.85288271  
+11  397.5727746          30.0   0.29   0.098184839  37.85288271  
+12  397.5818497   7.575757576  -0.29   0.002515154  37.85288271  
+13  397.5912332   166.6666667   0.11           0.0  38.21855751  
+14  397.6608221   25.74525745    0.5    0.05281823  45.21791471  
+15  397.7405481   36.37200737   0.69   0.075452716  48.71290942  
+16   397.827032           NaN   0.79   0.100603622  52.19823865  
+17  397.8213547  -51.58730159   0.22   0.052816901  45.48611243  
+18  397.8475698   71.75925926   0.29   0.072935791   49.0339681  
+19  397.8983799   87.52997602   0.41   0.050276521   52.9244519  
+            
+{'id': 'feb07753-f8bf-45d4-8782-517d22e475ff', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-05-15 01:48:19', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Given data\ndata = {\n    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],\n    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],\n    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],\n    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],\n    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],\n    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],\n    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],\n    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602]\n}\n\n# Convert the data into a pandas dataframe\ndf = pd.DataFrame(data)\n\n# Calculate the typical price\ndf['TP'] = (df['high'] + df['low'] + df['close']) / 3\n\n# Calculate the mean deviation\ndf['MD'] = abs(df['TP'] - df['sma5']).mean()\n\n# Find the missing values\nmissing_values = df['CCI5'].isnull()\n\n# Calculate the CCI value\ndf.loc[missing_values, 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])\n\n# Save the dataframe to a csv file\ndf.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)\n```\n### Python"}}], 'usage': {'completion_tokens': 1314, 'prompt_tokens': 2619, 'total_tokens': 3933}}
+###################### Now generating code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv for 0 time ######################
+######################### Here is the rewrited code #################################
+### Python
+```python
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {
+    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
+    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
+    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
+    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],
+    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],
+    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],
+    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],
+    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602]
+}
+
+# Convert the data into a pandas dataframe
+df = pd.DataFrame(data)
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the CCI value
+df.loc[missing_values, 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+
+# Save the dataframe to a csv file
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/code/bajaj_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/code/bajaj_dirty_0_imputed.py #########################
+   row_index column_index
+0         16         CCI5
+   row_index column_index
+0         16         CCI5
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_0_imputed.csv
+###################### Extracting Rule Imputation for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv Successful ####################
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0          61.048          57.359
+$$$$$$$$$$$$$$$$$$$$$$ Here is the wrong rule extracted in Python code in retry 0 $$$$$$$$$$$$$$$$$$$$$$
+Imputation Correct 0
+Total: 1
+Accuracy: 0.0
+### Python
+```python
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {
+    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
+    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
+    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
+    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],
+    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],
+    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],
+    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],
+    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602]
+}
+
+# Convert the data into a pandas dataframe
+df = pd.DataFrame(data)
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the CCI value
+df.loc[missing_values, 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+
+# Save the dataframe to a csv file
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+###################### Begin reflect for 1 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. You were unsuccessful in imputing missing values in the dirty table for some reason.
+Here are some hints for your reflection:
+1. using the wrong solution, try to use your domain knowledge in the field related to this data and fill in the missing value with the calculation based on other variables
+2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation. For example, you should use data from second row to fouth row, but you used data from first row to thrird row.
+3. remember the index in Python is 0-based.
+Here is the wrong sketch to reflect:
+Step 1 Finding Missing value:
+
+We can use the pandas library in python to find the missing values. We will first load the data into a pandas dataframe and then use the isnull() function to find the missing values.
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+print(missing_values)
+```
+
+Step 2 Finding related Columns:
+
+The missing value is in the 'CCI5' column. The 'CCI5' column is a technical indicator used in the stock market. It is calculated using the typical price (TP = (High + Low + Close)/3), the simple moving average of the typical price (SMA), and the mean deviation (MD). Therefore, the related columns are 'high', 'low', 'close', and 'sma5'.
+
+Step 3 Drafting Solution:
+
+We can calculate the missing value in the 'CCI5' column using the formula for the Commodity Channel Index (CCI):
+
+CCI = (TP - SMA) / (0.015 * MD)
+
+where:
+- TP is the typical price, calculated as (High + Low + Close) / 3
+- SMA is the simple moving average of the typical price
+- MD is the mean deviation, calculated as the average of the absolute differences between the typical price and the SMA
+
+Step 4 Calculating Intermediate Values:
+
+We need to calculate the typical price (TP) and the mean deviation (MD).
+
+```python
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+```
+
+Step 5 Finding Related Rows:
+
+We need the values of the 'high', 'low', 'close', and 'sma5' columns in the same row as the missing value.
+
+```python
+# Find the related rows
+related_rows = df[missing_values['CCI5']]
+print(related_rows)
+```
+
+Step 6 Calculating and Varifying the parameters:
+
+We need to calculate the CCI value for the row with the missing value.
+
+```python
+# Calculate the CCI value
+df.loc[missing_values['CCI5'], 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+```
+
+Step 7 Use results from step 1 to step 6 and rebuild the Solution in python code:
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df.isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation
+df['MD'] = abs(df['TP'] - df['sma5']).mean()
+
+# Calculate the CCI value
+df.loc[missing_values['CCI5'], 'CCI5'] = (df['TP'] - df['sma5']) / (0.015 * df['MD'])
+
+# Print the dataframe
+print(df)
+```
+Here is the dirty data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-23 11:25:00+05:30  397.29  400.39  397.23   397.8   4130   398.48   
+1   2015-03-23 11:35:00+05:30  397.31  398.11  397.23  397.24   6820  397.942   
+2   2015-03-23 11:45:00+05:30  397.89  397.99  397.31  397.31   1140  397.658   
+3   2015-03-23 11:55:00+05:30   397.5  398.01  397.33  397.33   1910  397.558   
+4   2015-03-23 12:05:00+05:30   397.3   397.9  397.21   397.7   4430  397.458   
+5   2015-03-23 12:15:00+05:30  397.21  397.51  397.21   397.3   2980  397.442   
+6   2015-03-23 12:25:00+05:30  397.21   397.5  397.21  397.21   6080  397.422   
+7   2015-03-23 12:35:00+05:30  397.59   397.7  397.21  397.21   2920  397.362   
+8   2015-03-23 12:45:00+05:30  397.61  397.92  397.58  397.59   1170  397.384   
+9   2015-03-23 12:55:00+05:30  397.59  397.61  397.58  397.61   2050  397.442   
+10  2015-03-23 13:05:00+05:30   397.6  397.89  397.59  397.61   1440   397.52   
+11  2015-03-23 13:15:00+05:30   397.6   397.8  397.58   397.6   2840  397.598   
+12  2015-03-23 13:25:00+05:30   397.6   397.8   397.6   397.6   1000    397.6   
+13  2015-03-23 13:35:00+05:30  397.61  398.69  397.59   397.8  88320    397.6   
+14  2015-03-23 13:45:00+05:30   397.8   398.0  397.58  397.61  55730  397.642   
+15  2015-03-23 13:55:00+05:30   397.9   398.0  397.61   397.8  13800  397.702   
+16  2015-03-23 14:05:00+05:30   398.0   398.0  397.71  397.75  13110  397.782   
+17  2015-03-23 14:15:00+05:30  397.81   398.0  397.65  397.91  17030  397.824   
+18  2015-03-23 14:25:00+05:30   397.9   398.0  397.77  397.87  14770  397.882   
+19  2015-03-23 14:35:00+05:30   398.0   398.0  397.77   398.0  24470  397.922   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   398.3589554  -40.43620923  -3.32  -0.826260609  27.13248236  
+1   398.0093036  -79.11965455  -3.29       -0.6725  27.38484951  
+2   397.9695357  -30.91852855  -2.72  -0.355613433  34.86180043  
+3   397.8130238  -35.32396565  -3.89  -0.125628141  32.30555224  
+4   397.6420159  -76.99805068  -3.73  -0.125691302  30.97444197  
+5   397.4980106  -129.4162826  -3.39  -0.020136424  30.33169795  
+6   397.4020071  -80.49072412  -2.79  -0.025169263  30.33169795  
+7   397.4646714   37.97468354  -1.72  -0.075397723  37.48554996  
+8   397.5131142   136.5998515  -0.39   0.027672956  37.86930077  
+9   397.5387428   52.89993627  -0.21   0.072992701  37.60547819  
+10  397.5591619   71.58119658   0.31   0.098184839  37.85288271  
+11  397.5727746          30.0   0.29   0.098184839  37.85288271  
+12  397.5818497   7.575757576  -0.29   0.002515154  37.85288271  
+13  397.5912332   166.6666667   0.11           0.0  38.21855751  
+14  397.6608221   25.74525745    0.5    0.05281823  45.21791471  
+15  397.7405481   36.37200737   0.69   0.075452716  48.71290942  
+16   397.827032           NaN   0.79   0.100603622  52.19823865  
+17  397.8213547  -51.58730159   0.22   0.052816901  45.48611243  
+18  397.8475698   71.75925926   0.29   0.072935791   49.0339681  
+19  397.8983799   87.52997602   0.41   0.050276521   52.9244519  
+Requirement:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. Take the hints as examples, and Give a new sketch for the missing value imputation of this dirty table. The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!!
+You MUST Return your answer in this Format:
+### Diagnosis:
+write your diagnosis here
+### New Sketch:
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis:
+The initial diagnosis of the failure in the previous sketch could be due to the incorrect calculation of the mean deviation (MD) for each row individually. The MD was calculated as the mean of the absolute differences for the entire column, rather than for each row where the CCI5 value is missing. Additionally, the related rows for the missing CCI5 value were not correctly identified, as the code snippet provided would return an error because `missing_values['CCI5']` is a series of booleans, not indices. The correct approach would be to use the boolean series to index the dataframe.
+
+### New Sketch:
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the related rows where CCI5 is missing
+related_rows = df[missing_values]
+
+# Calculate the CCI value for rows where it is missing
+for index, row in related_rows.iterrows():
+    MD_for_row = df.loc[index - 4:index, 'MD'].mean()  # Assuming a 5-period MD, adjust the range as necessary
+    df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+
+# Print the dataframe with imputed values
+print(df)
+```
+In this new sketch, the mean deviation (MD) is calculated for each row individually, and the CCI5 value is calculated using the correct rows' data. The loop iterates over the rows where CCI5 is missing, and the mean deviation is calculated using the last 5 rows, including the current one (as per the typical definition of a 5-period indicator). Adjust the range `(index - 4:index)` as necessary if a different period is required. The `at` method is used to assign the calculated CCI5 value to the correct location in the dataframe.
+###################################### Here is the reflection answer without diagnosis ######################################
+###################### Here is the sketch for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv ######################
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the related rows where CCI5 is missing
+related_rows = df[missing_values]
+
+# Calculate the CCI value for rows where it is missing
+for index, row in related_rows.iterrows():
+    MD_for_row = df.loc[index - 4:index, 'MD'].mean()  # Assuming a 5-period MD, adjust the range as necessary
+    df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+
+# Print the dataframe with imputed values
+print(df)
+```
+In this new sketch, the mean deviation (MD) is calculated for each row individually, and the CCI5 value is calculated using the correct rows' data. The loop iterates over the rows where CCI5 is missing, and the mean deviation is calculated using the last 5 rows, including the current one (as per the typical definition of a 5-period indicator). Adjust the range `(index - 4:index)` as necessary if a different period is required. The `at` method is used to assign the calculated CCI5 value to the correct location in the dataframe.
+###################### Now rewriting code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv
+
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+Here is the python code sketch for you to rewrite:
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the related rows where CCI5 is missing
+related_rows = df[missing_values]
+
+# Calculate the CCI value for rows where it is missing
+for index, row in related_rows.iterrows():
+    MD_for_row = df.loc[index - 4:index, 'MD'].mean()  # Assuming a 5-period MD, adjust the range as necessary
+    df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+
+# Print the dataframe with imputed values
+print(df)
+```
+In this new sketch, the mean deviation (MD) is calculated for each row individually, and the CCI5 value is calculated using the correct rows' data. The loop iterates over the rows where CCI5 is missing, and the mean deviation is calculated using the last 5 rows, including the current one (as per the typical definition of a 5-period indicator). Adjust the range `(index - 4:index)` as necessary if a different period is required. The `at` method is used to assign the calculated CCI5 value to the correct location in the dataframe.
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-23 11:25:00+05:30  397.29  400.39  397.23   397.8   4130   398.48   
+1   2015-03-23 11:35:00+05:30  397.31  398.11  397.23  397.24   6820  397.942   
+2   2015-03-23 11:45:00+05:30  397.89  397.99  397.31  397.31   1140  397.658   
+3   2015-03-23 11:55:00+05:30   397.5  398.01  397.33  397.33   1910  397.558   
+4   2015-03-23 12:05:00+05:30   397.3   397.9  397.21   397.7   4430  397.458   
+5   2015-03-23 12:15:00+05:30  397.21  397.51  397.21   397.3   2980  397.442   
+6   2015-03-23 12:25:00+05:30  397.21   397.5  397.21  397.21   6080  397.422   
+7   2015-03-23 12:35:00+05:30  397.59   397.7  397.21  397.21   2920  397.362   
+8   2015-03-23 12:45:00+05:30  397.61  397.92  397.58  397.59   1170  397.384   
+9   2015-03-23 12:55:00+05:30  397.59  397.61  397.58  397.61   2050  397.442   
+10  2015-03-23 13:05:00+05:30   397.6  397.89  397.59  397.61   1440   397.52   
+11  2015-03-23 13:15:00+05:30   397.6   397.8  397.58   397.6   2840  397.598   
+12  2015-03-23 13:25:00+05:30   397.6   397.8   397.6   397.6   1000    397.6   
+13  2015-03-23 13:35:00+05:30  397.61  398.69  397.59   397.8  88320    397.6   
+14  2015-03-23 13:45:00+05:30   397.8   398.0  397.58  397.61  55730  397.642   
+15  2015-03-23 13:55:00+05:30   397.9   398.0  397.61   397.8  13800  397.702   
+16  2015-03-23 14:05:00+05:30   398.0   398.0  397.71  397.75  13110  397.782   
+17  2015-03-23 14:15:00+05:30  397.81   398.0  397.65  397.91  17030  397.824   
+18  2015-03-23 14:25:00+05:30   397.9   398.0  397.77  397.87  14770  397.882   
+19  2015-03-23 14:35:00+05:30   398.0   398.0  397.77   398.0  24470  397.922   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   398.3589554  -40.43620923  -3.32  -0.826260609  27.13248236  
+1   398.0093036  -79.11965455  -3.29       -0.6725  27.38484951  
+2   397.9695357  -30.91852855  -2.72  -0.355613433  34.86180043  
+3   397.8130238  -35.32396565  -3.89  -0.125628141  32.30555224  
+4   397.6420159  -76.99805068  -3.73  -0.125691302  30.97444197  
+5   397.4980106  -129.4162826  -3.39  -0.020136424  30.33169795  
+6   397.4020071  -80.49072412  -2.79  -0.025169263  30.33169795  
+7   397.4646714   37.97468354  -1.72  -0.075397723  37.48554996  
+8   397.5131142   136.5998515  -0.39   0.027672956  37.86930077  
+9   397.5387428   52.89993627  -0.21   0.072992701  37.60547819  
+10  397.5591619   71.58119658   0.31   0.098184839  37.85288271  
+11  397.5727746          30.0   0.29   0.098184839  37.85288271  
+12  397.5818497   7.575757576  -0.29   0.002515154  37.85288271  
+13  397.5912332   166.6666667   0.11           0.0  38.21855751  
+14  397.6608221   25.74525745    0.5    0.05281823  45.21791471  
+15  397.7405481   36.37200737   0.69   0.075452716  48.71290942  
+16   397.827032           NaN   0.79   0.100603622  52.19823865  
+17  397.8213547  -51.58730159   0.22   0.052816901  45.48611243  
+18  397.8475698   71.75925926   0.29   0.072935791   49.0339681  
+19  397.8983799   87.52997602   0.41   0.050276521   52.9244519  
+            
+{'id': 'a5a4fa60-b77d-48b0-a55b-99f001af9064', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-05-15 01:51:15', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Given data\ndata = {\n    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],\n    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],\n    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],\n    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],\n    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],\n    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],\n    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],\n    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602]\n}\n\n# Convert the data to a pandas DataFrame\ndf = pd.DataFrame(data)\n\n# Calculate the typical price\ndf['TP'] = (df['high'] + df['low'] + df['close']) / 3\n\n# Calculate the mean deviation for each row\ndf['MD'] = abs(df['TP'] - df['sma5'])\n\n# Find the missing values\nmissing_values = df['CCI5'].isnull()\n\n# Find the related rows where CCI5 is missing\nrelated_rows = df[missing_values]\n\n# Calculate the CCI value for rows where it is missing\nfor index, row in related_rows.iterrows():\n    MD_for_row = df.loc[index - 4:index, 'MD'].mean()  # Assuming a 5-period MD, adjust the range as necessary\n    df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)\n\n# Save the dataframe with imputed values\ndf.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)\n```\n### Python"}}], 'usage': {'completion_tokens': 1383, 'prompt_tokens': 2281, 'total_tokens': 3664}}
+###################### Now generating code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv for 0 time ######################
+######################### Here is the rewrited code #################################
+### Python
+```python
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {
+    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
+    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
+    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
+    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],
+    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],
+    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],
+    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],
+    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602]
+}
+
+# Convert the data to a pandas DataFrame
+df = pd.DataFrame(data)
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Find the related rows where CCI5 is missing
+related_rows = df[missing_values]
+
+# Calculate the CCI value for rows where it is missing
+for index, row in related_rows.iterrows():
+    MD_for_row = df.loc[index - 4:index, 'MD'].mean()  # Assuming a 5-period MD, adjust the range as necessary
+    df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+
+# Save the dataframe with imputed values
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/code/bajaj_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/code/bajaj_dirty_0_imputed.py #########################
+   row_index column_index
+0         16         CCI5
+   row_index column_index
+0         16         CCI5
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_0_imputed.csv
+###################### Extracting Rule Imputation for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv Successful ####################
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0          48.301          57.359
+$$$$$$$$$$$$$$$$$$$$$$ Here is the wrong rule extracted in Python code in retry 1 $$$$$$$$$$$$$$$$$$$$$$
+Imputation Correct 0
+Total: 1
+Accuracy: 0.0
+### Python
+```python
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {
+    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
+    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
+    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
+    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],
+    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],
+    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],
+    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],
+    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602]
+}
+
+# Convert the data to a pandas DataFrame
+df = pd.DataFrame(data)
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Find the related rows where CCI5 is missing
+related_rows = df[missing_values]
+
+# Calculate the CCI value for rows where it is missing
+for index, row in related_rows.iterrows():
+    MD_for_row = df.loc[index - 4:index, 'MD'].mean()  # Assuming a 5-period MD, adjust the range as necessary
+    df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+
+# Save the dataframe with imputed values
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+###################### Begin reflect for 2 times ######################
+###################################### Here is the reflection query ######################################
+
+You are an advanced reasoning agent that can improve based on self-reflection. You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. You were unsuccessful in imputing missing values in the dirty table for some reason.
+Here are some hints for your reflection:
+1. using the wrong solution, try to use your domain knowledge in the field related to this data and fill in the missing value with the calculation based on other variables
+2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation. For example, you should use data from second row to fouth row, but you used data from first row to thrird row.
+3. remember the index in Python is 0-based.
+Here is the wrong sketch to reflect:
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the related rows where CCI5 is missing
+related_rows = df[missing_values]
+
+# Calculate the CCI value for rows where it is missing
+for index, row in related_rows.iterrows():
+    MD_for_row = df.loc[index - 4:index, 'MD'].mean()  # Assuming a 5-period MD, adjust the range as necessary
+    df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+
+# Print the dataframe with imputed values
+print(df)
+```
+In this new sketch, the mean deviation (MD) is calculated for each row individually, and the CCI5 value is calculated using the correct rows' data. The loop iterates over the rows where CCI5 is missing, and the mean deviation is calculated using the last 5 rows, including the current one (as per the typical definition of a 5-period indicator). Adjust the range `(index - 4:index)` as necessary if a different period is required. The `at` method is used to assign the calculated CCI5 value to the correct location in the dataframe.
+Here is the dirty data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-23 11:25:00+05:30  397.29  400.39  397.23   397.8   4130   398.48   
+1   2015-03-23 11:35:00+05:30  397.31  398.11  397.23  397.24   6820  397.942   
+2   2015-03-23 11:45:00+05:30  397.89  397.99  397.31  397.31   1140  397.658   
+3   2015-03-23 11:55:00+05:30   397.5  398.01  397.33  397.33   1910  397.558   
+4   2015-03-23 12:05:00+05:30   397.3   397.9  397.21   397.7   4430  397.458   
+5   2015-03-23 12:15:00+05:30  397.21  397.51  397.21   397.3   2980  397.442   
+6   2015-03-23 12:25:00+05:30  397.21   397.5  397.21  397.21   6080  397.422   
+7   2015-03-23 12:35:00+05:30  397.59   397.7  397.21  397.21   2920  397.362   
+8   2015-03-23 12:45:00+05:30  397.61  397.92  397.58  397.59   1170  397.384   
+9   2015-03-23 12:55:00+05:30  397.59  397.61  397.58  397.61   2050  397.442   
+10  2015-03-23 13:05:00+05:30   397.6  397.89  397.59  397.61   1440   397.52   
+11  2015-03-23 13:15:00+05:30   397.6   397.8  397.58   397.6   2840  397.598   
+12  2015-03-23 13:25:00+05:30   397.6   397.8   397.6   397.6   1000    397.6   
+13  2015-03-23 13:35:00+05:30  397.61  398.69  397.59   397.8  88320    397.6   
+14  2015-03-23 13:45:00+05:30   397.8   398.0  397.58  397.61  55730  397.642   
+15  2015-03-23 13:55:00+05:30   397.9   398.0  397.61   397.8  13800  397.702   
+16  2015-03-23 14:05:00+05:30   398.0   398.0  397.71  397.75  13110  397.782   
+17  2015-03-23 14:15:00+05:30  397.81   398.0  397.65  397.91  17030  397.824   
+18  2015-03-23 14:25:00+05:30   397.9   398.0  397.77  397.87  14770  397.882   
+19  2015-03-23 14:35:00+05:30   398.0   398.0  397.77   398.0  24470  397.922   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   398.3589554  -40.43620923  -3.32  -0.826260609  27.13248236  
+1   398.0093036  -79.11965455  -3.29       -0.6725  27.38484951  
+2   397.9695357  -30.91852855  -2.72  -0.355613433  34.86180043  
+3   397.8130238  -35.32396565  -3.89  -0.125628141  32.30555224  
+4   397.6420159  -76.99805068  -3.73  -0.125691302  30.97444197  
+5   397.4980106  -129.4162826  -3.39  -0.020136424  30.33169795  
+6   397.4020071  -80.49072412  -2.79  -0.025169263  30.33169795  
+7   397.4646714   37.97468354  -1.72  -0.075397723  37.48554996  
+8   397.5131142   136.5998515  -0.39   0.027672956  37.86930077  
+9   397.5387428   52.89993627  -0.21   0.072992701  37.60547819  
+10  397.5591619   71.58119658   0.31   0.098184839  37.85288271  
+11  397.5727746          30.0   0.29   0.098184839  37.85288271  
+12  397.5818497   7.575757576  -0.29   0.002515154  37.85288271  
+13  397.5912332   166.6666667   0.11           0.0  38.21855751  
+14  397.6608221   25.74525745    0.5    0.05281823  45.21791471  
+15  397.7405481   36.37200737   0.69   0.075452716  48.71290942  
+16   397.827032           NaN   0.79   0.100603622  52.19823865  
+17  397.8213547  -51.58730159   0.22   0.052816901  45.48611243  
+18  397.8475698   71.75925926   0.29   0.072935791   49.0339681  
+19  397.8983799   87.52997602   0.41   0.050276521   52.9244519  
+Requirement:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. Take the hints as examples, and Give a new sketch for the missing value imputation of this dirty table. The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!!
+You MUST Return your answer in this Format:
+### Diagnosis:
+write your diagnosis here
+### New Sketch:
+write your new sketch here
+
+###################################### Here is the reflection answer ######################################
+### Diagnosis:
+The original sketch has a potential issue in the loop where it calculates the mean deviation (MD) for the rows where CCI5 is missing. The range used in `df.loc[index - 4:index, 'MD'].mean()` assumes that there are at least 4 previous rows available to calculate the mean deviation. However, this may not be the case for the first few rows where CCI5 is missing. Additionally, the index in Python is 0-based, so if the first row has a missing CCI5, it would attempt to access `df.loc[-4:0, 'MD']`, which is incorrect. The loop should be adjusted to handle cases where there are fewer than 4 previous rows.
+
+### New Sketch:
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Calculate the CCI value for rows where it is missing
+for index, row in df[missing_values].iterrows():
+    # Ensure we do not go below the 0th index
+    start_index = max(index - 4, 0)
+    # Calculate the mean deviation using the correct range of rows
+    MD_for_row = df.loc[start_index:index, 'MD'].mean()
+    # Check if MD_for_row is not zero to avoid division by zero
+    if MD_for_row != 0:
+        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+    else:
+        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+# Print the dataframe with imputed values
+print(df)
+```
+In this new sketch, the loop correctly calculates the mean deviation for the appropriate range of rows, taking into account the 0-based index and ensuring that the range does not go below the 0th index. It also includes a check to avoid division by zero in case the mean deviation is zero.
+###################################### Here is the reflection answer without diagnosis ######################################
+###################### Here is the sketch for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv ######################
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Calculate the CCI value for rows where it is missing
+for index, row in df[missing_values].iterrows():
+    # Ensure we do not go below the 0th index
+    start_index = max(index - 4, 0)
+    # Calculate the mean deviation using the correct range of rows
+    MD_for_row = df.loc[start_index:index, 'MD'].mean()
+    # Check if MD_for_row is not zero to avoid division by zero
+    if MD_for_row != 0:
+        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+    else:
+        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+# Print the dataframe with imputed values
+print(df)
+```
+In this new sketch, the loop correctly calculates the mean deviation for the appropriate range of rows, taking into account the 0-based index and ensuring that the range does not go below the 0th index. It also includes a check to avoid division by zero in case the mean deviation is zero.
+###################### Now rewriting code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv
+
+Assume you are a code rewriter, you are given a python code sketch for imputation task on the given data. The new python code you rewrite should take the given data for input and fill in the missing value of it.
+When you rewrite the code, you must slice the dataset and use the same row or column index in the given python code sketch! Trust the python code in the given sketch!
+You must turn this data as DadaFrame of pandas in your python code.
+The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+Here is the python code sketch for you to rewrite:
+
+```python
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('data.csv')
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Calculate the CCI value for rows where it is missing
+for index, row in df[missing_values].iterrows():
+    # Ensure we do not go below the 0th index
+    start_index = max(index - 4, 0)
+    # Calculate the mean deviation using the correct range of rows
+    MD_for_row = df.loc[start_index:index, 'MD'].mean()
+    # Check if MD_for_row is not zero to avoid division by zero
+    if MD_for_row != 0:
+        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+    else:
+        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+# Print the dataframe with imputed values
+print(df)
+```
+In this new sketch, the loop correctly calculates the mean deviation for the appropriate range of rows, taking into account the 0-based index and ensuring that the range does not go below the 0th index. It also includes a check to avoid division by zero in case the mean deviation is zero.
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+                         date   close    high     low    open volume     sma5  \
+0   2015-03-23 11:25:00+05:30  397.29  400.39  397.23   397.8   4130   398.48   
+1   2015-03-23 11:35:00+05:30  397.31  398.11  397.23  397.24   6820  397.942   
+2   2015-03-23 11:45:00+05:30  397.89  397.99  397.31  397.31   1140  397.658   
+3   2015-03-23 11:55:00+05:30   397.5  398.01  397.33  397.33   1910  397.558   
+4   2015-03-23 12:05:00+05:30   397.3   397.9  397.21   397.7   4430  397.458   
+5   2015-03-23 12:15:00+05:30  397.21  397.51  397.21   397.3   2980  397.442   
+6   2015-03-23 12:25:00+05:30  397.21   397.5  397.21  397.21   6080  397.422   
+7   2015-03-23 12:35:00+05:30  397.59   397.7  397.21  397.21   2920  397.362   
+8   2015-03-23 12:45:00+05:30  397.61  397.92  397.58  397.59   1170  397.384   
+9   2015-03-23 12:55:00+05:30  397.59  397.61  397.58  397.61   2050  397.442   
+10  2015-03-23 13:05:00+05:30   397.6  397.89  397.59  397.61   1440   397.52   
+11  2015-03-23 13:15:00+05:30   397.6   397.8  397.58   397.6   2840  397.598   
+12  2015-03-23 13:25:00+05:30   397.6   397.8   397.6   397.6   1000    397.6   
+13  2015-03-23 13:35:00+05:30  397.61  398.69  397.59   397.8  88320    397.6   
+14  2015-03-23 13:45:00+05:30   397.8   398.0  397.58  397.61  55730  397.642   
+15  2015-03-23 13:55:00+05:30   397.9   398.0  397.61   397.8  13800  397.702   
+16  2015-03-23 14:05:00+05:30   398.0   398.0  397.71  397.75  13110  397.782   
+17  2015-03-23 14:15:00+05:30  397.81   398.0  397.65  397.91  17030  397.824   
+18  2015-03-23 14:25:00+05:30   397.9   398.0  397.77  397.87  14770  397.882   
+19  2015-03-23 14:35:00+05:30   398.0   398.0  397.77   398.0  24470  397.922   
+
+           ema5          CCI5  MOM10          ROC5         RSI8  
+0   398.3589554  -40.43620923  -3.32  -0.826260609  27.13248236  
+1   398.0093036  -79.11965455  -3.29       -0.6725  27.38484951  
+2   397.9695357  -30.91852855  -2.72  -0.355613433  34.86180043  
+3   397.8130238  -35.32396565  -3.89  -0.125628141  32.30555224  
+4   397.6420159  -76.99805068  -3.73  -0.125691302  30.97444197  
+5   397.4980106  -129.4162826  -3.39  -0.020136424  30.33169795  
+6   397.4020071  -80.49072412  -2.79  -0.025169263  30.33169795  
+7   397.4646714   37.97468354  -1.72  -0.075397723  37.48554996  
+8   397.5131142   136.5998515  -0.39   0.027672956  37.86930077  
+9   397.5387428   52.89993627  -0.21   0.072992701  37.60547819  
+10  397.5591619   71.58119658   0.31   0.098184839  37.85288271  
+11  397.5727746          30.0   0.29   0.098184839  37.85288271  
+12  397.5818497   7.575757576  -0.29   0.002515154  37.85288271  
+13  397.5912332   166.6666667   0.11           0.0  38.21855751  
+14  397.6608221   25.74525745    0.5    0.05281823  45.21791471  
+15  397.7405481   36.37200737   0.69   0.075452716  48.71290942  
+16   397.827032           NaN   0.79   0.100603622  52.19823865  
+17  397.8213547  -51.58730159   0.22   0.052816901  45.48611243  
+18  397.8475698   71.75925926   0.29   0.072935791   49.0339681  
+19  397.8983799   87.52997602   0.41   0.050276521   52.9244519  
+            
+{'id': '697f261d-325f-4568-9268-b2b328b28c06', 'object': 'chat.completion', 'model': 'gpt-4', 'created': '2024-05-15 01:56:01', 'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Given data\ndata = {\n    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],\n    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],\n    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],\n    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],\n    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],\n    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],\n    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],\n    'ema5': [398.3589554, 398.0093036, 397.9695357, 397.8130238, 397.6420159, 397.4980106, 397.4020071, 397.4646714, 397.5131142, 397.5387428, 397.5591619, 397.5727746, 397.5818497, 397.5912332, 397.6608221, 397.7405481, 397.827032, 397.8213547, 397.8475698, 397.8983799],\n    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602],\n    'MOM10': [-3.32, -3.29, -2.72, -3.89, -3.73, -3.39, -2.79, -1.72, -0.39, -0.21, 0.31, 0.29, -0.29, 0.11, 0.5, 0.69, 0.79, 0.22, 0.29, 0.41],\n    'ROC5': [-0.826260609, -0.6725, -0.355613433, -0.125628141, -0.125691302, -0.020136424, -0.025169263, -0.075397723, 0.027672956, 0.072992701, 0.098184839, 0.098184839, 0.002515154, 0.0, 0.05281823, 0.075452716, 0.100603622, 0.052816901, 0.072935791, 0.050276521],\n    'RSI8': [27.13248236, 27.38484951, 34.86180043, 32.30555224, 30.97444197, 30.33169795, 30.33169795, 37.48554996, 37.86930077, 37.60547819, 37.85288271, 37.85288271, 37.85288271, 38.21855751, 45.21791471, 48.71290942, 52.19823865, 45.48611243, 49.0339681, 52.9244519]\n}\n\n# Convert the data to a pandas DataFrame\ndf = pd.DataFrame(data)\n\n# Calculate the typical price\ndf['TP'] = (df['high'] + df['low'] + df['close']) / 3\n\n# Calculate the mean deviation for each row\ndf['MD'] = abs(df['TP'] - df['sma5'])\n\n# Find the missing values\nmissing_values = df['CCI5'].isnull()\n\n# Calculate the CCI value for rows where it is missing\nfor index, row in df[missing_values].iterrows():\n    # Ensure we do not go below the 0th index\n    start_index = max(index - 4, 0)\n    # Calculate the mean deviation using the correct range of rows\n    MD_for_row = df.loc[start_index:index, 'MD'].mean()\n    # Check if MD_for_row is not zero to avoid division by zero\n    if MD_for_row != 0:\n        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)\n    else:\n        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method\n        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed\n\n# Save the dataframe with imputed values\ndf.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)\n```\n### Python"}}], 'usage': {'completion_tokens': 2007, 'prompt_tokens': 2308, 'total_tokens': 4315}}
+###################### Now generating code /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv for 0 time ######################
+######################### Here is the rewrited code #################################
+### Python
+```python
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {
+    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
+    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
+    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
+    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],
+    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],
+    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],
+    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],
+    'ema5': [398.3589554, 398.0093036, 397.9695357, 397.8130238, 397.6420159, 397.4980106, 397.4020071, 397.4646714, 397.5131142, 397.5387428, 397.5591619, 397.5727746, 397.5818497, 397.5912332, 397.6608221, 397.7405481, 397.827032, 397.8213547, 397.8475698, 397.8983799],
+    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602],
+    'MOM10': [-3.32, -3.29, -2.72, -3.89, -3.73, -3.39, -2.79, -1.72, -0.39, -0.21, 0.31, 0.29, -0.29, 0.11, 0.5, 0.69, 0.79, 0.22, 0.29, 0.41],
+    'ROC5': [-0.826260609, -0.6725, -0.355613433, -0.125628141, -0.125691302, -0.020136424, -0.025169263, -0.075397723, 0.027672956, 0.072992701, 0.098184839, 0.098184839, 0.002515154, 0.0, 0.05281823, 0.075452716, 0.100603622, 0.052816901, 0.072935791, 0.050276521],
+    'RSI8': [27.13248236, 27.38484951, 34.86180043, 32.30555224, 30.97444197, 30.33169795, 30.33169795, 37.48554996, 37.86930077, 37.60547819, 37.85288271, 37.85288271, 37.85288271, 38.21855751, 45.21791471, 48.71290942, 52.19823865, 45.48611243, 49.0339681, 52.9244519]
+}
+
+# Convert the data to a pandas DataFrame
+df = pd.DataFrame(data)
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the CCI value for rows where it is missing
+for index, row in df[missing_values].iterrows():
+    # Ensure we do not go below the 0th index
+    start_index = max(index - 4, 0)
+    # Calculate the mean deviation using the correct range of rows
+    MD_for_row = df.loc[start_index:index, 'MD'].mean()
+    # Check if MD_for_row is not zero to avoid division by zero
+    if MD_for_row != 0:
+        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+    else:
+        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+# Save the dataframe with imputed values
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/code/bajaj_dirty_0_imputed.py' executed successfully.
+######################### code run successfully, code data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/code/bajaj_dirty_0_imputed.py #########################
+   row_index column_index
+0         16         CCI5
+   row_index column_index
+0         16         CCI5
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_0_imputed.csv
+###################### Extracting Rule Imputation for /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_0.csv Successful ####################
+###################### Here is the result of imputation ######################
+   llm_imputation  raw_data_value
+0          48.301          57.359
+!!!!!!!!!!!!!!!!!!!!!! Unable to extract rule for this variable after maximum retries. !!!!!!!!!!!!!!!!!!!!!!
+Imputation Correct 0
+Total: 1
+Accuracy: 0.0
+### Python
+```python
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {
+    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
+    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
+    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
+    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],
+    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],
+    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],
+    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],
+    'ema5': [398.3589554, 398.0093036, 397.9695357, 397.8130238, 397.6420159, 397.4980106, 397.4020071, 397.4646714, 397.5131142, 397.5387428, 397.5591619, 397.5727746, 397.5818497, 397.5912332, 397.6608221, 397.7405481, 397.827032, 397.8213547, 397.8475698, 397.8983799],
+    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602],
+    'MOM10': [-3.32, -3.29, -2.72, -3.89, -3.73, -3.39, -2.79, -1.72, -0.39, -0.21, 0.31, 0.29, -0.29, 0.11, 0.5, 0.69, 0.79, 0.22, 0.29, 0.41],
+    'ROC5': [-0.826260609, -0.6725, -0.355613433, -0.125628141, -0.125691302, -0.020136424, -0.025169263, -0.075397723, 0.027672956, 0.072992701, 0.098184839, 0.098184839, 0.002515154, 0.0, 0.05281823, 0.075452716, 0.100603622, 0.052816901, 0.072935791, 0.050276521],
+    'RSI8': [27.13248236, 27.38484951, 34.86180043, 32.30555224, 30.97444197, 30.33169795, 30.33169795, 37.48554996, 37.86930077, 37.60547819, 37.85288271, 37.85288271, 37.85288271, 38.21855751, 45.21791471, 48.71290942, 52.19823865, 45.48611243, 49.0339681, 52.9244519]
+}
+
+# Convert the data to a pandas DataFrame
+df = pd.DataFrame(data)
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the CCI value for rows where it is missing
+for index, row in df[missing_values].iterrows():
+    # Ensure we do not go below the 0th index
+    start_index = max(index - 4, 0)
+    # Calculate the mean deviation using the correct range of rows
+    MD_for_row = df.loc[start_index:index, 'MD'].mean()
+    # Check if MD_for_row is not zero to avoid division by zero
+    if MD_for_row != 0:
+        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+    else:
+        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+# Save the dataframe with imputed values
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+### Python
+
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {
+    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
+    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
+    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
+    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],
+    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],
+    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],
+    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],
+    'ema5': [398.3589554, 398.0093036, 397.9695357, 397.8130238, 397.6420159, 397.4980106, 397.4020071, 397.4646714, 397.5131142, 397.5387428, 397.5591619, 397.5727746, 397.5818497, 397.5912332, 397.6608221, 397.7405481, 397.827032, 397.8213547, 397.8475698, 397.8983799],
+    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602],
+    'MOM10': [-3.32, -3.29, -2.72, -3.89, -3.73, -3.39, -2.79, -1.72, -0.39, -0.21, 0.31, 0.29, -0.29, 0.11, 0.5, 0.69, 0.79, 0.22, 0.29, 0.41],
+    'ROC5': [-0.826260609, -0.6725, -0.355613433, -0.125628141, -0.125691302, -0.020136424, -0.025169263, -0.075397723, 0.027672956, 0.072992701, 0.098184839, 0.098184839, 0.002515154, 0.0, 0.05281823, 0.075452716, 0.100603622, 0.052816901, 0.072935791, 0.050276521],
+    'RSI8': [27.13248236, 27.38484951, 34.86180043, 32.30555224, 30.97444197, 30.33169795, 30.33169795, 37.48554996, 37.86930077, 37.60547819, 37.85288271, 37.85288271, 37.85288271, 38.21855751, 45.21791471, 48.71290942, 52.19823865, 45.48611243, 49.0339681, 52.9244519]
+}
+
+# Convert the data to a pandas DataFrame
+df = pd.DataFrame(data)
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the CCI value for rows where it is missing
+for index, row in df[missing_values].iterrows():
+    # Ensure we do not go below the 0th index
+    start_index = max(index - 4, 0)
+    # Calculate the mean deviation using the correct range of rows
+    MD_for_row = df.loc[start_index:index, 'MD'].mean()
+    # Check if MD_for_row is not zero to avoid division by zero
+    if MD_for_row != 0:
+        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+    else:
+        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+# Save the dataframe with imputed values
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+###################### Now Summary rule ######################
+######################### Here is the gpt summary query #################################
+
+Assume you are a code rewriter, you are given a code focus on imputation of missing value in a particular dataset. Please rewrite this code into a function, so it can take any dirty dataset with the same structure. The input of the function is the dirty dataset, clean_data_save_path.
+You need to find the missing values index of the dirty data in the python function.
+Here is the requirement:
+The name of the function is "impute_missing_value".
+Give only the Python code for your reply. Do not generate any other information! Do not write any explanation!
+And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+You must turn this data as DadaFrame in your python code. Here is the code:
+### Python
+
+import pandas as pd
+import numpy as np
+
+# Given data
+data = {
+    'date': ['2015-03-23 11:25:00+05:30', '2015-03-23 11:35:00+05:30', '2015-03-23 11:45:00+05:30', '2015-03-23 11:55:00+05:30', '2015-03-23 12:05:00+05:30', '2015-03-23 12:15:00+05:30', '2015-03-23 12:25:00+05:30', '2015-03-23 12:35:00+05:30', '2015-03-23 12:45:00+05:30', '2015-03-23 12:55:00+05:30', '2015-03-23 13:05:00+05:30', '2015-03-23 13:15:00+05:30', '2015-03-23 13:25:00+05:30', '2015-03-23 13:35:00+05:30', '2015-03-23 13:45:00+05:30', '2015-03-23 13:55:00+05:30', '2015-03-23 14:05:00+05:30', '2015-03-23 14:15:00+05:30', '2015-03-23 14:25:00+05:30', '2015-03-23 14:35:00+05:30'],
+    'close': [397.29, 397.31, 397.89, 397.5, 397.3, 397.21, 397.21, 397.59, 397.61, 397.59, 397.6, 397.6, 397.6, 397.61, 397.8, 397.9, 398.0, 397.81, 397.9, 398.0],
+    'high': [400.39, 398.11, 397.99, 398.01, 397.9, 397.51, 397.5, 397.7, 397.92, 397.61, 397.89, 397.8, 397.8, 398.69, 398.0, 398.0, 398.0, 398.0, 398.0, 398.0],
+    'low': [397.23, 397.23, 397.31, 397.33, 397.21, 397.21, 397.21, 397.21, 397.58, 397.58, 397.59, 397.58, 397.6, 397.59, 397.58, 397.61, 397.71, 397.65, 397.77, 397.77],
+    'open': [397.8, 397.24, 397.31, 397.33, 397.7, 397.3, 397.21, 397.21, 397.59, 397.61, 397.61, 397.6, 397.6, 397.8, 397.61, 397.8, 397.75, 397.91, 397.87, 398.0],
+    'volume': [4130, 6820, 1140, 1910, 4430, 2980, 6080, 2920, 1170, 2050, 1440, 2840, 1000, 88320, 55730, 13800, 13110, 17030, 14770, 24470],
+    'sma5': [398.48, 397.942, 397.658, 397.558, 397.458, 397.442, 397.422, 397.362, 397.384, 397.442, 397.52, 397.598, 397.6, 397.6, 397.642, 397.702, 397.782, 397.824, 397.882, 397.922],
+    'ema5': [398.3589554, 398.0093036, 397.9695357, 397.8130238, 397.6420159, 397.4980106, 397.4020071, 397.4646714, 397.5131142, 397.5387428, 397.5591619, 397.5727746, 397.5818497, 397.5912332, 397.6608221, 397.7405481, 397.827032, 397.8213547, 397.8475698, 397.8983799],
+    'CCI5': [-40.43620923, -79.11965455, -30.91852855, -35.32396565, -76.99805068, -129.4162826, -80.49072412, 37.97468354, 136.5998515, 52.89993627, 71.58119658, 30.0, 7.575757576, 166.6666667, 25.74525745, 36.37200737, np.nan, -51.58730159, 71.75925926, 87.52997602],
+    'MOM10': [-3.32, -3.29, -2.72, -3.89, -3.73, -3.39, -2.79, -1.72, -0.39, -0.21, 0.31, 0.29, -0.29, 0.11, 0.5, 0.69, 0.79, 0.22, 0.29, 0.41],
+    'ROC5': [-0.826260609, -0.6725, -0.355613433, -0.125628141, -0.125691302, -0.020136424, -0.025169263, -0.075397723, 0.027672956, 0.072992701, 0.098184839, 0.098184839, 0.002515154, 0.0, 0.05281823, 0.075452716, 0.100603622, 0.052816901, 0.072935791, 0.050276521],
+    'RSI8': [27.13248236, 27.38484951, 34.86180043, 32.30555224, 30.97444197, 30.33169795, 30.33169795, 37.48554996, 37.86930077, 37.60547819, 37.85288271, 37.85288271, 37.85288271, 38.21855751, 45.21791471, 48.71290942, 52.19823865, 45.48611243, 49.0339681, 52.9244519]
+}
+
+# Convert the data to a pandas DataFrame
+df = pd.DataFrame(data)
+
+# Calculate the typical price
+df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+# Calculate the mean deviation for each row
+df['MD'] = abs(df['TP'] - df['sma5'])
+
+# Find the missing values
+missing_values = df['CCI5'].isnull()
+
+# Calculate the CCI value for rows where it is missing
+for index, row in df[missing_values].iterrows():
+    # Ensure we do not go below the 0th index
+    start_index = max(index - 4, 0)
+    # Calculate the mean deviation using the correct range of rows
+    MD_for_row = df.loc[start_index:index, 'MD'].mean()
+    # Check if MD_for_row is not zero to avoid division by zero
+    if MD_for_row != 0:
+        df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+    else:
+        # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+        df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+# Save the dataframe with imputed values
+df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data_temp/bajaj_dirty_0_imputed.csv', index=False)
+```
+### Python
+            
+######################### Here is the summary #################################
+```python
+import pandas as pd
+import numpy as np
+
+def impute_missing_value(dirty_dataset, clean_data_save_path):
+    # Convert the data to a pandas DataFrame
+    df = pd.DataFrame(dirty_dataset)
+
+    # Calculate the typical price
+    df['TP'] = (df['high'] + df['low'] + df['close']) / 3
+
+    # Calculate the mean deviation for each row
+    df['MD'] = abs(df['TP'] - df['sma5'])
+
+    # Find the missing values
+    missing_values = df['CCI5'].isnull()
+
+    # Calculate the CCI value for rows where it is missing
+    for index, row in df[missing_values].iterrows():
+        # Ensure we do not go below the 0th index
+        start_index = max(index - 4, 0)
+        # Calculate the mean deviation using the correct range of rows
+        MD_for_row = df.loc[start_index:index, 'MD'].mean()
+        # Check if MD_for_row is not zero to avoid division by zero
+        if MD_for_row != 0:
+            df.at[index, 'CCI5'] = (row['TP'] - row['sma5']) / (0.015 * MD_for_row)
+        else:
+            # Handle the case where MD_for_row is zero, perhaps by assigning a default value or using another method
+            df.at[index, 'CCI5'] = 0  # This is a placeholder; in practice, a different method may be needed
+
+    # Save the dataframe with imputed values
+    df.to_csv(clean_data_save_path, index=False)
+```
+###################### Now runing bajaj_dirty_1.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_1.csv
+csv file id: 1
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_1_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0         -20.530         -28.504
+1        -114.028        -149.167
+Result of CCI5 bajaj_dirty_1.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_1.csv: 0
+Total in round CCI5 bajaj_dirty_1.csv: 2
+Accuracy in round CCI5 bajaj_dirty_1.csv: 0.0
+###################### Now runing bajaj_dirty_2.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_2.csv
+csv file id: 2
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_2_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0          99.253         136.905
+1         121.888         109.473
+Result of CCI5 bajaj_dirty_2.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_2.csv: 0
+Total in round CCI5 bajaj_dirty_2.csv: 4
+Accuracy in round CCI5 bajaj_dirty_2.csv: 0.0
+###################### Now runing bajaj_dirty_3.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_3.csv
+csv file id: 3
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_3_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0          -4.305          62.428
+1           3.998         -64.926
+Result of CCI5 bajaj_dirty_3.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_3.csv: 0
+Total in round CCI5 bajaj_dirty_3.csv: 6
+Accuracy in round CCI5 bajaj_dirty_3.csv: 0.0
+###################### Now runing bajaj_dirty_4.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_4.csv
+csv file id: 4
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_4_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0          25.618          35.615
+1         -74.431         -89.770
+Result of CCI5 bajaj_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_4.csv: 0
+Total in round CCI5 bajaj_dirty_4.csv: 8
+Accuracy in round CCI5 bajaj_dirty_4.csv: 0.0
+###################### Now runing bajaj_dirty_5.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_5.csv
+csv file id: 5
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_5_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0        -101.816        -145.887
+1          37.716          63.201
+Result of CCI5 bajaj_dirty_5.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_5.csv: 0
+Total in round CCI5 bajaj_dirty_5.csv: 10
+Accuracy in round CCI5 bajaj_dirty_5.csv: 0.0
+###################### Now runing bajaj_dirty_6.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_6.csv
+csv file id: 6
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_6_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0         -92.554        -166.667
+Result of CCI5 bajaj_dirty_6.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_6.csv: 0
+Total in round CCI5 bajaj_dirty_6.csv: 11
+Accuracy in round CCI5 bajaj_dirty_6.csv: 0.0
+###################### Now runing bajaj_dirty_7.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_7.csv
+csv file id: 7
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_7_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0         -30.763         -28.623
+1          17.505           5.462
+Result of CCI5 bajaj_dirty_7.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_7.csv: 0
+Total in round CCI5 bajaj_dirty_7.csv: 13
+Accuracy in round CCI5 bajaj_dirty_7.csv: 0.0
+###################### Now runing bajaj_dirty_8.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_8.csv
+csv file id: 8
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_8_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0         103.654           62.16
+Result of CCI5 bajaj_dirty_8.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_8.csv: 0
+Total in round CCI5 bajaj_dirty_8.csv: 14
+Accuracy in round CCI5 bajaj_dirty_8.csv: 0.0
+###################### Now runing bajaj_dirty_9.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_9.csv
+csv file id: 9
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_9_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0         -14.215         -19.406
+1        -141.795         -90.208
+Result of CCI5 bajaj_dirty_9.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_9.csv: 0
+Total in round CCI5 bajaj_dirty_9.csv: 16
+Accuracy in round CCI5 bajaj_dirty_9.csv: 0.0
+###################### Now runing bajaj_dirty_10.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_10.csv
+csv file id: 10
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_10_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0          44.091          49.242
+Result of CCI5 bajaj_dirty_10.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_10.csv: 0
+Total in round CCI5 bajaj_dirty_10.csv: 17
+Accuracy in round CCI5 bajaj_dirty_10.csv: 0.0
+###################### Now runing bajaj_dirty_11.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_11.csv
+csv file id: 11
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_11_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0          53.253          39.307
+Result of CCI5 bajaj_dirty_11.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_11.csv: 0
+Total in round CCI5 bajaj_dirty_11.csv: 18
+Accuracy in round CCI5 bajaj_dirty_11.csv: 0.0
+###################### Now runing bajaj_dirty_12.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_12.csv
+csv file id: 12
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_12_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0         164.426          152.36
+Result of CCI5 bajaj_dirty_12.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_12.csv: 0
+Total in round CCI5 bajaj_dirty_12.csv: 19
+Accuracy in round CCI5 bajaj_dirty_12.csv: 0.0
+###################### Now runing bajaj_dirty_13.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_13.csv
+csv file id: 13
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_13_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0          -6.778         -73.226
+Result of CCI5 bajaj_dirty_13.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_13.csv: 0
+Total in round CCI5 bajaj_dirty_13.csv: 20
+Accuracy in round CCI5 bajaj_dirty_13.csv: 0.0
+###################### Now runing bajaj_dirty_14.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_14.csv
+csv file id: 14
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_14_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0         141.431         166.667
+Result of CCI5 bajaj_dirty_14.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_14.csv: 0
+Total in round CCI5 bajaj_dirty_14.csv: 21
+Accuracy in round CCI5 bajaj_dirty_14.csv: 0.0
+###################### Now runing bajaj_dirty_15.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_15.csv
+csv file id: 15
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_15_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0            4.09           81.04
+Result of CCI5 bajaj_dirty_15.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_15.csv: 0
+Total in round CCI5 bajaj_dirty_15.csv: 22
+Accuracy in round CCI5 bajaj_dirty_15.csv: 0.0
+###################### Now runing bajaj_dirty_16.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_16.csv
+csv file id: 16
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_16_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0          -52.25         -82.313
+Result of CCI5 bajaj_dirty_16.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_16.csv: 0
+Total in round CCI5 bajaj_dirty_16.csv: 23
+Accuracy in round CCI5 bajaj_dirty_16.csv: 0.0
+###################### Now runing bajaj_dirty_17.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_17.csv
+csv file id: 17
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_17_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_17.csv ######################
+   llm_imputation  raw_data_value
+0         -15.982           0.453
+Result of CCI5 bajaj_dirty_17.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_17.csv: 0
+Total in round CCI5 bajaj_dirty_17.csv: 24
+Accuracy in round CCI5 bajaj_dirty_17.csv: 0.0
+###################### Now runing bajaj_dirty_18.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_18.csv
+csv file id: 18
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_18_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_18.csv ######################
+   llm_imputation  raw_data_value
+0          60.042          83.934
+Result of CCI5 bajaj_dirty_18.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_18.csv: 0
+Total in round CCI5 bajaj_dirty_18.csv: 25
+Accuracy in round CCI5 bajaj_dirty_18.csv: 0.0
+###################### Now runing bajaj_dirty_19.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_19.csv
+csv file id: 19
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_19_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_19.csv ######################
+   llm_imputation  raw_data_value
+0           9.947          67.876
+1          32.122          23.412
+Result of CCI5 bajaj_dirty_19.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_19.csv: 0
+Total in round CCI5 bajaj_dirty_19.csv: 27
+Accuracy in round CCI5 bajaj_dirty_19.csv: 0.0
+###################### Now runing bajaj_dirty_20.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_20.csv
+csv file id: 20
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_20_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_20.csv ######################
+   llm_imputation  raw_data_value
+0         244.125         166.667
+Result of CCI5 bajaj_dirty_20.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_20.csv: 0
+Total in round CCI5 bajaj_dirty_20.csv: 28
+Accuracy in round CCI5 bajaj_dirty_20.csv: 0.0
+###################### Now runing bajaj_dirty_21.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_21.csv
+csv file id: 21
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_21_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_21.csv ######################
+   llm_imputation  raw_data_value
+0         -17.304         -32.912
+1         -70.548        -153.731
+2          10.700          26.185
+3         -75.942         -78.219
+Result of CCI5 bajaj_dirty_21.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_21.csv: 0
+Total in round CCI5 bajaj_dirty_21.csv: 32
+Accuracy in round CCI5 bajaj_dirty_21.csv: 0.0
+###################### Now runing bajaj_dirty_22.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_22.csv
+csv file id: 22
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_22_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_22.csv ######################
+   llm_imputation  raw_data_value
+0        -125.880        -124.413
+1        -101.705         -76.776
+Result of CCI5 bajaj_dirty_22.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_22.csv: 0
+Total in round CCI5 bajaj_dirty_22.csv: 34
+Accuracy in round CCI5 bajaj_dirty_22.csv: 0.0
+###################### Now runing bajaj_dirty_23.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_23.csv
+csv file id: 23
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_23_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_23.csv ######################
+   llm_imputation  raw_data_value
+0         -75.816        -122.557
+1          14.806          20.639
+Result of CCI5 bajaj_dirty_23.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_23.csv: 0
+Total in round CCI5 bajaj_dirty_23.csv: 36
+Accuracy in round CCI5 bajaj_dirty_23.csv: 0.0
+###################### Now runing bajaj_dirty_24.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_24.csv
+csv file id: 24
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_24_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_24.csv ######################
+   llm_imputation  raw_data_value
+0        -132.208        -122.708
+Result of CCI5 bajaj_dirty_24.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_24.csv: 0
+Total in round CCI5 bajaj_dirty_24.csv: 37
+Accuracy in round CCI5 bajaj_dirty_24.csv: 0.0
+###################### Now runing bajaj_dirty_25.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_25.csv
+csv file id: 25
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_25_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_25.csv ######################
+   llm_imputation  raw_data_value
+0         149.419         145.812
+1          83.501          91.992
+Result of CCI5 bajaj_dirty_25.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_25.csv: 0
+Total in round CCI5 bajaj_dirty_25.csv: 39
+Accuracy in round CCI5 bajaj_dirty_25.csv: 0.0
+###################### Now runing bajaj_dirty_26.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_26.csv
+csv file id: 26
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_26_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_26.csv ######################
+   llm_imputation  raw_data_value
+0          62.626          69.753
+Result of CCI5 bajaj_dirty_26.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_26.csv: 0
+Total in round CCI5 bajaj_dirty_26.csv: 40
+Accuracy in round CCI5 bajaj_dirty_26.csv: 0.0
+###################### Now runing bajaj_dirty_27.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_27.csv
+csv file id: 27
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_27_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_27.csv ######################
+   llm_imputation  raw_data_value
+0          31.922          56.902
+Result of CCI5 bajaj_dirty_27.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_27.csv: 0
+Total in round CCI5 bajaj_dirty_27.csv: 41
+Accuracy in round CCI5 bajaj_dirty_27.csv: 0.0
+###################### Now runing bajaj_dirty_28.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_28.csv
+csv file id: 28
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_28_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_28.csv ######################
+   llm_imputation  raw_data_value
+0        -149.574        -166.667
+Result of CCI5 bajaj_dirty_28.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_28.csv: 0
+Total in round CCI5 bajaj_dirty_28.csv: 42
+Accuracy in round CCI5 bajaj_dirty_28.csv: 0.0
+###################### Now runing bajaj_dirty_29.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_29.csv
+csv file id: 29
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_29_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_29.csv ######################
+   llm_imputation  raw_data_value
+0         -35.649           2.272
+Result of CCI5 bajaj_dirty_29.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_29.csv: 0
+Total in round CCI5 bajaj_dirty_29.csv: 43
+Accuracy in round CCI5 bajaj_dirty_29.csv: 0.0
+###################### Now runing bajaj_dirty_30.csv ######################
+/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_30.csv
+csv file id: 30
+###################### Now runing code for imputation save in /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_CCI5/data/sketch_data/bajaj_dirty_30_imputed.csv ######################
+here is the path ['/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/opt/jhinno/unischeduler', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python310.zip', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/lib-dynload', '/hpc2hdd/home/yzhang269/anaconda3/envs/formula/lib/python3.10/site-packages', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result']
+###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/CCI5/dirty_data/bajaj_dirty_30.csv ######################
+   llm_imputation  raw_data_value
+0         -24.768          -40.42
+Result of CCI5 bajaj_dirty_30.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CCI5 bajaj_dirty_30.csv: 0
+Total in round CCI5 bajaj_dirty_30.csv: 44
+Accuracy in round CCI5 bajaj_dirty_30.csv: 0.0
+All Imputation Correct in CCI5: 0
+All Total in CCI5: 44
+All Accuracy in CCI5 : 0.0
+Error ids: []
+Program ran in 706.5470068454742 seconds.

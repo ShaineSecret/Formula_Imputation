@@ -1,0 +1,11 @@
+Age,Height,Weight,Bmi,BmiClass
+52,1.64,105.1,NaN,Obese Class 2
+51,1.72,79.29,26.80164954,Overweight
+51,1.71,74.09,25.33771075,Overweight
+51,1.63,70.2,26.42176973,Overweight
+51,1.5,36.4,16.17777778,Underweight
+51,1.75,91.2,29.77959184,Overweight
+51,1.7,107.3,37.12802768,Obese Class 2
+50,1.73,79.28,NaN,Overweight
+50,1.72,74.18,NaN,Overweight
+50,1.74,84.38,27.87026027,Overweight

@@ -1,0 +1,11 @@
+InvoiceID,ProductLine,UnitPrice,Quantity,Tax5,Total,Payment,CostsOfGoodsSold,GrossMarginPercentage,GrossIncome
+558-60-5016,Home and lifestyle,33.3,9,14.985,314.685,Ewallet,299.7,4.8,14.3856
+195-06-0432,Home and lifestyle,81.01,3,12.1515,255.1815,Credit card,243.03,4.8,11.66544
+605-03-2706,Health and beauty,15.8,3,2.37,49.77,Cash,47.4,4.8,2.2752
+214-30-2776,Electronic accessories,34.49,5,8.6225,181.0725,Credit card,172.45,4.8,8.2776
+746-04-1077,Food and beverages,84.63,10,42.315,888.615,Credit card,846.3,4.8,40.6224
+448-34-8700,Home and lifestyle,36.91,7,12.9185,271.2885,Ewallet,258.37,4.8,12.40176
+452-04-8808,Electronic accessories,87.08,7,30.478,640.038,Cash,609.56,4.8,29.25888
+531-56-4728,Home and lifestyle,80.08,3,12.012,252.252,Cash,240.24,4.8,11.53152
+744-82-9138,Fashion accessories,86.13,2,8.613,180.873,Cash,172.26,4.8,8.26848
+883-69-1285,Fashion accessories,49.92,2,4.992,104.832,Credit card,99.84,4.8,4.79232

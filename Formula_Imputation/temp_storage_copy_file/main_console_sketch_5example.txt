@@ -1,0 +1,897 @@
+/hpc2hdd/home/yzhang269/Formula_Imputation/dataset/bajaj/dirty_data
+['bajaj_dirty_0.csv', 'bajaj_dirty_1.csv', 'bajaj_dirty_2.csv', 'bajaj_dirty_3.csv', 'bajaj_dirty_4.csv']
+###################### Now runing bajaj_dirty_0.csv ######################
+csv file id: 0
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Draft the solution for missing value imputation, based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Generate the rebuilt solution in Python code way. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Here is the data:
+                        date   close    high     low    open volume     sma5  \
+0  2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1  2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2  2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3  2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4  2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5  2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6  2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7  2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8  2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9  2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1  418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2  418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3  418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4  418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5  418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6  418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7  418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8  418.2295803  -143.3666191  -0.34           NaN  47.76642658  
+9  418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+        
+/hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_0_imputed.csv
+
+        Rewrite this python code, the python code should take the given data for input and fill in the missing value of it.
+        When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value!
+        You must turn this data as DadaFrame of pandas in your python code.
+        The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_0_imputed.csv .
+        Here is the requirement:
+        Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+        ### Python
+        put only your rewrited python code here.
+        ### Python
+
+        Here is the code for you to rewrite:
+        To handle the missing value in the `ROC5` column for row 8, we will follow the steps outlined in the template. Since we only have one missing value, we will focus on that.
+
+### Step 1: Finding Missing Value
+```python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Find the location of the missing value
+missing_value_row = data[data['ROC5'].isnull()]
+
+# Output the entire row where the missing value is located
+print("Missing Value Row:")
+print(missing_value_row)
+```
+
+### Step 2: Finding Related Columns
+The `ROC5` column might be related to the `close` prices of the stock. The Rate of Change (ROC) is typically calculated based on the closing prices of the stock over a certain number of periods.
+
+```python
+# Outputting the names of related columns
+related_columns = ['close']
+print("Related Columns:", related_columns)
+```
+
+### Step 3: Drafting Solution
+The Rate of Change (ROC) is calculated as follows:
+\[ ROC = \left( rac{Close_{current} - Close_{n periods ago}}{Close_{n periods ago}} ight) 	imes 100 \]
+where `n` is the number of periods. In this case, we can assume `n=5` based on the column name `ROC5`.
+
+```python
+# Outputting the solution
+print("Solution: Calculate ROC using the formula with n=5 periods.")
+```
+
+### Step 4: Calculating Intermediate Values
+We need to calculate the closing price from 5 periods ago.
+
+```python
+# Calculate the intermediate values
+close_current = data.at[8, 'close']
+close_5_periods_ago = data.at[3, 'close']  # Assuming 5 periods ago is row index 3
+
+# Output the calculation process
+print("Close current:", close_current)
+print("Close 5 periods ago:", close_5_periods_ago)
+```
+
+### Step 5: Finding Related Rows
+We need the closing prices of the current row and the row from 5 periods ago.
+
+```python
+# Outputting the values needed
+print("Values needed for imputation:")
+print("Current close:", close_current)
+print("Close 5 periods ago:", close_5_periods_ago)
+```
+
+### Step 6: Calculating and Verifying the Parameters
+We will calculate the ROC for 3 rows without missing values to verify the calculation.
+
+```python
+# Calculate and verify the parameters
+for i in range(1, 4):
+    close_current_example = data.at[i, 'close']
+    close_5_periods_ago_example = data.at[i-1, 'close']
+    roc_example = ((close_current_example - close_5_periods_ago_example) / close_5_periods_ago_example) * 100
+    print(f"Row {i} ROC5:", roc_example)
+```
+
+### Step 7: Rebuild the Solution in Python Code
+Now we will combine all the steps into a Python code solution to fill in the missing value.
+
+```python
+### Python
+# Calculate the missing ROC5 value
+roc_missing = ((close_current - close_5_periods_ago) / close_5_periods_ago) * 100
+
+# Fill in the missing value in the DataFrame
+data.at[8, 'ROC5'] = roc_missing
+
+# Output the imputed value
+print("Imputed ROC5 value for row 8:", data.at[8, 'ROC5'])
+### Python
+```
+
+Please note that the above code assumes that the missing value for `ROC5` is due to a 5-period lookback, and that the periods are sequential rows in the dataset. In a real-world scenario, you would need to verify these assumptions and adjust the code accordingly. Additionally, the method of imputation should be chosen based on the context and the importance of accurate data in the specific use case.
+
+        You must turn this data as DadaFrame in your python code. Here is the data:
+                                date   close    high     low    open volume     sma5  \
+0  2015-02-03 13:25:00+05:30  418.96   419.0  417.51  417.51   4550  417.838   
+1  2015-02-03 13:35:00+05:30  418.89   419.0   418.0  418.12   2520  418.214   
+2  2015-02-03 13:45:00+05:30   419.0   419.0  418.21  418.89   1130  418.544   
+3  2015-02-03 13:55:00+05:30   418.0   419.0   418.0   419.0   3590  418.472   
+4  2015-02-03 14:05:00+05:30  418.43   419.0  417.97  418.67   8470  418.656   
+5  2015-02-03 14:15:00+05:30  418.54   419.0  417.94  418.43   7390  418.572   
+6  2015-02-03 14:25:00+05:30  418.62   419.0   418.4  418.54   5850  418.518   
+7  2015-02-03 14:35:00+05:30  418.01  418.95  418.01  418.62   1780   418.32   
+8  2015-02-03 14:45:00+05:30  418.02  418.66  417.28  418.01   3000  418.324   
+9  2015-02-03 14:55:00+05:30   418.0  418.78   418.0  418.02  26090  418.238   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  418.0145182   99.96273523   1.96   0.470023981  60.54123416  
+1  418.3063454   81.85404339   1.66   0.450828517  59.79116953  
+2  418.5375636   82.56880734   2.84   0.395351623  60.66635126  
+3  418.3583757  -15.61980724    0.8  -0.086050292  49.47753548  
+4  418.3822505  -35.45321637   1.44   0.220354003  53.67610829  
+5  418.4348337  -21.29221733   1.54  -0.100248234  54.77489382  
+6  418.4965558   67.27518594   1.61  -0.064456062   55.6492692  
+7  418.3343705  -86.54670094   0.66   -0.23627685  47.62532222  
+8  418.2295803  -143.3666191  -0.34           NaN  47.76642658  
+9  418.1530536  -30.83804143   0.49  -0.102765098   47.4740803  
+        
+Python script '/hpc2hdd/home/yzhang269/Formula_Imputation/result/code/bajaj_dirty_0_imputed.py' executed successfully.
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula_Imputation/result/data/sketch_data/bajaj_dirty_0_imputed.csv
+Result of bajaj_dirty_0.csv, acc_num: 1, total: 1, accuracy: 1.0
+###################### Now runing bajaj_dirty_1.csv ######################
+csv file id: 1
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Draft the solution for missing value imputation, based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Generate the rebuilt solution in Python code way. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Here is the data:
+                        date   close    high     low    open volume     sma5  \
+0  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+1  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070   417.24   
+2  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+3  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+4  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+5  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+6  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+7  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420    415.6   
+8  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+9  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+1  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+2  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+3  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+4  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+5  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+6   415.691866           NaN  -6.62  -0.523939445  28.19139283  
+7   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+8   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+9   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
+        
+/hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_1_imputed.csv
+
+        Rewrite this python code, the python code should take the given data for input and fill in the missing value of it.
+        When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value!
+        You must turn this data as DadaFrame of pandas in your python code.
+        The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_1_imputed.csv .
+        Here is the requirement:
+        Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+        ### Python
+        put only your rewrited python code here.
+        ### Python
+
+        Here is the code for you to rewrite:
+        To handle the missing value in the `CCI5` column for row 6, we will follow the steps outlined in the template. Since we only have one missing value, we will focus on that.
+
+### Step 1: Finding Missing Value
+```python
+import pandas as pd
+import numpy as np
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Find the location of the missing value
+missing_value_row = data[data['CCI5'].isnull()]
+
+# Output the entire row where the missing value is located
+print("Missing value row:
+", missing_value_row)
+```
+
+### Step 2: Finding Related Columns
+The `CCI5` (Commodity Channel Index) is typically calculated using the high, low, open, close, and a moving average of the price. Therefore, the related columns are `high`, `low`, `close`, and `sma5`.
+
+```python
+# Outputting the names of these related columns
+related_columns = ['high', 'low', 'close', 'sma5']
+print("Related columns for CCI5:", related_columns)
+```
+
+### Step 3: Drafting Solution
+The CCI is calculated as follows:
+CCI = (Typical Price - MA) / (0.015 * Mean Deviation)
+
+Typical Price (TP) = (High + Low + Close) / 3
+MA is the moving average of the TP (which we will assume is `sma5` for simplicity).
+Mean Deviation is the average of the absolute differences between each period's TP and the MA.
+
+```python
+# Outputting the drafted solution
+print("Drafted solution for CCI5 calculation:")
+print("CCI = (TP - MA) / (0.015 * Mean Deviation)")
+```
+
+### Step 4: Calculating Intermediate Values
+We need to calculate the Typical Price (TP) and Mean Deviation for the missing value row.
+
+```python
+# Calculate the TP for the missing value row
+TP = (missing_value_row['high'] + missing_value_row['low'] + missing_value_row['close']) / 3
+
+# Calculate the Mean Deviation for the missing value row
+# We will use the last 5 rows to calculate the Mean Deviation
+last_5_rows = data.loc[1:5, related_columns]
+last_5_TP = (last_5_rows['high'] + last_5_rows['low'] + last_5_rows['close']) / 3
+MA = last_5_rows['sma5']
+Mean_Deviation = (last_5_TP - MA).abs().mean()
+
+# Output the calculation process of all the intermediate values
+print("TP for missing value row:", TP)
+print("Mean Deviation for missing value row:", Mean_Deviation)
+```
+
+### Step 5: Finding Related Rows
+We have already found the related rows in the previous step to calculate the Mean Deviation.
+
+### Step 6: Calculating and Verifying the Parameters
+We will use the calculated TP and Mean Deviation to calculate the CCI for the missing value row.
+
+```python
+# Calculate the CCI for the missing value row
+CCI = (TP - MA) / (0.015 * Mean_Deviation)
+
+# Output the parameters and the rows used
+print("Calculated CCI for missing value row:", CCI)
+```
+
+### Step 7: Rebuild the Solution in Python Code
+Now we will combine all the steps into a Python code solution to fill in the missing value.
+
+```python
+### Python
+# Define a function to calculate CCI
+def calculate_cci(high, low, close, sma, last_5_rows):
+    TP = (high + low + close) / 3
+    last_5_TP = (last_5_rows['high'] + last_5_rows['low'] + last_5_rows['close']) / 3
+    MA = last_5_rows['sma5']
+    Mean_Deviation = (last_5_TP - MA).abs().mean()
+    CCI = (TP - MA.iloc[-1]) / (0.015 * Mean_Deviation)
+    return CCI
+
+# Apply the function to the row with the missing CCI value
+missing_index = missing_value_row.index[0]
+data.loc[missing_index, 'CCI5'] = calculate_cci(
+    data.loc[missing_index, 'high'],
+    data.loc[missing_index, 'low'],
+    data.loc[missing_index, 'close'],
+    data.loc[missing_index, 'sma5'],
+    data.loc[missing_index-5:missing_index-1, related_columns]
+)
+
+# Verify the missing value has been filled
+print(data.loc[missing_index])
+### Python
+```
+
+This code defines a function to calculate the CCI and then applies it to the row with the missing value. It assumes that the `sma5` column represents the moving average of the typical price, which may not be accurate in all cases. In practice, you would need to confirm the exact method used to calculate the `sma5` and `CCI5` columns and adjust the calculation accordingly.
+
+        You must turn this data as DadaFrame in your python code. Here is the data:
+                                date   close    high     low    open volume     sma5  \
+0  2015-02-03 15:05:00+05:30   418.0  418.87   415.0   418.0   8550   418.13   
+1  2015-02-03 15:15:00+05:30  414.17   418.5  414.17   418.0  10070   417.24   
+2  2015-02-03 15:25:00+05:30   417.5   417.5   414.0  414.17   5090  417.138   
+3  2015-02-04 09:15:00+05:30   417.8  419.82  415.64  419.82   9690  417.094   
+4  2015-02-04 09:25:00+05:30   419.0   419.3  416.85   417.8   6950  417.294   
+5  2015-02-04 09:35:00+05:30   416.9   419.0  416.31   419.0   1090  417.074   
+6  2015-02-04 09:45:00+05:30   412.0   416.9   412.0   416.9   5640   416.64   
+7  2015-02-04 09:55:00+05:30   412.3   412.6  410.31   412.0   4420    415.6   
+8  2015-02-04 10:05:00+05:30   413.5   413.5  411.01   412.3   3540   414.74   
+9  2015-02-04 10:15:00+05:30   410.5   413.5   410.5   413.5   2760   413.04   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  418.1020357  -145.3143535  -0.96  -0.129019926   47.4740803  
+1  416.7913571  -150.3142644  -4.72  -1.063016578   18.7582909  
+2  417.0275714  -56.62710188   -1.5  -0.122006651  49.25683719  
+3  417.2850476    54.4375645   -0.2  -0.052629061  51.14516173  
+4  417.8566984   99.02138822   0.57    0.23923445  58.24794967  
+5  417.5377989   22.68683274  -1.64  -0.263157895  45.12647433  
+6   415.691866           NaN  -6.62  -0.523939445  28.19139283  
+7   414.561244  -108.8508593  -5.71  -1.245508982  30.02874609  
+8   414.207496  -55.82196647  -4.52  -1.029200574  37.35609577  
+9   412.971664  -73.90306256   -7.5  -2.028639618  28.75318871  
+        
+Python script '/hpc2hdd/home/yzhang269/Formula_Imputation/result/code/bajaj_dirty_1_imputed.py' executed successfully.
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula_Imputation/result/data/sketch_data/bajaj_dirty_1_imputed.csv
+Result of bajaj_dirty_1.csv, acc_num: 0, total: 1, accuracy: 0.0
+###################### Now runing bajaj_dirty_2.csv ######################
+csv file id: 2
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Draft the solution for missing value imputation, based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Generate the rebuilt solution in Python code way. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Here is the data:
+                        date   close    high     low    open volume     sma5  \
+0  2015-02-04 10:25:00+05:30  410.97   412.0   410.5   410.5   3370  411.854   
+1  2015-02-04 10:35:00+05:30  410.87   411.2   410.3  410.97   5630  411.628   
+2  2015-02-04 10:45:00+05:30   410.9   411.2   410.5  410.87   1320  411.348   
+3  2015-02-04 10:55:00+05:30  411.05   411.5  410.89   410.9   3860  410.858   
+4  2015-02-04 11:05:00+05:30   411.5   411.5  411.05  411.05   2990  411.058   
+5  2015-02-04 11:15:00+05:30  411.99   412.0   410.7   411.5   5070  411.262   
+6  2015-02-04 11:25:00+05:30   411.4  411.99   410.9  411.99   1490  411.368   
+7  2015-02-04 11:35:00+05:30   411.2  412.23   410.8   411.4   1740  411.428   
+8  2015-02-04 11:45:00+05:30   412.0   412.0   411.0   411.2   2520  411.618   
+9  2015-02-04 11:55:00+05:30  412.19  412.22   412.0   412.0    610  411.756   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  412.3044427  -80.89123038  -7.03  -1.422403454  31.57462025  
+1  411.8262951  -102.8275378   -3.3  -0.274271845  31.27347617  
+2  411.5175301  -64.16464891   -6.6  -0.339558574  31.49748026  
+3  411.3616867   17.27770754  -6.75  -0.592503023  32.75000347  
+4  411.4077911   102.7104137   -7.5   0.243605359  36.71715196  
+5  411.6018608   111.1111111  -4.91   0.248193299  41.04509602  
+6  411.5345738   49.95801847   -0.6   0.128994572  37.51453985  
+7  411.4230492   18.98734177   -1.1   0.073010465  36.30473573  
+8          NaN   116.2001696   -1.5   0.231115436  44.48845444  
+9  411.8069108    158.557405   1.69   0.167679222  46.35911523  
+        
+/hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_2_imputed.csv
+
+        Rewrite this python code, the python code should take the given data for input and fill in the missing value of it.
+        When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value!
+        You must turn this data as DadaFrame of pandas in your python code.
+        The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_2_imputed.csv .
+        Here is the requirement:
+        Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+        ### Python
+        put only your rewrited python code here.
+        ### Python
+
+        Here is the code for you to rewrite:
+        To handle the missing value in the `ema5` column for row 8, we will follow the steps outlined in the template. The `ema5` column represents the Exponential Moving Average over 5 periods, which is a common financial indicator used to smooth out price data and react more significantly to recent price changes than a simple moving average (SMA).
+
+### Step 1: Finding Missing Value
+```python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Find the location of the missing value
+missing_value_rows = data[data['ema5'].isna()]
+print(missing_value_rows)
+```
+
+### Step 2: Finding Related Columns
+The related columns for calculating `ema5` would typically be the `close` prices of the current and previous periods, as well as the previous period's `ema5` value.
+
+```python
+related_columns = ['close', 'ema5']
+print(related_columns)
+```
+
+### Step 3: Drafting Solution
+The formula for `ema5` is as follows:
+```
+EMA_today = (Close_today * (2/(1+N))) + EMA_yesterday * (1 - (2/(1+N)))
+```
+Where `N` is the number of periods, which is 5 in this case.
+
+### Step 4: Calculating Intermediate Values
+We need the `ema5` value from the previous day (row 7) and the `close` price of the current day (row 8).
+
+```python
+N = 5
+multiplier = 2 / (1 + N)
+
+# Get the previous EMA value
+previous_ema = data.loc[7, 'ema5']
+
+# Get the current Close price
+current_close = data.loc[8, 'close']
+```
+
+### Step 5: Finding Related Rows
+We have already found the necessary values in the previous step.
+
+### Step 6: Calculating and Verifying the Parameters
+We will use the formula to calculate the `ema5` for row 8 using the values from row 7 and the `close` price from row 8.
+
+```python
+# Calculate the EMA for row 8
+ema_today = (current_close * multiplier) + previous_ema * (1 - multiplier)
+print(ema_today)
+```
+
+### Step 7: Rebuild the Solution in Python Code
+Now we combine all the steps into a single Python code block to fill in the missing `ema5` value.
+
+```python
+### Python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Define the EMA calculation function
+def calculate_ema(close_today, ema_yesterday, N=5):
+    multiplier = 2 / (1 + N)
+    return (close_today * multiplier) + ema_yesterday * (1 - multiplier)
+
+# Find the missing EMA values and fill them in
+for i, row in data.iterrows():
+    if pd.isna(row['ema5']) and i > 0:  # Ensure there is a previous EMA to use
+        data.at[i, 'ema5'] = calculate_ema(data.at[i, 'close'], data.at[i-1, 'ema5'])
+
+# Verify the result
+print(data.loc[8, 'ema5'])
+### Python
+```
+
+This code will fill in the missing `ema5` value for row 8 using the `close` price from the same row and the `ema5` value from the previous row. It can be adapted to fill in any other missing `ema5` values in the dataset as well.
+
+        You must turn this data as DadaFrame in your python code. Here is the data:
+                                date   close    high     low    open volume     sma5  \
+0  2015-02-04 10:25:00+05:30  410.97   412.0   410.5   410.5   3370  411.854   
+1  2015-02-04 10:35:00+05:30  410.87   411.2   410.3  410.97   5630  411.628   
+2  2015-02-04 10:45:00+05:30   410.9   411.2   410.5  410.87   1320  411.348   
+3  2015-02-04 10:55:00+05:30  411.05   411.5  410.89   410.9   3860  410.858   
+4  2015-02-04 11:05:00+05:30   411.5   411.5  411.05  411.05   2990  411.058   
+5  2015-02-04 11:15:00+05:30  411.99   412.0   410.7   411.5   5070  411.262   
+6  2015-02-04 11:25:00+05:30   411.4  411.99   410.9  411.99   1490  411.368   
+7  2015-02-04 11:35:00+05:30   411.2  412.23   410.8   411.4   1740  411.428   
+8  2015-02-04 11:45:00+05:30   412.0   412.0   411.0   411.2   2520  411.618   
+9  2015-02-04 11:55:00+05:30  412.19  412.22   412.0   412.0    610  411.756   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  412.3044427  -80.89123038  -7.03  -1.422403454  31.57462025  
+1  411.8262951  -102.8275378   -3.3  -0.274271845  31.27347617  
+2  411.5175301  -64.16464891   -6.6  -0.339558574  31.49748026  
+3  411.3616867   17.27770754  -6.75  -0.592503023  32.75000347  
+4  411.4077911   102.7104137   -7.5   0.243605359  36.71715196  
+5  411.6018608   111.1111111  -4.91   0.248193299  41.04509602  
+6  411.5345738   49.95801847   -0.6   0.128994572  37.51453985  
+7  411.4230492   18.98734177   -1.1   0.073010465  36.30473573  
+8          NaN   116.2001696   -1.5   0.231115436  44.48845444  
+9  411.8069108    158.557405   1.69   0.167679222  46.35911523  
+        
+Python script '/hpc2hdd/home/yzhang269/Formula_Imputation/result/code/bajaj_dirty_2_imputed.py' executed successfully.
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula_Imputation/result/data/sketch_data/bajaj_dirty_2_imputed.csv
+Result of bajaj_dirty_2.csv, acc_num: 1, total: 1, accuracy: 1.0
+###################### Now runing bajaj_dirty_3.csv ######################
+csv file id: 3
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Draft the solution for missing value imputation, based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Generate the rebuilt solution in Python code way. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Here is the data:
+                        date   close    high     low    open volume     sma5  \
+0  2015-02-04 12:05:00+05:30   410.8   412.2   410.8  412.19   2580  411.518   
+1  2015-02-04 12:15:00+05:30   410.8  411.45   410.6   411.3   2170  411.398   
+2  2015-02-04 12:25:00+05:30  411.44   411.5   410.5   410.8   3190  411.446   
+3  2015-02-04 12:35:00+05:30   410.5   411.5   410.5  411.44   1530  411.146   
+4  2015-02-04 12:45:00+05:30   411.9   411.9   410.5   410.5   6820  411.088   
+5  2015-02-04 12:55:00+05:30  410.97   411.9  410.97   411.9    140  411.122   
+6  2015-02-04 13:05:00+05:30   411.3  411.78  410.97  410.97   1550      NaN   
+7  2015-02-04 13:15:00+05:30   408.0  411.69   408.0   411.3  18630  410.534   
+8  2015-02-04 13:25:00+05:30   409.5   409.5  406.87   408.0  20210  410.334   
+9  2015-02-04 13:35:00+05:30  409.03  409.03  408.99   409.0   5330   409.76   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  411.4712738  -82.20368439  -0.17  -0.288841962  36.16859219  
+1  411.2475159   -107.457899  -0.07  -0.145843461  36.16859219  
+2  411.3116773  -51.00830368   0.54   0.058365759  43.62147229  
+3  411.0411182  -83.01404853  -0.55   -0.36407767  36.47316809  
+4  411.3274121    109.293504    0.4  -0.070355904  50.32813024  
+5  411.2082747   53.21143929  -1.02   0.041382668  43.17879695  
+6  411.2388498   53.86178862   -0.1   0.121713729  46.27381839  
+7  410.1592332  -166.6666667   -3.2  -0.836087886  28.51992612  
+8  409.9394888  -100.6864989   -2.5  -0.243605359  40.39896514  
+9  409.6363259  -52.02198665  -3.16  -0.696771061  38.12983311  
+        
+/hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_3_imputed.csv
+
+        Rewrite this python code, the python code should take the given data for input and fill in the missing value of it.
+        When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value!
+        You must turn this data as DadaFrame of pandas in your python code.
+        The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_3_imputed.csv .
+        Here is the requirement:
+        Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+        ### Python
+        put only your rewrited python code here.
+        ### Python
+
+        Here is the code for you to rewrite:
+        To fill in the missing value for the `sma5` column in row 6, we will follow the steps outlined in the template:
+
+### Step 1: Finding Missing Value
+```python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Find the location of the missing value
+missing_value_row = data[data['sma5'].isnull()]
+print(missing_value_row)
+```
+
+### Step 2: Finding Related Columns
+The `sma5` column is the 5-period simple moving average of the `close` prices. Therefore, the related column is `close`.
+
+```python
+related_columns = ['close']
+print(related_columns)
+```
+
+### Step 3: Drafting Solution
+To calculate the `sma5` for the missing value, we need the closing prices of the last 5 periods (including the period with the missing value).
+
+```python
+solution = "sma5 = sum of last 5 'close' values / 5"
+print(solution)
+```
+
+### Step 4: Calculating Intermediate Values
+We need to calculate the sum of the last 5 'close' values.
+
+```python
+# Assuming the missing value is at index 6
+intermediate_values = data.loc[2:6, 'close'].sum()
+print(intermediate_values)
+```
+
+### Step 5: Finding Related Rows
+We need the `close` values of the 5 rows before the missing value to calculate the `sma5`.
+
+```python
+related_rows = data.loc[2:6, 'close']
+print(related_rows)
+```
+
+### Step 6: Calculating and Verifying the Parameters
+We will use 3 rows without missing values to verify the calculation of `sma5`.
+
+```python
+# Example rows to verify the calculation
+example_rows = data.loc[3:7, 'close']
+verified_sma5 = example_rows.rolling(window=5).mean().iloc[-1]
+print(verified_sma5)
+```
+
+### Step 7: Rebuild the Solution in Python Code
+```python
+### Python
+def calculate_sma5(data, index):
+    if pd.isnull(data.loc[index, 'sma5']):
+        sma5_value = data.loc[index-4:index, 'close'].sum() / 5
+        data.loc[index, 'sma5'] = sma5_value
+    return data
+
+# Rebuild the solution and fill in the missing value
+data = calculate_sma5(data, 6)
+print(data.loc[6, 'sma5'])
+### Python
+```
+
+This code will calculate the missing `sma5` value for the row with the missing value and fill it in the original DataFrame. Please note that this code assumes that the missing value is at index 6, and the DataFrame is named `data`. Adjust the index accordingly if the missing value is at a different position.
+
+        You must turn this data as DadaFrame in your python code. Here is the data:
+                                date   close    high     low    open volume     sma5  \
+0  2015-02-04 12:05:00+05:30   410.8   412.2   410.8  412.19   2580  411.518   
+1  2015-02-04 12:15:00+05:30   410.8  411.45   410.6   411.3   2170  411.398   
+2  2015-02-04 12:25:00+05:30  411.44   411.5   410.5   410.8   3190  411.446   
+3  2015-02-04 12:35:00+05:30   410.5   411.5   410.5  411.44   1530  411.146   
+4  2015-02-04 12:45:00+05:30   411.9   411.9   410.5   410.5   6820  411.088   
+5  2015-02-04 12:55:00+05:30  410.97   411.9  410.97   411.9    140  411.122   
+6  2015-02-04 13:05:00+05:30   411.3  411.78  410.97  410.97   1550      NaN   
+7  2015-02-04 13:15:00+05:30   408.0  411.69   408.0   411.3  18630  410.534   
+8  2015-02-04 13:25:00+05:30   409.5   409.5  406.87   408.0  20210  410.334   
+9  2015-02-04 13:35:00+05:30  409.03  409.03  408.99   409.0   5330   409.76   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  411.4712738  -82.20368439  -0.17  -0.288841962  36.16859219  
+1  411.2475159   -107.457899  -0.07  -0.145843461  36.16859219  
+2  411.3116773  -51.00830368   0.54   0.058365759  43.62147229  
+3  411.0411182  -83.01404853  -0.55   -0.36407767  36.47316809  
+4  411.3274121    109.293504    0.4  -0.070355904  50.32813024  
+5  411.2082747   53.21143929  -1.02   0.041382668  43.17879695  
+6  411.2388498   53.86178862   -0.1   0.121713729  46.27381839  
+7  410.1592332  -166.6666667   -3.2  -0.836087886  28.51992612  
+8  409.9394888  -100.6864989   -2.5  -0.243605359  40.39896514  
+9  409.6363259  -52.02198665  -3.16  -0.696771061  38.12983311  
+        
+Python script '/hpc2hdd/home/yzhang269/Formula_Imputation/result/code/bajaj_dirty_3_imputed.py' executed successfully.
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula_Imputation/result/data/sketch_data/bajaj_dirty_3_imputed.csv
+Result of bajaj_dirty_3.csv, acc_num: 1, total: 1, accuracy: 1.0
+###################### Now runing bajaj_dirty_4.csv ######################
+csv file id: 4
+
+        
+Assume that you are a data scientist. I offer you a table in CSV form with missing values denoted as NaN. The first row is the variables' names it contains and the separator of this CSV format file is char ",". Suggest a solution to fill in each missing value, denoted by NaN.  You have to sketch your solution into the following template for each missing value you found. 
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Step 1 Finding Missing value: find the location of the missing value and describe the missing value, outputting the entire row where the missing values are located in this step.
+
+Step 2 Finding related Columns: Find related Columns that are related to the missing value column you are filling. These related Columns are helpful for the imputation of missing values. Outputting the names of these related Columns in this step.
+
+Step 3 Drafting Solution: Draft the solution for missing value imputation, based on the related columns you find. Outputting the solution.
+
+Step 4 Calculating Intermediate Values: Check if there were unknown variables in the solution. If there were, calculate the intermediate values of the intermediate Variable missing and needed in the solution. Output the calculation process of all the intermediate values in this step.
+
+Step 5 Finding Related Rows: Find the values of other rows in the table that are needed in the imputation. Outputting all the values you find in this step.
+
+Step 6 Calculating and Varifying the parameters: Check if there were unknown or unsure parameters in the solution for missing value imputation. You need to calculate and verify these parameters based on rows without missing values. Find 3 rows as examples for you to calculate and verify the parameters. Output the parameters you get and the rows you used in this step.
+
+Step 7 Rebuild the Solution in python code and combine all the steps and python code you generated in this new python code. When you rebuild the code, you must make sure the value for imputation is in the same row and column of the missing value! Generate the rebuilt solution in Python code way. And write your code in this format:
+### Python
+your python code for rebuilt solution
+### Python
+
+Process all the steps and Give Python code solutions for each missing value! This is extremely important! Omitting any steps of any missing value is forbidden. 
+
+Here is the data:
+                        date   close    high     low    open volume     sma5  \
+0  2015-02-04 13:45:00+05:30   409.0   410.0  408.96  409.03   9230  409.366   
+1  2015-02-04 13:55:00+05:30  407.99   409.0  407.57   409.0   1580  408.704   
+2  2015-02-04 14:05:00+05:30   407.4   408.0   406.9  407.99  11060  408.584   
+3  2015-02-04 14:15:00+05:30   406.0   407.4  405.51   407.4   6760  407.884   
+4  2015-02-04 14:25:00+05:30   406.7  406.95  405.43   406.0   4960  407.418   
+5  2015-02-04 14:35:00+05:30   407.0   407.0   406.2   406.7  20440  407.018   
+6  2015-02-04 14:45:00+05:30  406.99  407.57  406.21   407.0  45300  406.818   
+7  2015-02-04 14:55:00+05:30  407.01   408.0   407.0   407.0   6620      NaN   
+8  2015-02-04 15:05:00+05:30   410.0  411.01   407.0  407.01  20400   407.54   
+9  2015-02-04 15:15:00+05:30  411.51  412.23   409.5   410.0  21280  408.502   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  409.4242173  -17.01049584   -1.8  -0.479353724  37.97423872  
+1  408.9461448  -122.0174817  -2.81  -0.804765378  32.82107532  
+2  408.4307632  -127.7935159  -4.04  -0.147058824  30.09463208  
+3  407.6205088  -123.1108608   -4.5  -0.854700855  24.56154705  
+4  407.3136725  -78.46583739   -5.2  -0.569640369  31.73365636  
+5   407.209115  -27.89256198  -3.97  -0.488997555  34.77110744  
+6  407.1360767   33.64510262  -4.31  -0.245104047  34.71226965  
+7  407.0940511   126.2162914  -0.99  -0.095729013  34.96381416  
+8  408.0627007   166.6666667    0.5   0.985221675  60.78114411  
+9  409.2118005   121.0417027   2.48   1.182689943  68.09179905  
+        
+/hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_4_imputed.csv
+
+        Rewrite this python code, the python code should take the given data for input and fill in the missing value of it.
+        When you rewrite the code, you must make sure the value for imputation is in the same row and column of the missing value!
+        You must turn this data as DadaFrame of pandas in your python code.
+        The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula_Imputation/result/data_temp/bajaj_dirty_4_imputed.csv .
+        Here is the requirement:
+        Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+        ### Python
+        put only your rewrited python code here.
+        ### Python
+
+        Here is the code for you to rewrite:
+        To fill in the missing value for the `sma5` column in row 7, we will follow the steps outlined in the template.
+
+### Step 1: Finding Missing Value
+```python
+import pandas as pd
+
+# Load the data
+data = pd.read_csv('data.csv')
+
+# Find the location of the missing value
+missing_value_row = data[data['sma5'].isnull()]
+print("Missing value row:
+", missing_value_row)
+```
+
+### Step 2: Finding Related Columns
+The `sma5` column is the 5-period simple moving average of the `close` prices. Therefore, the related column is `close`.
+
+```python
+print("Related column: 'close'")
+```
+
+### Step 3: Drafting Solution
+The `sma5` is calculated as the sum of the `close` prices for the last 5 periods divided by 5.
+
+```python
+print("Solution: sma5 = sum(last 5 'close' values) / 5")
+```
+
+### Step 4: Calculating Intermediate Values
+We need to calculate the sum of the last 5 `close` values excluding the row with the missing `sma5`.
+
+```python
+# Calculate the sum of the last 5 'close' values excluding the NaN row
+intermediate_sum = data.loc[missing_value_row.index[0] - 5:missing_value_row.index[0] - 1, 'close'].sum()
+print("Intermediate sum of 'close' values:", intermediate_sum)
+```
+
+### Step 5: Finding Related Rows
+We need the `close` values of the 5 rows preceding the row with the missing `sma5`.
+
+```python
+related_rows = data.loc[missing_value_row.index[0] - 5:missing_value_row.index[0] - 1, 'close']
+print("Related 'close' values:
+", related_rows)
+```
+
+### Step 6: Calculating and Verifying the Parameters
+We will use 3 rows without missing values to verify the calculation of `sma5`.
+
+```python
+# Verify the calculation of 'sma5' using 3 rows without missing values
+example_rows = data.loc[missing_value_row.index[0] - 8:missing_value_row.index[0] - 6]
+for index, row in example_rows.iterrows():
+    calculated_sma5 = data.loc[index - 4:index, 'close'].sum() / 5
+    print(f"Row {index} - Calculated sma5: {calculated_sma5}, Actual sma5: {row['sma5']}")
+```
+
+### Step 7: Rebuild the Solution in Python Code
+```python
+### Python
+# Rebuild the solution to fill in the missing 'sma5' value
+def fill_missing_sma5(data, index):
+    if pd.isnull(data.loc[index, 'sma5']):
+        sma5_value = data.loc[index - 4:index, 'close'].sum() / 5
+        data.loc[index, 'sma5'] = sma5_value
+    return data
+
+# Apply the function to the data
+data = fill_missing_sma5(data, missing_value_row.index[0])
+print(data.loc[missing_value_row.index[0], 'sma5'])
+### Python
+```
+
+This code will fill in the missing `sma5` value in the original data frame. Please note that the actual CSV loading and the definition of the `data` variable should be adjusted to match the real data source and environment.
+
+        You must turn this data as DadaFrame in your python code. Here is the data:
+                                date   close    high     low    open volume     sma5  \
+0  2015-02-04 13:45:00+05:30   409.0   410.0  408.96  409.03   9230  409.366   
+1  2015-02-04 13:55:00+05:30  407.99   409.0  407.57   409.0   1580  408.704   
+2  2015-02-04 14:05:00+05:30   407.4   408.0   406.9  407.99  11060  408.584   
+3  2015-02-04 14:15:00+05:30   406.0   407.4  405.51   407.4   6760  407.884   
+4  2015-02-04 14:25:00+05:30   406.7  406.95  405.43   406.0   4960  407.418   
+5  2015-02-04 14:35:00+05:30   407.0   407.0   406.2   406.7  20440  407.018   
+6  2015-02-04 14:45:00+05:30  406.99  407.57  406.21   407.0  45300  406.818   
+7  2015-02-04 14:55:00+05:30  407.01   408.0   407.0   407.0   6620      NaN   
+8  2015-02-04 15:05:00+05:30   410.0  411.01   407.0  407.01  20400   407.54   
+9  2015-02-04 15:15:00+05:30  411.51  412.23   409.5   410.0  21280  408.502   
+
+          ema5          CCI5  MOM10          ROC5         RSI8  
+0  409.4242173  -17.01049584   -1.8  -0.479353724  37.97423872  
+1  408.9461448  -122.0174817  -2.81  -0.804765378  32.82107532  
+2  408.4307632  -127.7935159  -4.04  -0.147058824  30.09463208  
+3  407.6205088  -123.1108608   -4.5  -0.854700855  24.56154705  
+4  407.3136725  -78.46583739   -5.2  -0.569640369  31.73365636  
+5   407.209115  -27.89256198  -3.97  -0.488997555  34.77110744  
+6  407.1360767   33.64510262  -4.31  -0.245104047  34.71226965  
+7  407.0940511   126.2162914  -0.99  -0.095729013  34.96381416  
+8  408.0627007   166.6666667    0.5   0.985221675  60.78114411  
+9  409.2118005   121.0417027   2.48   1.182689943  68.09179905  
+        
+Python script '/hpc2hdd/home/yzhang269/Formula_Imputation/result/code/bajaj_dirty_4_imputed.py' executed successfully.
+data impute successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula_Imputation/result/data/sketch_data/bajaj_dirty_4_imputed.csv
+Result of bajaj_dirty_4.csv, acc_num: 1, total: 1, accuracy: 1.0
+Processed 4 CSV files.
+Total: 5
+Accuracy: 0.8

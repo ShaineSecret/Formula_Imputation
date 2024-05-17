@@ -1,0 +1,21 @@
+{
+    "id": "259a7ee2-7c36-42e4-8da3-c6bb64133fa4",
+    "object": "chat.completion",
+    "model": "gpt-4",
+    "created": "2024-04-17 01:54:55",
+    "choices": [
+        {
+            "index": 0,
+            "finish_reason": "stop",
+            "message": {
+                "role": "assistant",
+                "content": "### Python\n```python\nimport pandas as pd\nimport numpy as np\n\n# Define the dataset\ndata_dict = {\n    \"data\": [\n        \"2015-02-03 13:25:00+05:30\", \"2015-02-03 13:35:00+05:30\",\n        \"2015-02-03 13:45:00+05:30\", \"2015-02-03 13:55:00+05:30\",\n        \"2015-02-03 14:05:00+05:30\", \"2015-02-03 14:15:00+05:30\",\n        \"2015-02-03 14:25:00+05:30\"\n    ],\n    \"close\": [418.96, 418.89, 419, 418, 418.43, 418.54, 418.62],\n    \"high\": [419, 419, 419, 419, 419, 419, 419],\n    \"low\": [417.51, 418, 418.21, 418, 417.97, 417.94, 418.4],\n    \"open\": [417.51, 418.12, 418.89, 419, 418.67, 418.43, 418.54],\n    \"volume\": [4550, 2520, 1130, 3590, 8470, 7390, 5850],\n    \"sma5\": [417.838, 418.214, 418.544, 418.472, np.nan, 418.572, 418.518],\n    \"ema5\": [\n        418.0145182, 418.3063454, 418.5375636,\n        418.3583757, 418.3822505, 418.4348337,\n        418.4965558\n    ]\n}\n\n# Convert to DataFrame\ndata = pd.DataFrame(data_dict)\n\n# Impute the missing sma5 value by calculating the mean of the last 5 'close' prices\ndata['sma5'] = data['close'].rolling(window=5).mean()\n\n# Save the dataset with the imputed value in csv format\noutput_path = '/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/utils/data_imputed.csv'\ndata.to_csv(output_path, index=False)\n```\n### Python"
+            }
+        }
+    ],
+    "usage": {
+        "completion_tokens": 535,
+        "prompt_tokens": 1092,
+        "total_tokens": 1627
+    }
+}

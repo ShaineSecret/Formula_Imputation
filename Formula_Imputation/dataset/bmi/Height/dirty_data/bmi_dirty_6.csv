@@ -1,0 +1,11 @@
+Age,Height,Weight,Bmi,BmiClass
+28,1.63,60.0,22.58270917,Normal Weight
+28,1.832,88.3,26.30932858,Overweight
+28,1.838,87.2,25.81222671,Overweight
+28,1.78,72.1,22.75596516,Normal Weight
+28,1.68,46.2,16.36904762,Underweight
+28,1.73,78.6,26.26215376,Overweight
+28,1.82,126.8,38.28040092,Obese Class 2
+27,NaN,74.7,23.84372307,Normal Weight
+27,1.76,71.9,23.2115186,Normal Weight
+27,1.78,77.5,24.46029542,Normal Weight

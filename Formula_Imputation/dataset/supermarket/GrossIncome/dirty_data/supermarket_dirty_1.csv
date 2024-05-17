@@ -1,0 +1,11 @@
+InvoiceID,ProductLine,UnitPrice,Quantity,Tax5,Total,Payment,CostsOfGoodsSold,GrossMarginPercentage,GrossIncome
+288-62-1085,Fashion accessories,38.54,5,9.635,202.335,Ewallet,192.7,4.8,9.2496
+670-71-7306,Sports and travel,44.63,6,13.389,281.169,Credit card,267.78,4.8,12.85344
+660-29-7083,Electronic accessories,55.87,10,27.935,586.635,Cash,558.7,4.8,NaN
+271-77-8740,Sports and travel,29.22,6,8.766,184.086,Ewallet,175.32,4.8,8.41536
+497-36-0989,Fashion accessories,51.94,3,7.791,163.611,Cash,155.82,4.8,NaN
+291-59-1384,Electronic accessories,60.3,1,3.015,63.315,Cash,60.3,4.8,2.8944
+860-73-6466,Sports and travel,39.47,2,3.947,82.887,Credit card,78.94,4.8,3.78912
+549-23-9016,Food and beverages,14.87,2,1.487,31.227,Credit card,29.74,4.8,1.42752
+896-34-0956,Fashion accessories,21.32,1,1.066,22.386,Cash,21.32,4.8,1.02336
+804-38-3935,Electronic accessories,93.78,3,14.067,295.407,Credit card,281.34,4.8,13.50432

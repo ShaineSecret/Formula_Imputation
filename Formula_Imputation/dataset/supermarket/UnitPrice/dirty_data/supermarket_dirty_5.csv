@@ -1,0 +1,11 @@
+InvoiceID,ProductLine,UnitPrice,Quantity,Tax5,Total,Payment,CostsOfGoodsSold,GrossMarginPercentage,GrossIncome
+370-41-7321,Health and beauty,56.69,9,25.5105,535.7205,Credit card,510.21,4.8,24.49008
+727-46-3608,Food and beverages,NaN,9,9.0045,189.0945,Ewallet,180.09,4.8,8.64432
+669-54-1719,Electronic accessories,18.93,6,5.679,119.259,Credit card,113.58,4.8,5.45184
+574-22-5561,Fashion accessories,NaN,10,41.315,867.615,Ewallet,826.3,4.8,39.6624
+326-78-5178,Food and beverages,91.4,7,31.99,671.79,Cash,639.8,4.8,30.7104
+162-48-8011,Food and beverages,44.59,5,11.1475,234.0975,Cash,222.95,4.8,10.7016
+616-24-2851,Fashion accessories,17.87,4,3.574,75.054,Ewallet,71.48,4.8,3.43104
+778-71-5554,Fashion accessories,15.43,1,0.7715,16.2015,Credit card,15.43,4.8,0.74064
+242-55-6721,Home and lifestyle,16.16,2,1.616,33.936,Ewallet,32.32,4.8,1.55136
+399-46-5918,Electronic accessories,85.98,8,34.392,722.232,Cash,687.84,4.8,33.01632

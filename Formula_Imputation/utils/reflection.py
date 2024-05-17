@@ -1,0 +1,164 @@
+'''
+FileDesc: 
+Author: ShaineSecret
+Date: 2024-05-05 15:59:35
+LastEditTime: 2024-05-07 16:57:18
+LastEditors: ShaineSecret
+Version: 
+'''
+import os
+import json
+import requests
+import sys
+sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
+from langchain.prompts import PromptTemplate
+from langchain.chains import LLMChain
+from langchain.prompts import load_prompt
+import pandas as pd
+pd.set_option('display.max_rows', 500)
+pd.set_option('display.max_columns', 500)
+from tools.data_loader import load_formula_data
+from tools.de_escape_char import de_escape_char
+from tools.llm_response import llm_response
+from tools.save_file import autoname_save_file
+
+class SketchReflector:
+    def __init__(self, wrong_sketch, dirty_data_path, API_file_path, API_URL, result_save_path, temperature=0, model='gpt4'):
+        """
+        Initialize the SketchReflection class with necessary parameters.
+
+        :param wrong_sketch: The incorrect code sketch that needs to be reflected upon.
+        :param API_file_path: File path for API configurations.
+        :param API_URL: URL of the Language Model API.
+        :param result_save_path: Path to save the model's response.
+        :param temperature: Temperature parameter for controlling randomness in generation.
+        :param model: The name or identifier of the language model to use.
+        """
+        self.wrong_sketch = wrong_sketch
+        self.dirty_data_path = dirty_data_path
+        self.API_file_path = API_file_path
+        self.API_URL = API_URL
+        self.result_save_path = result_save_path
+        self.temperature = temperature
+        # self.model = model
+        self.model = 'gpt4'
+        self.response = None
+        self.response_file_path = None
+
+    def prompt_generate(self):
+        """
+        Generate the prompt template and define the way to fill it.
+
+        :return: A configured PromptTemplate object ready to be used for query generation.
+        """
+        prompt_template = """
+You are an advanced reasoning agent that can improve based on self-reflection. You will be given a previous sketch trial in which you were required to generate a solution for missing value imputation for the given dirty table. You were unsuccessful in imputing missing values in the dirty table for some reason.
+Here are some hints for your reflection:
+1. using the wrong solution, try to use your domain knowledge in the field related to this data and fill in the missing value with the calculation based on other variables
+2. using the wrong rows or columns when generating the solution, please reflect the rows and columns you used for imputation. For example, you should use data from second row to fouth row, but you used data from first row to thrird row.
+3. remember the index in Python is 0-based.
+Here is the wrong sketch to reflect:
+{wrong_sketch}
+Here is the dirty data:
+{dirty_data}
+Requirement:
+In a few sentences, Diagnose a possible reason for failure or phrasing discrepancy. Take the hints as examples, and Give a new sketch for the missing value imputation of this dirty table. The new reflected sketch must follow the same steps as the wrong sketch, this is extremely important!!
+You MUST Return your answer in this Format:
+### Diagnosis:
+write your diagnosis here
+### New Sketch:
+write your new sketch here
+"""
+        prompt = PromptTemplate.from_template(prompt_template)
+        return prompt
+
+    def query_generate(self, prompt_template):
+        """
+        Generate a query based on the prompt template.
+
+        This function formats a query string by using a given prompt template
+        and some specific data including wrong sketch and dirty data.
+
+        :param prompt_template: A configured PromptTemplate object which provides
+                                the structure and placeholders for the query.
+        :return: The generated query string that is filled with specific data.
+        """
+        # Load dirty data from a specified path, convert it into string format
+        dirty_data = load_formula_data(dirty_data_path=self.dirty_data_path, read_type=str)
+        # Use the prompt template to format the query, incorporating the wrong sketch
+        # and the loaded dirty data
+
+        # self.wrong_sketch = de_escape_char(self.wrong_sketch["choices"][0]["message"]["content"])
+        self.formatted_query = prompt_template.format(wrong_sketch=self.wrong_sketch, dirty_data=dirty_data)
+        return self.formatted_query
+
+    def answer(self):
+        """
+        获得语言模型的响应并保存。
+
+        :return: 模型的响应和响应保存的文件路径的元组。
+        """
+        # 获取语言模型的响应
+        self.response = llm_response(self.API_file_path, self.formatted_query, self.API_URL, self.temperature, self.model)
+        
+        # 生成并获取响应文件的保存路径
+        response_file_path = autoname_save_file(self.result_save_path + '/response/sketch_response', self.dirty_data_path, "json")
+        
+        # 将响应转换为JSON格式并格式化
+        json_data = json.dumps(self.response, indent=4)
+        
+        # 如果模型不是"gpt4-openai"，则将响应写入文件
+        if self.model != "gpt4-openai":
+            with open(response_file_path, "w") as f:
+                f.write(json_data)
+        
+        return self.response, response_file_path
+
+    def run(self):
+        """
+        执行一系列操作：提示生成、查询生成和获取答案。
+        
+        无需参数。
+        
+        返回:
+        - self.response: 获取到的答案。
+        - self.response_file_path: 答案文件的路径。
+        """
+        # 生成提示模板
+        prompt_template = self.prompt_generate()
+        # 打印查询前的提示信息
+        print("###################################### Here is the reflection query ######################################")
+        # 生成查询
+        self.query = self.query_generate(prompt_template)
+        # 打印查询内容
+        print(self.query)
+        # 获取答案及其文件路径
+        self.response, self.response_file_path = self.answer()
+        # 打印答案
+        print("###################################### Here is the reflection answer ######################################")
+        self.response = self.response["choices"][0]["message"]["content"]
+        print(self.response)
+        print("###################################### Here is the reflection answer without diagnosis ######################################")
+        parts = self.response.split("### New Sketch:")
+        self.response = parts[1]
+        # 返回答案和答案文件路径
+        # return self.response, self.response_file_path
+        return self.response, self.response_file_path
+
+if __name__ == "__main__":
+
+    sketch_response_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_ROC5/response/sketch_response/bajaj_dirty_42_imputed.json"
+    with open(sketch_response_path, 'r') as file:
+            sketch_response = json.load(file)
+    wrong_sketch = sketch_response["choices"][0]["message"]["content"]
+    llm = SketchReflector(
+        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+        wrong_sketch= wrong_sketch,
+        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/bajaj/ROC5/dirty_data/bajaj_dirty_42.csv",
+        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
+        API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
+        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
+        model="gpt4-0613"
+    )
+    response, response_file_path = llm.run()    
+    print(response)
