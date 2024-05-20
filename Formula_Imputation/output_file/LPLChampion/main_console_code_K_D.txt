@@ -1,15 +1,15 @@
 ['K', 'D']
 ******************************************* Now runing K *******************************************
 result_save_path
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K
+Formula_Imputation/result/result_K
 ###################### Now runing LPLChampion_dirty_1.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_1.csv
 csv file id: 1
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_1_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_1_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -61,40 +61,71 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18   2.0  373  
 19   3.9  644  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Maokai', 'Milio', 'Nautilus', 'Neeko', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Rakan', 'Rell', 'Rell', 'Renekton', 'Rumble', 'Samira', 'Sejuani', 'Sion', 'Sivir'],
-        'Pos': ['Support', 'Support', 'Support', 'Jungle', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support', 'Jungle', 'Support', 'Top', 'Top', 'ADC', 'Jungle', 'Top', 'ADC'],
-        'GP': [2, 3, 29, 1, 9, 2, 1, 7, 5, 6, 8, 11, 10, 18, 20, 4, 1, 27, 1, 4],
-        'PRate': [0.038, 0.058, 0.558, 0.019, 0.173, 0.038, 0.019, 0.135, 0.096, 0.115, 0.154, 0.212, 0.192, 0.346, 0.385, 0.077, 0.019, 0.519, 0.019, 0.077],
-        'BRate': [0.404, 0.096, 0.308, 0.173, 0.173, 0.019, 0.019, 0.192, 0.077, 0.231, 0.231, 0.577, 0.346, 0.346, 0.288, 0.442, 0.019, 0.365, 0.0, 0.019],
-        'PRateplusBRate': [0.885, 0.154, 0.865, 0.365, 0.365, 0.058, 0.038, 0.327, 0.173, 0.5, 0.5, 0.788, 0.885, 0.885, 0.673, 0.519, 0.038, 0.885, 0.019, 0.096],
-        'WRate': ['0.5', '0.67', '0.45', '0.0', '0.56', '0.5', '1.0', '0.14', '0.8', '0.33', '0.5', '0.73', '0.6', '0.28', '0.55', '0.25', '1.0', '0.52', '0.0', '0.5'],
-        'K': [5, 0, 22, 1, None, 9, 8, 14, None, 11, None, None, 9, 8, 48, 14, 3, 44, 1, 13],
-        'D': [6, 3, 94, 6, 23, 5, 1, 24, 8, 20, 13, 25, 35, 64, 43, 19, 1, 51, 3, 7],
-        'A': [15, 26, 251, 5, 62, 15, 10, 44, 40, 34, 43, 90, 100, 136, 100, 24, 4, 233, 5, 14],
-        'KDA': [3.3, 8.7, 2.9, 1.0, 3.5, 4.8, 18.0, 2.4, 6.3, 2.3, 4.2, 4.0, 3.1, 2.3, 3.4, 2.0, 7.0, 5.4, 2.0, 3.9],
-        'DPM': [286, 64, 155, 493, 455, 547, 626, 290, 380, 219, 517, 156, 201, 118, 437, 635, 243, 294, 373, 644]}
+# Data
+data = {
+    'Champion': ['Maokai', 'Milio', 'Nautilus', 'Neeko', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Rakan', 'Rell', 'Rell', 'Renekton', 'Rumble', 'Samira', 'Sejuani', 'Sion', 'Sivir'],
+    'Pos': ['Support', 'Support', 'Support', 'Jungle', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support', 'Jungle', 'Support', 'Top', 'Top', 'ADC', 'Jungle', 'Top', 'ADC'],
+    'GP': [2, 3, 29, 1, 9, 2, 1, 7, 5, 6, 8, 11, 10, 18, 20, 4, 1, 27, 1, 4],
+    'PRate': [0.038, 0.058, 0.558, 0.019, 0.173, 0.038, 0.019, 0.135, 0.096, 0.115, 0.154, 0.212, 0.192, 0.346, 0.385, 0.077, 0.019, 0.519, 0.019, 0.077],
+    'BRate': [0.404, 0.096, 0.308, 0.173, 0.173, 0.019, 0.019, 0.192, 0.077, 0.231, 0.231, 0.577, 0.346, 0.346, 0.288, 0.442, 0.019, 0.365, 0.0, 0.019],
+    'PRateplusBRate': [0.885, 0.154, 0.865, 0.365, 0.365, 0.058, 0.038, 0.327, 0.173, 0.5, 0.5, 0.788, 0.885, 0.885, 0.673, 0.519, 0.038, 0.885, 0.019, 0.096],
+    'WRate': [0.5, 0.67, 0.45, 0.0, 0.56, 0.5, 1.0, 0.14, 0.8, 0.33, 0.5, 0.73, 0.6, 0.28, 0.55, 0.25, 1.0, 0.52, 0.0, 0.5],
+    'K': [5, 0, 22, 1, None, 9, 8, 14, None, 11, None, None, 9, 8, 48, 14, 3, 44, 1, 13],
+    'D': [6, 3, 94, 6, 23, 5, 1, 24, 8, 20, 13, 25, 35, 64, 43, 19, 1, 51, 3, 7],
+    'A': [15, 26, 251, 5, 62, 15, 10, 44, 40, 34, 43, 90, 100, 136, 100, 24, 4, 233, 5, 14],
+    'KDA': [3.3, 8.7, 2.9, 1.0, 3.5, 4.8, 18.0, 2.4, 6.3, 2.3, 4.2, 4.0, 3.1, 2.3, 3.4, 2.0, 7.0, 5.4, 2.0, 3.9],
+    'DPM': [286, 64, 155, 493, 455, 547, 626, 290, 380, 219, 517, 156, 201, 118, 437, 635, 243, 294, 373, 644]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
+df['K'] = imputer.fit_transform(df[['K']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_1_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Maokai', 'Milio', 'Nautilus', 'Neeko', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Rakan', 'Rell', 'Rell', 'Renekton', 'Rumble', 'Samira', 'Sejuani', 'Sion', 'Sivir'],
+    'Pos': ['Support', 'Support', 'Support', 'Jungle', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support', 'Jungle', 'Support', 'Top', 'Top', 'ADC', 'Jungle', 'Top', 'ADC'],
+    'GP': [2, 3, 29, 1, 9, 2, 1, 7, 5, 6, 8, 11, 10, 18, 20, 4, 1, 27, 1, 4],
+    'PRate': [0.038, 0.058, 0.558, 0.019, 0.173, 0.038, 0.019, 0.135, 0.096, 0.115, 0.154, 0.212, 0.192, 0.346, 0.385, 0.077, 0.019, 0.519, 0.019, 0.077],
+    'BRate': [0.404, 0.096, 0.308, 0.173, 0.173, 0.019, 0.019, 0.192, 0.077, 0.231, 0.231, 0.577, 0.346, 0.346, 0.288, 0.442, 0.019, 0.365, 0.0, 0.019],
+    'PRateplusBRate': [0.885, 0.154, 0.865, 0.365, 0.365, 0.058, 0.038, 0.327, 0.173, 0.5, 0.5, 0.788, 0.885, 0.885, 0.673, 0.519, 0.038, 0.885, 0.019, 0.096],
+    'WRate': [0.5, 0.67, 0.45, 0.0, 0.56, 0.5, 1.0, 0.14, 0.8, 0.33, 0.5, 0.73, 0.6, 0.28, 0.55, 0.25, 1.0, 0.52, 0.0, 0.5],
+    'K': [5, 0, 22, 1, None, 9, 8, 14, None, 11, None, None, 9, 8, 48, 14, 3, 44, 1, 13],
+    'D': [6, 3, 94, 6, 23, 5, 1, 24, 8, 20, 13, 25, 35, 64, 43, 19, 1, 51, 3, 7],
+    'A': [15, 26, 251, 5, 62, 15, 10, 44, 40, 34, 43, 90, 100, 136, 100, 24, 4, 233, 5, 14],
+    'KDA': [3.3, 8.7, 2.9, 1.0, 3.5, 4.8, 18.0, 2.4, 6.3, 2.3, 4.2, 4.0, 3.1, 2.3, 3.4, 2.0, 7.0, 5.4, 2.0, 3.9],
+    'DPM': [286, 64, 155, 493, 455, 547, 626, 290, 380, 219, 517, 156, 201, 118, 437, 635, 243, 294, 373, 644]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['K'] = imputer.fit_transform(df[['K']])
+
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_1_imputed.csv'
+df.to_csv(output_path, index=False)
+Python script 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_1.csv ######################
    llm_imputation  raw_data_value
 0          13.125            18.0
 1          13.125            10.0
@@ -105,13 +136,13 @@ Imputation Correct in round K LPLChampion_dirty_1.csv: 0
 Total in round K LPLChampion_dirty_1.csv: 4
 Accuracy in round K LPLChampion_dirty_1.csv: 0.0
 ###################### Now runing LPLChampion_dirty_2.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_2.csv
 csv file id: 2
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_2_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_2_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -163,40 +194,71 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18   3.2  559  
 19   1.8  223  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Skarner', 'Tristana', 'Tristana', 'Trundle', 'Varus', 'Vayne', 'Vi', 'Viego', 'Viktor', 'Wukong', 'Xayah', 'Yone', 'Zeri', 'Ziggs', 'Aatrox', 'Ahri', 'Akali', 'Alistar', 'Annie', 'Annie'],
-        'Pos': ['Jungle', 'ADC', 'Middle', 'Jungle', 'ADC', 'ADC', 'Jungle', 'Jungle', 'Middle', 'Jungle', 'ADC', 'Middle', 'ADC', 'ADC', 'Top', 'Middle', 'Middle', 'Support', 'Middle', 'Support'],
-        'GP': [2, 4, 14, 1, 15, 1, 4, 1, 1, 4, 27, 2, 5, 4, 6, 110, 11, 42, 136, 1],
-        'PRate': [0.038, 0.077, 0.269, 0.019, 0.288, 0.019, 0.077, 0.019, 0.019, 0.077, 0.519, 0.038, 0.096, 0.077, 0.019, 0.34, 0.034, 0.13, 0.42, 0.003],
-        'BRate': [0.0, 0.481, 0.481, 0.019, 0.25, 0.077, 0.538, 0.019, 0.0, 0.0, 0.346, 0.019, 0.019, 0.077, 0.003, 0.182, 0.028, 0.08, 0.228, 0.228],
-        'PRateplusBRate': [0.038, 0.827, 0.827, 0.038, 0.538, 0.096, 0.615, 0.038, 0.019, 0.077, 0.865, 0.058, 0.115, 0.154, 0.022, 0.522, 0.062, 0.21, 0.651, 0.651],
-        'WRate': [0.5, 0.5, 0.57, 1.0, 0.6, 0.0, 0.5, 0.0, 1.0, 0.5, 0.67, 0.5, 0.2, 0.25, 0.17, 0.53, 0.27, 0.52, 0.46, 0.0],
-        'K': [0, 15, None, 3, None, 4, 10, 0, 2, 11, 117, 9, 22, 12, None, 350, 36, 20, 358, 1],
-        'D': [7, 8, 40, 3, 42, 5, 9, 4, 1, 5, 53, 7, 11, 9, 20, 197, 29, 159, 380, 5],
-        'A': [25, 11, 57, 11, 110, 6, 27, 5, 9, 22, 183, 11, 28, 7, 15, 644, 32, 430, 872, 8],
-        'KDA': [3.6, 3.3, 2.6, 4.7, 4.1, 2.0, 4.1, 1.3, 11.0, 6.6, 5.7, 2.9, 4.5, 2.1, 1.5, 5.0, 2.3, 2.8, 3.2, 1.8],
-        'DPM': [104, 668, 641, 211, 652, 426, 303, 328, 591, 282, 632, 743, 628, 727, 490, 518, 400, 145, 559, 223]}
+# Data
+data = {
+    'Champion': ['Skarner', 'Tristana', 'Tristana', 'Trundle', 'Varus', 'Vayne', 'Vi', 'Viego', 'Viktor', 'Wukong', 'Xayah', 'Yone', 'Zeri', 'Ziggs', 'Aatrox', 'Ahri', 'Akali', 'Alistar', 'Annie', 'Annie'],
+    'Pos': ['Jungle', 'ADC', 'Middle', 'Jungle', 'ADC', 'ADC', 'Jungle', 'Jungle', 'Middle', 'Jungle', 'ADC', 'Middle', 'ADC', 'ADC', 'Top', 'Middle', 'Middle', 'Support', 'Middle', 'Support'],
+    'GP': [2, 4, 14, 1, 15, 1, 4, 1, 1, 4, 27, 2, 5, 4, 6, 110, 11, 42, 136, 1],
+    'PRate': [0.038, 0.077, 0.269, 0.019, 0.288, 0.019, 0.077, 0.019, 0.019, 0.077, 0.519, 0.038, 0.096, 0.077, 0.019, 0.34, 0.034, 0.13, 0.42, 0.003],
+    'BRate': [0.0, 0.481, 0.481, 0.019, 0.25, 0.077, 0.538, 0.019, 0.0, 0.0, 0.346, 0.019, 0.019, 0.077, 0.003, 0.182, 0.028, 0.08, 0.228, 0.228],
+    'PRateplusBRate': [0.038, 0.827, 0.827, 0.038, 0.538, 0.096, 0.615, 0.038, 0.019, 0.077, 0.865, 0.058, 0.115, 0.154, 0.022, 0.522, 0.062, 0.21, 0.651, 0.651],
+    'WRate': [0.5, 0.5, 0.57, 1.0, 0.6, 0.0, 0.5, 0.0, 1.0, 0.5, 0.67, 0.5, 0.2, 0.25, 0.17, 0.53, 0.27, 0.52, 0.46, 0.0],
+    'K': [0, 15, None, 3, None, 4, 10, 0, 2, 11, 117, 9, 22, 12, None, 350, 36, 20, 358, 1],
+    'D': [7, 8, 40, 3, 42, 5, 9, 4, 1, 5, 53, 7, 11, 9, 20, 197, 29, 159, 380, 5],
+    'A': [25, 11, 57, 11, 110, 6, 27, 5, 9, 22, 183, 11, 28, 7, 15, 644, 32, 430, 872, 8],
+    'KDA': [3.6, 3.3, 2.6, 4.7, 4.1, 2.0, 4.1, 1.3, 11.0, 6.6, 5.7, 2.9, 4.5, 2.1, 1.5, 5.0, 2.3, 2.8, 3.2, 1.8],
+    'DPM': [104, 668, 641, 211, 652, 426, 303, 328, 591, 282, 632, 743, 628, 727, 490, 518, 400, 145, 559, 223]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
 df[['K']] = imputer.fit_transform(df[['K']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_2_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_2_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Skarner', 'Tristana', 'Tristana', 'Trundle', 'Varus', 'Vayne', 'Vi', 'Viego', 'Viktor', 'Wukong', 'Xayah', 'Yone', 'Zeri', 'Ziggs', 'Aatrox', 'Ahri', 'Akali', 'Alistar', 'Annie', 'Annie'],
+    'Pos': ['Jungle', 'ADC', 'Middle', 'Jungle', 'ADC', 'ADC', 'Jungle', 'Jungle', 'Middle', 'Jungle', 'ADC', 'Middle', 'ADC', 'ADC', 'Top', 'Middle', 'Middle', 'Support', 'Middle', 'Support'],
+    'GP': [2, 4, 14, 1, 15, 1, 4, 1, 1, 4, 27, 2, 5, 4, 6, 110, 11, 42, 136, 1],
+    'PRate': [0.038, 0.077, 0.269, 0.019, 0.288, 0.019, 0.077, 0.019, 0.019, 0.077, 0.519, 0.038, 0.096, 0.077, 0.019, 0.34, 0.034, 0.13, 0.42, 0.003],
+    'BRate': [0.0, 0.481, 0.481, 0.019, 0.25, 0.077, 0.538, 0.019, 0.0, 0.0, 0.346, 0.019, 0.019, 0.077, 0.003, 0.182, 0.028, 0.08, 0.228, 0.228],
+    'PRateplusBRate': [0.038, 0.827, 0.827, 0.038, 0.538, 0.096, 0.615, 0.038, 0.019, 0.077, 0.865, 0.058, 0.115, 0.154, 0.022, 0.522, 0.062, 0.21, 0.651, 0.651],
+    'WRate': [0.5, 0.5, 0.57, 1.0, 0.6, 0.0, 0.5, 0.0, 1.0, 0.5, 0.67, 0.5, 0.2, 0.25, 0.17, 0.53, 0.27, 0.52, 0.46, 0.0],
+    'K': [0, 15, None, 3, None, 4, 10, 0, 2, 11, 117, 9, 22, 12, None, 350, 36, 20, 358, 1],
+    'D': [7, 8, 40, 3, 42, 5, 9, 4, 1, 5, 53, 7, 11, 9, 20, 197, 29, 159, 380, 5],
+    'A': [25, 11, 57, 11, 110, 6, 27, 5, 9, 22, 183, 11, 28, 7, 15, 644, 32, 430, 872, 8],
+    'KDA': [3.6, 3.3, 2.6, 4.7, 4.1, 2.0, 4.1, 1.3, 11.0, 6.6, 5.7, 2.9, 4.5, 2.1, 1.5, 5.0, 2.3, 2.8, 3.2, 1.8],
+    'DPM': [104, 668, 641, 211, 652, 426, 303, 328, 591, 282, 632, 743, 628, 727, 490, 518, 400, 145, 559, 223]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df[['K']] = imputer.fit_transform(df[['K']])
+
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_2_imputed.csv'
+df.to_csv(output_path, index=False)
+Python script 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_2.csv ######################
    llm_imputation  raw_data_value
 0          57.059            46.0
 1          57.059            61.0
@@ -206,13 +268,13 @@ Imputation Correct in round K LPLChampion_dirty_2.csv: 0
 Total in round K LPLChampion_dirty_2.csv: 7
 Accuracy in round K LPLChampion_dirty_2.csv: 0.0
 ###################### Now runing LPLChampion_dirty_3.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_3.csv
 csv file id: 3
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -264,46 +326,77 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18  149  1.8  463  
 19  109  2.5  408  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Aphelios', 'Ashe', 'Aurelion Sol', 'Azir', 'Bel\'Veth', 'Blitzcrank', 'Braum', 'Camille', 'Cho\'Gath', 'Darius', 'Diana', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Galio', 'Gangplank', 'Gnar', 'Gragas'],
-        'Pos': ['ADC', 'ADC', 'Middle', 'Middle', 'Jungle', 'Support', 'Support', 'Top', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Support', 'Top', 'Top', 'Middle'],
-        'GP': [196, 21, 3, 52, 2, 34, 35, 6, 1, 4, 2, 13, 3, 3, 11, 1, 1, 3, 46, 19],
-        'PRate': [0.605, 0.065, 0.009, 0.16, 0.006, 0.105, 0.108, 0.019, 0.003, 0.012, 0.006, 0.04, 0.009, 0.009, 0.034, 0.003, 0.003, 0.009, 0.142, 0.059],
-        'BRate': [0.173, 0.056, 0.009, 0.123, 0.0, 0.09, 0.074, 0.012, 0.0, 0.0, 0.003, 0.139, 0.012, 0.003, 0.059, 0.0, 0.0, 0.009, 0.148, 0.074],
-        'PRateplusBRate': [0.778, 0.12, 0.019, 0.284, 0.006, 0.194, 0.182, 0.031, 0.003, 0.012, 0.009, 0.179, 0.022, 0.012, 0.093, 0.006, 0.006, 0.019, 0.29, 0.296],
-        'WRate': [0.49, 0.33, 0.33, 0.5, 1.0, 0.56, 0.4, 0.5, 1.0, 0.25, 0.0, 0.54, 0.67, 0.33, 0.55, 0.0, 1.0, 0.33, 0.48, 0.37],
-        'K': [808, 84, 5, None, 11, 28, 15, 26, 3, None, 7, 61, 9, 18, 45, 2, 1, None, None, 31],
-        'D': [496, 63, 5, 101, 3, 121, 114, 18, 1, 16, 6, 30, 9, 8, 20, 6, 4, 15, 127, 57],
-        'A': [849, 132, 13, 282, 11, 266, 323, 29, 5, 10, 9, 54, 18, 10, 33, 5, 14, 12, 149, 109],
-        'KDA': [3.3, 3.4, 3.6, 4.7, 7.3, 2.4, 3.0, 3.1, 8.0, 1.6, 2.7, 3.8, 3.0, 3.5, 3.9, 1.2, 3.8, 1.9, 1.8, 2.5],
-        'DPM': [625, 576, 490, 623, 479, 170, 139, 539, 428, 418, 446, 550, 448, 639, 597, 228, 246, 816, 463, 408]}
+# Data
+data = {
+    'Champion': ['Aphelios', 'Ashe', 'Aurelion Sol', 'Azir', 'Bel\'Veth', 'Blitzcrank', 'Braum', 'Camille', 'Cho\'Gath', 'Darius', 'Diana', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Galio', 'Gangplank', 'Gnar', 'Gragas'],
+    'Pos': ['ADC', 'ADC', 'Middle', 'Middle', 'Jungle', 'Support', 'Support', 'Top', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Support', 'Top', 'Top', 'Middle'],
+    'GP': [196, 21, 3, 52, 2, 34, 35, 6, 1, 4, 2, 13, 3, 3, 11, 1, 1, 3, 46, 19],
+    'PRate': [0.605, 0.065, 0.009, 0.16, 0.006, 0.105, 0.108, 0.019, 0.003, 0.012, 0.006, 0.04, 0.009, 0.009, 0.034, 0.003, 0.003, 0.009, 0.142, 0.059],
+    'BRate': [0.173, 0.056, 0.009, 0.123, 0.0, 0.09, 0.074, 0.012, 0.0, 0.0, 0.003, 0.139, 0.012, 0.003, 0.059, 0.0, 0.0, 0.009, 0.148, 0.074],
+    'PRateplusBRate': [0.778, 0.12, 0.019, 0.284, 0.006, 0.194, 0.182, 0.031, 0.003, 0.012, 0.009, 0.179, 0.022, 0.012, 0.093, 0.006, 0.006, 0.019, 0.29, 0.296],
+    'WRate': [0.49, 0.33, 0.33, 0.5, 1.0, 0.56, 0.4, 0.5, 1.0, 0.25, 0.0, 0.54, 0.67, 0.33, 0.55, 0.0, 1.0, 0.33, 0.48, 0.37],
+    'K': [808, 84, 5, None, 11, 28, 15, 26, 3, None, 7, 61, 9, 18, 45, 2, 1, None, None, 31],
+    'D': [496, 63, 5, 101, 3, 121, 114, 18, 1, 16, 6, 30, 9, 8, 20, 6, 4, 15, 127, 57],
+    'A': [849, 132, 13, 282, 11, 266, 323, 29, 5, 10, 9, 54, 18, 10, 33, 5, 14, 12, 149, 109],
+    'KDA': [3.3, 3.4, 3.6, 4.7, 7.3, 2.4, 3.0, 3.1, 8.0, 1.6, 2.7, 3.8, 3.0, 3.5, 3.9, 1.2, 3.8, 1.9, 1.8, 2.5],
+    'DPM': [625, 576, 490, 623, 479, 170, 139, 539, 428, 418, 446, 550, 448, 639, 597, 228, 246, 816, 463, 408]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
 df[['K']] = imputer.fit_transform(df[['K']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Error executing Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py': Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
-Execution gpt code no sketch failed: Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
-error [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
-Error processing CSV file K /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv, retry 0/2: [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Aphelios', 'Ashe', 'Aurelion Sol', 'Azir', 'Bel\'Veth', 'Blitzcrank', 'Braum', 'Camille', 'Cho\'Gath', 'Darius', 'Diana', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Galio', 'Gangplank', 'Gnar', 'Gragas'],
+    'Pos': ['ADC', 'ADC', 'Middle', 'Middle', 'Jungle', 'Support', 'Support', 'Top', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Support', 'Top', 'Top', 'Middle'],
+    'GP': [196, 21, 3, 52, 2, 34, 35, 6, 1, 4, 2, 13, 3, 3, 11, 1, 1, 3, 46, 19],
+    'PRate': [0.605, 0.065, 0.009, 0.16, 0.006, 0.105, 0.108, 0.019, 0.003, 0.012, 0.006, 0.04, 0.009, 0.009, 0.034, 0.003, 0.003, 0.009, 0.142, 0.059],
+    'BRate': [0.173, 0.056, 0.009, 0.123, 0.0, 0.09, 0.074, 0.012, 0.0, 0.0, 0.003, 0.139, 0.012, 0.003, 0.059, 0.0, 0.0, 0.009, 0.148, 0.074],
+    'PRateplusBRate': [0.778, 0.12, 0.019, 0.284, 0.006, 0.194, 0.182, 0.031, 0.003, 0.012, 0.009, 0.179, 0.022, 0.012, 0.093, 0.006, 0.006, 0.019, 0.29, 0.296],
+    'WRate': [0.49, 0.33, 0.33, 0.5, 1.0, 0.56, 0.4, 0.5, 1.0, 0.25, 0.0, 0.54, 0.67, 0.33, 0.55, 0.0, 1.0, 0.33, 0.48, 0.37],
+    'K': [808, 84, 5, None, 11, 28, 15, 26, 3, None, 7, 61, 9, 18, 45, 2, 1, None, None, 31],
+    'D': [496, 63, 5, 101, 3, 121, 114, 18, 1, 16, 6, 30, 9, 8, 20, 6, 4, 15, 127, 57],
+    'A': [849, 132, 13, 282, 11, 266, 323, 29, 5, 10, 9, 54, 18, 10, 33, 5, 14, 12, 149, 109],
+    'KDA': [3.3, 3.4, 3.6, 4.7, 7.3, 2.4, 3.0, 3.1, 8.0, 1.6, 2.7, 3.8, 3.0, 3.5, 3.9, 1.2, 3.8, 1.9, 1.8, 2.5],
+    'DPM': [625, 576, 490, 623, 479, 170, 139, 539, 428, 418, 446, 550, 448, 639, 597, 228, 246, 816, 463, 408]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df[['K']] = imputer.fit_transform(df[['K']])
+
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
+df.to_csv(output_path, index=False)
+Error executing Python script 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py': Command '['python', 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
+Execution gpt code no sketch failed: Command '['python', 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
+error [Errno 2] No such file or directory: 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
+Error processing CSV file K Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_3.csv, retry 1/2: [Errno 2] No such file or directory: 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -355,53 +448,88 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18  149  1.8  463  
 19  109  2.5  408  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Aphelios', 'Ashe', 'Aurelion Sol', 'Azir', 'Bel\'Veth', 'Blitzcrank', 'Braum', 'Camille', 'Cho\'Gath', 'Darius', 'Diana', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Galio', 'Gangplank', 'Gnar', 'Gragas'],
-        'Pos': ['ADC', 'ADC', 'Middle', 'Middle', 'Jungle', 'Support', 'Support', 'Top', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Support', 'Top', 'Top', 'Middle'],
-        'GP': [196, 21, 3, 52, 2, 34, 35, 6, 1, 4, 2, 13, 3, 3, 11, 1, 1, 3, 46, 19],
-        'PRate': [0.605, 0.065, 0.009, 0.16, 0.006, 0.105, 0.108, 0.019, 0.003, 0.012, 0.006, 0.04, 0.009, 0.009, 0.034, 0.003, 0.003, 0.009, 0.142, 0.059],
-        'BRate': [0.173, 0.056, 0.009, 0.123, 0.0, 0.09, 0.074, 0.012, 0.0, 0.0, 0.003, 0.139, 0.012, 0.003, 0.059, 0.0, 0.0, 0.009, 0.148, 0.074],
-        'PRateplusBRate': [0.778, 0.12, 0.019, 0.284, 0.006, 0.194, 0.182, 0.031, 0.003, 0.012, 0.009, 0.179, 0.022, 0.012, 0.093, 0.006, 0.006, 0.019, 0.29, 0.296],
-        'WRate': [0.49, 0.33, 0.33, 0.5, 1.0, 0.56, 0.4, 0.5, 1.0, 0.25, 0.0, 0.54, 0.67, 0.33, 0.55, 0.0, 1.0, 0.33, 0.48, 0.37],
-        'K': [808, 84, 5, None, 11, 28, 15, 26, 3, None, 7, 61, 9, 18, 45, 2, 1, None, None, 31],
-        'D': [496, 63, 5, 101, 3, 121, 114, 18, 1, 16, 6, 30, 9, 8, 20, 6, 4, 15, 127, 57],
-        'A': [849, 132, 13, 282, 11, 266, 323, 29, 5, 10, 9, 54, 18, 10, 33, 5, 14, 12, 149, 109],
-        'KDA': [3.3, 3.4, 3.6, 4.7, 7.3, 2.4, 3.0, 3.1, 8.0, 1.6, 2.7, 3.8, 3.0, 3.5, 3.9, 1.2, 3.8, 1.9, 1.8, 2.5],
-        'DPM': [625, 576, 490, 623, 479, 170, 139, 539, 428, 418, 446, 550, 448, 639, 597, 228, 246, 816, 463, 408]}
+# Data
+data = {
+    'Champion': ['Aphelios', 'Ashe', 'Aurelion Sol', 'Azir', "Bel'Veth", 'Blitzcrank', 'Braum', 'Camille', "Cho'Gath", 'Darius', 'Diana', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Galio', 'Gangplank', 'Gnar', 'Gragas'],
+    'Pos': ['ADC', 'ADC', 'Middle', 'Middle', 'Jungle', 'Support', 'Support', 'Top', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Support', 'Top', 'Top', 'Middle'],
+    'GP': [196, 21, 3, 52, 2, 34, 35, 6, 1, 4, 2, 13, 3, 3, 11, 1, 1, 3, 46, 19],
+    'PRate': [0.605, 0.065, 0.009, 0.16, 0.006, 0.105, 0.108, 0.019, 0.003, 0.012, 0.006, 0.04, 0.009, 0.009, 0.034, 0.003, 0.003, 0.009, 0.142, 0.059],
+    'BRate': [0.173, 0.056, 0.009, 0.123, 0.0, 0.09, 0.074, 0.012, 0.0, 0.0, 0.003, 0.139, 0.012, 0.003, 0.059, 0.0, 0.0, 0.009, 0.148, 0.074],
+    'PRateplusBRate': [0.778, 0.12, 0.019, 0.284, 0.006, 0.194, 0.182, 0.031, 0.003, 0.012, 0.009, 0.179, 0.022, 0.012, 0.093, 0.006, 0.006, 0.019, 0.29, 0.296],
+    'WRate': [0.49, 0.33, 0.33, 0.5, 1.0, 0.56, 0.4, 0.5, 1.0, 0.25, 0.0, 0.54, 0.67, 0.33, 0.55, 0.0, 1.0, 0.33, 0.48, 0.37],
+    'K': [808, 84, 5, None, 11, 28, 15, 26, 3, None, 7, 61, 9, 18, 45, 2, 1, None, None, 31],
+    'D': [496, 63, 5, 101, 3, 121, 114, 18, 1, 16, 6, 30, 9, 8, 20, 6, 4, 15, 127, 57],
+    'A': [849, 132, 13, 282, 11, 266, 323, 29, 5, 10, 9, 54, 18, 10, 33, 5, 14, 12, 149, 109],
+    'KDA': [3.3, 3.4, 3.6, 4.7, 7.3, 2.4, 3.0, 3.1, 8.0, 1.6, 2.7, 3.8, 3.0, 3.5, 3.9, 1.2, 3.8, 1.9, 1.8, 2.5],
+    'DPM': [625, 576, 490, 623, 479, 170, 139, 539, 428, 418, 446, 550, 448, 639, 597, 228, 246, 816, 463, 408]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
 df[['K']] = imputer.fit_transform(df[['K']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
-```
+# Save the imputed data to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Error executing Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py': Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
-Execution gpt code no sketch failed: Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py']' returned non-zero exit status 1.
-error [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
-Error processing CSV file K /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv, retry 1/2: [Errno 2] No such file or directory: '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
-###################### No Result for K /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Aphelios', 'Ashe', 'Aurelion Sol', 'Azir', "Bel'Veth", 'Blitzcrank', 'Braum', 'Camille', "Cho'Gath", 'Darius', 'Diana', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Galio', 'Gangplank', 'Gnar', 'Gragas'],
+    'Pos': ['ADC', 'ADC', 'Middle', 'Middle', 'Jungle', 'Support', 'Support', 'Top', 'Top', 'Top', 'Jungle', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Support', 'Top', 'Top', 'Middle'],
+    'GP': [196, 21, 3, 52, 2, 34, 35, 6, 1, 4, 2, 13, 3, 3, 11, 1, 1, 3, 46, 19],
+    'PRate': [0.605, 0.065, 0.009, 0.16, 0.006, 0.105, 0.108, 0.019, 0.003, 0.012, 0.006, 0.04, 0.009, 0.009, 0.034, 0.003, 0.003, 0.009, 0.142, 0.059],
+    'BRate': [0.173, 0.056, 0.009, 0.123, 0.0, 0.09, 0.074, 0.012, 0.0, 0.0, 0.003, 0.139, 0.012, 0.003, 0.059, 0.0, 0.0, 0.009, 0.148, 0.074],
+    'PRateplusBRate': [0.778, 0.12, 0.019, 0.284, 0.006, 0.194, 0.182, 0.031, 0.003, 0.012, 0.009, 0.179, 0.022, 0.012, 0.093, 0.006, 0.006, 0.019, 0.29, 0.296],
+    'WRate': [0.49, 0.33, 0.33, 0.5, 1.0, 0.56, 0.4, 0.5, 1.0, 0.25, 0.0, 0.54, 0.67, 0.33, 0.55, 0.0, 1.0, 0.33, 0.48, 0.37],
+    'K': [808, 84, 5, None, 11, 28, 15, 26, 3, None, 7, 61, 9, 18, 45, 2, 1, None, None, 31],
+    'D': [496, 63, 5, 101, 3, 121, 114, 18, 1, 16, 6, 30, 9, 8, 20, 6, 4, 15, 127, 57],
+    'A': [849, 132, 13, 282, 11, 266, 323, 29, 5, 10, 9, 54, 18, 10, 33, 5, 14, 12, 149, 109],
+    'KDA': [3.3, 3.4, 3.6, 4.7, 7.3, 2.4, 3.0, 3.1, 8.0, 1.6, 2.7, 3.8, 3.0, 3.5, 3.9, 1.2, 3.8, 1.9, 1.8, 2.5],
+    'DPM': [625, 576, 490, 623, 479, 170, 139, 539, 428, 418, 446, 550, 448, 639, 597, 228, 246, 816, 463, 408]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df[['K']] = imputer.fit_transform(df[['K']])
+
+# Save the imputed data to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_3_imputed.csv'
+df.to_csv(output_path, index=False)
+Python script 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_3_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0          72.125           192.0
+1          72.125            15.0
+2          72.125            16.0
+3          72.125            79.0
+Result of K LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
 Imputation Correct in round K LPLChampion_dirty_3.csv: 0
 Total in round K LPLChampion_dirty_3.csv: 11
 Accuracy in round K LPLChampion_dirty_3.csv: 0.0
 ###################### Now runing LPLChampion_dirty_4.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv
 csv file id: 4
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -453,55 +581,204 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18  183   4.5  663  
 19   72   2.7  315  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Irelia', 'Ivern', 'Janna', 'Jax', 'Jayce', 'Jinx', "K'Sante", "K'Sante", "Kai'Sa", 'Karma', 'Kennen', "Kha'Zix", 'Kindred', "Kog'Maw", 'LeBlanc', 'Lee Sin'],
-        'Pos': ['Top', 'Jungle', 'Top', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Middle', 'ADC', 'Middle', 'Top', 'ADC', 'Support', 'Top', 'Jungle', 'Jungle', 'ADC', 'Middle', 'Jungle'],
-        'GP': [53, 5, 30, 9, 2, 11, 3, 74, 74, 84, 11, 155, 81, 3, 21, 46, 12, 3, 44, 13],
-        'PRate': [0.164, 0.015, 0.093, 0.028, 0.006, 0.034, 0.009, 0.228, 0.228, 0.259, 0.034, 0.478, 0.25, 0.009, 0.065, 0.142, 0.037, 0.009, 0.136, 0.04],
-        'BRate': [0.074, 0.0, 0.269, 0.04, 0.0, 0.071, 0.012, 0.265, 0.361, 0.065, 0.367, 0.367, 0.179, 0.003, 0.056, 0.086, 0.071, 0.0, 0.414, 0.108],
-        'PRateplusBRate': [0.296, 0.015, 0.361, 0.068, 0.006, 0.105, 0.022, 0.494, 0.59, 0.324, 0.88, 0.88, 0.429, 0.012, 0.12, 0.228, 0.108, 0.009, 0.549, 0.148],
-        'WRate': [0.49, 0.2, 0.5, 0.56, 0.0, 0.45, 0.67, 0.5, 0.64, 0.54, 0.36, 0.54, 0.54, 0.0, 0.33, 0.48, 0.42, 0.0, 0.45, 0.31],
-        'K': [76, 26, 85, 6, 6, 16, 1, 209, 350, None, 24, 352, 474, 0, 57, 169, 49, None, 140, 40],
-        'D': [114, 16, 76, 23, 8, 12, 4, 181, 162, 186, 26, 337, 187, 14, 75, 110, 32, 9, 72, 42],
-        'A': [263, 16, 116, 55, 1, 110, 19, 241, 429, 425, 42, 786, 418, 13, 75, 202, 62, 14, 183, 72],
-        'KDA': [3.0, 2.6, 2.6, 2.7, 0.9, 10.5, 5.0, 2.5, 4.8, 4.0, 2.5, 3.4, 4.8, 0.9, 1.8, 3.4, 3.5, 2.0, 4.5, 2.7],
-        'DPM': [444, 434, 546, 334, 280, 233, 107, 490, 700, 607, 269, 414, 686, 251, 626, 431, 456, 762, 663, 315]}
+# Create DataFrame
+data = {
+    'Champion': ['Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Irelia', 'Ivern', 'Janna', 'Jax', 'Jayce', 'Jinx', 'K\'Sante', 'K\'Sante', 'Kai\'Sa', 'Karma', 'Kennen', 'Kha\'Zix', 'Kindred', 'Kog\'Maw', 'LeBlanc', 'Lee Sin'],
+    'Pos': ['Top', 'Jungle', 'Top', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Middle', 'ADC', 'Middle', 'Top', 'ADC', 'Support', 'Top', 'Jungle', 'Jungle', 'ADC', 'Middle', 'Jungle'],
+    'GP': [53, 5, 30, 9, 2, 11, 3, 74, 74, 84, 11, 155, 81, 3, 21, 46, 12, 3, 44, 13],
+    'PRate': [0.164, 0.015, 0.093, 0.028, 0.006, 0.034, 0.009, 0.228, 0.228, 0.259, 0.034, 0.478, 0.25, 0.009, 0.065, 0.142, 0.037, 0.009, 0.136, 0.04],
+    'BRate': [0.074, 0.0, 0.269, 0.04, 0.0, 0.071, 0.012, 0.265, 0.361, 0.065, 0.367, 0.367, 0.179, 0.003, 0.056, 0.086, 0.071, 0.0, 0.414, 0.108],
+    'PRateplusBRate': [0.296, 0.015, 0.361, 0.068, 0.006, 0.105, 0.022, 0.494, 0.59, 0.324, 0.88, 0.88, 0.429, 0.012, 0.12, 0.228, 0.108, 0.009, 0.549, 0.148],
+    'WRate': [0.49, 0.2, 0.5, 0.56, 0.0, 0.45, 0.67, 0.5, 0.64, 0.54, 0.36, 0.54, 0.54, 0.0, 0.33, 0.48, 0.42, 0.0, 0.45, 0.31],
+    'K': [76, 26, 85, 6, 6, 16, 1, 209, 350, None, 24, 352, 474, 0, 57, 169, 49, None, 140, 40],
+    'D': [114, 16, 76, 23, 8, 12, 4, 181, 162, 186, 26, 337, 187, 14, 75, 110, 32, 9, 72, 42],
+    'A': [263, 16, 116, 55, 1, 110, 19, 241, 429, 425, 42, 786, 418, 13, 75, 202, 62, 14, 183, 72],
+    'KDA': [3.0, 2.6, 2.6, 2.7, 0.9, 10.5, 5.0, 2.5, 4.8, 4.0, 2.5, 3.4, 4.8, 0.9, 1.8, 3.4, 3.5, 2.0, 4.5, 2.7],
+    'DPM': [444, 434, 546, 334, 280, 233, 107, 490, 700, 607, 269, 414, 686, 251, 626, 431, 456, 762, 663, 315]
+}
 
-# Convert to DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
 df[['K']] = imputer.fit_transform(df[['K']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to a CSV file
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv ######################
-   llm_imputation  raw_data_value
-0         115.556           321.0
-1         115.556             4.0
-Result of K LPLChampion_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Create DataFrame
+data = {
+    'Champion': ['Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Irelia', 'Ivern', 'Janna', 'Jax', 'Jayce', 'Jinx', 'K\'Sante', 'K\'Sante', 'Kai\'Sa', 'Karma', 'Kennen', 'Kha\'Zix', 'Kindred', 'Kog\'Maw', 'LeBlanc', 'Lee Sin'],
+    'Pos': ['Top', 'Jungle', 'Top', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Middle', 'ADC', 'Middle', 'Top', 'ADC', 'Support', 'Top', 'Jungle', 'Jungle', 'ADC', 'Middle', 'Jungle'],
+    'GP': [53, 5, 30, 9, 2, 11, 3, 74, 74, 84, 11, 155, 81, 3, 21, 46, 12, 3, 44, 13],
+    'PRate': [0.164, 0.015, 0.093, 0.028, 0.006, 0.034, 0.009, 0.228, 0.228, 0.259, 0.034, 0.478, 0.25, 0.009, 0.065, 0.142, 0.037, 0.009, 0.136, 0.04],
+    'BRate': [0.074, 0.0, 0.269, 0.04, 0.0, 0.071, 0.012, 0.265, 0.361, 0.065, 0.367, 0.367, 0.179, 0.003, 0.056, 0.086, 0.071, 0.0, 0.414, 0.108],
+    'PRateplusBRate': [0.296, 0.015, 0.361, 0.068, 0.006, 0.105, 0.022, 0.494, 0.59, 0.324, 0.88, 0.88, 0.429, 0.012, 0.12, 0.228, 0.108, 0.009, 0.549, 0.148],
+    'WRate': [0.49, 0.2, 0.5, 0.56, 0.0, 0.45, 0.67, 0.5, 0.64, 0.54, 0.36, 0.54, 0.54, 0.0, 0.33, 0.48, 0.42, 0.0, 0.45, 0.31],
+    'K': [76, 26, 85, 6, 6, 16, 1, 209, 350, None, 24, 352, 474, 0, 57, 169, 49, None, 140, 40],
+    'D': [114, 16, 76, 23, 8, 12, 4, 181, 162, 186, 26, 337, 187, 14, 75, 110, 32, 9, 72, 42],
+    'A': [263, 16, 116, 55, 1, 110, 19, 241, 429, 425, 42, 786, 418, 13, 75, 202, 62, 14, 183, 72],
+    'KDA': [3.0, 2.6, 2.6, 2.7, 0.9, 10.5, 5.0, 2.5, 4.8, 4.0, 2.5, 3.4, 4.8, 0.9, 1.8, 3.4, 3.5, 2.0, 4.5, 2.7],
+    'DPM': [444, 434, 546, 334, 280, 233, 107, 490, 700, 607, 269, 414, 686, 251, 626, 431, 456, 762, 663, 315]
+}
+
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df[['K']] = imputer.fit_transform(df[['K']])
+
+# Save the imputed DataFrame to a CSV file
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv'
+df.to_csv(output_path, index=False)
+Error executing Python script 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py': Command '['python', 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py']' returned non-zero exit status 1.
+Execution gpt code no sketch failed: Command '['python', 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py']' returned non-zero exit status 1.
+error [Errno 2] No such file or directory: 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv'
+Error processing CSV file K Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv, retry 1/2: [Errno 2] No such file or directory: 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv'
+######################### Here is the gpt code query #################################
+
+Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
+You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+        Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
+0         Gragas      Top   53  0.164  0.074          0.296  0.49   76  114   
+1         Graves   Jungle    5  0.015    0.0          0.015   0.2   26   16   
+2           Gwen      Top   30  0.093  0.269          0.361   0.5   85   76   
+3   Heimerdinger  Support    9  0.028   0.04          0.068  0.56    6   23   
+4         Irelia      Top    2  0.006    0.0          0.006   0.0    6    8   
+5          Ivern   Jungle   11  0.034  0.071          0.105  0.45   16   12   
+6          Janna  Support    3  0.009  0.012          0.022  0.67    1    4   
+7            Jax      Top   74  0.228  0.265          0.494   0.5  209  181   
+8          Jayce   Middle   74  0.228  0.361           0.59  0.64  350  162   
+9           Jinx      ADC   84  0.259  0.065          0.324  0.54  NaN  186   
+10       K'Sante   Middle   11  0.034  0.367           0.88  0.36   24   26   
+11       K'Sante      Top  155  0.478  0.367           0.88  0.54  352  337   
+12        Kai'Sa      ADC   81   0.25  0.179          0.429  0.54  474  187   
+13         Karma  Support    3  0.009  0.003          0.012   0.0    0   14   
+14        Kennen      Top   21  0.065  0.056           0.12  0.33   57   75   
+15       Kha'Zix   Jungle   46  0.142  0.086          0.228  0.48  169  110   
+16       Kindred   Jungle   12  0.037  0.071          0.108  0.42   49   32   
+17       Kog'Maw      ADC    3  0.009    0.0          0.009   0.0  NaN    9   
+18       LeBlanc   Middle   44  0.136  0.414          0.549  0.45  140   72   
+19       Lee Sin   Jungle   13   0.04  0.108          0.148  0.31   40   42   
+
+      A   KDA  DPM  
+0   263   3.0  444  
+1    16   2.6  434  
+2   116   2.6  546  
+3    55   2.7  334  
+4     1   0.9  280  
+5   110  10.5  233  
+6    19   5.0  107  
+7   241   2.5  490  
+8   429   4.8  700  
+9   425   4.0  607  
+10   42   2.5  269  
+11  786   3.4  414  
+12  418   4.8  686  
+13   13   0.9  251  
+14   75   1.8  626  
+15  202   3.4  431  
+16   62   3.5  456  
+17   14   2.0  762  
+18  183   4.5  663  
+19   72   2.7  315  
+            
+################## Here is the response from GPT-4 Open AI#################################
+### Python
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Irelia', 'Ivern', 'Janna', 'Jax', 'Jayce', 'Jinx', 'K\'Sante', 'K\'Sante', 'Kai\'Sa', 'Karma', 'Kennen', 'Kha\'Zix', 'Kindred', 'Kog\'Maw', 'LeBlanc', 'Lee Sin'],
+    'Pos': ['Top', 'Jungle', 'Top', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Middle', 'ADC', 'Middle', 'Top', 'ADC', 'Support', 'Top', 'Jungle', 'Jungle', 'ADC', 'Middle', 'Jungle'],
+    'GP': [53, 5, 30, 9, 2, 11, 3, 74, 74, 84, 11, 155, 81, 3, 21, 46, 12, 3, 44, 13],
+    'PRate': [0.164, 0.015, 0.093, 0.028, 0.006, 0.034, 0.009, 0.228, 0.228, 0.259, 0.034, 0.478, 0.25, 0.009, 0.065, 0.142, 0.037, 0.009, 0.136, 0.04],
+    'BRate': [0.074, 0.0, 0.269, 0.04, 0.0, 0.071, 0.012, 0.265, 0.361, 0.065, 0.367, 0.367, 0.179, 0.003, 0.056, 0.086, 0.071, 0.0, 0.414, 0.108],
+    'PRateplusBRate': [0.296, 0.015, 0.361, 0.068, 0.006, 0.105, 0.022, 0.494, 0.59, 0.324, 0.88, 0.88, 0.429, 0.012, 0.12, 0.228, 0.108, 0.009, 0.549, 0.148],
+    'WRate': [0.49, 0.2, 0.5, 0.56, 0.0, 0.45, 0.67, 0.5, 0.64, 0.54, 0.36, 0.54, 0.54, 0.0, 0.33, 0.48, 0.42, 0.0, 0.45, 0.31],
+    'K': [76, 26, 85, 6, 6, 16, 1, 209, 350, None, 24, 352, 474, 0, 57, 169, 49, None, 140, 40],
+    'D': [114, 16, 76, 23, 8, 12, 4, 181, 162, 186, 26, 337, 187, 14, 75, 110, 32, 9, 72, 42],
+    'A': [263, 16, 116, 55, 1, 110, 19, 241, 429, 425, 42, 786, 418, 13, 75, 202, 62, 14, 183, 72],
+    'KDA': [3.0, 2.6, 2.6, 2.7, 0.9, 10.5, 5.0, 2.5, 4.8, 4.0, 2.5, 3.4, 4.8, 0.9, 1.8, 3.4, 3.5, 2.0, 4.5, 2.7],
+    'DPM': [444, 434, 546, 334, 280, 233, 107, 490, 700, 607, 269, 414, 686, 251, 626, 431, 456, 762, 663, 315]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df[['K']] = imputer.fit_transform(df[['K']])
+
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
+### Python
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Irelia', 'Ivern', 'Janna', 'Jax', 'Jayce', 'Jinx', 'K\'Sante', 'K\'Sante', 'Kai\'Sa', 'Karma', 'Kennen', 'Kha\'Zix', 'Kindred', 'Kog\'Maw', 'LeBlanc', 'Lee Sin'],
+    'Pos': ['Top', 'Jungle', 'Top', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Middle', 'ADC', 'Middle', 'Top', 'ADC', 'Support', 'Top', 'Jungle', 'Jungle', 'ADC', 'Middle', 'Jungle'],
+    'GP': [53, 5, 30, 9, 2, 11, 3, 74, 74, 84, 11, 155, 81, 3, 21, 46, 12, 3, 44, 13],
+    'PRate': [0.164, 0.015, 0.093, 0.028, 0.006, 0.034, 0.009, 0.228, 0.228, 0.259, 0.034, 0.478, 0.25, 0.009, 0.065, 0.142, 0.037, 0.009, 0.136, 0.04],
+    'BRate': [0.074, 0.0, 0.269, 0.04, 0.0, 0.071, 0.012, 0.265, 0.361, 0.065, 0.367, 0.367, 0.179, 0.003, 0.056, 0.086, 0.071, 0.0, 0.414, 0.108],
+    'PRateplusBRate': [0.296, 0.015, 0.361, 0.068, 0.006, 0.105, 0.022, 0.494, 0.59, 0.324, 0.88, 0.88, 0.429, 0.012, 0.12, 0.228, 0.108, 0.009, 0.549, 0.148],
+    'WRate': [0.49, 0.2, 0.5, 0.56, 0.0, 0.45, 0.67, 0.5, 0.64, 0.54, 0.36, 0.54, 0.54, 0.0, 0.33, 0.48, 0.42, 0.0, 0.45, 0.31],
+    'K': [76, 26, 85, 6, 6, 16, 1, 209, 350, None, 24, 352, 474, 0, 57, 169, 49, None, 140, 40],
+    'D': [114, 16, 76, 23, 8, 12, 4, 181, 162, 186, 26, 337, 187, 14, 75, 110, 32, 9, 72, 42],
+    'A': [263, 16, 116, 55, 1, 110, 19, 241, 429, 425, 42, 786, 418, 13, 75, 202, 62, 14, 183, 72],
+    'KDA': [3.0, 2.6, 2.6, 2.7, 0.9, 10.5, 5.0, 2.5, 4.8, 4.0, 2.5, 3.4, 4.8, 0.9, 1.8, 3.4, 3.5, 2.0, 4.5, 2.7],
+    'DPM': [444, 434, 546, 334, 280, 233, 107, 490, 700, 607, 269, 414, 686, 251, 626, 431, 456, 762, 663, 315]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df[['K']] = imputer.fit_transform(df[['K']])
+
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv'
+df.to_csv(output_path, index=False)
+Error executing Python script 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py': Command '['python', 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py']' returned non-zero exit status 1.
+Execution gpt code no sketch failed: Command '['python', 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_4_imputed.py']' returned non-zero exit status 1.
+error [Errno 2] No such file or directory: 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv'
+Error processing CSV file K Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv, retry 2/2: [Errno 2] No such file or directory: 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_4_imputed.csv'
+###################### No Result for K Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv ######################
 Imputation Correct in round K LPLChampion_dirty_4.csv: 0
 Total in round K LPLChampion_dirty_4.csv: 13
 Accuracy in round K LPLChampion_dirty_4.csv: 0.0
 ###################### Now runing LPLChampion_dirty_5.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_5.csv
 csv file id: 5
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -553,40 +830,77 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18   124  4.4  485  
 19    21  1.7  182  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Leona', 'Lillia', 'Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Milio', 'Mordekaiser', 'Nami', 'Nautilus', 'Nautilus', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Pyke'],
-        'Pos': ['Support', 'Jungle', 'Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Support', 'Jungle', 'Support', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support'],
-        'GP': [21, 2, 8, 21, 58, 22, 83, 48, 2, 20, 2, 132, 97, 3, 1, 32, 35, 40, 20, 5],
-        'PRate': [0.065, 0.006, 0.025, 0.065, 0.179, 0.068, 0.256, 0.148, 0.006, 0.062, 0.006, 0.407, 0.299, 0.009, 0.003, 0.099, 0.108, 0.123, 0.062, 0.015],
-        'BRate': [0.015, 0.0, 0.009, 0.235, 0.16, 0.037, 0.253, 0.608, 0.003, 0.0, 0.191, 0.191, 0.67, 0.031, 0.006, 0.16, 0.031, 0.222, 0.222, 0.0],
-        'PRateplusBRate': [0.08, 0.006, 0.034, 0.299, 0.34, 0.105, 0.509, 0.756, 0.009, 0.062, 0.605, 0.605, 0.969, 0.04, 0.009, 0.259, 0.139, 0.407, 0.407, 0.015],
-        'WRate': [0.62, 1.0, 0.5, 0.48, 0.45, 0.36, 0.61, 0.58, 0.5, 0.45, 1.0, 0.48, 0.52, 1.0, 0.0, 0.5, 0.69, 0.55, 0.65, 0.4],
-        'K': [16, 8, 16, 77, 31, 29, 160, 15, None, 9, 1, 93, None, 12, 2, None, 58, 73, 22, 13],
-        'D': [65, 3, 25, 45, 108, 58, 217, 82, 5, 43, 2, 468, 245, 9, 8, 78, 65, 105, 33, 20],
-        'A': [191, 21, 51, 75, 454, 102, 672, 460, 5, 151, 16, 1095, 622, 17, 6, 199, 272, 290, 124, 21],
-        'KDA': [3.2, 9.7, 2.7, 3.4, 4.5, 2.3, 3.8, 5.8, 1.8, 3.7, 8.5, 2.5, 3.5, 3.2, 1.0, 3.8, 5.1, 3.5, 4.4, 1.7],
-        'DPM': [116, 891, 382, 736, 122, 423, 430, 63, 475, 171, 197, 146, 504, 540, 199, 316, 478, 255, 485, 182]}
+# Data
+data = {
+    'Champion': ['Leona', 'Lillia', 'Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Milio', 'Mordekaiser', 'Nami', 'Nautilus', 'Nautilus', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Pyke'],
+    'Pos': ['Support', 'Jungle', 'Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Support', 'Jungle', 'Support', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support'],
+    'GP': [21, 2, 8, 21, 58, 22, 83, 48, 2, 20, 2, 132, 97, 3, 1, 32, 35, 40, 20, 5],
+    'PRate': [0.065, 0.006, 0.025, 0.065, 0.179, 0.068, 0.256, 0.148, 0.006, 0.062, 0.006, 0.407, 0.299, 0.009, 0.003, 0.099, 0.108, 0.123, 0.062, 0.015],
+    'BRate': [0.015, 0.0, 0.009, 0.235, 0.16, 0.037, 0.253, 0.608, 0.003, 0.0, 0.191, 0.191, 0.67, 0.031, 0.006, 0.16, 0.031, 0.222, 0.222, 0.0],
+    'PRateplusBRate': [0.08, 0.006, 0.034, 0.299, 0.34, 0.105, 0.509, 0.756, 0.009, 0.062, 0.605, 0.605, 0.969, 0.04, 0.009, 0.259, 0.139, 0.407, 0.407, 0.015],
+    'WRate': [0.62, 1.0, 0.5, 0.48, 0.45, 0.36, 0.61, 0.58, 0.5, 0.45, 1.0, 0.48, 0.52, 1.0, 0.0, 0.5, 0.69, 0.55, 0.65, 0.4],
+    'K': [16, 8, 16, 77, 31, 29, 160, 15, None, 9, 1, 93, None, 12, 2, None, 58, 73, 22, 13],
+    'D': [65, 3, 25, 45, 108, 58, 217, 82, 5, 43, 2, 468, 245, 9, 8, 78, 65, 105, 33, 20],
+    'A': [191, 21, 51, 75, 454, 102, 672, 460, 5, 151, 16, 1095, 622, 17, 6, 199, 272, 290, 124, 21],
+    'KDA': [3.2, 9.7, 2.7, 3.4, 4.5, 2.3, 3.8, 5.8, 1.8, 3.7, 8.5, 2.5, 3.5, 3.2, 1.0, 3.8, 5.1, 3.5, 4.4, 1.7],
+    'DPM': [116, 891, 382, 736, 122, 423, 430, 63, 475, 171, 197, 146, 504, 540, 199, 316, 478, 255, 485, 182]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
+df['K'] = imputer.fit_transform(df[['K']])
+df['D'] = imputer.fit_transform(df[['D']])
+df['A'] = imputer.fit_transform(df[['A']])
+df['KDA'] = imputer.fit_transform(df[['KDA']])
+df['DPM'] = imputer.fit_transform(df[['DPM']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to a CSV file
+df.to_csv('Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Leona', 'Lillia', 'Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Milio', 'Mordekaiser', 'Nami', 'Nautilus', 'Nautilus', 'Neeko', 'Nidalee', 'Nilah', 'Nocturne', 'Ornn', 'Poppy', 'Poppy', 'Pyke'],
+    'Pos': ['Support', 'Jungle', 'Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Top', 'Support', 'Jungle', 'Support', 'Middle', 'Jungle', 'ADC', 'Jungle', 'Top', 'Jungle', 'Top', 'Support'],
+    'GP': [21, 2, 8, 21, 58, 22, 83, 48, 2, 20, 2, 132, 97, 3, 1, 32, 35, 40, 20, 5],
+    'PRate': [0.065, 0.006, 0.025, 0.065, 0.179, 0.068, 0.256, 0.148, 0.006, 0.062, 0.006, 0.407, 0.299, 0.009, 0.003, 0.099, 0.108, 0.123, 0.062, 0.015],
+    'BRate': [0.015, 0.0, 0.009, 0.235, 0.16, 0.037, 0.253, 0.608, 0.003, 0.0, 0.191, 0.191, 0.67, 0.031, 0.006, 0.16, 0.031, 0.222, 0.222, 0.0],
+    'PRateplusBRate': [0.08, 0.006, 0.034, 0.299, 0.34, 0.105, 0.509, 0.756, 0.009, 0.062, 0.605, 0.605, 0.969, 0.04, 0.009, 0.259, 0.139, 0.407, 0.407, 0.015],
+    'WRate': [0.62, 1.0, 0.5, 0.48, 0.45, 0.36, 0.61, 0.58, 0.5, 0.45, 1.0, 0.48, 0.52, 1.0, 0.0, 0.5, 0.69, 0.55, 0.65, 0.4],
+    'K': [16, 8, 16, 77, 31, 29, 160, 15, None, 9, 1, 93, None, 12, 2, None, 58, 73, 22, 13],
+    'D': [65, 3, 25, 45, 108, 58, 217, 82, 5, 43, 2, 468, 245, 9, 8, 78, 65, 105, 33, 20],
+    'A': [191, 21, 51, 75, 454, 102, 672, 460, 5, 151, 16, 1095, 622, 17, 6, 199, 272, 290, 124, 21],
+    'KDA': [3.2, 9.7, 2.7, 3.4, 4.5, 2.3, 3.8, 5.8, 1.8, 3.7, 8.5, 2.5, 3.5, 3.2, 1.0, 3.8, 5.1, 3.5, 4.4, 1.7],
+    'DPM': [116, 891, 382, 736, 122, 423, 430, 63, 475, 171, 197, 146, 504, 540, 199, 316, 478, 255, 485, 182]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['K'] = imputer.fit_transform(df[['K']])
+df['D'] = imputer.fit_transform(df[['D']])
+df['A'] = imputer.fit_transform(df[['A']])
+df['KDA'] = imputer.fit_transform(df[['KDA']])
+df['DPM'] = imputer.fit_transform(df[['DPM']])
+
+# Save the imputed DataFrame to a CSV file
+df.to_csv('Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
+Python script 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_5.csv ######################
    llm_imputation  raw_data_value
 0          37.353             4.0
 1          37.353           229.0
@@ -596,13 +910,13 @@ Imputation Correct in round K LPLChampion_dirty_5.csv: 0
 Total in round K LPLChampion_dirty_5.csv: 16
 Accuracy in round K LPLChampion_dirty_5.csv: 0.0
 ###################### Now runing LPLChampion_dirty_6.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_6.csv
 csv file id: 6
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_6_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_6_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -654,40 +968,71 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18    19   3.9  449  
 19    63   2.8  593  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Qiyana', 'Quinn', 'Rakan', 'RekSai', 'Rell', 'Rell', 'Renata Glasc', 'Renekton', 'Rengar', 'Rumble', 'Rumble', 'Samira', 'Sejuani', 'Sett', 'Sion', 'Sion', 'Sivir', 'Sylas', 'Sylas', 'Syndra'],
-        'Pos': ['Middle', 'Top', 'Support', 'Jungle', 'Jungle', 'Support', 'Support', 'Top', 'Jungle', 'Jungle', 'Top', 'ADC', 'Jungle', 'Support', 'Jungle', 'Top', 'ADC', 'Middle', 'Top', 'Middle'],
-        'GP': [6, 1, 127, 2, 2, 65, 6, 94, 7, 1, 10, 11, 96, 1, 2, 50, 2, 6, 2, 15],
-        'PRate': [0.019, 0.003, 0.392, 0.006, 0.006, 0.201, 0.019, 0.29, 0.022, 0.003, 0.031, 0.034, 0.296, 0.003, 0.006, 0.154, 0.006, 0.019, 0.006, 0.046],
-        'BRate': [0.003, 0.0, 0.275, 0.0, 0.148, 0.148, 0.006, 0.231, 0.056, 0.093, 0.093, 0.019, 0.127, 0.0, 0.062, 0.062, 0.0, 0.019, 0.019, 0.077],
-        'PRateplusBRate': [0.022, 0.003, 0.667, 0.006, 0.355, 0.355, 0.025, 0.522, 0.077, 0.127, 0.127, 0.052, 0.423, 0.003, 0.222, 0.222, 0.006, 0.043, 0.043, 0.123],
-        'WRate': [0.67, 1.0, 0.5, 0.5, 1.0, 0.52, 0.67, 0.47, 0.57, 1.0, 0.5, 0.36, 0.47, 0.0, 0.5, 0.44, 0.0, 0.17, 1.0, 0.47],
-        'K': [24, None, 77, 7, 2, 52, 2, 232, 18, None, 39, 49, 162, None, 1, 61, 8, 14, 12, 47],
-        'D': [12, 3, 347, 5, 2, 255, 7, 297, 18, 2, 19, 34, 252, 7, 2, 126, 10, 28, 8, 40],
-        'A': [30, 6, 1186, 9, 26, 695, 61, 409, 58, 3, 68, 38, 775, 5, 14, 233, 11, 30, 19, 63],
-        'KDA': [4.5, 4.0, 3.6, 3.2, 14.0, 2.9, 9.0, 2.2, 4.2, 3.5, 5.6, 2.6, 3.7, 1.0, 7.5, 2.3, 1.9, 1.6, 3.9, 2.8],
-        'DPM': [450, 866, 141, 492, 278, 132, 119, 517, 320, 456, 734, 420, 292, 223, 162, 452, 785, 455, 449, 593]}
+# Data
+data = {
+    'Champion': ['Qiyana', 'Quinn', 'Rakan', "Rek'Sai", 'Rell', 'Rell', 'Renata Glasc', 'Renekton', 'Rengar', 'Rumble', 'Rumble', 'Samira', 'Sejuani', 'Sett', 'Sion', 'Sion', 'Sivir', 'Sylas', 'Sylas', 'Syndra'],
+    'Pos': ['Middle', 'Top', 'Support', 'Jungle', 'Jungle', 'Support', 'Support', 'Top', 'Jungle', 'Jungle', 'Top', 'ADC', 'Jungle', 'Support', 'Jungle', 'Top', 'ADC', 'Middle', 'Top', 'Middle'],
+    'GP': [6, 1, 127, 2, 2, 65, 6, 94, 7, 1, 10, 11, 96, 1, 2, 50, 2, 6, 2, 15],
+    'PRate': [0.019, 0.003, 0.392, 0.006, 0.006, 0.201, 0.019, 0.29, 0.022, 0.003, 0.031, 0.034, 0.296, 0.003, 0.006, 0.154, 0.006, 0.019, 0.006, 0.046],
+    'BRate': [0.003, 0.0, 0.275, 0.0, 0.148, 0.148, 0.006, 0.231, 0.056, 0.093, 0.093, 0.019, 0.127, 0.0, 0.062, 0.062, 0.0, 0.019, 0.019, 0.077],
+    'PRateplusBRate': [0.022, 0.003, 0.667, 0.006, 0.355, 0.355, 0.025, 0.522, 0.077, 0.127, 0.127, 0.052, 0.423, 0.003, 0.222, 0.222, 0.006, 0.043, 0.043, 0.123],
+    'WRate': [0.67, 1.0, 0.5, 0.5, 1.0, 0.52, 0.67, 0.47, 0.57, 1.0, 0.5, 0.36, 0.47, 0.0, 0.5, 0.44, 0.0, 0.17, 1.0, 0.47],
+    'K': [24, None, 77, 7, 2, 52, 2, 232, 18, None, 39, 49, 162, None, 1, 61, 8, 14, 12, 47],
+    'D': [12, 3, 347, 5, 2, 255, 7, 297, 18, 2, 19, 34, 252, 7, 2, 126, 10, 28, 8, 40],
+    'A': [30, 6, 1186, 9, 26, 695, 61, 409, 58, 3, 68, 38, 775, 5, 14, 233, 11, 30, 19, 63],
+    'KDA': [4.5, 4.0, 3.6, 3.2, 14.0, 2.9, 9.0, 2.2, 4.2, 3.5, 5.6, 2.6, 3.7, 1.0, 7.5, 2.3, 1.9, 1.6, 3.9, 2.8],
+    'DPM': [450, 866, 141, 492, 278, 132, 119, 517, 320, 456, 734, 420, 292, 223, 162, 452, 785, 455, 449, 593]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['K']] = imputer.fit_transform(df[['K']])
+df['K'] = imputer.fit_transform(df[['K']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_6_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_6_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_6_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Qiyana', 'Quinn', 'Rakan', "Rek'Sai", 'Rell', 'Rell', 'Renata Glasc', 'Renekton', 'Rengar', 'Rumble', 'Rumble', 'Samira', 'Sejuani', 'Sett', 'Sion', 'Sion', 'Sivir', 'Sylas', 'Sylas', 'Syndra'],
+    'Pos': ['Middle', 'Top', 'Support', 'Jungle', 'Jungle', 'Support', 'Support', 'Top', 'Jungle', 'Jungle', 'Top', 'ADC', 'Jungle', 'Support', 'Jungle', 'Top', 'ADC', 'Middle', 'Top', 'Middle'],
+    'GP': [6, 1, 127, 2, 2, 65, 6, 94, 7, 1, 10, 11, 96, 1, 2, 50, 2, 6, 2, 15],
+    'PRate': [0.019, 0.003, 0.392, 0.006, 0.006, 0.201, 0.019, 0.29, 0.022, 0.003, 0.031, 0.034, 0.296, 0.003, 0.006, 0.154, 0.006, 0.019, 0.006, 0.046],
+    'BRate': [0.003, 0.0, 0.275, 0.0, 0.148, 0.148, 0.006, 0.231, 0.056, 0.093, 0.093, 0.019, 0.127, 0.0, 0.062, 0.062, 0.0, 0.019, 0.019, 0.077],
+    'PRateplusBRate': [0.022, 0.003, 0.667, 0.006, 0.355, 0.355, 0.025, 0.522, 0.077, 0.127, 0.127, 0.052, 0.423, 0.003, 0.222, 0.222, 0.006, 0.043, 0.043, 0.123],
+    'WRate': [0.67, 1.0, 0.5, 0.5, 1.0, 0.52, 0.67, 0.47, 0.57, 1.0, 0.5, 0.36, 0.47, 0.0, 0.5, 0.44, 0.0, 0.17, 1.0, 0.47],
+    'K': [24, None, 77, 7, 2, 52, 2, 232, 18, None, 39, 49, 162, None, 1, 61, 8, 14, 12, 47],
+    'D': [12, 3, 347, 5, 2, 255, 7, 297, 18, 2, 19, 34, 252, 7, 2, 126, 10, 28, 8, 40],
+    'A': [30, 6, 1186, 9, 26, 695, 61, 409, 58, 3, 68, 38, 775, 5, 14, 233, 11, 30, 19, 63],
+    'KDA': [4.5, 4.0, 3.6, 3.2, 14.0, 2.9, 9.0, 2.2, 4.2, 3.5, 5.6, 2.6, 3.7, 1.0, 7.5, 2.3, 1.9, 1.6, 3.9, 2.8],
+    'DPM': [450, 866, 141, 492, 278, 132, 119, 517, 320, 456, 734, 420, 292, 223, 162, 452, 785, 455, 449, 593]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['K'] = imputer.fit_transform(df[['K']])
+
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_K/data/code_data/LPLChampion_dirty_6_imputed.csv'
+df.to_csv(output_path, index=False)
+Python script 'Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_6_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_K/code_unsketch/LPLChampion_dirty_6_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_6.csv ######################
    llm_imputation  raw_data_value
 0          47.471             6.0
 1          47.471             4.0
@@ -700,18 +1045,18 @@ All Imputation Correct in K: 0
 All Total in K: 19
 All Accuracy in K : 0.0
 CSV files with errors in K :
-  File number in K : 3
+  File number in K : 4
 ******************************************* Now runing D *******************************************
 result_save_path
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D
+Formula_Imputation/result/result_D
 ###################### Now runing LPLChampion_dirty_1.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_1.csv
 csv file id: 1
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_1_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_1_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -763,40 +1108,69 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18  155  2.7  552  
 19   35  1.8  168  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Varus', 'Varus', 'Vayne', 'Vi', 'Viego', 'Viktor', 'Volibear', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Yuumi', 'Zeri', 'Ziggs', 'Ahri', 'Akali', 'Annie', 'Annie', 'Aphelios', 'Blitzcrank'],
-        'Pos': ['ADC', 'Middle', 'ADC', 'Jungle', 'Jungle', 'Middle', 'Jungle', 'Jungle', 'ADC', 'Jungle', 'Middle', 'Support', 'ADC', 'ADC', 'Middle', 'Middle', 'Middle', 'Support', 'ADC', 'Support'],
-        'GP': [29, 1, 3, 90, 53, 2, 2, 133, 109, 3, 6, 26, 41, 8, 20, 7, 17, 3, 34, 5],
-        'PRate': [0.09, 0.003, 0.009, 0.278, 0.164, 0.006, 0.006, 0.41, 0.336, 0.009, 0.019, 0.08, 0.127, 0.025, 0.4, 0.14, 0.34, 0.06, 0.68, 0.1],
-        'BRate': [0.17, 0.17, 0.006, 0.676, 0.086, 0.0, 0.006, 0.296, 0.176, 0.0, 0.015, 0.269, 0.293, 0.049, 0.2, 0.12, 0.34, 0.34, 0.18, 0.14],
-        'PRateplusBRate': [0.262, 0.262, 0.015, 0.954, 0.25, 0.006, 0.012, 0.707, 0.512, 0.009, 0.034, 0.349, 0.42, 0.074, 0.6, 0.26, 0.74, 0.74, 0.86, 0.24],
-        'WRate': [0.59, 0.0, 0.33, 0.54, 0.36, 0.5, 0.0, 0.48, 0.51, 0.33, 0.67, 0.54, 0.41, 0.75, 0.75, 0.43, 0.59, 0.33, 0.38, 0.4],
-        'K': [117, 0, 10, 233, 177, 5, 0, 394, 436, 3, 19, 11, 154, 29, 94, 34, 37, 2, 110, 2],
-        'D': [77, None, 7, 276, 144, 2, None, 360, 253, 6, 18, 39, None, 13, 34, 16, 41, 11, 99, None],
-        'A': [166, 4, 14, 562, 260, 10, 3, 828, 553, 18, 26, 250, 179, 47, 138, 29, 151, 25, 155, 35],
-        'KDA': [3.7, 1.3, 3.4, 2.9, 3.0, 7.5, 0.4, 3.4, 3.9, 3.5, 2.5, 6.7, 3.8, 5.8, 6.8, 3.9, 4.6, 2.5, 2.7, 1.8],
-        'DPM': [631, 658, 441, 259, 323, 865, 103, 320, 598, 287, 487, 250, 609, 848, 586, 562, 524, 201, 552, 168]}
+# Data
+data = {
+    'Champion': ['Varus', 'Varus', 'Vayne', 'Vi', 'Viego', 'Viktor', 'Volibear', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Yuumi', 'Zeri', 'Ziggs', 'Ahri', 'Akali', 'Annie', 'Annie', 'Aphelios', 'Blitzcrank'],
+    'Pos': ['ADC', 'Middle', 'ADC', 'Jungle', 'Jungle', 'Middle', 'Jungle', 'Jungle', 'ADC', 'Jungle', 'Middle', 'Support', 'ADC', 'ADC', 'Middle', 'Middle', 'Middle', 'Support', 'ADC', 'Support'],
+    'GP': [29, 1, 3, 90, 53, 2, 2, 133, 109, 3, 6, 26, 41, 8, 20, 7, 17, 3, 34, 5],
+    'PRate': [0.09, 0.003, 0.009, 0.278, 0.164, 0.006, 0.006, 0.41, 0.336, 0.009, 0.019, 0.08, 0.127, 0.025, 0.4, 0.14, 0.34, 0.06, 0.68, 0.1],
+    'BRate': [0.17, 0.17, 0.006, 0.676, 0.086, 0.0, 0.006, 0.296, 0.176, 0.0, 0.015, 0.269, 0.293, 0.049, 0.2, 0.12, 0.34, 0.34, 0.18, 0.14],
+    'PRateplusBRate': [0.262, 0.262, 0.015, 0.954, 0.25, 0.006, 0.012, 0.707, 0.512, 0.009, 0.034, 0.349, 0.42, 0.074, 0.6, 0.26, 0.74, 0.74, 0.86, 0.24],
+    'WRate': [0.59, 0.0, 0.33, 0.54, 0.36, 0.5, 0.0, 0.48, 0.51, 0.33, 0.67, 0.54, 0.41, 0.75, 0.75, 0.43, 0.59, 0.33, 0.38, 0.4],
+    'K': [117, 0, 10, 233, 177, 5, 0, 394, 436, 3, 19, 11, 154, 29, 94, 34, 37, 2, 110, 2],
+    'D': [77, None, 7, 276, 144, 2, None, 360, 253, 6, 18, 39, None, 13, 34, 16, 41, 11, 99, None],
+    'A': [166, 4, 14, 562, 260, 10, 3, 828, 553, 18, 26, 250, 179, 47, 138, 29, 151, 25, 155, 35],
+    'KDA': [3.7, 1.3, 3.4, 2.9, 3.0, 7.5, 0.4, 3.4, 3.9, 3.5, 2.5, 6.7, 3.8, 5.8, 6.8, 3.9, 4.6, 2.5, 2.7, 1.8],
+    'DPM': [631, 658, 441, 259, 323, 865, 103, 320, 598, 287, 487, 250, 609, 848, 586, 562, 524, 201, 552, 168]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
+df['D'] = imputer.fit_transform(df[['D']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
-```
+# Save the imputed dataset
+df.to_csv('Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Varus', 'Varus', 'Vayne', 'Vi', 'Viego', 'Viktor', 'Volibear', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Yuumi', 'Zeri', 'Ziggs', 'Ahri', 'Akali', 'Annie', 'Annie', 'Aphelios', 'Blitzcrank'],
+    'Pos': ['ADC', 'Middle', 'ADC', 'Jungle', 'Jungle', 'Middle', 'Jungle', 'Jungle', 'ADC', 'Jungle', 'Middle', 'Support', 'ADC', 'ADC', 'Middle', 'Middle', 'Middle', 'Support', 'ADC', 'Support'],
+    'GP': [29, 1, 3, 90, 53, 2, 2, 133, 109, 3, 6, 26, 41, 8, 20, 7, 17, 3, 34, 5],
+    'PRate': [0.09, 0.003, 0.009, 0.278, 0.164, 0.006, 0.006, 0.41, 0.336, 0.009, 0.019, 0.08, 0.127, 0.025, 0.4, 0.14, 0.34, 0.06, 0.68, 0.1],
+    'BRate': [0.17, 0.17, 0.006, 0.676, 0.086, 0.0, 0.006, 0.296, 0.176, 0.0, 0.015, 0.269, 0.293, 0.049, 0.2, 0.12, 0.34, 0.34, 0.18, 0.14],
+    'PRateplusBRate': [0.262, 0.262, 0.015, 0.954, 0.25, 0.006, 0.012, 0.707, 0.512, 0.009, 0.034, 0.349, 0.42, 0.074, 0.6, 0.26, 0.74, 0.74, 0.86, 0.24],
+    'WRate': [0.59, 0.0, 0.33, 0.54, 0.36, 0.5, 0.0, 0.48, 0.51, 0.33, 0.67, 0.54, 0.41, 0.75, 0.75, 0.43, 0.59, 0.33, 0.38, 0.4],
+    'K': [117, 0, 10, 233, 177, 5, 0, 394, 436, 3, 19, 11, 154, 29, 94, 34, 37, 2, 110, 2],
+    'D': [77, None, 7, 276, 144, 2, None, 360, 253, 6, 18, 39, None, 13, 34, 16, 41, 11, 99, None],
+    'A': [166, 4, 14, 562, 260, 10, 3, 828, 553, 18, 26, 250, 179, 47, 138, 29, 151, 25, 155, 35],
+    'KDA': [3.7, 1.3, 3.4, 2.9, 3.0, 7.5, 0.4, 3.4, 3.9, 3.5, 2.5, 6.7, 3.8, 5.8, 6.8, 3.9, 4.6, 2.5, 2.7, 1.8],
+    'DPM': [631, 658, 441, 259, 323, 865, 103, 320, 598, 287, 487, 250, 609, 848, 586, 562, 524, 201, 552, 168]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed dataset
+df.to_csv('Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_1_imputed.csv', index=False)
+Python script 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_1_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_1_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_1.csv ######################
    llm_imputation  raw_data_value
 0           87.25             3.0
 1           87.25             8.0
@@ -807,13 +1181,13 @@ Imputation Correct in round D LPLChampion_dirty_1.csv: 1
 Total in round D LPLChampion_dirty_1.csv: 4
 Accuracy in round D LPLChampion_dirty_1.csv: 0.25
 ###################### Now runing LPLChampion_dirty_2.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv
 csv file id: 2
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -865,57 +1239,206 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18  3.7  312  
 19  4.6  105  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Camille', 'Cassiopeia', "Cho'Gath", 'Draven', 'Elise', 'Fiora', 'Galio', 'Gnar', 'Gragas', 'Gwen', 'Jarvan IV', 'Jax', 'Jayce', 'Jinx', "K'Sante", 'Kennen', 'Kindred', 'LeBlanc', 'Lee Sin', 'Leona'],
-        'Pos': ['Top', 'Middle', 'Top', 'ADC', 'Jungle', 'Top', 'Middle', 'Top', 'Top', 'Top', 'Top', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'Jungle', 'Middle', 'Jungle', 'Support'],
-        'GP': [1, 1, 1, 1, 2, 2, 4, 4, 8, 7, 1, 15, 4, 8, 20, 15, 5, 8, 12, 8],
-        'PRate': [0.02, 0.02, 0.02, 0.02, 0.04, 0.04, 0.08, 0.08, 0.16, 0.14, 0.02, 0.3, 0.08, 0.16, 0.4, 0.3, 0.1, 0.16, 0.24, 0.16],
-        'BRate': [0.02, 0.06, 0.0, 0.06, 0.06, 0.3, 0.1, 0.46, 0.18, 0.22, 0.0, 0.16, 0.4, 0.08, 0.1, 0.6, 0.34, 0.26, 0.38, 0.0],
-        'PRateplusBRate': [0.04, 0.08, 0.02, 0.08, 0.1, 0.34, 0.18, 0.54, 0.34, 0.36, 0.02, 0.46, 0.48, 0.24, 0.5, 0.9, 0.44, 0.42, 0.62, 0.16],
-        'WRate': [0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.25, 0.25, 0.5, 0.43, 0.0, 0.47, 0.25, 0.75, 0.5, 0.87, 0.4, 0.25, 0.5, 0.75],
-        'K': [0, 0, 1, 0, 3, 4, 7, 11, 12, 25, 2, 29, 15, 35, 51, 51, 14, 27, 38, 4],
-        'D': [3, 4, None, None, 4, 3, 10, 11, None, 17, 5, 34, 13, None, 45, 48, 15, 16, 33, 20],
-        'A': [6, 4, 1, 2, 15, 6, 16, 11, 42, 30, 1, 55, 20, 53, 122, 101, 29, 28, 85, 87],
-        'KDA': [2.0, 1.0, 0.7, 0.7, 4.5, 3.3, 2.3, 2.0, 2.8, 3.2, 0.6, 2.5, 2.7, 6.8, 3.8, 3.2, 2.9, 3.4, 3.7, 4.6],
-        'DPM': [367, 432, 159, 172, 438, 439, 277, 481, 404, 577, 460, 366, 773, 635, 396, 600, 383, 589, 312, 105]}
+# Data
+data = {
+    'Champion': ['Camille', 'Cassiopeia', 'Cho\'Gath', 'Draven', 'Elise', 'Fiora', 'Galio', 'Gnar', 'Gragas', 'Gwen', 'Jarvan IV', 'Jax', 'Jayce', 'Jinx', 'K\'Sante', 'Kennen', 'Kindred', 'LeBlanc', 'Lee Sin', 'Leona'],
+    'Pos': ['Top', 'Middle', 'Top', 'ADC', 'Jungle', 'Top', 'Middle', 'Top', 'Top', 'Top', 'Top', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'Jungle', 'Middle', 'Jungle', 'Support'],
+    'GP': [1, 1, 1, 1, 2, 2, 4, 4, 8, 7, 1, 15, 4, 8, 20, 15, 5, 8, 12, 8],
+    'PRate': [0.02, 0.02, 0.02, 0.02, 0.04, 0.04, 0.08, 0.08, 0.16, 0.14, 0.02, 0.3, 0.08, 0.16, 0.4, 0.3, 0.1, 0.16, 0.24, 0.16],
+    'BRate': [0.02, 0.06, 0.0, 0.06, 0.06, 0.3, 0.1, 0.46, 0.18, 0.22, 0.0, 0.16, 0.4, 0.08, 0.1, 0.6, 0.34, 0.26, 0.38, 0.0],
+    'PRateplusBRate': [0.04, 0.08, 0.02, 0.08, 0.1, 0.34, 0.18, 0.54, 0.34, 0.36, 0.02, 0.46, 0.48, 0.24, 0.5, 0.9, 0.44, 0.42, 0.62, 0.16],
+    'WRate': [0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.25, 0.25, 0.5, 0.43, 0.0, 0.47, 0.25, 0.75, 0.5, 0.87, 0.4, 0.25, 0.5, 0.75],
+    'K': [0, 0, 1, 0, 3, 4, 7, 11, 12, 25, 2, 29, 15, 35, 51, 51, 14, 27, 38, 4],
+    'D': [3, 4, None, None, 4, 3, 10, 11, None, 17, 5, 34, 13, None, 45, 48, 15, 16, 33, 20],
+    'A': [6, 4, 1, 2, 15, 6, 16, 11, 42, 30, 1, 55, 20, 53, 122, 101, 29, 28, 85, 87],
+    'KDA': [2.0, 1.0, 0.7, 0.7, 4.5, 3.3, 2.3, 2.0, 2.8, 3.2, 0.6, 2.5, 2.7, 6.8, 3.8, 3.2, 2.9, 3.4, 3.7, 4.6],
+    'DPM': [367, 432, 159, 172, 438, 439, 277, 481, 404, 577, 460, 366, 773, 635, 396, 600, 383, 589, 312, 105]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
+df['D'] = imputer.fit_transform(df[['D']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv ######################
-   llm_imputation  raw_data_value
-0          17.562             3.0
-1          17.562             3.0
-2          17.562            19.0
-3          17.562            13.0
-Result of D LPLChampion_dirty_2.csv, acc_num: 0, total: 4, accuracy: 0.0
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Camille', 'Cassiopeia', 'Cho\'Gath', 'Draven', 'Elise', 'Fiora', 'Galio', 'Gnar', 'Gragas', 'Gwen', 'Jarvan IV', 'Jax', 'Jayce', 'Jinx', 'K\'Sante', 'Kennen', 'Kindred', 'LeBlanc', 'Lee Sin', 'Leona'],
+    'Pos': ['Top', 'Middle', 'Top', 'ADC', 'Jungle', 'Top', 'Middle', 'Top', 'Top', 'Top', 'Top', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'Jungle', 'Middle', 'Jungle', 'Support'],
+    'GP': [1, 1, 1, 1, 2, 2, 4, 4, 8, 7, 1, 15, 4, 8, 20, 15, 5, 8, 12, 8],
+    'PRate': [0.02, 0.02, 0.02, 0.02, 0.04, 0.04, 0.08, 0.08, 0.16, 0.14, 0.02, 0.3, 0.08, 0.16, 0.4, 0.3, 0.1, 0.16, 0.24, 0.16],
+    'BRate': [0.02, 0.06, 0.0, 0.06, 0.06, 0.3, 0.1, 0.46, 0.18, 0.22, 0.0, 0.16, 0.4, 0.08, 0.1, 0.6, 0.34, 0.26, 0.38, 0.0],
+    'PRateplusBRate': [0.04, 0.08, 0.02, 0.08, 0.1, 0.34, 0.18, 0.54, 0.34, 0.36, 0.02, 0.46, 0.48, 0.24, 0.5, 0.9, 0.44, 0.42, 0.62, 0.16],
+    'WRate': [0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.25, 0.25, 0.5, 0.43, 0.0, 0.47, 0.25, 0.75, 0.5, 0.87, 0.4, 0.25, 0.5, 0.75],
+    'K': [0, 0, 1, 0, 3, 4, 7, 11, 12, 25, 2, 29, 15, 35, 51, 51, 14, 27, 38, 4],
+    'D': [3, 4, None, None, 4, 3, 10, 11, None, 17, 5, 34, 13, None, 45, 48, 15, 16, 33, 20],
+    'A': [6, 4, 1, 2, 15, 6, 16, 11, 42, 30, 1, 55, 20, 53, 122, 101, 29, 28, 85, 87],
+    'KDA': [2.0, 1.0, 0.7, 0.7, 4.5, 3.3, 2.3, 2.0, 2.8, 3.2, 0.6, 2.5, 2.7, 6.8, 3.8, 3.2, 2.9, 3.4, 3.7, 4.6],
+    'DPM': [367, 432, 159, 172, 438, 439, 277, 481, 404, 577, 460, 366, 773, 635, 396, 600, 383, 589, 312, 105]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv'
+df.to_csv(output_path, index=False)
+Error executing Python script 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py': Command '['python', 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py']' returned non-zero exit status 1.
+Execution gpt code no sketch failed: Command '['python', 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py']' returned non-zero exit status 1.
+error [Errno 2] No such file or directory: 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv'
+Error processing CSV file D Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv, retry 1/2: [Errno 2] No such file or directory: 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv'
+######################### Here is the gpt code query #################################
+
+Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
+You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+      Champion      Pos  GP PRate BRate PRateplusBRate WRate   K    D    A  \
+0      Camille      Top   1  0.02  0.02           0.04   0.0   0    3    6   
+1   Cassiopeia   Middle   1  0.02  0.06           0.08   0.0   0    4    4   
+2     Cho'Gath      Top   1  0.02   0.0           0.02   0.0   1  NaN    1   
+3       Draven      ADC   1  0.02  0.06           0.08   0.0   0  NaN    2   
+4        Elise   Jungle   2  0.04  0.06            0.1   0.5   3    4   15   
+5        Fiora      Top   2  0.04   0.3           0.34   0.0   4    3    6   
+6        Galio   Middle   4  0.08   0.1           0.18  0.25   7   10   16   
+7         Gnar      Top   4  0.08  0.46           0.54  0.25  11   11   11   
+8       Gragas      Top   8  0.16  0.18           0.34   0.5  12  NaN   42   
+9         Gwen      Top   7  0.14  0.22           0.36  0.43  25   17   30   
+10   Jarvan IV      Top   1  0.02   0.0           0.02   0.0   2    5    1   
+11         Jax      Top  15   0.3  0.16           0.46  0.47  29   34   55   
+12       Jayce   Middle   4  0.08   0.4           0.48  0.25  15   13   20   
+13        Jinx      ADC   8  0.16  0.08           0.24  0.75  35  NaN   53   
+14     K'Sante      Top  20   0.4   0.1            0.5   0.5  51   45  122   
+15      Kennen      Top  15   0.3   0.6            0.9  0.87  51   48  101   
+16     Kindred   Jungle   5   0.1  0.34           0.44   0.4  14   15   29   
+17     LeBlanc   Middle   8  0.16  0.26           0.42  0.25  27   16   28   
+18     Lee Sin   Jungle  12  0.24  0.38           0.62   0.5  38   33   85   
+19       Leona  Support   8  0.16   0.0           0.16  0.75   4   20   87   
+
+    KDA  DPM  
+0   2.0  367  
+1   1.0  432  
+2   0.7  159  
+3   0.7  172  
+4   4.5  438  
+5   3.3  439  
+6   2.3  277  
+7   2.0  481  
+8   2.8  404  
+9   3.2  577  
+10  0.6  460  
+11  2.5  366  
+12  2.7  773  
+13  6.8  635  
+14  3.8  396  
+15  3.2  600  
+16  2.9  383  
+17  3.4  589  
+18  3.7  312  
+19  4.6  105  
+            
+################## Here is the response from GPT-4 Open AI#################################
+### Python
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Camille', 'Cassiopeia', 'Cho\'Gath', 'Draven', 'Elise', 'Fiora', 'Galio', 'Gnar', 'Gragas', 'Gwen', 'Jarvan IV', 'Jax', 'Jayce', 'Jinx', 'K\'Sante', 'Kennen', 'Kindred', 'LeBlanc', 'Lee Sin', 'Leona'],
+    'Pos': ['Top', 'Middle', 'Top', 'ADC', 'Jungle', 'Top', 'Middle', 'Top', 'Top', 'Top', 'Top', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'Jungle', 'Middle', 'Jungle', 'Support'],
+    'GP': [1, 1, 1, 1, 2, 2, 4, 4, 8, 7, 1, 15, 4, 8, 20, 15, 5, 8, 12, 8],
+    'PRate': [0.02, 0.02, 0.02, 0.02, 0.04, 0.04, 0.08, 0.08, 0.16, 0.14, 0.02, 0.3, 0.08, 0.16, 0.4, 0.3, 0.1, 0.16, 0.24, 0.16],
+    'BRate': [0.02, 0.06, 0.0, 0.06, 0.06, 0.3, 0.1, 0.46, 0.18, 0.22, 0.0, 0.16, 0.4, 0.08, 0.1, 0.6, 0.34, 0.26, 0.38, 0.0],
+    'PRateplusBRate': [0.04, 0.08, 0.02, 0.08, 0.1, 0.34, 0.18, 0.54, 0.34, 0.36, 0.02, 0.46, 0.48, 0.24, 0.5, 0.9, 0.44, 0.42, 0.62, 0.16],
+    'WRate': [0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.25, 0.25, 0.5, 0.43, 0.0, 0.47, 0.25, 0.75, 0.5, 0.87, 0.4, 0.25, 0.5, 0.75],
+    'K': [0, 0, 1, 0, 3, 4, 7, 11, 12, 25, 2, 29, 15, 35, 51, 51, 14, 27, 38, 4],
+    'D': [3, 4, None, None, 4, 3, 10, 11, None, 17, 5, 34, 13, None, 45, 48, 15, 16, 33, 20],
+    'A': [6, 4, 1, 2, 15, 6, 16, 11, 42, 30, 1, 55, 20, 53, 122, 101, 29, 28, 85, 87],
+    'KDA': [2.0, 1.0, 0.7, 0.7, 4.5, 3.3, 2.3, 2.0, 2.8, 3.2, 0.6, 2.5, 2.7, 6.8, 3.8, 3.2, 2.9, 3.4, 3.7, 4.6],
+    'DPM': [367, 432, 159, 172, 438, 439, 277, 481, 404, 577, 460, 366, 773, 635, 396, 600, 383, 589, 312, 105]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed DataFrame to a CSV file
+output_path = 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
+### Python
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Camille', 'Cassiopeia', 'Cho\'Gath', 'Draven', 'Elise', 'Fiora', 'Galio', 'Gnar', 'Gragas', 'Gwen', 'Jarvan IV', 'Jax', 'Jayce', 'Jinx', 'K\'Sante', 'Kennen', 'Kindred', 'LeBlanc', 'Lee Sin', 'Leona'],
+    'Pos': ['Top', 'Middle', 'Top', 'ADC', 'Jungle', 'Top', 'Middle', 'Top', 'Top', 'Top', 'Top', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'Jungle', 'Middle', 'Jungle', 'Support'],
+    'GP': [1, 1, 1, 1, 2, 2, 4, 4, 8, 7, 1, 15, 4, 8, 20, 15, 5, 8, 12, 8],
+    'PRate': [0.02, 0.02, 0.02, 0.02, 0.04, 0.04, 0.08, 0.08, 0.16, 0.14, 0.02, 0.3, 0.08, 0.16, 0.4, 0.3, 0.1, 0.16, 0.24, 0.16],
+    'BRate': [0.02, 0.06, 0.0, 0.06, 0.06, 0.3, 0.1, 0.46, 0.18, 0.22, 0.0, 0.16, 0.4, 0.08, 0.1, 0.6, 0.34, 0.26, 0.38, 0.0],
+    'PRateplusBRate': [0.04, 0.08, 0.02, 0.08, 0.1, 0.34, 0.18, 0.54, 0.34, 0.36, 0.02, 0.46, 0.48, 0.24, 0.5, 0.9, 0.44, 0.42, 0.62, 0.16],
+    'WRate': [0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.25, 0.25, 0.5, 0.43, 0.0, 0.47, 0.25, 0.75, 0.5, 0.87, 0.4, 0.25, 0.5, 0.75],
+    'K': [0, 0, 1, 0, 3, 4, 7, 11, 12, 25, 2, 29, 15, 35, 51, 51, 14, 27, 38, 4],
+    'D': [3, 4, None, None, 4, 3, 10, 11, None, 17, 5, 34, 13, None, 45, 48, 15, 16, 33, 20],
+    'A': [6, 4, 1, 2, 15, 6, 16, 11, 42, 30, 1, 55, 20, 53, 122, 101, 29, 28, 85, 87],
+    'KDA': [2.0, 1.0, 0.7, 0.7, 4.5, 3.3, 2.3, 2.0, 2.8, 3.2, 0.6, 2.5, 2.7, 6.8, 3.8, 3.2, 2.9, 3.4, 3.7, 4.6],
+    'DPM': [367, 432, 159, 172, 438, 439, 277, 481, 404, 577, 460, 366, 773, 635, 396, 600, 383, 589, 312, 105]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed DataFrame to a CSV file
+output_path = 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv'
+df.to_csv(output_path, index=False)
+Error executing Python script 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py': Command '['python', 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py']' returned non-zero exit status 1.
+Execution gpt code no sketch failed: Command '['python', 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_2_imputed.py']' returned non-zero exit status 1.
+error [Errno 2] No such file or directory: 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv'
+Error processing CSV file D Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv, retry 2/2: [Errno 2] No such file or directory: 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_2_imputed.csv'
+###################### No Result for D Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv ######################
 Imputation Correct in round D LPLChampion_dirty_2.csv: 1
 Total in round D LPLChampion_dirty_2.csv: 8
 Accuracy in round D LPLChampion_dirty_2.csv: 0.125
 ###################### Now runing LPLChampion_dirty_3.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_3.csv
 csv file id: 3
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_3_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_3_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -967,40 +1490,69 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18   2.6  760  
 19   2.8  119  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Nami', 'Nautilus', 'Olaf', 'Rakan', 'Renata Glasc', 'Renekton', 'Rumble', 'Ryze', 'Sejuani', 'Sion', 'Sylas', 'Syndra', 'Tahm Kench', 'Taliyah', 'Thresh'],
-        'Pos': ['Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Support', 'Top', 'Support', 'Support', 'Top', 'Top', 'Middle', 'Jungle', 'Top', 'Middle', 'Middle', 'Support', 'Middle', 'Support'],
-        'GP': [4, 7, 14, 6, 10, 7, 18, 1, 25, 6, 4, 1, 3, 8, 14, 4, 3, 2, 2, 12],
-        'PRate': [0.08, 0.14, 0.28, 0.12, 0.2, 0.14, 0.36, 0.02, 0.5, 0.12, 0.08, 0.02, 0.06, 0.16, 0.28, 0.08, 0.06, 0.04, 0.04, 0.24],
-        'BRate': [0.16, 0.36, 0.2, 0.14, 0.1, 0.0, 0.14, 0.02, 0.34, 0.06, 0.02, 0.34, 0.02, 0.32, 0.22, 0.32, 0.16, 0.06, 0.02, 0.24],
-        'PRateplusBRate': [0.24, 0.5, 0.48, 0.26, 0.3, 0.14, 0.5, 0.04, 0.84, 0.18, 0.1, 0.36, 0.08, 0.48, 0.5, 0.4, 0.22, 0.1, 0.06, 0.48],
-        'WRate': [0.25, 0.57, 0.64, 0.17, 0.4, 0.57, 0.39, 1.0, 0.52, 0.33, 0.5, 1.0, 0.0, 0.13, 0.5, 0.75, 0.67, 0.0, 0.0, 0.5],
-        'K': [8, 40, 5, 11, 14, 2, 17, 4, 17, 7, 7, 9, 3, 16, 17, 21, 7, 3, 4, 5],
-        'D': [15, None, 37, 19, 28, None, 73, 2, 58, 16, 15, 0, 12, None, 49, 12, 12, 10, 7, None],
-        'A': [29, 43, 155, 22, 73, 89, 134, 6, 243, 36, 9, 7, 3, 58, 79, 21, 18, 8, 14, 115],
-        'KDA': [2.5, 4.6, 4.3, 1.7, 3.1, 6.1, 2.1, 5.0, 4.5, 2.7, 1.1, 16.0, 0.5, 2.2, 2.0, 3.5, 2.1, 1.1, 2.6, 2.8],
-        'DPM': [337, 881, 115, 350, 284, 182, 120, 486, 134, 148, 342, 808, 450, 347, 423, 488, 547, 154, 760, 119]}
+# Data
+data = {
+    'Champion': ['Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Nami', 'Nautilus', 'Olaf', 'Rakan', 'Renata Glasc', 'Renekton', 'Rumble', 'Ryze', 'Sejuani', 'Sion', 'Sylas', 'Syndra', 'Tahm Kench', 'Taliyah', 'Thresh'],
+    'Pos': ['Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Support', 'Top', 'Support', 'Support', 'Top', 'Top', 'Middle', 'Jungle', 'Top', 'Middle', 'Middle', 'Support', 'Middle', 'Support'],
+    'GP': [4, 7, 14, 6, 10, 7, 18, 1, 25, 6, 4, 1, 3, 8, 14, 4, 3, 2, 2, 12],
+    'PRate': [0.08, 0.14, 0.28, 0.12, 0.2, 0.14, 0.36, 0.02, 0.5, 0.12, 0.08, 0.02, 0.06, 0.16, 0.28, 0.08, 0.06, 0.04, 0.04, 0.24],
+    'BRate': [0.16, 0.36, 0.2, 0.14, 0.1, 0.0, 0.14, 0.02, 0.34, 0.06, 0.02, 0.34, 0.02, 0.32, 0.22, 0.32, 0.16, 0.06, 0.02, 0.24],
+    'PRateplusBRate': [0.24, 0.5, 0.48, 0.26, 0.3, 0.14, 0.5, 0.04, 0.84, 0.18, 0.1, 0.36, 0.08, 0.48, 0.5, 0.4, 0.22, 0.1, 0.06, 0.48],
+    'WRate': [0.25, 0.57, 0.64, 0.17, 0.4, 0.57, 0.39, 1.0, 0.52, 0.33, 0.5, 1.0, 0.0, 0.13, 0.5, 0.75, 0.67, 0.0, 0.0, 0.5],
+    'K': [8, 40, 5, 11, 14, 2, 17, 4, 17, 7, 7, 9, 3, 16, 17, 21, 7, 3, 4, 5],
+    'D': [15, None, 37, 19, 28, None, 73, 2, 58, 16, 15, 0, 12, None, 49, 12, 12, 10, 7, None],
+    'A': [29, 43, 155, 22, 73, 89, 134, 6, 243, 36, 9, 7, 3, 58, 79, 21, 18, 8, 14, 115],
+    'KDA': [2.5, 4.6, 4.3, 1.7, 3.1, 6.1, 2.1, 5.0, 4.5, 2.7, 1.1, 16.0, 0.5, 2.2, 2.0, 3.5, 2.1, 1.1, 2.6, 2.8],
+    'DPM': [337, 881, 115, 350, 284, 182, 120, 486, 134, 148, 342, 808, 450, 347, 423, 488, 547, 154, 760, 119]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
+df['D'] = imputer.fit_transform(df[['D']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to CSV
+df.to_csv('Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_3_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_3_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Lissandra', 'Lucian', 'Lulu', 'Malphite', 'Maokai', 'Nami', 'Nautilus', 'Olaf', 'Rakan', 'Renata Glasc', 'Renekton', 'Rumble', 'Ryze', 'Sejuani', 'Sion', 'Sylas', 'Syndra', 'Tahm Kench', 'Taliyah', 'Thresh'],
+    'Pos': ['Middle', 'ADC', 'Support', 'Top', 'Jungle', 'Support', 'Support', 'Top', 'Support', 'Support', 'Top', 'Top', 'Middle', 'Jungle', 'Top', 'Middle', 'Middle', 'Support', 'Middle', 'Support'],
+    'GP': [4, 7, 14, 6, 10, 7, 18, 1, 25, 6, 4, 1, 3, 8, 14, 4, 3, 2, 2, 12],
+    'PRate': [0.08, 0.14, 0.28, 0.12, 0.2, 0.14, 0.36, 0.02, 0.5, 0.12, 0.08, 0.02, 0.06, 0.16, 0.28, 0.08, 0.06, 0.04, 0.04, 0.24],
+    'BRate': [0.16, 0.36, 0.2, 0.14, 0.1, 0.0, 0.14, 0.02, 0.34, 0.06, 0.02, 0.34, 0.02, 0.32, 0.22, 0.32, 0.16, 0.06, 0.02, 0.24],
+    'PRateplusBRate': [0.24, 0.5, 0.48, 0.26, 0.3, 0.14, 0.5, 0.04, 0.84, 0.18, 0.1, 0.36, 0.08, 0.48, 0.5, 0.4, 0.22, 0.1, 0.06, 0.48],
+    'WRate': [0.25, 0.57, 0.64, 0.17, 0.4, 0.57, 0.39, 1.0, 0.52, 0.33, 0.5, 1.0, 0.0, 0.13, 0.5, 0.75, 0.67, 0.0, 0.0, 0.5],
+    'K': [8, 40, 5, 11, 14, 2, 17, 4, 17, 7, 7, 9, 3, 16, 17, 21, 7, 3, 4, 5],
+    'D': [15, None, 37, 19, 28, None, 73, 2, 58, 16, 15, 0, 12, None, 49, 12, 12, 10, 7, None],
+    'A': [29, 43, 155, 22, 73, 89, 134, 6, 243, 36, 9, 7, 3, 58, 79, 21, 18, 8, 14, 115],
+    'KDA': [2.5, 4.6, 4.3, 1.7, 3.1, 6.1, 2.1, 5.0, 4.5, 2.7, 1.1, 16.0, 0.5, 2.2, 2.0, 3.5, 2.1, 1.1, 2.6, 2.8],
+    'DPM': [337, 881, 115, 350, 284, 182, 120, 486, 134, 148, 342, 808, 450, 347, 423, 488, 547, 154, 760, 119]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed DataFrame to CSV
+df.to_csv('Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_3_imputed.csv', index=False)
+Python script 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_3_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_3_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_3.csv ######################
    llm_imputation  raw_data_value
 0          22.812            18.0
 1          22.812            15.0
@@ -1011,13 +1563,13 @@ Imputation Correct in round D LPLChampion_dirty_3.csv: 1
 Total in round D LPLChampion_dirty_3.csv: 12
 Accuracy in round D LPLChampion_dirty_3.csv: 0.08333333333333333
 ###################### Now runing LPLChampion_dirty_4.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_4.csv
 csv file id: 4
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_4_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_4_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -1069,40 +1621,71 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18  3.8  230  
 19  3.4  607  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Tristana', 'Varus', 'Veigar', 'Vex', 'Vi', 'Viego', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Zeri', 'Aatrox', 'Ahri', 'Akali', 'Akali', 'Alistar', 'Amumu', 'Annie', 'Annie', 'Aphelios'],
-        'Pos': ['Middle', 'ADC', 'Middle', 'Middle', 'Jungle', 'Jungle', 'Jungle', 'ADC', 'Jungle', 'Middle', 'ADC', 'Top', 'Middle', 'Middle', 'Top', 'Support', 'Jungle', 'Middle', 'Support', 'ADC'],
-        'GP': [4, 4, 13, 1, 17, 9, 36, 21, 1, 5, 25, 7, 38, 55, 2, 2, 1, 24, 39, 84],
-        'PRate': [0.08, 0.08, 0.26, 0.02, 0.34, 0.18, 0.72, 0.42, 0.02, 0.1, 0.5, 0.021, 0.116, 0.167, 0.006, 0.006, 0.003, 0.073, 0.119, 0.255],
-        'BRate': [0.14, 0.06, 0.12, 0.02, 0.58, 0.06, 0.1, 0.3, 0.0, 0.18, 0.44, 0.0, 0.094, 0.28, 0.28, 0.009, 0.0, 0.149, 0.149, 0.07],
-        'PRateplusBRate': [0.22, 0.14, 0.38, 0.04, 0.92, 0.24, 0.82, 0.72, 0.02, 0.28, 0.94, 0.021, 0.21, 0.453, 0.453, 0.015, 0.003, 0.34, 0.34, 0.325],
-        'WRate': [0.5, 0.25, 0.54, 1.0, 0.59, 0.56, 0.58, 0.57, 0.0, 0.4, 0.56, 0.14, 0.5, 0.4, 0.5, 0.0, 0.0, 0.5, 0.54, 0.5],
-        'K': [14, 8, 50, 3, 39, 37, 112, 95, 0, 9, 147, 16, 118, 219, 4, 1, 0, 62, 43, 317],
-        'D': [11, None, None, 2, 50, 28, 101, 44, None, 13, 46, 33, None, 119, 7, 10, None, 58, 98, 198],
-        'A': [14, 23, 69, 5, 112, 53, 254, 116, 2, 27, 124, 20, 256, 214, 9, 14, 6, 165, 329, 350],
-        'KDA': [2.5, 3.9, 6.0, 4.0, 3.0, 3.2, 3.6, 4.8, 0.5, 2.8, 5.9, 1.1, 5.3, 3.6, 1.9, 1.5, 0.8, 3.9, 3.8, 3.4],
-        'DPM': [582, 541, 548, 356, 275, 363, 337, 675, 233, 460, 751, 454, 537, 486, 374, 86, 329, 555, 230, 607]}
+# Data
+data = {
+    'Champion': ['Tristana', 'Varus', 'Veigar', 'Vex', 'Vi', 'Viego', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Zeri', 'Aatrox', 'Ahri', 'Akali', 'Akali', 'Alistar', 'Amumu', 'Annie', 'Annie', 'Aphelios'],
+    'Pos': ['Middle', 'ADC', 'Middle', 'Middle', 'Jungle', 'Jungle', 'Jungle', 'ADC', 'Jungle', 'Middle', 'ADC', 'Top', 'Middle', 'Middle', 'Top', 'Support', 'Jungle', 'Middle', 'Support', 'ADC'],
+    'GP': [4, 4, 13, 1, 17, 9, 36, 21, 1, 5, 25, 7, 38, 55, 2, 2, 1, 24, 39, 84],
+    'PRate': [0.08, 0.08, 0.26, 0.02, 0.34, 0.18, 0.72, 0.42, 0.02, 0.1, 0.5, 0.021, 0.116, 0.167, 0.006, 0.006, 0.003, 0.073, 0.119, 0.255],
+    'BRate': [0.14, 0.06, 0.12, 0.02, 0.58, 0.06, 0.1, 0.3, 0.0, 0.18, 0.44, 0.0, 0.094, 0.28, 0.28, 0.009, 0.0, 0.149, 0.149, 0.07],
+    'PRateplusBRate': [0.22, 0.14, 0.38, 0.04, 0.92, 0.24, 0.82, 0.72, 0.02, 0.28, 0.94, 0.021, 0.21, 0.453, 0.453, 0.015, 0.003, 0.34, 0.34, 0.325],
+    'WRate': [0.5, 0.25, 0.54, 1.0, 0.59, 0.56, 0.58, 0.57, 0.0, 0.4, 0.56, 0.14, 0.5, 0.4, 0.5, 0.0, 0.0, 0.5, 0.54, 0.5],
+    'K': [14, 8, 50, 3, 39, 37, 112, 95, 0, 9, 147, 16, 118, 219, 4, 1, 0, 62, 43, 317],
+    'D': [11, None, None, 2, 50, 28, 101, 44, None, 13, 46, 33, None, 119, 7, 10, None, 58, 98, 198],
+    'A': [14, 23, 69, 5, 112, 53, 254, 116, 2, 27, 124, 20, 256, 214, 9, 14, 6, 165, 329, 350],
+    'KDA': [2.5, 3.9, 6.0, 4.0, 3.0, 3.2, 3.6, 4.8, 0.5, 2.8, 5.9, 1.1, 5.3, 3.6, 1.9, 1.5, 0.8, 3.9, 3.8, 3.4],
+    'DPM': [582, 541, 548, 356, 275, 363, 337, 675, 233, 460, 751, 454, 537, 486, 374, 86, 329, 555, 230, 607]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
+df['D'] = imputer.fit_transform(df[['D']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_4_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_4_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Tristana', 'Varus', 'Veigar', 'Vex', 'Vi', 'Viego', 'Wukong', 'Xayah', 'Xin Zhao', 'Yone', 'Zeri', 'Aatrox', 'Ahri', 'Akali', 'Akali', 'Alistar', 'Amumu', 'Annie', 'Annie', 'Aphelios'],
+    'Pos': ['Middle', 'ADC', 'Middle', 'Middle', 'Jungle', 'Jungle', 'Jungle', 'ADC', 'Jungle', 'Middle', 'ADC', 'Top', 'Middle', 'Middle', 'Top', 'Support', 'Jungle', 'Middle', 'Support', 'ADC'],
+    'GP': [4, 4, 13, 1, 17, 9, 36, 21, 1, 5, 25, 7, 38, 55, 2, 2, 1, 24, 39, 84],
+    'PRate': [0.08, 0.08, 0.26, 0.02, 0.34, 0.18, 0.72, 0.42, 0.02, 0.1, 0.5, 0.021, 0.116, 0.167, 0.006, 0.006, 0.003, 0.073, 0.119, 0.255],
+    'BRate': [0.14, 0.06, 0.12, 0.02, 0.58, 0.06, 0.1, 0.3, 0.0, 0.18, 0.44, 0.0, 0.094, 0.28, 0.28, 0.009, 0.0, 0.149, 0.149, 0.07],
+    'PRateplusBRate': [0.22, 0.14, 0.38, 0.04, 0.92, 0.24, 0.82, 0.72, 0.02, 0.28, 0.94, 0.021, 0.21, 0.453, 0.453, 0.015, 0.003, 0.34, 0.34, 0.325],
+    'WRate': [0.5, 0.25, 0.54, 1.0, 0.59, 0.56, 0.58, 0.57, 0.0, 0.4, 0.56, 0.14, 0.5, 0.4, 0.5, 0.0, 0.0, 0.5, 0.54, 0.5],
+    'K': [14, 8, 50, 3, 39, 37, 112, 95, 0, 9, 147, 16, 118, 219, 4, 1, 0, 62, 43, 317],
+    'D': [11, None, None, 2, 50, 28, 101, 44, None, 13, 46, 33, None, 119, 7, 10, None, 58, 98, 198],
+    'A': [14, 23, 69, 5, 112, 53, 254, 116, 2, 27, 124, 20, 256, 214, 9, 14, 6, 165, 329, 350],
+    'KDA': [2.5, 3.9, 6.0, 4.0, 3.0, 3.2, 3.6, 4.8, 0.5, 2.8, 5.9, 1.1, 5.3, 3.6, 1.9, 1.5, 0.8, 3.9, 3.8, 3.4],
+    'DPM': [582, 541, 548, 356, 275, 363, 337, 675, 233, 460, 751, 454, 537, 486, 374, 86, 329, 555, 230, 607]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed DataFrame to CSV
+output_path = 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_4_imputed.csv'
+df.to_csv(output_path, index=False)
+Python script 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_4_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_4_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_4.csv ######################
    llm_imputation  raw_data_value
 0          54.533             8.0
 1          54.533            20.0
@@ -1114,13 +1697,13 @@ Imputation Correct in round D LPLChampion_dirty_4.csv: 1
 Total in round D LPLChampion_dirty_4.csv: 17
 Accuracy in round D LPLChampion_dirty_4.csv: 0.058823529411764705
 ###################### Now runing LPLChampion_dirty_5.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_5.csv
 csv file id: 5
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_5_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_5_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -1172,40 +1755,69 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18   22  2.6  641  
 19  220  2.2  535  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Ashe', 'Ashe', 'Aurelion Sol', 'Azir', 'Blitzcrank', 'Braum', 'Caitlyn', 'Caitlyn', 'Camille', 'Cassiopeia', "Cho'Gath", "Cho'Gath", 'Darius', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Gangplank', 'Gnar'],
-        'Pos': ['ADC', 'Support', 'Middle', 'Middle', 'Support', 'Support', 'ADC', 'Support', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Top', 'Top'],
-        'GP': [5, 68, 4, 43, 10, 5, 32, 4, 24, 12, 1, 3, 4, 25, 43, 7, 35, 19, 5, 53],
-        'PRate': [0.015, 0.207, 0.012, 0.131, 0.03, 0.015, 0.097, 0.012, 0.073, 0.036, 0.003, 0.009, 0.012, 0.076, 0.131, 0.021, 0.106, 0.058, 0.015, 0.161],
-        'BRate': [0.365, 0.365, 0.024, 0.134, 0.024, 0.006, 0.24, 0.24, 0.049, 0.061, 0.003, 0.003, 0.021, 0.131, 0.438, 0.015, 0.322, 0.106, 0.003, 0.079],
-        'PRateplusBRate': [0.587, 0.587, 0.036, 0.264, 0.055, 0.021, 0.35, 0.35, 0.122, 0.097, 0.015, 0.015, 0.033, 0.207, 0.568, 0.036, 0.429, 0.164, 0.018, 0.24],
-        'WRate': ['0.6', '0.47', '0.75', '0.44', '0.8', '0.6', '0.59', '0.25', '0.54', '0.5', '0.0', '0.67', '0.75', '0.36', '0.47', '0.43', '0.46', '0.58', '0.4', '0.47'],
-        'K': [21, 57, 33, 126, 10, 3, 127, 5, 79, 34, 3, 9, 20, 103, 84, 23, 99, 40, 9, 102],
-        'D': [5, None, 6, None, 37, 11, 60, 15, 72, 20, None, 5, 5, 70, 108, 15, None, 43, 12, 148],
-        'A': [26, 572, 26, 193, 109, 45, 135, 16, 105, 60, 0, 14, 10, 91, 230, 28, 89, 146, 22, 220],
-        'KDA': [9.4, 3.3, 9.8, 2.8, 3.2, 4.4, 4.4, 1.4, 2.6, 4.7, 1.0, 4.6, 6.0, 2.8, 2.9, 3.4, 2.5, 4.3, 2.6, 2.2],
-        'DPM': [556, 360, 803, 622, 177, 161, 601, 299, 475, 482, 310, 488, 442, 492, 392, 757, 476, 392, 641, 535]}
+# Create DataFrame
+data = {
+    'Champion': ['Ashe', 'Ashe', 'Aurelion Sol', 'Azir', 'Blitzcrank', 'Braum', 'Caitlyn', 'Caitlyn', 'Camille', 'Cassiopeia', "Cho'Gath", "Cho'Gath", 'Darius', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Gangplank', 'Gnar'],
+    'Pos': ['ADC', 'Support', 'Middle', 'Middle', 'Support', 'Support', 'ADC', 'Support', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Top', 'Top'],
+    'GP': [5, 68, 4, 43, 10, 5, 32, 4, 24, 12, 1, 3, 4, 25, 43, 7, 35, 19, 5, 53],
+    'PRate': [0.015, 0.207, 0.012, 0.131, 0.03, 0.015, 0.097, 0.012, 0.073, 0.036, 0.003, 0.009, 0.012, 0.076, 0.131, 0.021, 0.106, 0.058, 0.015, 0.161],
+    'BRate': [0.365, 0.365, 0.024, 0.134, 0.024, 0.006, 0.24, 0.24, 0.049, 0.061, 0.003, 0.003, 0.021, 0.131, 0.438, 0.015, 0.322, 0.106, 0.003, 0.079],
+    'PRateplusBRate': [0.587, 0.587, 0.036, 0.264, 0.055, 0.021, 0.35, 0.35, 0.122, 0.097, 0.015, 0.015, 0.033, 0.207, 0.568, 0.036, 0.429, 0.164, 0.018, 0.24],
+    'WRate': [0.6, 0.47, 0.75, 0.44, 0.8, 0.6, 0.59, 0.25, 0.54, 0.5, 0.0, 0.67, 0.75, 0.36, 0.47, 0.43, 0.46, 0.58, 0.4, 0.47],
+    'K': [21, 57, 33, 126, 10, 3, 127, 5, 79, 34, 3, 9, 20, 103, 84, 23, 99, 40, 9, 102],
+    'D': [5, None, 6, None, 37, 11, 60, 15, 72, 20, None, 5, 5, 70, 108, 15, None, 43, 12, 148],
+    'A': [26, 572, 26, 193, 109, 45, 135, 16, 105, 60, 0, 14, 10, 91, 230, 28, 89, 146, 22, 220],
+    'KDA': [9.4, 3.3, 9.8, 2.8, 3.2, 4.4, 4.4, 1.4, 2.6, 4.7, 1.0, 4.6, 6.0, 2.8, 2.9, 3.4, 2.5, 4.3, 2.6, 2.2],
+    'DPM': [556, 360, 803, 622, 177, 161, 601, 299, 475, 482, 310, 488, 442, 492, 392, 757, 476, 392, 641, 535]
+}
 
-# Convert to DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
+df['D'] = imputer.fit_transform(df[['D']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_5_imputed.csv', index=False)
-```
+# Save the imputed DataFrame to a CSV file
+output_path = 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_5_imputed.csv'
+df.to_csv(output_path, index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
-######################### code run successfully, code in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv ######################
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Create DataFrame
+data = {
+    'Champion': ['Ashe', 'Ashe', 'Aurelion Sol', 'Azir', 'Blitzcrank', 'Braum', 'Caitlyn', 'Caitlyn', 'Camille', 'Cassiopeia', "Cho'Gath", "Cho'Gath", 'Darius', 'Draven', 'Elise', 'Ezreal', 'Fiora', 'Galio', 'Gangplank', 'Gnar'],
+    'Pos': ['ADC', 'Support', 'Middle', 'Middle', 'Support', 'Support', 'ADC', 'Support', 'Top', 'Middle', 'ADC', 'Top', 'Top', 'ADC', 'Jungle', 'ADC', 'Top', 'Middle', 'Top', 'Top'],
+    'GP': [5, 68, 4, 43, 10, 5, 32, 4, 24, 12, 1, 3, 4, 25, 43, 7, 35, 19, 5, 53],
+    'PRate': [0.015, 0.207, 0.012, 0.131, 0.03, 0.015, 0.097, 0.012, 0.073, 0.036, 0.003, 0.009, 0.012, 0.076, 0.131, 0.021, 0.106, 0.058, 0.015, 0.161],
+    'BRate': [0.365, 0.365, 0.024, 0.134, 0.024, 0.006, 0.24, 0.24, 0.049, 0.061, 0.003, 0.003, 0.021, 0.131, 0.438, 0.015, 0.322, 0.106, 0.003, 0.079],
+    'PRateplusBRate': [0.587, 0.587, 0.036, 0.264, 0.055, 0.021, 0.35, 0.35, 0.122, 0.097, 0.015, 0.015, 0.033, 0.207, 0.568, 0.036, 0.429, 0.164, 0.018, 0.24],
+    'WRate': [0.6, 0.47, 0.75, 0.44, 0.8, 0.6, 0.59, 0.25, 0.54, 0.5, 0.0, 0.67, 0.75, 0.36, 0.47, 0.43, 0.46, 0.58, 0.4, 0.47],
+    'K': [21, 57, 33, 126, 10, 3, 127, 5, 79, 34, 3, 9, 20, 103, 84, 23, 99, 40, 9, 102],
+    'D': [5, None, 6, None, 37, 11, 60, 15, 72, 20, None, 5, 5, 70, 108, 15, None, 43, 12, 148],
+    'A': [26, 572, 26, 193, 109, 45, 135, 16, 105, 60, 0, 14, 10, 91, 230, 28, 89, 146, 22, 220],
+    'KDA': [9.4, 3.3, 9.8, 2.8, 3.2, 4.4, 4.4, 1.4, 2.6, 4.7, 1.0, 4.6, 6.0, 2.8, 2.9, 3.4, 2.5, 4.3, 2.6, 2.2],
+    'DPM': [556, 360, 803, 622, 177, 161, 601, 299, 475, 482, 310, 488, 442, 492, 392, 757, 476, 392, 641, 535]
+}
+
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed DataFrame to a CSV file
+output_path = 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_5_imputed.csv'
+df.to_csv(output_path, index=False)
+Python script 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_5_imputed.py' executed successfully.
+######################### code run successfully, code in path: Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_5_imputed.py #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_5.csv ######################
    llm_imputation  raw_data_value
 0            39.5           193.0
 1            39.5           113.0
@@ -1216,13 +1828,13 @@ Imputation Correct in round D LPLChampion_dirty_5.csv: 1
 Total in round D LPLChampion_dirty_5.csv: 21
 Accuracy in round D LPLChampion_dirty_5.csv: 0.047619047619047616
 ###################### Now runing LPLChampion_dirty_6.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv
 csv file id: 6
 ######################### Here is the gpt code query #################################
 
 Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
 You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv .
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv .
 Here is the requirement:
 Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
 ### Python
@@ -1274,52 +1886,199 @@ You must turn this data as DadaFrame in your python code. Here is the data:
 18   26   3.9  375  
 19    3   1.7  371  
             
-######################### Here is the rewrited code #################################
+################## Here is the response from GPT-4 Open AI#################################
 ### Python
-```python
 import pandas as pd
 from sklearn.impute import SimpleImputer
 
-# Given data
-data = {'Champion': ['Gragas', 'Gragas', 'Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Illaoi', 'Irelia', 'Irelia', 'Jarvan IV', 'Jax', 'Jayce', 'Jayce', 'Jhin', 'Jhin', 'Jinx', 'K\'Sante', 'Kai\'Sa', 'Kalista', 'Kalista'],
-        'Pos': ['Jungle', 'Middle', 'Top', 'Jungle', 'Top', 'Support', 'Top', 'Middle', 'Top', 'Jungle', 'Top', 'Middle', 'Top', 'ADC', 'Support', 'ADC', 'Top', 'ADC', 'ADC', 'Support'],
-        'GP': [15, 17, 20, 4, 32, 62, 1, 4, 5, 8, 73, 54, 26, 40, 3, 13, 145, 15, 5, 1],
-        'PRate': [0.046, 0.052, 0.061, 0.012, 0.097, 0.188, 0.003, 0.012, 0.015, 0.024, 0.222, 0.164, 0.079, 0.122, 0.009, 0.04, 0.441, 0.046, 0.015, 0.003],
-        'BRate': [0.103, 0.103, 0.103, 0.012, 0.106, 0.067, 0.0, 0.015, 0.015, 0.012, 0.602, 0.35, 0.35, 0.03, 0.03, 0.0, 0.228, 0.021, 0.033, 0.033],
-        'PRateplusBRate': [0.261, 0.261, 0.261, 0.024, 0.204, 0.255, 0.003, 0.043, 0.043, 0.036, 0.824, 0.593, 0.593, 0.161, 0.161, 0.04, 0.669, 0.067, 0.052, 0.052],
-        'WRate': [0.33, 0.47, 0.65, 0.25, 0.41, 0.48, 0.0, 0.25, 0.6, 0.25, 0.53, 0.63, 0.27, 0.4, 1.0, 0.38, 0.5, 0.53, 0.4, 0.0],
-        'K': [39, 30, 32, 14, 64, 75, 2, 10, 18, 9, 211, 229, 64, 139, 5, 41, 336, 62, 17, 7],
-        'D': [58, None, 30, None, 96, None, 4, 16, 14, 38, 184, 109, 98, 64, 4, 29, 371, None, None, 6],
-        'A': [82, 114, 109, 21, 118, 416, 0, 15, 15, 73, 296, 277, 123, 241, 35, 53, 659, 63, 26, 3],
-        'KDA': [2.1, 3.1, 4.7, 3.5, 1.9, 3.3, 0.5, 1.6, 2.4, 2.2, 2.8, 4.6, 1.9, 5.9, 10.0, 3.2, 2.7, 3.6, 3.9, 1.7],
-        'DPM': [466, 441, 529, 475, 588, 351, 803, 513, 476, 241, 469, 717, 709, 569, 275, 638, 418, 520, 375, 371]}
+# Data
+data = {
+    'Champion': ['Gragas', 'Gragas', 'Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Illaoi', 'Irelia', 'Irelia', 'Jarvan IV', 'Jax', 'Jayce', 'Jayce', 'Jhin', 'Jhin', 'Jinx', 'K\'Sante', 'Kai\'Sa', 'Kalista', 'Kalista'],
+    'Pos': ['Jungle', 'Middle', 'Top', 'Jungle', 'Top', 'Support', 'Top', 'Middle', 'Top', 'Jungle', 'Top', 'Middle', 'Top', 'ADC', 'Support', 'ADC', 'Top', 'ADC', 'ADC', 'Support'],
+    'GP': [15, 17, 20, 4, 32, 62, 1, 4, 5, 8, 73, 54, 26, 40, 3, 13, 145, 15, 5, 1],
+    'PRate': [0.046, 0.052, 0.061, 0.012, 0.097, 0.188, 0.003, 0.012, 0.015, 0.024, 0.222, 0.164, 0.079, 0.122, 0.009, 0.04, 0.441, 0.046, 0.015, 0.003],
+    'BRate': [0.103, 0.103, 0.103, 0.012, 0.106, 0.067, 0.0, 0.015, 0.015, 0.012, 0.602, 0.35, 0.35, 0.03, 0.03, 0.0, 0.228, 0.021, 0.033, 0.033],
+    'PRateplusBRate': [0.261, 0.261, 0.261, 0.024, 0.204, 0.255, 0.003, 0.043, 0.043, 0.036, 0.824, 0.593, 0.593, 0.161, 0.161, 0.04, 0.669, 0.067, 0.052, 0.052],
+    'WRate': [0.33, 0.47, 0.65, 0.25, 0.41, 0.48, 0.0, 0.25, 0.6, 0.25, 0.53, 0.63, 0.27, 0.4, 1.0, 0.38, 0.5, 0.53, 0.4, 0.0],
+    'K': [39, 30, 32, 14, 64, 75, 2, 10, 18, 9, 211, 229, 64, 139, 5, 41, 336, 62, 17, 7],
+    'D': [58, None, 30, None, 96, None, 4, 16, 14, 38, 184, 109, 98, 64, 4, 29, 371, None, None, 6],
+    'A': [82, 114, 109, 21, 118, 416, 0, 15, 15, 73, 296, 277, 123, 241, 35, 53, 659, 63, 26, 3],
+    'KDA': [2.1, 3.1, 4.7, 3.5, 1.9, 3.3, 0.5, 1.6, 2.4, 2.2, 2.8, 4.6, 1.9, 5.9, 10.0, 3.2, 2.7, 3.6, 3.9, 1.7],
+    'DPM': [466, 441, 529, 475, 588, 351, 803, 513, 476, 241, 469, 717, 709, 569, 275, 638, 418, 520, 375, 371]
+}
 
-# Convert to DataFrame
+# Create DataFrame
 df = pd.DataFrame(data)
 
 # Impute missing values
 imputer = SimpleImputer(strategy='mean')
-df[['D']] = imputer.fit_transform(df[['D']])
+df['D'] = imputer.fit_transform(df[['D']])
 
-# Save to csv
-df.to_csv('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
-```
+# Save the imputed dataset
+df.to_csv('Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+######################### Here is the rewrited code #################################
 ### Python
-Error executing Python script '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py': Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py']' returned non-zero exit status 1.
-Execution gpt code no sketch failed: Command '['python', '/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py']' returned non-zero exit status 1.
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv ######################
-   llm_imputation  raw_data_value
-0          74.733            46.0
-1          74.733            10.0
-2          74.733           151.0
-3          74.733            35.0
-4          74.733            11.0
-Result of D LPLChampion_dirty_6.csv, acc_num: 0, total: 5, accuracy: 0.0
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Gragas', 'Gragas', 'Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Illaoi', 'Irelia', 'Irelia', 'Jarvan IV', 'Jax', 'Jayce', 'Jayce', 'Jhin', 'Jhin', 'Jinx', 'K\'Sante', 'Kai\'Sa', 'Kalista', 'Kalista'],
+    'Pos': ['Jungle', 'Middle', 'Top', 'Jungle', 'Top', 'Support', 'Top', 'Middle', 'Top', 'Jungle', 'Top', 'Middle', 'Top', 'ADC', 'Support', 'ADC', 'Top', 'ADC', 'ADC', 'Support'],
+    'GP': [15, 17, 20, 4, 32, 62, 1, 4, 5, 8, 73, 54, 26, 40, 3, 13, 145, 15, 5, 1],
+    'PRate': [0.046, 0.052, 0.061, 0.012, 0.097, 0.188, 0.003, 0.012, 0.015, 0.024, 0.222, 0.164, 0.079, 0.122, 0.009, 0.04, 0.441, 0.046, 0.015, 0.003],
+    'BRate': [0.103, 0.103, 0.103, 0.012, 0.106, 0.067, 0.0, 0.015, 0.015, 0.012, 0.602, 0.35, 0.35, 0.03, 0.03, 0.0, 0.228, 0.021, 0.033, 0.033],
+    'PRateplusBRate': [0.261, 0.261, 0.261, 0.024, 0.204, 0.255, 0.003, 0.043, 0.043, 0.036, 0.824, 0.593, 0.593, 0.161, 0.161, 0.04, 0.669, 0.067, 0.052, 0.052],
+    'WRate': [0.33, 0.47, 0.65, 0.25, 0.41, 0.48, 0.0, 0.25, 0.6, 0.25, 0.53, 0.63, 0.27, 0.4, 1.0, 0.38, 0.5, 0.53, 0.4, 0.0],
+    'K': [39, 30, 32, 14, 64, 75, 2, 10, 18, 9, 211, 229, 64, 139, 5, 41, 336, 62, 17, 7],
+    'D': [58, None, 30, None, 96, None, 4, 16, 14, 38, 184, 109, 98, 64, 4, 29, 371, None, None, 6],
+    'A': [82, 114, 109, 21, 118, 416, 0, 15, 15, 73, 296, 277, 123, 241, 35, 53, 659, 63, 26, 3],
+    'KDA': [2.1, 3.1, 4.7, 3.5, 1.9, 3.3, 0.5, 1.6, 2.4, 2.2, 2.8, 4.6, 1.9, 5.9, 10.0, 3.2, 2.7, 3.6, 3.9, 1.7],
+    'DPM': [466, 441, 529, 475, 588, 351, 803, 513, 476, 241, 469, 717, 709, 569, 275, 638, 418, 520, 375, 371]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed dataset
+df.to_csv('Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+Error executing Python script 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py': Command '['python', 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py']' returned non-zero exit status 1.
+Execution gpt code no sketch failed: Command '['python', 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py']' returned non-zero exit status 1.
+error [Errno 2] No such file or directory: 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv'
+Error processing CSV file D Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv, retry 1/2: [Errno 2] No such file or directory: 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv'
+######################### Here is the gpt code query #################################
+
+Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
+You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
+The Python code need to save the dataset in csv format after imputation in this path Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv .
+Here is the requirement:
+Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
+### Python
+put only your rewrited python code here.
+### Python
+
+You must turn this data as DadaFrame in your python code. Here is the data:
+        Champion      Pos   GP  PRate  BRate PRateplusBRate WRate    K    D  \
+0         Gragas   Jungle   15  0.046  0.103          0.261  0.33   39   58   
+1         Gragas   Middle   17  0.052  0.103          0.261  0.47   30  NaN   
+2         Gragas      Top   20  0.061  0.103          0.261  0.65   32   30   
+3         Graves   Jungle    4  0.012  0.012          0.024  0.25   14  NaN   
+4           Gwen      Top   32  0.097  0.106          0.204  0.41   64   96   
+5   Heimerdinger  Support   62  0.188  0.067          0.255  0.48   75  NaN   
+6         Illaoi      Top    1  0.003    0.0          0.003   0.0    2    4   
+7         Irelia   Middle    4  0.012  0.015          0.043  0.25   10   16   
+8         Irelia      Top    5  0.015  0.015          0.043   0.6   18   14   
+9      Jarvan IV   Jungle    8  0.024  0.012          0.036  0.25    9   38   
+10           Jax      Top   73  0.222  0.602          0.824  0.53  211  184   
+11         Jayce   Middle   54  0.164   0.35          0.593  0.63  229  109   
+12         Jayce      Top   26  0.079   0.35          0.593  0.27   64   98   
+13          Jhin      ADC   40  0.122   0.03          0.161   0.4  139   64   
+14          Jhin  Support    3  0.009   0.03          0.161   1.0    5    4   
+15          Jinx      ADC   13   0.04    0.0           0.04  0.38   41   29   
+16       K'Sante      Top  145  0.441  0.228          0.669   0.5  336  371   
+17        Kai'Sa      ADC   15  0.046  0.021          0.067  0.53   62  NaN   
+18       Kalista      ADC    5  0.015  0.033          0.052   0.4   17  NaN   
+19       Kalista  Support    1  0.003  0.033          0.052   0.0    7    6   
+
+      A   KDA  DPM  
+0    82   2.1  466  
+1   114   3.1  441  
+2   109   4.7  529  
+3    21   3.5  475  
+4   118   1.9  588  
+5   416   3.3  351  
+6     0   0.5  803  
+7    15   1.6  513  
+8    15   2.4  476  
+9    73   2.2  241  
+10  296   2.8  469  
+11  277   4.6  717  
+12  123   1.9  709  
+13  241   5.9  569  
+14   35  10.0  275  
+15   53   3.2  638  
+16  659   2.7  418  
+17   63   3.6  520  
+18   26   3.9  375  
+19    3   1.7  371  
+            
+################## Here is the response from GPT-4 Open AI#################################
+### Python
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Gragas', 'Gragas', 'Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Illaoi', 'Irelia', 'Irelia', 'Jarvan IV', 'Jax', 'Jayce', 'Jayce', 'Jhin', 'Jhin', 'Jinx', 'K\'Sante', 'Kai\'Sa', 'Kalista', 'Kalista'],
+    'Pos': ['Jungle', 'Middle', 'Top', 'Jungle', 'Top', 'Support', 'Top', 'Middle', 'Top', 'Jungle', 'Top', 'Middle', 'Top', 'ADC', 'Support', 'ADC', 'Top', 'ADC', 'ADC', 'Support'],
+    'GP': [15, 17, 20, 4, 32, 62, 1, 4, 5, 8, 73, 54, 26, 40, 3, 13, 145, 15, 5, 1],
+    'PRate': [0.046, 0.052, 0.061, 0.012, 0.097, 0.188, 0.003, 0.012, 0.015, 0.024, 0.222, 0.164, 0.079, 0.122, 0.009, 0.04, 0.441, 0.046, 0.015, 0.003],
+    'BRate': [0.103, 0.103, 0.103, 0.012, 0.106, 0.067, 0.0, 0.015, 0.015, 0.012, 0.602, 0.35, 0.35, 0.03, 0.03, 0.0, 0.228, 0.021, 0.033, 0.033],
+    'PRateplusBRate': [0.261, 0.261, 0.261, 0.024, 0.204, 0.255, 0.003, 0.043, 0.043, 0.036, 0.824, 0.593, 0.593, 0.161, 0.161, 0.04, 0.669, 0.067, 0.052, 0.052],
+    'WRate': [0.33, 0.47, 0.65, 0.25, 0.41, 0.48, 0.0, 0.25, 0.6, 0.25, 0.53, 0.63, 0.27, 0.4, 1.0, 0.38, 0.5, 0.53, 0.4, 0.0],
+    'K': [39, 30, 32, 14, 64, 75, 2, 10, 18, 9, 211, 229, 64, 139, 5, 41, 336, 62, 17, 7],
+    'D': [58, None, 30, None, 96, None, 4, 16, 14, 38, 184, 109, 98, 64, 4, 29, 371, None, None, 6],
+    'A': [82, 114, 109, 21, 118, 416, 0, 15, 15, 73, 296, 277, 123, 241, 35, 53, 659, 63, 26, 3],
+    'KDA': [2.1, 3.1, 4.7, 3.5, 1.9, 3.3, 0.5, 1.6, 2.4, 2.2, 2.8, 4.6, 1.9, 5.9, 10.0, 3.2, 2.7, 3.6, 3.9, 1.7],
+    'DPM': [466, 441, 529, 475, 588, 351, 803, 513, 476, 241, 469, 717, 709, 569, 275, 638, 418, 520, 375, 371]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed dataset
+df.to_csv('Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+######################### Here is the rewrited code #################################
+### Python
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+# Data
+data = {
+    'Champion': ['Gragas', 'Gragas', 'Gragas', 'Graves', 'Gwen', 'Heimerdinger', 'Illaoi', 'Irelia', 'Irelia', 'Jarvan IV', 'Jax', 'Jayce', 'Jayce', 'Jhin', 'Jhin', 'Jinx', 'K\'Sante', 'Kai\'Sa', 'Kalista', 'Kalista'],
+    'Pos': ['Jungle', 'Middle', 'Top', 'Jungle', 'Top', 'Support', 'Top', 'Middle', 'Top', 'Jungle', 'Top', 'Middle', 'Top', 'ADC', 'Support', 'ADC', 'Top', 'ADC', 'ADC', 'Support'],
+    'GP': [15, 17, 20, 4, 32, 62, 1, 4, 5, 8, 73, 54, 26, 40, 3, 13, 145, 15, 5, 1],
+    'PRate': [0.046, 0.052, 0.061, 0.012, 0.097, 0.188, 0.003, 0.012, 0.015, 0.024, 0.222, 0.164, 0.079, 0.122, 0.009, 0.04, 0.441, 0.046, 0.015, 0.003],
+    'BRate': [0.103, 0.103, 0.103, 0.012, 0.106, 0.067, 0.0, 0.015, 0.015, 0.012, 0.602, 0.35, 0.35, 0.03, 0.03, 0.0, 0.228, 0.021, 0.033, 0.033],
+    'PRateplusBRate': [0.261, 0.261, 0.261, 0.024, 0.204, 0.255, 0.003, 0.043, 0.043, 0.036, 0.824, 0.593, 0.593, 0.161, 0.161, 0.04, 0.669, 0.067, 0.052, 0.052],
+    'WRate': [0.33, 0.47, 0.65, 0.25, 0.41, 0.48, 0.0, 0.25, 0.6, 0.25, 0.53, 0.63, 0.27, 0.4, 1.0, 0.38, 0.5, 0.53, 0.4, 0.0],
+    'K': [39, 30, 32, 14, 64, 75, 2, 10, 18, 9, 211, 229, 64, 139, 5, 41, 336, 62, 17, 7],
+    'D': [58, None, 30, None, 96, None, 4, 16, 14, 38, 184, 109, 98, 64, 4, 29, 371, None, None, 6],
+    'A': [82, 114, 109, 21, 118, 416, 0, 15, 15, 73, 296, 277, 123, 241, 35, 53, 659, 63, 26, 3],
+    'KDA': [2.1, 3.1, 4.7, 3.5, 1.9, 3.3, 0.5, 1.6, 2.4, 2.2, 2.8, 4.6, 1.9, 5.9, 10.0, 3.2, 2.7, 3.6, 3.9, 1.7],
+    'DPM': [466, 441, 529, 475, 588, 351, 803, 513, 476, 241, 469, 717, 709, 569, 275, 638, 418, 520, 375, 371]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Impute missing values
+imputer = SimpleImputer(strategy='mean')
+df['D'] = imputer.fit_transform(df[['D']])
+
+# Save the imputed dataset
+df.to_csv('Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv', index=False)
+Error executing Python script 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py': Command '['python', 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py']' returned non-zero exit status 1.
+Execution gpt code no sketch failed: Command '['python', 'Formula_Imputation/result/result_D/code_unsketch/LPLChampion_dirty_6_imputed.py']' returned non-zero exit status 1.
+error [Errno 2] No such file or directory: 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv'
+Error processing CSV file D Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv, retry 2/2: [Errno 2] No such file or directory: 'Formula_Imputation/result/result_D/data/code_data/LPLChampion_dirty_6_imputed.csv'
+###################### No Result for D Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv ######################
 Imputation Correct in round D LPLChampion_dirty_6.csv: 1
 Total in round D LPLChampion_dirty_6.csv: 26
 Accuracy in round D LPLChampion_dirty_6.csv: 0.038461538461538464
 All Imputation Correct in D: 1
 All Total in D: 26
 All Accuracy in D : 0.038461538461538464
-Error ids: []
-Program ran in 1040.5830857753754 seconds.
+CSV files with errors in D :
+  File number in D : 2
+  File number in D : 6
+Error ids: [2, 6]
+Program ran in 254.24958300590515 seconds.

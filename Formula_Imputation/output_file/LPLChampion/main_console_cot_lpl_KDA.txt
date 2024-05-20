@@ -1,9 +1,9 @@
 ['KDA']
 ******************************************* Now runing KDA *******************************************
 result_save_path
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA
+Formula_Imputation/result/result_KDA
 ###################### Now runing LPLChampion_dirty_1.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_1.csv
+Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_1.csv
 csv file id: 1
 
         
@@ -67,66 +67,43 @@ Give only the json file for your reply. Do not generate any other information! G
 }
 ### json
         
-###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_1.csv ######################
-###################### Here is the cot answer ######################
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill-Death-Assist) ratio is a common statistic used in games, especially MOBAs like League of Legends. It's calculated as (Kills + Assists) / Deaths. If Deaths are 0, the KDA is considered perfect and is often denoted as Infinity. 
-
-Let's calculate the missing values:
-
-For row 0, KDA = (16 + 229) / 104 = 2.35
-For row 4, KDA = (322 + 343) / 211 = 3.15
-For row 5, KDA = (32 + 618) / 128 = 5.08
-For row 7, KDA = (8 + 27) / 13 = 2.69
-For row 12, KDA = (47 + 708) / 189 = 3.99
-
-So, the JSON file would be:
-
+###################### Now generating cot Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_1.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
 ### json
 {
-"missing value 1": {"row": 0, "column": "KDA", "value": 2.35},
-"missing value 2": {"row": 4, "column": "KDA", "value": 3.15},
-"missing value 3": {"row": 5, "column": "KDA", "value": 5.08},
-"missing value 4": {"row": 7, "column": "KDA", "value": 2.69},
-"missing value 5": {"row": 12, "column": "KDA", "value": 3.99}
+  "missing value 1": {"row": 0, "column": "KDA", "value": 3.0},
+  "missing value 2": {"row": 4, "column": "KDA", "value": 2.5},
+  "missing value 3": {"row": 5, "column": "KDA", "value": 2.5},
+  "missing value 4": {"row": 7, "column": "KDA", "value": 2.5},
+  "missing value 5": {"row": 12, "column": "KDA", "value": 2.5}
 }
 ### json
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill-Death-Assist) ratio is a common statistic used in games, especially MOBAs like League of Legends. It's calculated as (Kills + Assists) / Deaths. If Deaths are 0, the KDA is considered perfect and is often denoted as Infinity. 
-
-Let's calculate the missing values:
-
-For row 0, KDA = (16 + 229) / 104 = 2.35
-For row 4, KDA = (322 + 343) / 211 = 3.15
-For row 5, KDA = (32 + 618) / 128 = 5.08
-For row 7, KDA = (8 + 27) / 13 = 2.69
-For row 12, KDA = (47 + 708) / 189 = 3.99
-
-So, the JSON file would be:
-
+###################### Here is the cot answer ######################
 ### json
 {
-"missing value 1": {"row": 0, "column": "KDA", "value": 2.35},
-"missing value 2": {"row": 4, "column": "KDA", "value": 3.15},
-"missing value 3": {"row": 5, "column": "KDA", "value": 5.08},
-"missing value 4": {"row": 7, "column": "KDA", "value": 2.69},
-"missing value 5": {"row": 12, "column": "KDA", "value": 3.99}
+  "missing value 1": {"row": 0, "column": "KDA", "value": 3.0},
+  "missing value 2": {"row": 4, "column": "KDA", "value": 2.5},
+  "missing value 3": {"row": 5, "column": "KDA", "value": 2.5},
+  "missing value 4": {"row": 7, "column": "KDA", "value": 2.5},
+  "missing value 5": {"row": 12, "column": "KDA", "value": 2.5}
 }
 ### json
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 0, 'column': 'KDA', 'value': 2.35}, 'missing value 2': {'row': 4, 'column': 'KDA', 'value': 3.15}, 'missing value 3': {'row': 5, 'column': 'KDA', 'value': 5.08}, 'missing value 4': {'row': 7, 'column': 'KDA', 'value': 2.69}, 'missing value 5': {'row': 12, 'column': 'KDA', 'value': 3.99}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_1_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_1.csv ######################
+{'missing value 1': {'row': 0, 'column': 'KDA', 'value': 3.0}, 'missing value 2': {'row': 4, 'column': 'KDA', 'value': 2.5}, 'missing value 3': {'row': 5, 'column': 'KDA', 'value': 2.5}, 'missing value 4': {'row': 7, 'column': 'KDA', 'value': 2.5}, 'missing value 5': {'row': 12, 'column': 'KDA', 'value': 2.5}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_1_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_1.csv ######################
    llm_imputation  raw_data_value
-0            2.35             2.4
-1            3.15             3.2
-2            5.08             5.1
-3            2.69             2.7
-4            3.99             4.0
-Result of KDA LPLChampion_dirty_1.csv, acc_num: 5, total: 5, accuracy: 1.0
-Imputation Correct in round KDA LPLChampion_dirty_1.csv: 5
+0             3.0             2.4
+1             2.5             3.2
+2             2.5             5.1
+3             2.5             2.7
+4             2.5             4.0
+Result of KDA LPLChampion_dirty_1.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round KDA LPLChampion_dirty_1.csv: 0
 Total in round KDA LPLChampion_dirty_1.csv: 5
-Accuracy in round KDA LPLChampion_dirty_1.csv: 1.0
+Accuracy in round KDA LPLChampion_dirty_1.csv: 0.0
 ###################### Now runing LPLChampion_dirty_2.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_2.csv
+Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_2.csv
 csv file id: 2
 
         
@@ -190,76 +167,49 @@ Give only the json file for your reply. Do not generate any other information! G
 }
 ### json
         
-###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_2.csv ######################
+###################### Now generating cot Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_2.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+  "missing value 1": {"row": 0, "column": "KDA", "value": 2.25},
+  "missing value 2": {"row": 2, "column": "KDA", "value": 1.11},
+  "missing value 3": {"row": 8, "column": "KDA", "value": 1.27},
+  "missing value 4": {"row": 9, "column": "KDA", "value": 1.57},
+  "missing value 5": {"row": 16, "column": "KDA", "value": 1.57},
+  "missing value 6": {"row": 18, "column": "KDA", "value": 1.57},
+  "missing value 7": {"row": 19, "column": "KDA", "value": 1.57}
+}
+```
 ###################### Here is the cot answer ######################
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered perfect and is often denoted as Infinity. 
-
-Let's calculate the KDA for each row with missing values:
-
-- Row 0: KDA = (13 + 14) / 12 = 2.25
-- Row 2: KDA = (50 + 462) / 120 = 4.27
-- Row 8: KDA = (247 + 406) / 195 = 3.35
-- Row 9: KDA = (6 + 11) / 7 = 2.43
-- Row 16: KDA = (3 + 18) / 2 = 10.5
-- Row 18: KDA = (4 + 7) / 6 = 1.83
-- Row 19: KDA = (6 + 15) / 7 = 3.0
-
-So, the JSON file would look like this:
-
-### json
+```json
 {
-"missing value 1": {"row": 0, "column": "KDA", "value": 2.25},
-"missing value 2": {"row": 2, "column": "KDA", "value": 4.27},
-"missing value 3": {"row": 8, "column": "KDA", "value": 3.35},
-"missing value 4": {"row": 9, "column": "KDA", "value": 2.43},
-"missing value 5": {"row": 16, "column": "KDA", "value": 10.5},
-"missing value 6": {"row": 18, "column": "KDA", "value": 1.83},
-"missing value 7": {"row": 19, "column": "KDA", "value": 3.0}
+  "missing value 1": {"row": 0, "column": "KDA", "value": 2.25},
+  "missing value 2": {"row": 2, "column": "KDA", "value": 1.11},
+  "missing value 3": {"row": 8, "column": "KDA", "value": 1.27},
+  "missing value 4": {"row": 9, "column": "KDA", "value": 1.57},
+  "missing value 5": {"row": 16, "column": "KDA", "value": 1.57},
+  "missing value 6": {"row": 18, "column": "KDA", "value": 1.57},
+  "missing value 7": {"row": 19, "column": "KDA", "value": 1.57}
 }
-### json
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths are zero, the KDA is considered perfect and is often denoted as Infinity. 
-
-Let's calculate the KDA for each row with missing values:
-
-- Row 0: KDA = (13 + 14) / 12 = 2.25
-- Row 2: KDA = (50 + 462) / 120 = 4.27
-- Row 8: KDA = (247 + 406) / 195 = 3.35
-- Row 9: KDA = (6 + 11) / 7 = 2.43
-- Row 16: KDA = (3 + 18) / 2 = 10.5
-- Row 18: KDA = (4 + 7) / 6 = 1.83
-- Row 19: KDA = (6 + 15) / 7 = 3.0
-
-So, the JSON file would look like this:
-
-### json
-{
-"missing value 1": {"row": 0, "column": "KDA", "value": 2.25},
-"missing value 2": {"row": 2, "column": "KDA", "value": 4.27},
-"missing value 3": {"row": 8, "column": "KDA", "value": 3.35},
-"missing value 4": {"row": 9, "column": "KDA", "value": 2.43},
-"missing value 5": {"row": 16, "column": "KDA", "value": 10.5},
-"missing value 6": {"row": 18, "column": "KDA", "value": 1.83},
-"missing value 7": {"row": 19, "column": "KDA", "value": 3.0}
-}
-### json
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 0, 'column': 'KDA', 'value': 2.25}, 'missing value 2': {'row': 2, 'column': 'KDA', 'value': 4.27}, 'missing value 3': {'row': 8, 'column': 'KDA', 'value': 3.35}, 'missing value 4': {'row': 9, 'column': 'KDA', 'value': 2.43}, 'missing value 5': {'row': 16, 'column': 'KDA', 'value': 10.5}, 'missing value 6': {'row': 18, 'column': 'KDA', 'value': 1.83}, 'missing value 7': {'row': 19, 'column': 'KDA', 'value': 3.0}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_2_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_2.csv ######################
+{'missing value 1': {'row': 0, 'column': 'KDA', 'value': 2.25}, 'missing value 2': {'row': 2, 'column': 'KDA', 'value': 1.11}, 'missing value 3': {'row': 8, 'column': 'KDA', 'value': 1.27}, 'missing value 4': {'row': 9, 'column': 'KDA', 'value': 1.57}, 'missing value 5': {'row': 16, 'column': 'KDA', 'value': 1.57}, 'missing value 6': {'row': 18, 'column': 'KDA', 'value': 1.57}, 'missing value 7': {'row': 19, 'column': 'KDA', 'value': 1.57}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_2_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_2.csv ######################
    llm_imputation  raw_data_value
 0            2.25             2.3
-1            4.27             4.3
-2            3.35             3.3
-3            2.43             2.4
-4           10.50            10.5
-5            1.83             1.8
-6            3.00             3.0
-Result of KDA LPLChampion_dirty_2.csv, acc_num: 7, total: 7, accuracy: 1.0
-Imputation Correct in round KDA LPLChampion_dirty_2.csv: 12
+1            1.11             4.3
+2            1.27             3.3
+3            1.57             2.4
+4            1.57            10.5
+5            1.57             1.8
+6            1.57             3.0
+Result of KDA LPLChampion_dirty_2.csv, acc_num: 1, total: 7, accuracy: 0.14285714285714285
+Imputation Correct in round KDA LPLChampion_dirty_2.csv: 1
 Total in round KDA LPLChampion_dirty_2.csv: 12
-Accuracy in round KDA LPLChampion_dirty_2.csv: 1.0
+Accuracy in round KDA LPLChampion_dirty_2.csv: 0.08333333333333333
 ###################### Now runing LPLChampion_dirty_3.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv
+Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_3.csv
 csv file id: 3
 
         
@@ -323,65 +273,40 @@ Give only the json file for your reply. Do not generate any other information! G
 }
 ### json
         
-###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv ######################
+###################### Now generating cot Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_3.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+  "missing value 1": {"row": 2, "column": "KDA", "value": 3.5},
+  "missing value 2": {"row": 8, "column": "KDA", "value": 3.5},
+  "missing value 3": {"row": 9, "column": "KDA", "value": 3.5},
+  "missing value 4": {"row": 19, "column": "KDA", "value": 3.5}
+}
+```
 ###################### Here is the cot answer ######################
-Let's think step by step. The missing values are in the 'KDA' column. The KDA is a ratio that is calculated by adding the number of kills and assists and dividing by the number of deaths. If a player has no deaths, the KDA is considered perfect and is displayed as 'Infinity'. 
-
-However, in this case, we can see that none of the players with missing KDA values have 0 deaths, so we can calculate the KDA by using the formula (K+A)/D. 
-
-Here are the calculated values for each missing value:
-
-- For row 2, KDA = (210+293)/174 = 2.896551724137931
-- For row 8, KDA = (1+5)/1 = 6.0
-- For row 9, KDA = (13+13)/7 = 3.7142857142857144
-- For row 19, KDA = (308+854)/396 = 2.929292929292929
-
-So, the JSON file would look like this:
-
-### json
+```json
 {
-"missing value 1": {"row": 2, "column": "KDA", "value": 2.896551724137931},
-"missing value 2": {"row": 8, "column": "KDA", "value": 6.0},
-"missing value 3": {"row": 9, "column": "KDA", "value": 3.7142857142857144},
-"missing value 4": {"row": 19, "column": "KDA", "value": 2.929292929292929}
+  "missing value 1": {"row": 2, "column": "KDA", "value": 3.5},
+  "missing value 2": {"row": 8, "column": "KDA", "value": 3.5},
+  "missing value 3": {"row": 9, "column": "KDA", "value": 3.5},
+  "missing value 4": {"row": 19, "column": "KDA", "value": 3.5}
 }
-### json
-Let's think step by step. The missing values are in the 'KDA' column. The KDA is a ratio that is calculated by adding the number of kills and assists and dividing by the number of deaths. If a player has no deaths, the KDA is considered perfect and is displayed as 'Infinity'. 
-
-However, in this case, we can see that none of the players with missing KDA values have 0 deaths, so we can calculate the KDA by using the formula (K+A)/D. 
-
-Here are the calculated values for each missing value:
-
-- For row 2, KDA = (210+293)/174 = 2.896551724137931
-- For row 8, KDA = (1+5)/1 = 6.0
-- For row 9, KDA = (13+13)/7 = 3.7142857142857144
-- For row 19, KDA = (308+854)/396 = 2.929292929292929
-
-So, the JSON file would look like this:
-
-### json
-{
-"missing value 1": {"row": 2, "column": "KDA", "value": 2.896551724137931},
-"missing value 2": {"row": 8, "column": "KDA", "value": 6.0},
-"missing value 3": {"row": 9, "column": "KDA", "value": 3.7142857142857144},
-"missing value 4": {"row": 19, "column": "KDA", "value": 2.929292929292929}
-}
-### json
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 2, 'column': 'KDA', 'value': 2.896551724137931}, 'missing value 2': {'row': 8, 'column': 'KDA', 'value': 6.0}, 'missing value 3': {'row': 9, 'column': 'KDA', 'value': 3.7142857142857144}, 'missing value 4': {'row': 19, 'column': 'KDA', 'value': 2.929292929292929}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_3_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_3.csv ######################
+{'missing value 1': {'row': 2, 'column': 'KDA', 'value': 3.5}, 'missing value 2': {'row': 8, 'column': 'KDA', 'value': 3.5}, 'missing value 3': {'row': 9, 'column': 'KDA', 'value': 3.5}, 'missing value 4': {'row': 19, 'column': 'KDA', 'value': 3.5}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_3_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_3.csv ######################
    llm_imputation  raw_data_value
-0           2.897             2.9
-1           6.000             6.0
-2           3.714             3.7
-3           2.929             2.9
-Result of KDA LPLChampion_dirty_3.csv, acc_num: 4, total: 4, accuracy: 1.0
-Imputation Correct in round KDA LPLChampion_dirty_3.csv: 16
+0             3.5             2.9
+1             3.5             6.0
+2             3.5             3.7
+3             3.5             2.9
+Result of KDA LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round KDA LPLChampion_dirty_3.csv: 1
 Total in round KDA LPLChampion_dirty_3.csv: 16
-Accuracy in round KDA LPLChampion_dirty_3.csv: 1.0
+Accuracy in round KDA LPLChampion_dirty_3.csv: 0.0625
 ###################### Now runing LPLChampion_dirty_4.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_4.csv
+Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_4.csv
 csv file id: 4
 
         
@@ -433,57 +358,40 @@ Give only the json file for your reply. Do not generate any other information! G
 }
 ### json
         
-###################### Now generating cot /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_4.csv ######################
+###################### Now generating cot Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_4.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+  "missing value 1": {"row": 2, "column": "KDA", "value": 2.5},
+  "missing value 2": {"row": 6, "column": "KDA", "value": 2.5},
+  "missing value 3": {"row": 12, "column": "KDA", "value": 2.5},
+  "missing value 4": {"row": 13, "column": "KDA", "value": 2.5}
+}
+```
 ###################### Here is the cot answer ######################
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths is zero, the KDA is usually considered as infinity. However, in this case, none of the rows with missing KDA values have zero Deaths, so we can calculate the KDA using the given formula.
-
-For row 2, the KDA would be (3 + 8) / 2 = 5.5.
-For row 6, the KDA would be (20 + 62) / 50 = 1.64.
-For row 12, the KDA would be (31 + 73) / 23 = 4.52.
-For row 13, the KDA would be (5 + 7) / 10 = 1.2.
-
-So, the JSON file would be:
-
-### json
+```json
 {
-"missing value 1": {"row": 2, "column": "KDA", "value": 5.5},
-"missing value 2": {"row": 6, "column": "KDA", "value": 1.64},
-"missing value 3": {"row": 12, "column": "KDA", "value": 4.52},
-"missing value 4": {"row": 13, "column": "KDA", "value": 1.2}
+  "missing value 1": {"row": 2, "column": "KDA", "value": 2.5},
+  "missing value 2": {"row": 6, "column": "KDA", "value": 2.5},
+  "missing value 3": {"row": 12, "column": "KDA", "value": 2.5},
+  "missing value 4": {"row": 13, "column": "KDA", "value": 2.5}
 }
-### json
-Let's think step by step. The missing values are in the 'KDA' column. The KDA (Kill/Death/Assist) ratio is a common metric in games like League of Legends, and it's calculated as (Kills + Assists) / Deaths. If Deaths is zero, the KDA is usually considered as infinity. However, in this case, none of the rows with missing KDA values have zero Deaths, so we can calculate the KDA using the given formula.
-
-For row 2, the KDA would be (3 + 8) / 2 = 5.5.
-For row 6, the KDA would be (20 + 62) / 50 = 1.64.
-For row 12, the KDA would be (31 + 73) / 23 = 4.52.
-For row 13, the KDA would be (5 + 7) / 10 = 1.2.
-
-So, the JSON file would be:
-
-### json
-{
-"missing value 1": {"row": 2, "column": "KDA", "value": 5.5},
-"missing value 2": {"row": 6, "column": "KDA", "value": 1.64},
-"missing value 3": {"row": 12, "column": "KDA", "value": 4.52},
-"missing value 4": {"row": 13, "column": "KDA", "value": 1.2}
-}
-### json
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 2, 'column': 'KDA', 'value': 5.5}, 'missing value 2': {'row': 6, 'column': 'KDA', 'value': 1.64}, 'missing value 3': {'row': 12, 'column': 'KDA', 'value': 4.52}, 'missing value 4': {'row': 13, 'column': 'KDA', 'value': 1.2}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_4_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA/dirty_data/LPLChampion_dirty_4.csv ######################
+{'missing value 1': {'row': 2, 'column': 'KDA', 'value': 2.5}, 'missing value 2': {'row': 6, 'column': 'KDA', 'value': 2.5}, 'missing value 3': {'row': 12, 'column': 'KDA', 'value': 2.5}, 'missing value 4': {'row': 13, 'column': 'KDA', 'value': 2.5}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_KDA/data/cot_data/LPLChampion_dirty_4_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/KDA/dirty_data\LPLChampion_dirty_4.csv ######################
    llm_imputation  raw_data_value
-0            5.50             5.5
-1            1.64             1.6
-2            4.52             4.5
-3            1.20             1.2
-Result of KDA LPLChampion_dirty_4.csv, acc_num: 4, total: 4, accuracy: 1.0
-Imputation Correct in round KDA LPLChampion_dirty_4.csv: 20
+0             2.5             5.5
+1             2.5             1.6
+2             2.5             4.5
+3             2.5             1.2
+Result of KDA LPLChampion_dirty_4.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round KDA LPLChampion_dirty_4.csv: 1
 Total in round KDA LPLChampion_dirty_4.csv: 20
-Accuracy in round KDA LPLChampion_dirty_4.csv: 1.0
-All Imputation Correct in KDA: 20
+Accuracy in round KDA LPLChampion_dirty_4.csv: 0.05
+All Imputation Correct in KDA: 1
 All Total in KDA: 20
-All Accuracy in KDA : 1.0
+All Accuracy in KDA : 0.05
 Error ids: []
-Program ran in 126.69772577285767 seconds.
+Program ran in 10.386995553970337 seconds.

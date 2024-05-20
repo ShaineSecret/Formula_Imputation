@@ -1,0 +1,879 @@
+['Bmi', 'Height', 'Weight']
+******************************************* Now runing Bmi *******************************************
+result_save_path
+Formula_Imputation/result/result_Bmi
+###################### Now runing bmi_dirty_1.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0          27.104          27.123
+Result of Bmi bmi_dirty_1.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_1.csv: 0
+Total in round Bmi bmi_dirty_1.csv: 1
+Accuracy in round Bmi bmi_dirty_1.csv: 0.0
+###################### Now runing bmi_dirty_2.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0          31.377          35.918
+Result of Bmi bmi_dirty_2.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_2.csv: 0
+Total in round Bmi bmi_dirty_2.csv: 2
+Accuracy in round Bmi bmi_dirty_2.csv: 0.0
+###################### Now runing bmi_dirty_3.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           29.86          25.197
+1           29.86          32.112
+2           29.86          16.481
+3           29.86          26.812
+Result of Bmi bmi_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_3.csv: 0
+Total in round Bmi bmi_dirty_3.csv: 6
+Accuracy in round Bmi bmi_dirty_3.csv: 0.0
+###################### Now runing bmi_dirty_4.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0          29.679          26.808
+1          23.155          16.306
+Result of Bmi bmi_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_4.csv: 0
+Total in round Bmi bmi_dirty_4.csv: 8
+Accuracy in round Bmi bmi_dirty_4.csv: 0.0
+###################### Now runing bmi_dirty_5.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0          29.383          39.076
+1          27.242          26.489
+2          27.242          25.074
+Result of Bmi bmi_dirty_5.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_5.csv: 0
+Total in round Bmi bmi_dirty_5.csv: 11
+Accuracy in round Bmi bmi_dirty_5.csv: 0.0
+###################### Now runing bmi_dirty_6.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0          24.798          16.222
+1          32.188          31.575
+2          24.798          29.297
+Result of Bmi bmi_dirty_6.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_6.csv: 0
+Total in round Bmi bmi_dirty_6.csv: 14
+Accuracy in round Bmi bmi_dirty_6.csv: 0.0
+###################### Now runing bmi_dirty_7.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0          29.125          27.399
+Result of Bmi bmi_dirty_7.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_7.csv: 0
+Total in round Bmi bmi_dirty_7.csv: 15
+Accuracy in round Bmi bmi_dirty_7.csv: 0.0
+###################### Now runing bmi_dirty_8.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0          24.999          27.658
+Result of Bmi bmi_dirty_8.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_8.csv: 0
+Total in round Bmi bmi_dirty_8.csv: 16
+Accuracy in round Bmi bmi_dirty_8.csv: 0.0
+###################### Now runing bmi_dirty_9.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0          26.323          20.234
+1          26.323          25.728
+2          26.323          24.852
+Result of Bmi bmi_dirty_9.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_9.csv: 0
+Total in round Bmi bmi_dirty_9.csv: 19
+Accuracy in round Bmi bmi_dirty_9.csv: 0.0
+###################### Now runing bmi_dirty_10.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0          28.461          49.603
+1          23.577          26.467
+2          23.577          15.806
+Result of Bmi bmi_dirty_10.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_10.csv: 0
+Total in round Bmi bmi_dirty_10.csv: 22
+Accuracy in round Bmi bmi_dirty_10.csv: 0.0
+###################### Now runing bmi_dirty_11.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0          22.208          15.891
+Result of Bmi bmi_dirty_11.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_11.csv: 0
+Total in round Bmi bmi_dirty_11.csv: 23
+Accuracy in round Bmi bmi_dirty_11.csv: 0.0
+###################### Now runing bmi_dirty_12.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0          26.096           24.98
+Result of Bmi bmi_dirty_12.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_12.csv: 0
+Total in round Bmi bmi_dirty_12.csv: 24
+Accuracy in round Bmi bmi_dirty_12.csv: 0.0
+###################### Now runing bmi_dirty_13.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0           24.42          25.958
+1           24.42          26.568
+2           24.42          26.998
+Result of Bmi bmi_dirty_13.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_13.csv: 0
+Total in round Bmi bmi_dirty_13.csv: 27
+Accuracy in round Bmi bmi_dirty_13.csv: 0.0
+###################### Now runing bmi_dirty_14.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0            28.3          36.332
+Result of Bmi bmi_dirty_14.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_14.csv: 0
+Total in round Bmi bmi_dirty_14.csv: 28
+Accuracy in round Bmi bmi_dirty_14.csv: 0.0
+###################### Now runing bmi_dirty_15.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0          26.209           24.59
+Result of Bmi bmi_dirty_15.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_15.csv: 0
+Total in round Bmi bmi_dirty_15.csv: 29
+Accuracy in round Bmi bmi_dirty_15.csv: 0.0
+###################### Now runing bmi_dirty_16.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0          25.635          28.185
+1          25.635          37.527
+2          25.635          25.565
+Result of Bmi bmi_dirty_16.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_16.csv: 0
+Total in round Bmi bmi_dirty_16.csv: 32
+Accuracy in round Bmi bmi_dirty_16.csv: 0.0
+###################### Now runing bmi_dirty_17.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_17.csv
+csv file id: 17
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_17_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_17.csv ######################
+   llm_imputation  raw_data_value
+0          25.636          36.577
+Result of Bmi bmi_dirty_17.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_17.csv: 0
+Total in round Bmi bmi_dirty_17.csv: 33
+Accuracy in round Bmi bmi_dirty_17.csv: 0.0
+###################### Now runing bmi_dirty_18.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_18.csv
+csv file id: 18
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_18_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_18.csv ######################
+   llm_imputation  raw_data_value
+0          25.639          29.412
+Result of Bmi bmi_dirty_18.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_18.csv: 0
+Total in round Bmi bmi_dirty_18.csv: 34
+Accuracy in round Bmi bmi_dirty_18.csv: 0.0
+###################### Now runing bmi_dirty_19.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_19.csv
+csv file id: 19
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_19_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_19.csv ######################
+   llm_imputation  raw_data_value
+0          22.194          15.664
+Result of Bmi bmi_dirty_19.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_19.csv: 0
+Total in round Bmi bmi_dirty_19.csv: 35
+Accuracy in round Bmi bmi_dirty_19.csv: 0.0
+###################### Now runing bmi_dirty_20.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_20.csv
+csv file id: 20
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_20_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_20.csv ######################
+   llm_imputation  raw_data_value
+0          22.689          24.326
+1          23.739          26.475
+Result of Bmi bmi_dirty_20.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_20.csv: 0
+Total in round Bmi bmi_dirty_20.csv: 37
+Accuracy in round Bmi bmi_dirty_20.csv: 0.0
+###################### Now runing bmi_dirty_21.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_21.csv
+csv file id: 21
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_21_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_21.csv ######################
+   llm_imputation  raw_data_value
+0           24.38          26.472
+1           23.68          22.408
+Result of Bmi bmi_dirty_21.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_21.csv: 0
+Total in round Bmi bmi_dirty_21.csv: 39
+Accuracy in round Bmi bmi_dirty_21.csv: 0.0
+###################### Now runing bmi_dirty_22.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_22.csv
+csv file id: 22
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_22_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_22.csv ######################
+   llm_imputation  raw_data_value
+0          22.846          15.699
+Result of Bmi bmi_dirty_22.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_22.csv: 0
+Total in round Bmi bmi_dirty_22.csv: 40
+Accuracy in round Bmi bmi_dirty_22.csv: 0.0
+###################### Now runing bmi_dirty_23.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_23.csv
+csv file id: 23
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_23_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_23.csv ######################
+   llm_imputation  raw_data_value
+0          22.795          22.406
+Result of Bmi bmi_dirty_23.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_23.csv: 0
+Total in round Bmi bmi_dirty_23.csv: 41
+Accuracy in round Bmi bmi_dirty_23.csv: 0.0
+###################### Now runing bmi_dirty_24.csv ######################
+Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_24.csv
+csv file id: 24
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Bmi/data/stats_data\bmi_dirty_24_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Bmi/dirty_data\bmi_dirty_24.csv ######################
+   llm_imputation  raw_data_value
+0          23.165          25.923
+1          23.165          25.423
+2          22.314          16.649
+Result of Bmi bmi_dirty_24.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Bmi bmi_dirty_24.csv: 0
+Total in round Bmi bmi_dirty_24.csv: 44
+Accuracy in round Bmi bmi_dirty_24.csv: 0.0
+All Imputation Correct in Bmi: 0
+All Total in Bmi: 44
+All Accuracy in Bmi : 0.0
+******************************************* Now runing Height *******************************************
+result_save_path
+Formula_Imputation/result/result_Height
+###################### Now runing bmi_dirty_1.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           1.736            1.73
+1           1.808            1.80
+2           1.736            1.70
+Result of Height bmi_dirty_1.csv, acc_num: 2, total: 3, accuracy: 0.6666666666666666
+Imputation Correct in round Height bmi_dirty_1.csv: 2
+Total in round Height bmi_dirty_1.csv: 3
+Accuracy in round Height bmi_dirty_1.csv: 0.6666666666666666
+###################### Now runing bmi_dirty_2.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           1.783            1.87
+Result of Height bmi_dirty_2.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_2.csv: 2
+Total in round Height bmi_dirty_2.csv: 4
+Accuracy in round Height bmi_dirty_2.csv: 0.5
+###################### Now runing bmi_dirty_3.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0             1.7            1.78
+1             1.7            1.65
+2             1.7            1.84
+3             1.7            1.70
+Result of Height bmi_dirty_3.csv, acc_num: 1, total: 4, accuracy: 0.25
+Imputation Correct in round Height bmi_dirty_3.csv: 3
+Total in round Height bmi_dirty_3.csv: 8
+Accuracy in round Height bmi_dirty_3.csv: 0.375
+###################### Now runing bmi_dirty_4.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           1.808           1.750
+1           1.808           1.760
+2           1.783           1.769
+Result of Height bmi_dirty_4.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_4.csv: 3
+Total in round Height bmi_dirty_4.csv: 11
+Accuracy in round Height bmi_dirty_4.csv: 0.2727272727272727
+###################### Now runing bmi_dirty_5.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           1.734            2.02
+1           1.754            1.78
+Result of Height bmi_dirty_5.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_5.csv: 3
+Total in round Height bmi_dirty_5.csv: 13
+Accuracy in round Height bmi_dirty_5.csv: 0.23076923076923078
+###################### Now runing bmi_dirty_6.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0           1.778            1.77
+Result of Height bmi_dirty_6.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round Height bmi_dirty_6.csv: 4
+Total in round Height bmi_dirty_6.csv: 14
+Accuracy in round Height bmi_dirty_6.csv: 0.2857142857142857
+###################### Now runing bmi_dirty_7.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0           1.692            1.76
+1           1.774            1.77
+2           1.692            1.80
+Result of Height bmi_dirty_7.csv, acc_num: 1, total: 3, accuracy: 0.3333333333333333
+Imputation Correct in round Height bmi_dirty_7.csv: 5
+Total in round Height bmi_dirty_7.csv: 17
+Accuracy in round Height bmi_dirty_7.csv: 0.29411764705882354
+###################### Now runing bmi_dirty_8.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0           1.756           1.749
+Result of Height bmi_dirty_8.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round Height bmi_dirty_8.csv: 6
+Total in round Height bmi_dirty_8.csv: 18
+Accuracy in round Height bmi_dirty_8.csv: 0.3333333333333333
+###################### Now runing bmi_dirty_9.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0           1.743            1.97
+Result of Height bmi_dirty_9.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_9.csv: 6
+Total in round Height bmi_dirty_9.csv: 19
+Accuracy in round Height bmi_dirty_9.csv: 0.3157894736842105
+###################### Now runing bmi_dirty_10.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0           1.746           1.710
+1           1.746           1.739
+Result of Height bmi_dirty_10.csv, acc_num: 1, total: 2, accuracy: 0.5
+Imputation Correct in round Height bmi_dirty_10.csv: 7
+Total in round Height bmi_dirty_10.csv: 21
+Accuracy in round Height bmi_dirty_10.csv: 0.3333333333333333
+###################### Now runing bmi_dirty_11.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0           1.752             1.7
+1           1.726             1.6
+Result of Height bmi_dirty_11.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_11.csv: 7
+Total in round Height bmi_dirty_11.csv: 23
+Accuracy in round Height bmi_dirty_11.csv: 0.30434782608695654
+###################### Now runing bmi_dirty_12.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0           1.771            1.71
+1           1.766            1.77
+Result of Height bmi_dirty_12.csv, acc_num: 1, total: 2, accuracy: 0.5
+Imputation Correct in round Height bmi_dirty_12.csv: 8
+Total in round Height bmi_dirty_12.csv: 25
+Accuracy in round Height bmi_dirty_12.csv: 0.32
+###################### Now runing bmi_dirty_13.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0           1.768            1.76
+Result of Height bmi_dirty_13.csv, acc_num: 1, total: 1, accuracy: 1.0
+Imputation Correct in round Height bmi_dirty_13.csv: 9
+Total in round Height bmi_dirty_13.csv: 26
+Accuracy in round Height bmi_dirty_13.csv: 0.34615384615384615
+###################### Now runing bmi_dirty_14.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0           1.752            1.66
+1           1.756            1.83
+2           1.752            1.75
+Result of Height bmi_dirty_14.csv, acc_num: 1, total: 3, accuracy: 0.3333333333333333
+Imputation Correct in round Height bmi_dirty_14.csv: 10
+Total in round Height bmi_dirty_14.csv: 29
+Accuracy in round Height bmi_dirty_14.csv: 0.3448275862068966
+###################### Now runing bmi_dirty_15.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0           1.746            1.75
+1           1.746            1.74
+Result of Height bmi_dirty_15.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round Height bmi_dirty_15.csv: 12
+Total in round Height bmi_dirty_15.csv: 31
+Accuracy in round Height bmi_dirty_15.csv: 0.3870967741935484
+###################### Now runing bmi_dirty_16.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0           1.754             1.7
+Result of Height bmi_dirty_16.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_16.csv: 12
+Total in round Height bmi_dirty_16.csv: 32
+Accuracy in round Height bmi_dirty_16.csv: 0.375
+###################### Now runing bmi_dirty_17.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_17.csv
+csv file id: 17
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_17_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_17.csv ######################
+   llm_imputation  raw_data_value
+0           1.722            1.66
+1           1.748            1.69
+Result of Height bmi_dirty_17.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_17.csv: 12
+Total in round Height bmi_dirty_17.csv: 34
+Accuracy in round Height bmi_dirty_17.csv: 0.35294117647058826
+###################### Now runing bmi_dirty_18.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_18.csv
+csv file id: 18
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_18_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_18.csv ######################
+   llm_imputation  raw_data_value
+0           1.716            1.80
+1           1.716            1.79
+Result of Height bmi_dirty_18.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_18.csv: 12
+Total in round Height bmi_dirty_18.csv: 36
+Accuracy in round Height bmi_dirty_18.csv: 0.3333333333333333
+###################### Now runing bmi_dirty_19.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_19.csv
+csv file id: 19
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_19_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_19.csv ######################
+   llm_imputation  raw_data_value
+0           1.738            1.68
+Result of Height bmi_dirty_19.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_19.csv: 12
+Total in round Height bmi_dirty_19.csv: 37
+Accuracy in round Height bmi_dirty_19.csv: 0.32432432432432434
+###################### Now runing bmi_dirty_20.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_20.csv
+csv file id: 20
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_20_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_20.csv ######################
+   llm_imputation  raw_data_value
+0           1.719           1.720
+1           1.719           1.721
+2           1.719           1.750
+3           1.691           1.700
+Result of Height bmi_dirty_20.csv, acc_num: 3, total: 4, accuracy: 0.75
+Imputation Correct in round Height bmi_dirty_20.csv: 15
+Total in round Height bmi_dirty_20.csv: 41
+Accuracy in round Height bmi_dirty_20.csv: 0.36585365853658536
+###################### Now runing bmi_dirty_21.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_21.csv
+csv file id: 21
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_21_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_21.csv ######################
+   llm_imputation  raw_data_value
+0           1.726           1.741
+1           1.726           1.742
+2           1.726           1.718
+3           1.738           1.650
+Result of Height bmi_dirty_21.csv, acc_num: 1, total: 4, accuracy: 0.25
+Imputation Correct in round Height bmi_dirty_21.csv: 16
+Total in round Height bmi_dirty_21.csv: 45
+Accuracy in round Height bmi_dirty_21.csv: 0.35555555555555557
+###################### Now runing bmi_dirty_22.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_22.csv
+csv file id: 22
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_22_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_22.csv ######################
+   llm_imputation  raw_data_value
+0           1.701           1.730
+1           1.701           1.690
+2           1.701           1.697
+Result of Height bmi_dirty_22.csv, acc_num: 1, total: 3, accuracy: 0.3333333333333333
+Imputation Correct in round Height bmi_dirty_22.csv: 17
+Total in round Height bmi_dirty_22.csv: 48
+Accuracy in round Height bmi_dirty_22.csv: 0.3541666666666667
+###################### Now runing bmi_dirty_23.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_23.csv
+csv file id: 23
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_23_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_23.csv ######################
+   llm_imputation  raw_data_value
+0           1.508            1.49
+Result of Height bmi_dirty_23.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_23.csv: 17
+Total in round Height bmi_dirty_23.csv: 49
+Accuracy in round Height bmi_dirty_23.csv: 0.3469387755102041
+###################### Now runing bmi_dirty_24.csv ######################
+Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_24.csv
+csv file id: 24
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Height/data/stats_data\bmi_dirty_24_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Height/dirty_data\bmi_dirty_24.csv ######################
+   llm_imputation  raw_data_value
+0           1.723           1.740
+1           1.723           1.739
+Result of Height bmi_dirty_24.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Height bmi_dirty_24.csv: 17
+Total in round Height bmi_dirty_24.csv: 51
+Accuracy in round Height bmi_dirty_24.csv: 0.3333333333333333
+All Imputation Correct in Height: 17
+All Total in Height: 51
+All Accuracy in Height : 0.3333333333333333
+******************************************* Now runing Weight *******************************************
+result_save_path
+Formula_Imputation/result/result_Weight
+###################### Now runing bmi_dirty_1.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           34.48            41.5
+1           34.48            41.2
+Result of Weight bmi_dirty_1.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_1.csv: 0
+Total in round Weight bmi_dirty_1.csv: 2
+Accuracy in round Weight bmi_dirty_1.csv: 0.0
+###################### Now runing bmi_dirty_2.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0          69.224            67.3
+1          69.224            71.1
+Result of Weight bmi_dirty_2.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_2.csv: 0
+Total in round Weight bmi_dirty_2.csv: 4
+Accuracy in round Weight bmi_dirty_2.csv: 0.0
+###################### Now runing bmi_dirty_3.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0            63.0            63.8
+Result of Weight bmi_dirty_3.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_3.csv: 0
+Total in round Weight bmi_dirty_3.csv: 5
+Accuracy in round Weight bmi_dirty_3.csv: 0.0
+###################### Now runing bmi_dirty_4.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           34.58            32.9
+1           34.58            30.3
+2           48.26            72.9
+3           48.26            95.0
+Result of Weight bmi_dirty_4.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_4.csv: 0
+Total in round Weight bmi_dirty_4.csv: 9
+Accuracy in round Weight bmi_dirty_4.csv: 0.0
+###################### Now runing bmi_dirty_5.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           60.02            59.0
+Result of Weight bmi_dirty_5.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_5.csv: 0
+Total in round Weight bmi_dirty_5.csv: 10
+Accuracy in round Weight bmi_dirty_5.csv: 0.0
+###################### Now runing bmi_dirty_6.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0           34.66            31.2
+Result of Weight bmi_dirty_6.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_6.csv: 0
+Total in round Weight bmi_dirty_6.csv: 11
+Accuracy in round Weight bmi_dirty_6.csv: 0.0
+###################### Now runing bmi_dirty_7.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0           57.86           130.0
+1           57.12            56.0
+Result of Weight bmi_dirty_7.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_7.csv: 0
+Total in round Weight bmi_dirty_7.csv: 13
+Accuracy in round Weight bmi_dirty_7.csv: 0.0
+###################### Now runing bmi_dirty_8.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0           44.58            85.0
+1           44.58           100.0
+2           44.58           120.0
+Result of Weight bmi_dirty_8.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_8.csv: 0
+Total in round Weight bmi_dirty_8.csv: 16
+Accuracy in round Weight bmi_dirty_8.csv: 0.0
+###################### Now runing bmi_dirty_9.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0            54.4            52.0
+Result of Weight bmi_dirty_9.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_9.csv: 0
+Total in round Weight bmi_dirty_9.csv: 17
+Accuracy in round Weight bmi_dirty_9.csv: 0.0
+###################### Now runing bmi_dirty_10.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0          161.92           175.0
+Result of Weight bmi_dirty_10.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_10.csv: 0
+Total in round Weight bmi_dirty_10.csv: 18
+Accuracy in round Weight bmi_dirty_10.csv: 0.0
+###################### Now runing bmi_dirty_11.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0          149.74           154.0
+1          137.10           152.3
+Result of Weight bmi_dirty_11.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_11.csv: 0
+Total in round Weight bmi_dirty_11.csv: 20
+Accuracy in round Weight bmi_dirty_11.csv: 0.0
+###################### Now runing bmi_dirty_12.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0          102.98           127.8
+Result of Weight bmi_dirty_12.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_12.csv: 0
+Total in round Weight bmi_dirty_12.csv: 21
+Accuracy in round Weight bmi_dirty_12.csv: 0.0
+###################### Now runing bmi_dirty_13.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0            72.8            69.5
+Result of Weight bmi_dirty_13.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_13.csv: 0
+Total in round Weight bmi_dirty_13.csv: 22
+Accuracy in round Weight bmi_dirty_13.csv: 0.0
+###################### Now runing bmi_dirty_14.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0           70.98            73.5
+1           68.84            69.2
+Result of Weight bmi_dirty_14.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_14.csv: 0
+Total in round Weight bmi_dirty_14.csv: 24
+Accuracy in round Weight bmi_dirty_14.csv: 0.0
+###################### Now runing bmi_dirty_15.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0           67.48            73.2
+1           67.48            66.2
+2           67.30            55.0
+3           67.48            73.2
+Result of Weight bmi_dirty_15.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_15.csv: 0
+Total in round Weight bmi_dirty_15.csv: 28
+Accuracy in round Weight bmi_dirty_15.csv: 0.0
+###################### Now runing bmi_dirty_16.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0           66.46            65.7
+1           66.74            66.9
+Result of Weight bmi_dirty_16.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_16.csv: 0
+Total in round Weight bmi_dirty_16.csv: 30
+Accuracy in round Weight bmi_dirty_16.csv: 0.0
+###################### Now runing bmi_dirty_17.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_17.csv
+csv file id: 17
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_17_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_17.csv ######################
+   llm_imputation  raw_data_value
+0           69.02            63.5
+Result of Weight bmi_dirty_17.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_17.csv: 0
+Total in round Weight bmi_dirty_17.csv: 31
+Accuracy in round Weight bmi_dirty_17.csv: 0.0
+###################### Now runing bmi_dirty_18.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_18.csv
+csv file id: 18
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_18_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_18.csv ######################
+   llm_imputation  raw_data_value
+0           54.14            51.2
+Result of Weight bmi_dirty_18.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_18.csv: 0
+Total in round Weight bmi_dirty_18.csv: 32
+Accuracy in round Weight bmi_dirty_18.csv: 0.0
+###################### Now runing bmi_dirty_19.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_19.csv
+csv file id: 19
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_19_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_19.csv ######################
+   llm_imputation  raw_data_value
+0           60.74            59.0
+1           60.74            59.9
+2           60.74            63.6
+3           58.52            55.0
+Result of Weight bmi_dirty_19.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_19.csv: 0
+Total in round Weight bmi_dirty_19.csv: 36
+Accuracy in round Weight bmi_dirty_19.csv: 0.0
+###################### Now runing bmi_dirty_20.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_20.csv
+csv file id: 20
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_20_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_20.csv ######################
+   llm_imputation  raw_data_value
+0           59.20            56.2
+1           60.94            63.4
+Result of Weight bmi_dirty_20.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_20.csv: 0
+Total in round Weight bmi_dirty_20.csv: 38
+Accuracy in round Weight bmi_dirty_20.csv: 0.0
+###################### Now runing bmi_dirty_21.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_21.csv
+csv file id: 21
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_21_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_21.csv ######################
+   llm_imputation  raw_data_value
+0            65.3            68.0
+Result of Weight bmi_dirty_21.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_21.csv: 0
+Total in round Weight bmi_dirty_21.csv: 39
+Accuracy in round Weight bmi_dirty_21.csv: 0.0
+###################### Now runing bmi_dirty_22.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_22.csv
+csv file id: 22
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_22_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_22.csv ######################
+   llm_imputation  raw_data_value
+0           82.74            70.5
+1           82.74            80.8
+Result of Weight bmi_dirty_22.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_22.csv: 0
+Total in round Weight bmi_dirty_22.csv: 41
+Accuracy in round Weight bmi_dirty_22.csv: 0.0
+###################### Now runing bmi_dirty_23.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_23.csv
+csv file id: 23
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_23_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_23.csv ######################
+   llm_imputation  raw_data_value
+0           84.16            78.1
+Result of Weight bmi_dirty_23.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_23.csv: 0
+Total in round Weight bmi_dirty_23.csv: 42
+Accuracy in round Weight bmi_dirty_23.csv: 0.0
+###################### Now runing bmi_dirty_24.csv ######################
+Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_24.csv
+csv file id: 24
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Weight/data/stats_data\bmi_dirty_24_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/bmi/Weight/dirty_data\bmi_dirty_24.csv ######################
+   llm_imputation  raw_data_value
+0          101.28           109.9
+Result of Weight bmi_dirty_24.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Weight bmi_dirty_24.csv: 0
+Total in round Weight bmi_dirty_24.csv: 43
+Accuracy in round Weight bmi_dirty_24.csv: 0.0
+All Imputation Correct in Weight: 0
+All Total in Weight: 43
+All Accuracy in Weight : 0.0
+Error ids: []
+Program ran in 1.8965129852294922 seconds.

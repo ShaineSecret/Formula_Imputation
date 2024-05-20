@@ -55,7 +55,10 @@ You must turn this data as DadaFrame in your python code. Here is the data:
     print("######################### Here is the gpt code query #################################")
     print(impute_query)
     rewrited_code = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
-    impute_code_string = rewrited_code["choices"][0]["message"]["content"]
+    if input_config["model"] != "gpt4-openai":
+        impute_code_string = rewrited_code["choices"][0]["message"]["content"]
+    else:
+        impute_code_string = rewrited_code
     print("######################### Here is the rewrited code #################################")
     print(impute_code_string)
     impute_code_string = impute_code_string.strip('"')

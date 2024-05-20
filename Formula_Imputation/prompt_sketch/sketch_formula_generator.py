@@ -132,7 +132,8 @@ Here is the data:
         sketch_answer, sketch_answer_file_path = self.answer()
         # 打印草图答案
         print(f"###################### Here is the sketch answer ######################")
-        sketch_answer = sketch_answer["choices"][0]["message"]["content"]
+        if self.model != "gpt4-openai":
+            sketch_answer = sketch_answer["choices"][0]["message"]["content"]
         print(sketch_answer)
         
         return sketch_answer, sketch_answer_file_path
@@ -141,11 +142,11 @@ Here is the data:
 
 if __name__ == "__main__":
     llm = SketchGeneratorFormula(
-        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
+        # sketch_formula_json_path="FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+        dirty_data_path="Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+        API_file_path="Formula_Imputation/examples/API/api_ust_gpt.txt",
         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
+        result_save_path="Formula_Imputation/examples/result",
         model="gpt4"
     )
     llm.run()

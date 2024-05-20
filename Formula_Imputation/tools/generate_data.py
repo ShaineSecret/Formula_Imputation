@@ -165,9 +165,9 @@ class DataGenerator:
         return result_str
     
 if __name__ == "__main__":
-    # sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula_Imputation/main_console.txt', sys.stdout)
-    data_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/LPLChampion.csv"
-    save_path = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/KDA"
+    # sys.stdout = Logger('main_console.txt', sys.stdout)
+    data_path = "Formula_Imputation/dataset/LPLChampion/LPLChampion.csv"
+    save_path = "Formula_Imputation/dataset/LPLChampion/KDA"
     # bajaj
     # reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "CCI5", "MOM10", "ROC5", "RSI8"]
     # reserve_col = ["date", "close", "high", "low", "open", "volume", "sma5", "ema5", "CCI5", "MOM10", "ROC5"]

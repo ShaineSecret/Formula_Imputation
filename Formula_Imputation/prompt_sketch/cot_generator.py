@@ -125,7 +125,8 @@ Give only the json file for your reply. Do not generate any other information! G
         cot_answer, cot_answer_file_path = self.answer()
         # 打印cot答案
         print(f"###################### Here is the cot answer ######################")
-        cot_answer = cot_answer["choices"][0]["message"]["content"]
+        if self.model != "gpt4-openai":
+            cot_answer = cot_answer["choices"][0]["message"]["content"]
         print(cot_answer)
         
         return cot_answer, cot_answer_file_path
@@ -133,11 +134,11 @@ Give only the json file for your reply. Do not generate any other information! G
 
 if __name__ == "__main__":
     llm = CotGeneratorFormula(
-        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
+        # sketch_formula_json_path="FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+        dirty_data_path="/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+        API_file_path="Formula_Imputation/examples/API/api_ust_gpt.txt",
         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
+        result_save_path="Formula_Imputation/examples/result",
         model="gpt4"
     )
     llm.run()

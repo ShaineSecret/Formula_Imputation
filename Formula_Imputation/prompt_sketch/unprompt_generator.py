@@ -112,7 +112,8 @@ Give only the json file for your reply, and follow the format extremly. Do not g
         print(f"###################### Now generating unprompt {self.dirty_data_path} ######################")
         unprompt_answer, unprompt_answer_file_path = self.answer()
         print(f"###################### Here is the unprompt answer ######################")
-        unprompt_answer = unprompt_answer["choices"][0]["message"]["content"]
+        if self.model != "gpt4-openai":
+            unprompt_answer = unprompt_answer["choices"][0]["message"]["content"]
         print(unprompt_answer)
         
         return unprompt_answer, unprompt_answer_file_path
@@ -120,11 +121,11 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 
 if __name__ == "__main__":
     llm = UnpromptGeneratorFormula(
-        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
+        # sketch_formula_json_path="FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+        dirty_data_path="Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+        API_file_path="Formula/Formula_Imputation/examples/API/api_ust_gpt.txt",
         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/examples/result",
+        result_save_path="Formula_Imputation/examples/result",
         model="gpt4"
     )
     print(llm.run())

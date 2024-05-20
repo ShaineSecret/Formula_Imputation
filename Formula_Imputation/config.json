@@ -1,14 +1,14 @@
 {
-    "dirty_data_dir": "Formula_Imputation/dataset/bajaj",
+    "dirty_data_dir": "Formula_Imputation/dataset/LPLChampion",
     "API_file_path": "Formula_Imputation/examples/API/API_OpenAI.txt",
     "_API_file_path": "Formula_Imputation/examples/API/api_ust_gpt.txt",
     "API_URL": "https://api.openai.com/v1/chat/completions",
     "_API_URL": "https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
     "model": "gpt4-openai",
     "_model": "gpt4-0613",
-    "imputation_method": "sketch",
+    "imputation_method": "stats",
     "_result_save_path": "Formula_Imputation/result/result_sma5_mul",
     "result_save_path": "Formula_Imputation/result",
     "temperature": 0.0,
-    "epsilon": 0.01
+    "epsilon": 1
 }

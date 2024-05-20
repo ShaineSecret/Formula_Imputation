@@ -1,0 +1,1179 @@
+['CostsOfGoodsSold', 'GrossIncome', 'Quantity', 'Tax5', 'Total', 'UnitPrice']
+******************************************* Now runing CostsOfGoodsSold *******************************************
+result_save_path
+Formula_Imputation/result/result_CostsOfGoodsSold
+###################### Now runing supermarket_dirty_1.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0         330.056          560.40
+1         330.056          220.23
+2         330.056          167.54
+3         330.056          293.88
+4         330.056          589.50
+Result of CostsOfGoodsSold supermarket_dirty_1.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_1.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_1.csv: 5
+Accuracy in round CostsOfGoodsSold supermarket_dirty_1.csv: 0.0
+###################### Now runing supermarket_dirty_2.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0         172.712          635.60
+1         121.424          145.76
+Result of CostsOfGoodsSold supermarket_dirty_2.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_2.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_2.csv: 7
+Accuracy in round CostsOfGoodsSold supermarket_dirty_2.csv: 0.0
+###################### Now runing supermarket_dirty_3.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0         507.286          631.71
+1         406.118          108.16
+Result of CostsOfGoodsSold supermarket_dirty_3.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_3.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_3.csv: 9
+Accuracy in round CostsOfGoodsSold supermarket_dirty_3.csv: 0.0
+###################### Now runing supermarket_dirty_4.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0         128.148           96.96
+Result of CostsOfGoodsSold supermarket_dirty_4.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_4.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_4.csv: 10
+Accuracy in round CostsOfGoodsSold supermarket_dirty_4.csv: 0.0
+###################### Now runing supermarket_dirty_5.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0         284.626          302.12
+1         191.746          104.88
+Result of CostsOfGoodsSold supermarket_dirty_5.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_5.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_5.csv: 12
+Accuracy in round CostsOfGoodsSold supermarket_dirty_5.csv: 0.0
+###################### Now runing supermarket_dirty_6.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0          214.25          257.39
+1          214.25           93.36
+Result of CostsOfGoodsSold supermarket_dirty_6.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_6.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_6.csv: 14
+Accuracy in round CostsOfGoodsSold supermarket_dirty_6.csv: 0.0
+###################### Now runing supermarket_dirty_7.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0         710.724          531.16
+1         286.596           53.72
+Result of CostsOfGoodsSold supermarket_dirty_7.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_7.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_7.csv: 16
+Accuracy in round CostsOfGoodsSold supermarket_dirty_7.csv: 0.0
+###################### Now runing supermarket_dirty_8.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0         126.096           75.38
+1         126.096           52.65
+2         309.760          568.61
+Result of CostsOfGoodsSold supermarket_dirty_8.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_8.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_8.csv: 19
+Accuracy in round CostsOfGoodsSold supermarket_dirty_8.csv: 0.0
+###################### Now runing supermarket_dirty_9.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0         381.362          579.12
+Result of CostsOfGoodsSold supermarket_dirty_9.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_9.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_9.csv: 20
+Accuracy in round CostsOfGoodsSold supermarket_dirty_9.csv: 0.0
+###################### Now runing supermarket_dirty_10.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0         531.492           721.3
+Result of CostsOfGoodsSold supermarket_dirty_10.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_10.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_10.csv: 21
+Accuracy in round CostsOfGoodsSold supermarket_dirty_10.csv: 0.0
+###################### Now runing supermarket_dirty_11.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0         475.110          475.93
+1         159.702          131.30
+Result of CostsOfGoodsSold supermarket_dirty_11.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_11.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_11.csv: 23
+Accuracy in round CostsOfGoodsSold supermarket_dirty_11.csv: 0.0
+###################### Now runing supermarket_dirty_12.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0         162.728           30.62
+1         401.942          412.37
+Result of CostsOfGoodsSold supermarket_dirty_12.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_12.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_12.csv: 25
+Accuracy in round CostsOfGoodsSold supermarket_dirty_12.csv: 0.0
+###################### Now runing supermarket_dirty_13.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0          270.66          433.45
+Result of CostsOfGoodsSold supermarket_dirty_13.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_13.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_13.csv: 26
+Accuracy in round CostsOfGoodsSold supermarket_dirty_13.csv: 0.0
+###################### Now runing supermarket_dirty_14.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0         170.594          241.60
+1         399.854          471.73
+2         399.854          440.64
+Result of CostsOfGoodsSold supermarket_dirty_14.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_14.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_14.csv: 29
+Accuracy in round CostsOfGoodsSold supermarket_dirty_14.csv: 0.0
+###################### Now runing supermarket_dirty_15.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0         261.806           86.00
+1         353.064          324.85
+Result of CostsOfGoodsSold supermarket_dirty_15.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_15.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_15.csv: 31
+Accuracy in round CostsOfGoodsSold supermarket_dirty_15.csv: 0.0
+###################### Now runing supermarket_dirty_16.csv ######################
+Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_CostsOfGoodsSold/data/stats_data\supermarket_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/CostsOfGoodsSold/dirty_data\supermarket_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0         298.700           95.36
+1         298.700           10.17
+2         298.700          206.13
+3         429.532          648.99
+Result of CostsOfGoodsSold supermarket_dirty_16.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round CostsOfGoodsSold supermarket_dirty_16.csv: 0
+Total in round CostsOfGoodsSold supermarket_dirty_16.csv: 35
+Accuracy in round CostsOfGoodsSold supermarket_dirty_16.csv: 0.0
+All Imputation Correct in CostsOfGoodsSold: 0
+All Total in CostsOfGoodsSold: 35
+All Accuracy in CostsOfGoodsSold : 0.0
+******************************************* Now runing GrossIncome *******************************************
+result_save_path
+Formula_Imputation/result/result_GrossIncome
+###################### Now runing supermarket_dirty_1.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           9.562          26.818
+1           7.440           7.479
+Result of GrossIncome supermarket_dirty_1.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_1.csv: 0
+Total in round GrossIncome supermarket_dirty_1.csv: 2
+Accuracy in round GrossIncome supermarket_dirty_1.csv: 0.0
+###################### Now runing supermarket_dirty_2.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           8.358           9.454
+1          23.802          23.028
+Result of GrossIncome supermarket_dirty_2.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_2.csv: 0
+Total in round GrossIncome supermarket_dirty_2.csv: 4
+Accuracy in round GrossIncome supermarket_dirty_2.csv: 0.0
+###################### Now runing supermarket_dirty_3.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           5.426           8.110
+1           5.426           4.873
+Result of GrossIncome supermarket_dirty_3.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_3.csv: 0
+Total in round GrossIncome supermarket_dirty_3.csv: 6
+Accuracy in round GrossIncome supermarket_dirty_3.csv: 0.0
+###################### Now runing supermarket_dirty_4.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           6.174           4.472
+Result of GrossIncome supermarket_dirty_4.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_4.csv: 0
+Total in round GrossIncome supermarket_dirty_4.csv: 7
+Accuracy in round GrossIncome supermarket_dirty_4.csv: 0.0
+###################### Now runing supermarket_dirty_5.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           9.945          15.355
+1           4.578           8.001
+Result of GrossIncome supermarket_dirty_5.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_5.csv: 0
+Total in round GrossIncome supermarket_dirty_5.csv: 9
+Accuracy in round GrossIncome supermarket_dirty_5.csv: 0.0
+###################### Now runing supermarket_dirty_6.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0          19.266           4.681
+1          25.807          22.198
+2          19.266           6.811
+Result of GrossIncome supermarket_dirty_6.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_6.csv: 0
+Total in round GrossIncome supermarket_dirty_6.csv: 12
+Accuracy in round GrossIncome supermarket_dirty_6.csv: 0.0
+###################### Now runing supermarket_dirty_7.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0          14.399          20.409
+1          14.399          28.762
+Result of GrossIncome supermarket_dirty_7.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_7.csv: 0
+Total in round GrossIncome supermarket_dirty_7.csv: 14
+Accuracy in round GrossIncome supermarket_dirty_7.csv: 0.0
+###################### Now runing supermarket_dirty_8.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0          15.751          19.715
+Result of GrossIncome supermarket_dirty_8.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_8.csv: 0
+Total in round GrossIncome supermarket_dirty_8.csv: 15
+Accuracy in round GrossIncome supermarket_dirty_8.csv: 0.0
+###################### Now runing supermarket_dirty_9.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0           6.243           2.057
+1           6.243           1.222
+Result of GrossIncome supermarket_dirty_9.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_9.csv: 0
+Total in round GrossIncome supermarket_dirty_9.csv: 17
+Accuracy in round GrossIncome supermarket_dirty_9.csv: 0.0
+###################### Now runing supermarket_dirty_10.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0          17.554          18.187
+Result of GrossIncome supermarket_dirty_10.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_10.csv: 0
+Total in round GrossIncome supermarket_dirty_10.csv: 18
+Accuracy in round GrossIncome supermarket_dirty_10.csv: 0.0
+###################### Now runing supermarket_dirty_11.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0          13.479           12.19
+Result of GrossIncome supermarket_dirty_11.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_11.csv: 0
+Total in round GrossIncome supermarket_dirty_11.csv: 19
+Accuracy in round GrossIncome supermarket_dirty_11.csv: 0.0
+###################### Now runing supermarket_dirty_12.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0           5.291           5.747
+Result of GrossIncome supermarket_dirty_12.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_12.csv: 0
+Total in round GrossIncome supermarket_dirty_12.csv: 20
+Accuracy in round GrossIncome supermarket_dirty_12.csv: 0.0
+###################### Now runing supermarket_dirty_13.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0           6.186          21.812
+1           6.186          13.942
+2           3.684           3.200
+Result of GrossIncome supermarket_dirty_13.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_13.csv: 0
+Total in round GrossIncome supermarket_dirty_13.csv: 23
+Accuracy in round GrossIncome supermarket_dirty_13.csv: 0.0
+###################### Now runing supermarket_dirty_14.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0           8.974          12.402
+1           8.974          11.532
+2           8.974           4.792
+Result of GrossIncome supermarket_dirty_14.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_14.csv: 0
+Total in round GrossIncome supermarket_dirty_14.csv: 26
+Accuracy in round GrossIncome supermarket_dirty_14.csv: 0.0
+###################### Now runing supermarket_dirty_15.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0          21.407          42.111
+Result of GrossIncome supermarket_dirty_15.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_15.csv: 0
+Total in round GrossIncome supermarket_dirty_15.csv: 27
+Accuracy in round GrossIncome supermarket_dirty_15.csv: 0.0
+###################### Now runing supermarket_dirty_16.csv ######################
+Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_GrossIncome/data/stats_data\supermarket_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/GrossIncome/dirty_data\supermarket_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0          25.441          23.808
+Result of GrossIncome supermarket_dirty_16.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round GrossIncome supermarket_dirty_16.csv: 0
+Total in round GrossIncome supermarket_dirty_16.csv: 28
+Accuracy in round GrossIncome supermarket_dirty_16.csv: 0.0
+All Imputation Correct in GrossIncome: 0
+All Total in GrossIncome: 28
+All Accuracy in GrossIncome : 0.0
+******************************************* Now runing Quantity *******************************************
+result_save_path
+Formula_Imputation/result/result_Quantity
+###################### Now runing supermarket_dirty_1.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0             6.6             9.0
+1             7.0             7.0
+Result of Quantity supermarket_dirty_1.csv, acc_num: 1, total: 2, accuracy: 0.5
+Imputation Correct in round Quantity supermarket_dirty_1.csv: 1
+Total in round Quantity supermarket_dirty_1.csv: 2
+Accuracy in round Quantity supermarket_dirty_1.csv: 0.5
+###################### Now runing supermarket_dirty_2.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0             4.0             7.0
+1             4.0             3.0
+Result of Quantity supermarket_dirty_2.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_2.csv: 1
+Total in round Quantity supermarket_dirty_2.csv: 4
+Accuracy in round Quantity supermarket_dirty_2.csv: 0.25
+###################### Now runing supermarket_dirty_3.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0             3.4             4.0
+1             3.4             5.0
+2             3.4             1.0
+Result of Quantity supermarket_dirty_3.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_3.csv: 1
+Total in round Quantity supermarket_dirty_3.csv: 7
+Accuracy in round Quantity supermarket_dirty_3.csv: 0.14285714285714285
+###################### Now runing supermarket_dirty_4.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0             9.0             5.0
+1             9.0             3.0
+Result of Quantity supermarket_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_4.csv: 1
+Total in round Quantity supermarket_dirty_4.csv: 9
+Accuracy in round Quantity supermarket_dirty_4.csv: 0.1111111111111111
+###################### Now runing supermarket_dirty_5.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0             4.0             7.0
+1             4.8             8.0
+Result of Quantity supermarket_dirty_5.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_5.csv: 1
+Total in round Quantity supermarket_dirty_5.csv: 11
+Accuracy in round Quantity supermarket_dirty_5.csv: 0.09090909090909091
+###################### Now runing supermarket_dirty_6.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0             3.2             1.0
+Result of Quantity supermarket_dirty_6.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_6.csv: 1
+Total in round Quantity supermarket_dirty_6.csv: 12
+Accuracy in round Quantity supermarket_dirty_6.csv: 0.08333333333333333
+###################### Now runing supermarket_dirty_7.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0             3.8             1.0
+Result of Quantity supermarket_dirty_7.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_7.csv: 1
+Total in round Quantity supermarket_dirty_7.csv: 13
+Accuracy in round Quantity supermarket_dirty_7.csv: 0.07692307692307693
+###################### Now runing supermarket_dirty_8.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0             5.4             4.0
+1             7.6             8.0
+Result of Quantity supermarket_dirty_8.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_8.csv: 1
+Total in round Quantity supermarket_dirty_8.csv: 15
+Accuracy in round Quantity supermarket_dirty_8.csv: 0.06666666666666667
+###################### Now runing supermarket_dirty_9.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0             3.8             4.0
+1             3.0             4.0
+Result of Quantity supermarket_dirty_9.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_9.csv: 1
+Total in round Quantity supermarket_dirty_9.csv: 17
+Accuracy in round Quantity supermarket_dirty_9.csv: 0.058823529411764705
+###################### Now runing supermarket_dirty_10.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0             6.6             4.0
+Result of Quantity supermarket_dirty_10.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_10.csv: 1
+Total in round Quantity supermarket_dirty_10.csv: 18
+Accuracy in round Quantity supermarket_dirty_10.csv: 0.05555555555555555
+###################### Now runing supermarket_dirty_11.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0             7.0            10.0
+Result of Quantity supermarket_dirty_11.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_11.csv: 1
+Total in round Quantity supermarket_dirty_11.csv: 19
+Accuracy in round Quantity supermarket_dirty_11.csv: 0.05263157894736842
+###################### Now runing supermarket_dirty_12.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0             5.2             1.0
+1             7.0             7.0
+2             7.4             7.0
+Result of Quantity supermarket_dirty_12.csv, acc_num: 1, total: 3, accuracy: 0.3333333333333333
+Imputation Correct in round Quantity supermarket_dirty_12.csv: 2
+Total in round Quantity supermarket_dirty_12.csv: 22
+Accuracy in round Quantity supermarket_dirty_12.csv: 0.09090909090909091
+###################### Now runing supermarket_dirty_13.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0             4.2             5.0
+Result of Quantity supermarket_dirty_13.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_13.csv: 2
+Total in round Quantity supermarket_dirty_13.csv: 23
+Accuracy in round Quantity supermarket_dirty_13.csv: 0.08695652173913043
+###################### Now runing supermarket_dirty_14.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0             4.8             1.0
+1             4.8             2.0
+Result of Quantity supermarket_dirty_14.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_14.csv: 2
+Total in round Quantity supermarket_dirty_14.csv: 25
+Accuracy in round Quantity supermarket_dirty_14.csv: 0.08
+###################### Now runing supermarket_dirty_15.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0             5.6             9.0
+1             5.4             5.0
+Result of Quantity supermarket_dirty_15.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_15.csv: 2
+Total in round Quantity supermarket_dirty_15.csv: 27
+Accuracy in round Quantity supermarket_dirty_15.csv: 0.07407407407407407
+###################### Now runing supermarket_dirty_16.csv ######################
+Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Quantity/data/stats_data\supermarket_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Quantity/dirty_data\supermarket_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0             5.2             6.0
+Result of Quantity supermarket_dirty_16.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Quantity supermarket_dirty_16.csv: 2
+Total in round Quantity supermarket_dirty_16.csv: 28
+Accuracy in round Quantity supermarket_dirty_16.csv: 0.07142857142857142
+All Imputation Correct in Quantity: 2
+All Total in Quantity: 28
+All Accuracy in Quantity : c857142
+******************************************* Now runing Tax5 *******************************************
+result_save_path
+Formula_Imputation/result/result_Tax5
+###################### Now runing supermarket_dirty_1.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0          21.206          26.915
+1          21.206          35.068
+Result of Tax5 supermarket_dirty_1.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_1.csv: 0
+Total in round Tax5 supermarket_dirty_1.csv: 2
+Accuracy in round Tax5 supermarket_dirty_1.csv: 0.0
+###################### Now runing supermarket_dirty_2.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0            24.7           47.72
+Result of Tax5 supermarket_dirty_2.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_2.csv: 0
+Total in round Tax5 supermarket_dirty_2.csv: 3
+Accuracy in round Tax5 supermarket_dirty_2.csv: 0.0
+###################### Now runing supermarket_dirty_3.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0          15.295           4.125
+1          15.295           3.748
+2          15.295          16.336
+Result of Tax5 supermarket_dirty_3.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_3.csv: 0
+Total in round Tax5 supermarket_dirty_3.csv: 6
+Accuracy in round Tax5 supermarket_dirty_3.csv: 0.0
+###################### Now runing supermarket_dirty_4.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0          13.859          15.921
+Result of Tax5 supermarket_dirty_4.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_4.csv: 0
+Total in round Tax5 supermarket_dirty_4.csv: 7
+Accuracy in round Tax5 supermarket_dirty_4.csv: 0.0
+###################### Now runing supermarket_dirty_5.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0          16.065          19.396
+1          16.065          16.466
+Result of Tax5 supermarket_dirty_5.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_5.csv: 0
+Total in round Tax5 supermarket_dirty_5.csv: 9
+Accuracy in round Tax5 supermarket_dirty_5.csv: 0.0
+###################### Now runing supermarket_dirty_6.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0          12.583          13.568
+Result of Tax5 supermarket_dirty_6.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_6.csv: 0
+Total in round Tax5 supermarket_dirty_6.csv: 10
+Accuracy in round Tax5 supermarket_dirty_6.csv: 0.0
+###################### Now runing supermarket_dirty_7.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0           9.099           0.699
+1          11.100           9.938
+2          11.100          13.742
+Result of Tax5 supermarket_dirty_7.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_7.csv: 0
+Total in round Tax5 supermarket_dirty_7.csv: 13
+Accuracy in round Tax5 supermarket_dirty_7.csv: 0.0
+###################### Now runing supermarket_dirty_8.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0           4.453           3.876
+Result of Tax5 supermarket_dirty_8.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_8.csv: 0
+Total in round Tax5 supermarket_dirty_8.csv: 14
+Accuracy in round Tax5 supermarket_dirty_8.csv: 0.0
+###################### Now runing supermarket_dirty_9.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0           5.732           5.790
+1          13.697          48.605
+Result of Tax5 supermarket_dirty_9.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_9.csv: 0
+Total in round Tax5 supermarket_dirty_9.csv: 16
+Accuracy in round Tax5 supermarket_dirty_9.csv: 0.0
+###################### Now runing supermarket_dirty_10.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0           24.34          45.325
+Result of Tax5 supermarket_dirty_10.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_10.csv: 0
+Total in round Tax5 supermarket_dirty_10.csv: 17
+Accuracy in round Tax5 supermarket_dirty_10.csv: 0.0
+###################### Now runing supermarket_dirty_11.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0           3.245           6.685
+1           6.386          13.830
+Result of Tax5 supermarket_dirty_11.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_11.csv: 0
+Total in round Tax5 supermarket_dirty_11.csv: 19
+Accuracy in round Tax5 supermarket_dirty_11.csv: 0.0
+###################### Now runing supermarket_dirty_12.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0           3.221           6.603
+1          10.363          34.830
+2          10.363          39.695
+Result of Tax5 supermarket_dirty_12.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_12.csv: 0
+Total in round Tax5 supermarket_dirty_12.csv: 22
+Accuracy in round Tax5 supermarket_dirty_12.csv: 0.0
+###################### Now runing supermarket_dirty_13.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0          12.567          13.002
+1           8.136          11.106
+Result of Tax5 supermarket_dirty_13.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_13.csv: 0
+Total in round Tax5 supermarket_dirty_13.csv: 24
+Accuracy in round Tax5 supermarket_dirty_13.csv: 0.0
+###################### Now runing supermarket_dirty_14.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0           7.984           8.315
+1          16.119          16.814
+Result of Tax5 supermarket_dirty_14.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_14.csv: 0
+Total in round Tax5 supermarket_dirty_14.csv: 26
+Accuracy in round Tax5 supermarket_dirty_14.csv: 0.0
+###################### Now runing supermarket_dirty_15.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0          13.758           1.930
+1          18.310          26.388
+2          13.758           9.898
+3          18.310          20.545
+Result of Tax5 supermarket_dirty_15.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_15.csv: 0
+Total in round Tax5 supermarket_dirty_15.csv: 30
+Accuracy in round Tax5 supermarket_dirty_15.csv: 0.0
+###################### Now runing supermarket_dirty_16.csv ######################
+Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Tax5/data/stats_data\supermarket_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Tax5/dirty_data\supermarket_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0           5.398           9.830
+1           5.398          10.128
+2          12.159          30.368
+3          12.159          27.072
+Result of Tax5 supermarket_dirty_16.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round Tax5 supermarket_dirty_16.csv: 0
+Total in round Tax5 supermarket_dirty_16.csv: 34
+Accuracy in round Tax5 supermarket_dirty_16.csv: 0.0
+All Imputation Correct in Tax5: 0
+All Total in Tax5: 34
+All Accuracy in Tax5 : 0.0
+******************************************* Now runing Total *******************************************
+result_save_path
+Formula_Imputation/result/result_Total
+###################### Now runing supermarket_dirty_1.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0         188.704         152.775
+1         441.443         666.939
+Result of Total supermarket_dirty_1.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_1.csv: 0
+Total in round Total supermarket_dirty_1.csv: 2
+Accuracy in round Total supermarket_dirty_1.csv: 0.0
+###################### Now runing supermarket_dirty_2.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0         150.763         143.986
+1         286.717         523.971
+2         215.470         235.872
+Result of Total supermarket_dirty_2.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_2.csv: 0
+Total in round Total supermarket_dirty_2.csv: 5
+Accuracy in round Total supermarket_dirty_2.csv: 0.0
+###################### Now runing supermarket_dirty_3.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0         546.676         728.112
+Result of Total supermarket_dirty_3.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_3.csv: 0
+Total in round Total supermarket_dirty_3.csv: 6
+Accuracy in round Total supermarket_dirty_3.csv: 0.0
+###################### Now runing supermarket_dirty_4.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0         109.217         122.524
+1         109.217          77.658
+2         109.217         306.810
+3         109.217          84.756
+Result of Total supermarket_dirty_4.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_4.csv: 0
+Total in round Total supermarket_dirty_4.csv: 10
+Accuracy in round Total supermarket_dirty_4.csv: 0.0
+###################### Now runing supermarket_dirty_5.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0         212.564           74.76
+Result of Total supermarket_dirty_5.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_5.csv: 0
+Total in round Total supermarket_dirty_5.csv: 11
+Accuracy in round Total supermarket_dirty_5.csv: 0.0
+###################### Now runing supermarket_dirty_6.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0         180.386         203.931
+1         470.156         936.600
+Result of Total supermarket_dirty_6.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_6.csv: 0
+Total in round Total supermarket_dirty_6.csv: 13
+Accuracy in round Total supermarket_dirty_6.csv: 0.0
+###################### Now runing supermarket_dirty_7.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0         540.128         852.705
+Result of Total supermarket_dirty_7.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_7.csv: 0
+Total in round Total supermarket_dirty_7.csv: 14
+Accuracy in round Total supermarket_dirty_7.csv: 0.0
+###################### Now runing supermarket_dirty_8.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0         166.068         253.260
+1         239.125         326.256
+Result of Total supermarket_dirty_8.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_8.csv: 0
+Total in round Total supermarket_dirty_8.csv: 16
+Accuracy in round Total supermarket_dirty_8.csv: 0.0
+###################### Now runing supermarket_dirty_9.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0         200.924         217.182
+Result of Total supermarket_dirty_9.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_9.csv: 0
+Total in round Total supermarket_dirty_9.csv: 17
+Accuracy in round Total supermarket_dirty_9.csv: 0.0
+###################### Now runing supermarket_dirty_10.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0         154.499         193.462
+Result of Total supermarket_dirty_10.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_10.csv: 0
+Total in round Total supermarket_dirty_10.csv: 18
+Accuracy in round Total supermarket_dirty_10.csv: 0.0
+###################### Now runing supermarket_dirty_11.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0         282.366         935.266
+Result of Total supermarket_dirty_11.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_11.csv: 0
+Total in round Total supermarket_dirty_11.csv: 19
+Accuracy in round Total supermarket_dirty_11.csv: 0.0
+###################### Now runing supermarket_dirty_12.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0         621.802         708.225
+1         321.359         273.798
+Result of Total supermarket_dirty_12.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_12.csv: 0
+Total in round Total supermarket_dirty_12.csv: 21
+Accuracy in round Total supermarket_dirty_12.csv: 0.0
+###################### Now runing supermarket_dirty_13.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0         129.996          95.918
+Result of Total supermarket_dirty_13.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_13.csv: 0
+Total in round Total supermarket_dirty_13.csv: 22
+Accuracy in round Total supermarket_dirty_13.csv: 0.0
+###################### Now runing supermarket_dirty_14.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0         247.817         697.935
+1         247.817          92.558
+2         247.817         165.123
+3         247.817         311.188
+4         247.817         743.820
+Result of Total supermarket_dirty_14.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_14.csv: 0
+Total in round Total supermarket_dirty_14.csv: 27
+Accuracy in round Total supermarket_dirty_14.csv: 0.0
+###################### Now runing supermarket_dirty_15.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0         148.709         182.952
+Result of Total supermarket_dirty_15.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_15.csv: 0
+Total in round Total supermarket_dirty_15.csv: 28
+Accuracy in round Total supermarket_dirty_15.csv: 0.0
+###################### Now runing supermarket_dirty_16.csv ######################
+Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_Total/data/stats_data\supermarket_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/Total/dirty_data\supermarket_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0          94.731         146.632
+Result of Total supermarket_dirty_16.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round Total supermarket_dirty_16.csv: 0
+Total in round Total supermarket_dirty_16.csv: 29
+Accuracy in round Total supermarket_dirty_16.csv: 0.0
+All Imputation Correct in Total: 0
+All Total in Total: 29
+All Accuracy in Total : 0.0
+******************************************* Now runing UnitPrice *******************************************
+result_save_path
+Formula_Imputation/result/result_UnitPrice
+###################### Now runing supermarket_dirty_1.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           46.48           14.48
+Result of UnitPrice supermarket_dirty_1.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_1.csv: 0
+Total in round UnitPrice supermarket_dirty_1.csv: 1
+Accuracy in round UnitPrice supermarket_dirty_1.csv: 0.0
+###################### Now runing supermarket_dirty_2.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0          74.148           86.04
+Result of UnitPrice supermarket_dirty_2.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_2.csv: 0
+Total in round UnitPrice supermarket_dirty_2.csv: 2
+Accuracy in round UnitPrice supermarket_dirty_2.csv: 0.0
+###################### Now runing supermarket_dirty_3.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0          73.124           33.52
+1          78.326           99.42
+Result of UnitPrice supermarket_dirty_3.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_3.csv: 0
+Total in round UnitPrice supermarket_dirty_3.csv: 4
+Accuracy in round UnitPrice supermarket_dirty_3.csv: 0.0
+###################### Now runing supermarket_dirty_4.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           52.93           69.12
+1           52.93           93.96
+Result of UnitPrice supermarket_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_4.csv: 0
+Total in round UnitPrice supermarket_dirty_4.csv: 6
+Accuracy in round UnitPrice supermarket_dirty_4.csv: 0.0
+###################### Now runing supermarket_dirty_5.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0          22.596           20.01
+1          59.518           82.63
+Result of UnitPrice supermarket_dirty_5.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_5.csv: 0
+Total in round UnitPrice supermarket_dirty_5.csv: 8
+Accuracy in round UnitPrice supermarket_dirty_5.csv: 0.0
+###################### Now runing supermarket_dirty_6.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0          32.554           44.34
+1          61.350           72.35
+Result of UnitPrice supermarket_dirty_6.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_6.csv: 0
+Total in round UnitPrice supermarket_dirty_6.csv: 10
+Accuracy in round UnitPrice supermarket_dirty_6.csv: 0.0
+###################### Now runing supermarket_dirty_7.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0          79.958           78.77
+1          71.766           41.65
+Result of UnitPrice supermarket_dirty_7.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_7.csv: 0
+Total in round UnitPrice supermarket_dirty_7.csv: 12
+Accuracy in round UnitPrice supermarket_dirty_7.csv: 0.0
+###################### Now runing supermarket_dirty_8.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0          80.716           83.06
+Result of UnitPrice supermarket_dirty_8.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_8.csv: 0
+Total in round UnitPrice supermarket_dirty_8.csv: 13
+Accuracy in round UnitPrice supermarket_dirty_8.csv: 0.0
+###################### Now runing supermarket_dirty_9.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0          51.514           76.52
+1          60.148           47.38
+Result of UnitPrice supermarket_dirty_9.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_9.csv: 0
+Total in round UnitPrice supermarket_dirty_9.csv: 15
+Accuracy in round UnitPrice supermarket_dirty_9.csv: 0.0
+###################### Now runing supermarket_dirty_10.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0          42.628           12.45
+1          48.596           82.70
+Result of UnitPrice supermarket_dirty_10.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_10.csv: 0
+Total in round UnitPrice supermarket_dirty_10.csv: 17
+Accuracy in round UnitPrice supermarket_dirty_10.csv: 0.0
+###################### Now runing supermarket_dirty_11.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0          61.798           80.79
+Result of UnitPrice supermarket_dirty_11.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_11.csv: 0
+Total in round UnitPrice supermarket_dirty_11.csv: 18
+Accuracy in round UnitPrice supermarket_dirty_11.csv: 0.0
+###################### Now runing supermarket_dirty_12.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0          39.986           51.36
+1          75.404           93.69
+Result of UnitPrice supermarket_dirty_12.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_12.csv: 0
+Total in round UnitPrice supermarket_dirty_12.csv: 20
+Accuracy in round UnitPrice supermarket_dirty_12.csv: 0.0
+###################### Now runing supermarket_dirty_13.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0           72.23           90.28
+Result of UnitPrice supermarket_dirty_13.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_13.csv: 0
+Total in round UnitPrice supermarket_dirty_13.csv: 21
+Accuracy in round UnitPrice supermarket_dirty_13.csv: 0.0
+###################### Now runing supermarket_dirty_14.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0          69.414           72.50
+1          45.500           77.95
+Result of UnitPrice supermarket_dirty_14.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_14.csv: 0
+Total in round UnitPrice supermarket_dirty_14.csv: 23
+Accuracy in round UnitPrice supermarket_dirty_14.csv: 0.0
+###################### Now runing supermarket_dirty_15.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0           68.13           83.24
+1           68.13           92.29
+Result of UnitPrice supermarket_dirty_15.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_15.csv: 0
+Total in round UnitPrice supermarket_dirty_15.csv: 25
+Accuracy in round UnitPrice supermarket_dirty_15.csv: 0.0
+###################### Now runing supermarket_dirty_16.csv ######################
+Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_16.csv
+csv file id: 16
+######################### impute successfully, clean data in: Formula_Imputation/result/result_UnitPrice/data/stats_data\supermarket_dirty_16_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/supermarket/UnitPrice/dirty_data\supermarket_dirty_16.csv ######################
+   llm_imputation  raw_data_value
+0          55.746           72.17
+Result of UnitPrice supermarket_dirty_16.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round UnitPrice supermarket_dirty_16.csv: 0
+Total in round UnitPrice supermarket_dirty_16.csv: 26
+Accuracy in round UnitPrice supermarket_dirty_16.csv: 0.0
+All Imputation Correct in UnitPrice: 0
+All Total in UnitPrice: 26
+All Accuracy in UnitPrice : 0.0
+Error ids: []
+Program ran in 2.6562113761901855 seconds.

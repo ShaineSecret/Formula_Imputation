@@ -94,10 +94,10 @@ def calculate_entropy_loss(imputed_folder_path, raw_folder_path, dirty_folder_pa
 if __name__ == '__main__':
     start_time = time.time()
     column_of_interest = "PRate"
-    sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/metric_console.txt', sys.stdout)
-    imputed_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_"+column_of_interest+"/data/code_data"
-    raw_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/"+column_of_interest+"/raw_data"
-    dirty_folder = "/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/"+column_of_interest+"/dirty_data"
-    method = 'sketch'
-    # method = 'none'
+    sys.stdout = Logger('Formula_Imputation/metric_console.txt', sys.stdout)
+    imputed_folder = "Formula_Imputation/result/result_"+column_of_interest+"/data/stats_data"
+    raw_folder = "Formula_Imputation/dataset/LPLChampion/"+column_of_interest+"/raw_data"
+    dirty_folder = "Formula_Imputation/dataset/LPLChampion/"+column_of_interest+"/dirty_data"
+    # method = 'sketch'
+    method = 'none'
     calculate_entropy_loss(imputed_folder, raw_folder, dirty_folder, column_of_interest, method)

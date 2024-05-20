@@ -1,0 +1,180 @@
+['K', 'D']
+******************************************* Now runing K *******************************************
+result_save_path
+Formula_Imputation/result/result_K
+###################### Now runing LPLChampion_dirty_1.csv ######################
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_K/data/stats_data\LPLChampion_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0            14.6            18.0
+1            13.8            10.0
+2            16.0            11.0
+3             6.2            11.0
+Result of K LPLChampion_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_1.csv: 0
+Total in round K LPLChampion_dirty_1.csv: 4
+Accuracy in round K LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_K/data/stats_data\LPLChampion_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0            12.0            46.0
+1            33.6            61.0
+2            12.8            15.0
+Result of K LPLChampion_dirty_2.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_2.csv: 0
+Total in round K LPLChampion_dirty_2.csv: 7
+Accuracy in round K LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_K/data/stats_data\LPLChampion_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0            49.4           192.0
+1             7.0            15.0
+2            46.8            16.0
+3            42.2            79.0
+Result of K LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_3.csv: 0
+Total in round K LPLChampion_dirty_3.csv: 11
+Accuracy in round K LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_K/data/stats_data\LPLChampion_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           249.8           321.0
+1            71.4             4.0
+Result of K LPLChampion_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_4.csv: 0
+Total in round K LPLChampion_dirty_4.csv: 13
+Accuracy in round K LPLChampion_dirty_4.csv: 0.0
+###################### Now runing LPLChampion_dirty_5.csv ######################
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_K/data/stats_data\LPLChampion_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0            31.2             4.0
+1            67.4           229.0
+2            37.0           100.0
+Result of K LPLChampion_dirty_5.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_5.csv: 0
+Total in round K LPLChampion_dirty_5.csv: 16
+Accuracy in round K LPLChampion_dirty_5.csv: 0.0
+###################### Now runing LPLChampion_dirty_6.csv ######################
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_K/data/stats_data\LPLChampion_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0            23.0             6.0
+1            21.2             4.0
+2            14.4             2.0
+Result of K LPLChampion_dirty_6.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round K LPLChampion_dirty_6.csv: 0
+Total in round K LPLChampion_dirty_6.csv: 19
+Accuracy in round K LPLChampion_dirty_6.csv: 0.0
+All Imputation Correct in K: 0
+All Total in K: 19
+All Accuracy in K : 0.0
+******************************************* Now runing D *******************************************
+result_save_path
+Formula_Imputation/result/result_D
+###################### Now runing LPLChampion_dirty_1.csv ######################
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_D/data/stats_data\LPLChampion_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0            24.4             3.0
+1            16.2             8.0
+2            53.4            87.0
+3            16.2            21.0
+Result of D LPLChampion_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_1.csv: 0
+Total in round D LPLChampion_dirty_1.csv: 4
+Accuracy in round D LPLChampion_dirty_1.csv: 0.0
+###################### Now runing LPLChampion_dirty_2.csv ######################
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_D/data/stats_data\LPLChampion_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0            20.0             3.0
+1            20.0             3.0
+2            12.0            19.0
+3            21.0            13.0
+Result of D LPLChampion_dirty_2.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_2.csv: 0
+Total in round D LPLChampion_dirty_2.csv: 8
+Accuracy in round D LPLChampion_dirty_2.csv: 0.0
+###################### Now runing LPLChampion_dirty_3.csv ######################
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_D/data/stats_data\LPLChampion_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0             6.6            18.0
+1            32.8            15.0
+2            25.2            34.0
+3            38.8            43.0
+Result of D LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_3.csv: 0
+Total in round D LPLChampion_dirty_3.csv: 12
+Accuracy in round D LPLChampion_dirty_3.csv: 0.0
+###################### Now runing LPLChampion_dirty_4.csv ######################
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_D/data/stats_data\LPLChampion_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0            24.4             8.0
+1            31.8            20.0
+2            19.4             4.0
+3           104.0            71.0
+4            24.0             8.0
+Result of D LPLChampion_dirty_4.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_4.csv: 0
+Total in round D LPLChampion_dirty_4.csv: 17
+Accuracy in round D LPLChampion_dirty_4.csv: 0.0
+###################### Now runing LPLChampion_dirty_5.csv ######################
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_D/data/stats_data\LPLChampion_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0            88.2           193.0
+1            72.4           113.0
+2            22.2             3.0
+3            42.0            76.0
+Result of D LPLChampion_dirty_5.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_5.csv: 0
+Total in round D LPLChampion_dirty_5.csv: 21
+Accuracy in round D LPLChampion_dirty_5.csv: 0.0
+###################### Now runing LPLChampion_dirty_6.csv ######################
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_D/data/stats_data\LPLChampion_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0            24.8            46.0
+1            24.8            10.0
+2            74.8           151.0
+3            42.8            35.0
+4            19.6            11.0
+Result of D LPLChampion_dirty_6.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round D LPLChampion_dirty_6.csv: 0
+Total in round D LPLChampion_dirty_6.csv: 26
+Accuracy in round D LPLChampion_dirty_6.csv: 0.0
+All Imputation Correct in D: 0
+All Total in D: 26
+All Accuracy in D : 0.0
+Error ids: []
+Program ran in 0.43451476097106934 seconds.

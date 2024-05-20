@@ -197,11 +197,11 @@ class llmRuleImputation:
 
 if __name__ == '__main__':
     llm_retrieve_imputation = llmRuleImputation(
-        llm_response_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result/response/cot_response/bajaj_test_gemma_imputed.json",
-        dirty_data_path='/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv',
-        result_save_path='/hpc2hdd/home/yzhang269/Formula_Imputation/result',
+        llm_response_path="Formula_Imputation/result/response/cot_response/bajaj_test_gemma_imputed.json",
+        dirty_data_path='Formula_Imputation/examples/data_test/bajaj_test_gemma.csv',
+        result_save_path='Formula_Imputation/result',
         prompt_method='unprompt',
-        API_file_path='/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt',
+        API_file_path='Formula_Imputation/examples/API/api_ust_gpt.txt',
         API_URL='https://gpt-api.hkust-gz.edu.cn/v1/chat/completions',
         temperature=0.0,
         model='gpt4')

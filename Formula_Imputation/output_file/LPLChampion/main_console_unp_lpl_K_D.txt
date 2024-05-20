@@ -1,9 +1,9 @@
 ['K', 'D']
 ******************************************* Now runing K *******************************************
 result_save_path
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K
+Formula_Imputation/result/result_K
 ###################### Now runing LPLChampion_dirty_1.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_1.csv
 csv file id: 1
 
         
@@ -125,51 +125,40 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_1.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+"missing value 1": {"row": 4, "column": "K", "value": 1},
+"missing value 2": {"row": 8, "column": "K", "value": 1},
+"missing value 3": {"row": 10, "column": "K", "value": 1},
+"missing value 4": {"row": 11, "column": "K", "value": 1}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column. The missing values are in the 'K' column for the rows 4, 8, 10, and 11. We can calculate the mean of the 'K' column excluding the NaN values and use this mean to fill in the missing values.
-
-Here is the JSON file with the imputed values:
-
 ```json
 {
-"missing value 1": {"row": 4, "column": "K", "value": 12.5},
-"missing value 2": {"row": 8, "column": "K", "value": 12.5},
-"missing value 3": {"row": 10, "column": "K", "value": 12.5},
-"missing value 4": {"row": 11, "column": "K", "value": 12.5}
+"missing value 1": {"row": 4, "column": "K", "value": 1},
+"missing value 2": {"row": 8, "column": "K", "value": 1},
+"missing value 3": {"row": 10, "column": "K", "value": 1},
+"missing value 4": {"row": 11, "column": "K", "value": 1}
 }
 ```
-
-Note: The value 12.5 is an example. You need to calculate the mean of the 'K' column excluding the NaN values to get the actual value for imputation.
-To fill in the missing values, we can use the mean of the column. The missing values are in the 'K' column for the rows 4, 8, 10, and 11. We can calculate the mean of the 'K' column excluding the NaN values and use this mean to fill in the missing values.
-
-Here is the JSON file with the imputed values:
-
-```json
-{
-"missing value 1": {"row": 4, "column": "K", "value": 12.5},
-"missing value 2": {"row": 8, "column": "K", "value": 12.5},
-"missing value 3": {"row": 10, "column": "K", "value": 12.5},
-"missing value 4": {"row": 11, "column": "K", "value": 12.5}
-}
-```
-
-Note: The value 12.5 is an example. You need to calculate the mean of the 'K' column excluding the NaN values to get the actual value for imputation.
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 4, 'column': 'K', 'value': 12.5}, 'missing value 2': {'row': 8, 'column': 'K', 'value': 12.5}, 'missing value 3': {'row': 10, 'column': 'K', 'value': 12.5}, 'missing value 4': {'row': 11, 'column': 'K', 'value': 12.5}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_1_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_1.csv ######################
+{'missing value 1': {'row': 4, 'column': 'K', 'value': 1}, 'missing value 2': {'row': 8, 'column': 'K', 'value': 1}, 'missing value 3': {'row': 10, 'column': 'K', 'value': 1}, 'missing value 4': {'row': 11, 'column': 'K', 'value': 1}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_1_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_1.csv ######################
    llm_imputation  raw_data_value
-0            12.5            18.0
-1            12.5            10.0
-2            12.5            11.0
-3            12.5            11.0
+0             1.0            18.0
+1             1.0            10.0
+2             1.0            11.0
+3             1.0            11.0
 Result of K LPLChampion_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
 Imputation Correct in round K LPLChampion_dirty_1.csv: 0
 Total in round K LPLChampion_dirty_1.csv: 4
 Accuracy in round K LPLChampion_dirty_1.csv: 0.0
 ###################### Now runing LPLChampion_dirty_2.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_2.csv
 csv file id: 2
 
         
@@ -291,52 +280,37 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_2.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+"missing value 1": {"row": 2, "column": "K", "value": 15},
+"missing value 2": {"row": 4, "column": "K", "value": 15},
+"missing value 3": {"row": 14, "column": "K", "value": 15}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the 'K' column. The mean can be calculated by summing all the available 'K' values and dividing by the count of available 'K' values. 
-
-Let's assume the mean of 'K' column is 50 (you need to calculate it based on the actual data). 
-
-The missing values are in the rows 2, 4, and 14. So, the JSON file would look like this:
-
-### json
+```json
 {
-"missing value 1": {"row": 2, "column": "K", "value": 50},
-"missing value 2": {"row": 4, "column": "K", "value": 50},
-"missing value 3": {"row": 14, "column": "K", "value": 50}
+"missing value 1": {"row": 2, "column": "K", "value": 15},
+"missing value 2": {"row": 4, "column": "K", "value": 15},
+"missing value 3": {"row": 14, "column": "K", "value": 15}
 }
-### json
-
-Please note that the actual mean value might be different, you need to calculate it based on the actual data.
-To fill in the missing values, we can use the mean of the 'K' column. The mean can be calculated by summing all the available 'K' values and dividing by the count of available 'K' values. 
-
-Let's assume the mean of 'K' column is 50 (you need to calculate it based on the actual data). 
-
-The missing values are in the rows 2, 4, and 14. So, the JSON file would look like this:
-
-### json
-{
-"missing value 1": {"row": 2, "column": "K", "value": 50},
-"missing value 2": {"row": 4, "column": "K", "value": 50},
-"missing value 3": {"row": 14, "column": "K", "value": 50}
-}
-### json
-
-Please note that the actual mean value might be different, you need to calculate it based on the actual data.
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 2, 'column': 'K', 'value': 50}, 'missing value 2': {'row': 4, 'column': 'K', 'value': 50}, 'missing value 3': {'row': 14, 'column': 'K', 'value': 50}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_2_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_2.csv ######################
+{'missing value 1': {'row': 2, 'column': 'K', 'value': 15}, 'missing value 2': {'row': 4, 'column': 'K', 'value': 15}, 'missing value 3': {'row': 14, 'column': 'K', 'value': 15}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_2_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_2.csv ######################
    llm_imputation  raw_data_value
-0            50.0            46.0
-1            50.0            61.0
-2            50.0            15.0
-Result of K LPLChampion_dirty_2.csv, acc_num: 0, total: 3, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_2.csv: 0
+0            15.0            46.0
+1            15.0            61.0
+2            15.0            15.0
+Result of K LPLChampion_dirty_2.csv, acc_num: 1, total: 3, accuracy: 0.3333333333333333
+Imputation Correct in round K LPLChampion_dirty_2.csv: 1
 Total in round K LPLChampion_dirty_2.csv: 7
-Accuracy in round K LPLChampion_dirty_2.csv: 0.0
+Accuracy in round K LPLChampion_dirty_2.csv: 0.14285714285714285
 ###################### Now runing LPLChampion_dirty_3.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_3.csv
 csv file id: 3
 
         
@@ -458,59 +432,40 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_3.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+  "missing value 1": {"row": 3, "column": "K", "value": 15.5},
+  "missing value 2": {"row": 9, "column": "K", "value": 15.5},
+  "missing value 3": {"row": 17, "column": "K", "value": 15.5},
+  "missing value 4": {"row": 18, "column": "K", "value": 15.5}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column where the missing value is located. This is a common method for handling missing data. 
-
-First, we need to calculate the mean of the 'K' column. The mean is calculated by summing all the values in the column and dividing by the number of non-missing values. 
-
-The mean of the 'K' column is (808+84+5+11+28+15+26+3+7+61+9+18+45+2+1+31)/16 = 31.125
-
-So, we can fill in the missing values in the 'K' column with 31.125.
-
-Here is the JSON file:
-
-### json
+```json
 {
-"missing value 1": {"row": 3, "column": "K", "value": 31.125},
-"missing value 2": {"row": 9, "column": "K", "value": 31.125},
-"missing value 3": {"row": 17, "column": "K", "value": 31.125},
-"missing value 4": {"row": 18, "column": "K", "value": 31.125}
+  "missing value 1": {"row": 3, "column": "K", "value": 15.5},
+  "missing value 2": {"row": 9, "column": "K", "value": 15.5},
+  "missing value 3": {"row": 17, "column": "K", "value": 15.5},
+  "missing value 4": {"row": 18, "column": "K", "value": 15.5}
 }
-### json
-To fill in the missing values, we can use the mean of the column where the missing value is located. This is a common method for handling missing data. 
-
-First, we need to calculate the mean of the 'K' column. The mean is calculated by summing all the values in the column and dividing by the number of non-missing values. 
-
-The mean of the 'K' column is (808+84+5+11+28+15+26+3+7+61+9+18+45+2+1+31)/16 = 31.125
-
-So, we can fill in the missing values in the 'K' column with 31.125.
-
-Here is the JSON file:
-
-### json
-{
-"missing value 1": {"row": 3, "column": "K", "value": 31.125},
-"missing value 2": {"row": 9, "column": "K", "value": 31.125},
-"missing value 3": {"row": 17, "column": "K", "value": 31.125},
-"missing value 4": {"row": 18, "column": "K", "value": 31.125}
-}
-### json
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 3, 'column': 'K', 'value': 31.125}, 'missing value 2': {'row': 9, 'column': 'K', 'value': 31.125}, 'missing value 3': {'row': 17, 'column': 'K', 'value': 31.125}, 'missing value 4': {'row': 18, 'column': 'K', 'value': 31.125}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_3_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_3.csv ######################
+{'missing value 1': {'row': 3, 'column': 'K', 'value': 15.5}, 'missing value 2': {'row': 9, 'column': 'K', 'value': 15.5}, 'missing value 3': {'row': 17, 'column': 'K', 'value': 15.5}, 'missing value 4': {'row': 18, 'column': 'K', 'value': 15.5}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_3_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_3.csv ######################
    llm_imputation  raw_data_value
-0          31.125           192.0
-1          31.125            15.0
-2          31.125            16.0
-3          31.125            79.0
-Result of K LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_3.csv: 0
+0            15.5           192.0
+1            15.5            15.0
+2            15.5            16.0
+3            15.5            79.0
+Result of K LPLChampion_dirty_3.csv, acc_num: 2, total: 4, accuracy: 0.5
+Imputation Correct in round K LPLChampion_dirty_3.csv: 3
 Total in round K LPLChampion_dirty_3.csv: 11
-Accuracy in round K LPLChampion_dirty_3.csv: 0.0
+Accuracy in round K LPLChampion_dirty_3.csv: 0.2727272727272727
 ###################### Now runing LPLChampion_dirty_4.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv
 csv file id: 4
 
         
@@ -632,49 +587,34 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+  "missing value 1": {"row": 9, "column": "K", "value": 235},
+  "missing value 2": {"row": 17, "column": "K", "value": 235}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column where the missing value is located. This is a common method for handling missing data. 
-
-First, we need to calculate the mean of the 'K' column. The mean is the sum of all values divided by the number of values. In this case, we have 18 values and their sum is 1806. So, the mean is 1806/18 = 100.33. 
-
-We can use this value to fill in the missing values in the 'K' column. 
-
-Here is the JSON file:
-
-### json
+```json
 {
-"missing value 1": {"row": 9, "column": "K", "value": 100.33},
-"missing value 2": {"row": 17, "column": "K", "value": 100.33}
+  "missing value 1": {"row": 9, "column": "K", "value": 235},
+  "missing value 2": {"row": 17, "column": "K", "value": 235}
 }
-### json
-To fill in the missing values, we can use the mean of the column where the missing value is located. This is a common method for handling missing data. 
-
-First, we need to calculate the mean of the 'K' column. The mean is the sum of all values divided by the number of values. In this case, we have 18 values and their sum is 1806. So, the mean is 1806/18 = 100.33. 
-
-We can use this value to fill in the missing values in the 'K' column. 
-
-Here is the JSON file:
-
-### json
-{
-"missing value 1": {"row": 9, "column": "K", "value": 100.33},
-"missing value 2": {"row": 17, "column": "K", "value": 100.33}
-}
-### json
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 9, 'column': 'K', 'value': 100.33}, 'missing value 2': {'row': 17, 'column': 'K', 'value': 100.33}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_4_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_4.csv ######################
+{'missing value 1': {'row': 9, 'column': 'K', 'value': 235}, 'missing value 2': {'row': 17, 'column': 'K', 'value': 235}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_4_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_4.csv ######################
    llm_imputation  raw_data_value
-0          100.33           321.0
-1          100.33             4.0
+0           235.0           321.0
+1           235.0             4.0
 Result of K LPLChampion_dirty_4.csv, acc_num: 0, total: 2, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_4.csv: 0
+Imputation Correct in round K LPLChampion_dirty_4.csv: 3
 Total in round K LPLChampion_dirty_4.csv: 13
-Accuracy in round K LPLChampion_dirty_4.csv: 0.0
+Accuracy in round K LPLChampion_dirty_4.csv: 0.23076923076923078
 ###################### Now runing LPLChampion_dirty_5.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_5.csv
 csv file id: 5
 
         
@@ -796,56 +736,37 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_5.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+"missing value 1": {"row": 8, "column": "K", "value": 53},
+"missing value 2": {"row": 12, "column": "K", "value": 53},
+"missing value 3": {"row": 15, "column": "K", "value": 53}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column. The mean is a common method to fill in missing values, especially when the data is numerical. 
-
-First, we need to calculate the mean of the 'K' column. The mean is calculated by summing all the values in the column and dividing by the number of non-missing values. 
-
-The sum of the 'K' column is 616 and the number of non-missing values is 17. Therefore, the mean is 616 / 17 = 36.24. 
-
-We can round this to the nearest whole number, as the 'K' column seems to contain only whole numbers. Therefore, the mean is 36.
-
-Now, we can fill in the missing values with this mean. The missing values are in rows 8, 12, and 15.
-
-Here is the JSON file:
-
+```json
 {
-"missing value 1": {"row": 8, "column": "K", "value": 36},
-"missing value 2": {"row": 12, "column": "K", "value": 36},
-"missing value 3": {"row": 15, "column": "K", "value": 36}
+"missing value 1": {"row": 8, "column": "K", "value": 53},
+"missing value 2": {"row": 12, "column": "K", "value": 53},
+"missing value 3": {"row": 15, "column": "K", "value": 53}
 }
-To fill in the missing values, we can use the mean of the column. The mean is a common method to fill in missing values, especially when the data is numerical. 
-
-First, we need to calculate the mean of the 'K' column. The mean is calculated by summing all the values in the column and dividing by the number of non-missing values. 
-
-The sum of the 'K' column is 616 and the number of non-missing values is 17. Therefore, the mean is 616 / 17 = 36.24. 
-
-We can round this to the nearest whole number, as the 'K' column seems to contain only whole numbers. Therefore, the mean is 36.
-
-Now, we can fill in the missing values with this mean. The missing values are in rows 8, 12, and 15.
-
-Here is the JSON file:
-
-{
-"missing value 1": {"row": 8, "column": "K", "value": 36},
-"missing value 2": {"row": 12, "column": "K", "value": 36},
-"missing value 3": {"row": 15, "column": "K", "value": 36}
-}
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 8, 'column': 'K', 'value': 36}, 'missing value 2': {'row': 12, 'column': 'K', 'value': 36}, 'missing value 3': {'row': 15, 'column': 'K', 'value': 36}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_5_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_5.csv ######################
+{'missing value 1': {'row': 8, 'column': 'K', 'value': 53}, 'missing value 2': {'row': 12, 'column': 'K', 'value': 53}, 'missing value 3': {'row': 15, 'column': 'K', 'value': 53}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_5_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_5.csv ######################
    llm_imputation  raw_data_value
-0            36.0             4.0
-1            36.0           229.0
-2            36.0           100.0
+0            53.0             4.0
+1            53.0           229.0
+2            53.0           100.0
 Result of K LPLChampion_dirty_5.csv, acc_num: 0, total: 3, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_5.csv: 0
+Imputation Correct in round K LPLChampion_dirty_5.csv: 3
 Total in round K LPLChampion_dirty_5.csv: 16
-Accuracy in round K LPLChampion_dirty_5.csv: 0.0
+Accuracy in round K LPLChampion_dirty_5.csv: 0.1875
 ###################### Now runing LPLChampion_dirty_6.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv
+Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_6.csv
 csv file id: 6
 
         
@@ -967,50 +888,43 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_6.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+"missing value 1": {"row": 1, "column": "K", "value": 24},
+"missing value 2": {"row": 9, "column": "K", "value": 24},
+"missing value 3": {"row": 13, "column": "K", "value": 24}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column. The missing values are in the 'K' column for the rows with index 1, 9, and 13. 
-
-Here is the JSON file:
-
+```json
 {
-"missing value 1": {"row": 1, "column": "K", "value": 57.23529411764706},
-"missing value 2": {"row": 9, "column": "K", "value": 57.23529411764706},
-"missing value 3": {"row": 13, "column": "K", "value": 57.23529411764706}
+"missing value 1": {"row": 1, "column": "K", "value": 24},
+"missing value 2": {"row": 9, "column": "K", "value": 24},
+"missing value 3": {"row": 13, "column": "K", "value": 24}
 }
-
-Note: The value for imputation is the mean of the 'K' column excluding the NaN values. The mean is calculated as (24+77+7+2+52+2+232+18+39+49+162+1+61+8+14+12+47)/17 = 57.23529411764706.
-To fill in the missing values, we can use the mean of the column. The missing values are in the 'K' column for the rows with index 1, 9, and 13. 
-
-Here is the JSON file:
-
-{
-"missing value 1": {"row": 1, "column": "K", "value": 57.23529411764706},
-"missing value 2": {"row": 9, "column": "K", "value": 57.23529411764706},
-"missing value 3": {"row": 13, "column": "K", "value": 57.23529411764706}
-}
-
-Note: The value for imputation is the mean of the 'K' column excluding the NaN values. The mean is calculated as (24+77+7+2+52+2+232+18+39+49+162+1+61+8+14+12+47)/17 = 57.23529411764706.
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 1, 'column': 'K', 'value': 57.23529411764706}, 'missing value 2': {'row': 9, 'column': 'K', 'value': 57.23529411764706}, 'missing value 3': {'row': 13, 'column': 'K', 'value': 57.23529411764706}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_6_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/K/dirty_data/LPLChampion_dirty_6.csv ######################
+{'missing value 1': {'row': 1, 'column': 'K', 'value': 24}, 'missing value 2': {'row': 9, 'column': 'K', 'value': 24}, 'missing value 3': {'row': 13, 'column': 'K', 'value': 24}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_K/data/unprompt_data/LPLChampion_dirty_6_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/K/dirty_data\LPLChampion_dirty_6.csv ######################
    llm_imputation  raw_data_value
-0          57.235             6.0
-1          57.235             4.0
-2          57.235             2.0
+0            24.0             6.0
+1            24.0             4.0
+2            24.0             2.0
 Result of K LPLChampion_dirty_6.csv, acc_num: 0, total: 3, accuracy: 0.0
-Imputation Correct in round K LPLChampion_dirty_6.csv: 0
+Imputation Correct in round K LPLChampion_dirty_6.csv: 3
 Total in round K LPLChampion_dirty_6.csv: 19
-Accuracy in round K LPLChampion_dirty_6.csv: 0.0
-All Imputation Correct in K: 0
+Accuracy in round K LPLChampion_dirty_6.csv: 0.15789473684210525
+All Imputation Correct in K: 3
 All Total in K: 19
-All Accuracy in K : 0.0
+All Accuracy in K : 0.15789473684210525
 ******************************************* Now runing D *******************************************
 result_save_path
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D
+Formula_Imputation/result/result_D
 ###################### Now runing LPLChampion_dirty_1.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_1.csv
 csv file id: 1
 
         
@@ -1132,59 +1046,40 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_1.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+  "missing value 1": {"row": 1, "column": "D", "value": 77},
+  "missing value 2": {"row": 6, "column": "D", "value": 144},
+  "missing value 3": {"row": 12, "column": "D", "value": 77},
+  "missing value 4": {"row": 19, "column": "D", "value": 77}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column. The mean is a common method to fill in missing values, especially when the data is numerical. 
-
-First, we calculate the mean of the 'D' column, which is the column with missing values. The mean is calculated as the sum of all values divided by the number of values. 
-
-After calculating the mean, we can fill in the missing values with this mean. 
-
-Here is the JSON file with the filled in values:
-
 ```json
 {
-"missing value 1": {"row": 1, "column": "D", "value": 68.5},
-"missing value 2": {"row": 6, "column": "D", "value": 68.5},
-"missing value 3": {"row": 12, "column": "D", "value": 68.5},
-"missing value 4": {"row": 19, "column": "D", "value": 68.5}
+  "missing value 1": {"row": 1, "column": "D", "value": 77},
+  "missing value 2": {"row": 6, "column": "D", "value": 144},
+  "missing value 3": {"row": 12, "column": "D", "value": 77},
+  "missing value 4": {"row": 19, "column": "D", "value": 77}
 }
 ```
-
-Note: The value 68.5 is a placeholder and represents the mean of the 'D' column. You would need to calculate the actual mean based on the data in the 'D' column.
-To fill in the missing values, we can use the mean of the column. The mean is a common method to fill in missing values, especially when the data is numerical. 
-
-First, we calculate the mean of the 'D' column, which is the column with missing values. The mean is calculated as the sum of all values divided by the number of values. 
-
-After calculating the mean, we can fill in the missing values with this mean. 
-
-Here is the JSON file with the filled in values:
-
-```json
-{
-"missing value 1": {"row": 1, "column": "D", "value": 68.5},
-"missing value 2": {"row": 6, "column": "D", "value": 68.5},
-"missing value 3": {"row": 12, "column": "D", "value": 68.5},
-"missing value 4": {"row": 19, "column": "D", "value": 68.5}
-}
-```
-
-Note: The value 68.5 is a placeholder and represents the mean of the 'D' column. You would need to calculate the actual mean based on the data in the 'D' column.
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 1, 'column': 'D', 'value': 68.5}, 'missing value 2': {'row': 6, 'column': 'D', 'value': 68.5}, 'missing value 3': {'row': 12, 'column': 'D', 'value': 68.5}, 'missing value 4': {'row': 19, 'column': 'D', 'value': 68.5}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_1_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_1.csv ######################
+{'missing value 1': {'row': 1, 'column': 'D', 'value': 77}, 'missing value 2': {'row': 6, 'column': 'D', 'value': 144}, 'missing value 3': {'row': 12, 'column': 'D', 'value': 77}, 'missing value 4': {'row': 19, 'column': 'D', 'value': 77}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_1_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_1.csv ######################
    llm_imputation  raw_data_value
-0            68.5             3.0
-1            68.5             8.0
-2            68.5            87.0
-3            68.5            21.0
+0            77.0             3.0
+1           144.0             8.0
+2            77.0            87.0
+3            77.0            21.0
 Result of D LPLChampion_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
 Imputation Correct in round D LPLChampion_dirty_1.csv: 0
 Total in round D LPLChampion_dirty_1.csv: 4
 Accuracy in round D LPLChampion_dirty_1.csv: 0.0
 ###################### Now runing LPLChampion_dirty_2.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv
 csv file id: 2
 
         
@@ -1306,63 +1201,40 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+### json
+{
+"missing value 1": {"row": 2, "column": "D", "value": 3},
+"missing value 2": {"row": 3, "column": "D", "value": 3},
+"missing value 3": {"row": 8, "column": "D", "value": 3},
+"missing value 4": {"row": 13, "column": "D", "value": 3}
+}
+### json
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column. The mean is a common method to fill in missing values, especially when the data is numerical. 
-
-First, we need to calculate the mean of the 'D' column. The mean is calculated by summing all the values in the column and dividing by the number of non-missing values. 
-
-The sum of the 'D' column is 3+4+4+3+10+11+17+5+34+13+45+48+15+16+33+20 = 316
-The number of non-missing values is 16.
-So, the mean is 316/16 = 19.75
-
-We can round this to the nearest whole number, as the 'D' column seems to contain only whole numbers. So, the mean is 20.
-
-Now, we can fill in the missing values with this mean. The missing values are in rows 2, 3, and 8.
-
-Here is the JSON file:
-
+### json
 {
-"missing value 1": {"row": 2, "column": "D", "value": 20},
-"missing value 2": {"row": 3, "column": "D", "value": 20},
-"missing value 3": {"row": 8, "column": "D", "value": 20},
-"missing value 4": {"row": 13, "column": "D", "value": 20}
+"missing value 1": {"row": 2, "column": "D", "value": 3},
+"missing value 2": {"row": 3, "column": "D", "value": 3},
+"missing value 3": {"row": 8, "column": "D", "value": 3},
+"missing value 4": {"row": 13, "column": "D", "value": 3}
 }
-To fill in the missing values, we can use the mean of the column. The mean is a common method to fill in missing values, especially when the data is numerical. 
-
-First, we need to calculate the mean of the 'D' column. The mean is calculated by summing all the values in the column and dividing by the number of non-missing values. 
-
-The sum of the 'D' column is 3+4+4+3+10+11+17+5+34+13+45+48+15+16+33+20 = 316
-The number of non-missing values is 16.
-So, the mean is 316/16 = 19.75
-
-We can round this to the nearest whole number, as the 'D' column seems to contain only whole numbers. So, the mean is 20.
-
-Now, we can fill in the missing values with this mean. The missing values are in rows 2, 3, and 8.
-
-Here is the JSON file:
-
-{
-"missing value 1": {"row": 2, "column": "D", "value": 20},
-"missing value 2": {"row": 3, "column": "D", "value": 20},
-"missing value 3": {"row": 8, "column": "D", "value": 20},
-"missing value 4": {"row": 13, "column": "D", "value": 20}
-}
+### json
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 2, 'column': 'D', 'value': 20}, 'missing value 2': {'row': 3, 'column': 'D', 'value': 20}, 'missing value 3': {'row': 8, 'column': 'D', 'value': 20}, 'missing value 4': {'row': 13, 'column': 'D', 'value': 20}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_2_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_2.csv ######################
+{'missing value 1': {'row': 2, 'column': 'D', 'value': 3}, 'missing value 2': {'row': 3, 'column': 'D', 'value': 3}, 'missing value 3': {'row': 8, 'column': 'D', 'value': 3}, 'missing value 4': {'row': 13, 'column': 'D', 'value': 3}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_2_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_2.csv ######################
    llm_imputation  raw_data_value
-0            20.0             3.0
-1            20.0             3.0
-2            20.0            19.0
-3            20.0            13.0
-Result of D LPLChampion_dirty_2.csv, acc_num: 0, total: 4, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_2.csv: 0
+0             3.0             3.0
+1             3.0             3.0
+2             3.0            19.0
+3             3.0            13.0
+Result of D LPLChampion_dirty_2.csv, acc_num: 2, total: 4, accuracy: 0.5
+Imputation Correct in round D LPLChampion_dirty_2.csv: 2
 Total in round D LPLChampion_dirty_2.csv: 8
-Accuracy in round D LPLChampion_dirty_2.csv: 0.0
+Accuracy in round D LPLChampion_dirty_2.csv: 0.25
 ###################### Now runing LPLChampion_dirty_3.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_3.csv
 csv file id: 3
 
         
@@ -1484,59 +1356,40 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_3.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+  "missing value 1": {"row": 1, "column": "D", "value": 28.0},
+  "missing value 2": {"row": 5, "column": "D", "value": 28.0},
+  "missing value 3": {"row": 13, "column": "D", "value": 28.0},
+  "missing value 4": {"row": 19, "column": "D", "value": 28.0}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column. The mean is a common method to fill in missing values, especially when the data is numerical. 
-
-First, we need to calculate the mean of the 'D' column. By adding all the available 'D' values and dividing by the count of available values, we get the mean as approximately 23. 
-
-Now, we can fill in the missing values in the 'D' column with this mean value. 
-
-Here is the JSON file:
-
 ```json
 {
-"missing value 1": {"row": 1, "column": "D", "value": 23},
-"missing value 2": {"row": 5, "column": "D", "value": 23},
-"missing value 3": {"row": 13, "column": "D", "value": 23},
-"missing value 4": {"row": 19, "column": "D", "value": 23}
+  "missing value 1": {"row": 1, "column": "D", "value": 28.0},
+  "missing value 2": {"row": 5, "column": "D", "value": 28.0},
+  "missing value 3": {"row": 13, "column": "D", "value": 28.0},
+  "missing value 4": {"row": 19, "column": "D", "value": 28.0}
 }
 ```
-
-Please note that the row numbers are based on a 0-indexed system, as is common in many programming languages. If your system is 1-indexed, you may need to add 1 to each row number.
-To fill in the missing values, we can use the mean of the column. The mean is a common method to fill in missing values, especially when the data is numerical. 
-
-First, we need to calculate the mean of the 'D' column. By adding all the available 'D' values and dividing by the count of available values, we get the mean as approximately 23. 
-
-Now, we can fill in the missing values in the 'D' column with this mean value. 
-
-Here is the JSON file:
-
-```json
-{
-"missing value 1": {"row": 1, "column": "D", "value": 23},
-"missing value 2": {"row": 5, "column": "D", "value": 23},
-"missing value 3": {"row": 13, "column": "D", "value": 23},
-"missing value 4": {"row": 19, "column": "D", "value": 23}
-}
-```
-
-Please note that the row numbers are based on a 0-indexed system, as is common in many programming languages. If your system is 1-indexed, you may need to add 1 to each row number.
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 1, 'column': 'D', 'value': 23}, 'missing value 2': {'row': 5, 'column': 'D', 'value': 23}, 'missing value 3': {'row': 13, 'column': 'D', 'value': 23}, 'missing value 4': {'row': 19, 'column': 'D', 'value': 23}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_3_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_3.csv ######################
+{'missing value 1': {'row': 1, 'column': 'D', 'value': 28.0}, 'missing value 2': {'row': 5, 'column': 'D', 'value': 28.0}, 'missing value 3': {'row': 13, 'column': 'D', 'value': 28.0}, 'missing value 4': {'row': 19, 'column': 'D', 'value': 28.0}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_3_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_3.csv ######################
    llm_imputation  raw_data_value
-0            23.0            18.0
-1            23.0            15.0
-2            23.0            34.0
-3            23.0            43.0
+0            28.0            18.0
+1            28.0            15.0
+2            28.0            34.0
+3            28.0            43.0
 Result of D LPLChampion_dirty_3.csv, acc_num: 0, total: 4, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_3.csv: 0
+Imputation Correct in round D LPLChampion_dirty_3.csv: 2
 Total in round D LPLChampion_dirty_3.csv: 12
-Accuracy in round D LPLChampion_dirty_3.csv: 0.0
+Accuracy in round D LPLChampion_dirty_3.csv: 0.16666666666666666
 ###################### Now runing LPLChampion_dirty_4.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_4.csv
 csv file id: 4
 
         
@@ -1658,54 +1511,43 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_4.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+"missing value 1": {"row": 1, "column": "D", "value": 32.0},
+"missing value 2": {"row": 2, "column": "D", "value": 32.0},
+"missing value 3": {"row": 8, "column": "D", "value": 32.0},
+"missing value 4": {"row": 12, "column": "D", "value": 32.0},
+"missing value 5": {"row": 16, "column": "D", "value": 32.0}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column. The missing values are in the 'D' column, which represents the number of deaths. We can calculate the mean of the 'D' column excluding the NaN values and use this mean to fill in the missing values.
-
-Here is the JSON file with the missing values filled in:
-
 ```json
 {
-"missing value 1": {"row": 1, "column": "D", "value": 58.5},
-"missing value 2": {"row": 2, "column": "D", "value": 58.5},
-"missing value 3": {"row": 8, "column": "D", "value": 58.5},
-"missing value 4": {"row": 12, "column": "D", "value": 58.5},
-"missing value 5": {"row": 16, "column": "D", "value": 58.5}
+"missing value 1": {"row": 1, "column": "D", "value": 32.0},
+"missing value 2": {"row": 2, "column": "D", "value": 32.0},
+"missing value 3": {"row": 8, "column": "D", "value": 32.0},
+"missing value 4": {"row": 12, "column": "D", "value": 32.0},
+"missing value 5": {"row": 16, "column": "D", "value": 32.0}
 }
 ```
-
-Please note that the value 58.5 is the mean of the 'D' column excluding the NaN values. This is a common method for imputing missing values when the data is numerical. However, depending on the specific context and the nature of the data, other methods for imputation might be more appropriate.
-To fill in the missing values, we can use the mean of the column. The missing values are in the 'D' column, which represents the number of deaths. We can calculate the mean of the 'D' column excluding the NaN values and use this mean to fill in the missing values.
-
-Here is the JSON file with the missing values filled in:
-
-```json
-{
-"missing value 1": {"row": 1, "column": "D", "value": 58.5},
-"missing value 2": {"row": 2, "column": "D", "value": 58.5},
-"missing value 3": {"row": 8, "column": "D", "value": 58.5},
-"missing value 4": {"row": 12, "column": "D", "value": 58.5},
-"missing value 5": {"row": 16, "column": "D", "value": 58.5}
-}
-```
-
-Please note that the value 58.5 is the mean of the 'D' column excluding the NaN values. This is a common method for imputing missing values when the data is numerical. However, depending on the specific context and the nature of the data, other methods for imputation might be more appropriate.
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 1, 'column': 'D', 'value': 58.5}, 'missing value 2': {'row': 2, 'column': 'D', 'value': 58.5}, 'missing value 3': {'row': 8, 'column': 'D', 'value': 58.5}, 'missing value 4': {'row': 12, 'column': 'D', 'value': 58.5}, 'missing value 5': {'row': 16, 'column': 'D', 'value': 58.5}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_4_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_4.csv ######################
+{'missing value 1': {'row': 1, 'column': 'D', 'value': 32.0}, 'missing value 2': {'row': 2, 'column': 'D', 'value': 32.0}, 'missing value 3': {'row': 8, 'column': 'D', 'value': 32.0}, 'missing value 4': {'row': 12, 'column': 'D', 'value': 32.0}, 'missing value 5': {'row': 16, 'column': 'D', 'value': 32.0}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_4_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_4.csv ######################
    llm_imputation  raw_data_value
-0            58.5             8.0
-1            58.5            20.0
-2            58.5             4.0
-3            58.5            71.0
-4            58.5             8.0
+0            32.0             8.0
+1            32.0            20.0
+2            32.0             4.0
+3            32.0            71.0
+4            32.0             8.0
 Result of D LPLChampion_dirty_4.csv, acc_num: 0, total: 5, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_4.csv: 0
+Imputation Correct in round D LPLChampion_dirty_4.csv: 2
 Total in round D LPLChampion_dirty_4.csv: 17
-Accuracy in round D LPLChampion_dirty_4.csv: 0.0
+Accuracy in round D LPLChampion_dirty_4.csv: 0.11764705882352941
 ###################### Now runing LPLChampion_dirty_5.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_5.csv
 csv file id: 5
 
         
@@ -1827,55 +1669,40 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_5.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+  "missing value 1": {"row": 1, "column": "D", "value": 5},
+  "missing value 2": {"row": 3, "column": "D", "value": 5},
+  "missing value 3": {"row": 10, "column": "D", "value": 5},
+  "missing value 4": {"row": 16, "column": "D", "value": 5}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column where the missing value is located. This is a common method for handling missing data. 
-
-First, we need to calculate the mean of the 'D' column. The mean is calculated by summing all the values in the column and dividing by the number of non-missing values. 
-
-The mean of the 'D' column is (5+6+37+11+60+15+72+20+5+70+108+15+43+12+148)/15 = 37.6
-
-So, we can fill in the missing values with 37.6. 
-
-Here is the JSON file:
-
+```json
 {
-"missing value 1": {"row": 1, "column": "D", "value": 37.6},
-"missing value 2": {"row": 3, "column": "D", "value": 37.6},
-"missing value 3": {"row": 10, "column": "D", "value": 37.6},
-"missing value 4": {"row": 16, "column": "D", "value": 37.6}
+  "missing value 1": {"row": 1, "column": "D", "value": 5},
+  "missing value 2": {"row": 3, "column": "D", "value": 5},
+  "missing value 3": {"row": 10, "column": "D", "value": 5},
+  "missing value 4": {"row": 16, "column": "D", "value": 5}
 }
-To fill in the missing values, we can use the mean of the column where the missing value is located. This is a common method for handling missing data. 
-
-First, we need to calculate the mean of the 'D' column. The mean is calculated by summing all the values in the column and dividing by the number of non-missing values. 
-
-The mean of the 'D' column is (5+6+37+11+60+15+72+20+5+70+108+15+43+12+148)/15 = 37.6
-
-So, we can fill in the missing values with 37.6. 
-
-Here is the JSON file:
-
-{
-"missing value 1": {"row": 1, "column": "D", "value": 37.6},
-"missing value 2": {"row": 3, "column": "D", "value": 37.6},
-"missing value 3": {"row": 10, "column": "D", "value": 37.6},
-"missing value 4": {"row": 16, "column": "D", "value": 37.6}
-}
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 1, 'column': 'D', 'value': 37.6}, 'missing value 2': {'row': 3, 'column': 'D', 'value': 37.6}, 'missing value 3': {'row': 10, 'column': 'D', 'value': 37.6}, 'missing value 4': {'row': 16, 'column': 'D', 'value': 37.6}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_5_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_5.csv ######################
+{'missing value 1': {'row': 1, 'column': 'D', 'value': 5}, 'missing value 2': {'row': 3, 'column': 'D', 'value': 5}, 'missing value 3': {'row': 10, 'column': 'D', 'value': 5}, 'missing value 4': {'row': 16, 'column': 'D', 'value': 5}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_5_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_5.csv ######################
    llm_imputation  raw_data_value
-0            37.6           193.0
-1            37.6           113.0
-2            37.6             3.0
-3            37.6            76.0
+0             5.0           193.0
+1             5.0           113.0
+2             5.0             3.0
+3             5.0            76.0
 Result of D LPLChampion_dirty_5.csv, acc_num: 0, total: 4, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_5.csv: 0
+Imputation Correct in round D LPLChampion_dirty_5.csv: 2
 Total in round D LPLChampion_dirty_5.csv: 21
-Accuracy in round D LPLChampion_dirty_5.csv: 0.0
+Accuracy in round D LPLChampion_dirty_5.csv: 0.09523809523809523
 ###################### Now runing LPLChampion_dirty_6.csv ######################
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv
+Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv
 csv file id: 6
 
         
@@ -1997,54 +1824,43 @@ Give only the json file for your reply, and follow the format extremly. Do not g
 }
 ### json
         
-###################### Now generating unprompt /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv ######################
+###################### Now generating unprompt Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv ######################
+################## Here is the response from GPT-4 Open AI#################################
+```json
+{
+"missing value 1": {"row": 1, "column": "D", "value": 50.0},
+"missing value 2": {"row": 3, "column": "D", "value": 36.0},
+"missing value 3": {"row": 5, "column": "D", "value": 62.0},
+"missing value 4": {"row": 17, "column": "D", "value": 64.0},
+"missing value 5": {"row": 18, "column": "D", "value": 36.0}
+}
+```
 ###################### Here is the unprompt answer ######################
-To fill in the missing values, we can use the mean of the column where the missing value is located. This is a common method for handling missing data. 
-
-First, we need to calculate the mean of the 'D' column. The sum of the 'D' column is 58+30+96+4+16+14+38+184+109+98+64+4+29+371+6 = 1119. The count of the non-missing values is 15. So, the mean is 1119/15 = 74.6.
-
-Now, we can fill in the missing values with this mean. The missing values are in rows 1, 3, 5, 17, and 18. 
-
-Here is the JSON file:
-
+```json
 {
-"missing value 1": {"row": 1, "column": "D", "value": 74.6},
-"missing value 2": {"row": 3, "column": "D", "value": 74.6},
-"missing value 3": {"row": 5, "column": "D", "value": 74.6},
-"missing value 4": {"row": 17, "column": "D", "value": 74.6},
-"missing value 5": {"row": 18, "column": "D", "value": 74.6}
+"missing value 1": {"row": 1, "column": "D", "value": 50.0},
+"missing value 2": {"row": 3, "column": "D", "value": 36.0},
+"missing value 3": {"row": 5, "column": "D", "value": 62.0},
+"missing value 4": {"row": 17, "column": "D", "value": 64.0},
+"missing value 5": {"row": 18, "column": "D", "value": 36.0}
 }
-To fill in the missing values, we can use the mean of the column where the missing value is located. This is a common method for handling missing data. 
-
-First, we need to calculate the mean of the 'D' column. The sum of the 'D' column is 58+30+96+4+16+14+38+184+109+98+64+4+29+371+6 = 1119. The count of the non-missing values is 15. So, the mean is 1119/15 = 74.6.
-
-Now, we can fill in the missing values with this mean. The missing values are in rows 1, 3, 5, 17, and 18. 
-
-Here is the JSON file:
-
-{
-"missing value 1": {"row": 1, "column": "D", "value": 74.6},
-"missing value 2": {"row": 3, "column": "D", "value": 74.6},
-"missing value 3": {"row": 5, "column": "D", "value": 74.6},
-"missing value 4": {"row": 17, "column": "D", "value": 74.6},
-"missing value 5": {"row": 18, "column": "D", "value": 74.6}
-}
+```
 ###################### Here is the imputation pairs ###############################
-{'missing value 1': {'row': 1, 'column': 'D', 'value': 74.6}, 'missing value 2': {'row': 3, 'column': 'D', 'value': 74.6}, 'missing value 3': {'row': 5, 'column': 'D', 'value': 74.6}, 'missing value 4': {'row': 17, 'column': 'D', 'value': 74.6}, 'missing value 5': {'row': 18, 'column': 'D', 'value': 74.6}}
-Data imputed successfully, clean data in path: /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_6_imputed.csv
-###################### Now evaluating /hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/D/dirty_data/LPLChampion_dirty_6.csv ######################
+{'missing value 1': {'row': 1, 'column': 'D', 'value': 50.0}, 'missing value 2': {'row': 3, 'column': 'D', 'value': 36.0}, 'missing value 3': {'row': 5, 'column': 'D', 'value': 62.0}, 'missing value 4': {'row': 17, 'column': 'D', 'value': 64.0}, 'missing value 5': {'row': 18, 'column': 'D', 'value': 36.0}}
+Data imputed successfully, clean data in path: Formula_Imputation/result/result_D/data/unprompt_data/LPLChampion_dirty_6_imputed.csv
+###################### Now evaluating Formula_Imputation/dataset/LPLChampion/D/dirty_data\LPLChampion_dirty_6.csv ######################
    llm_imputation  raw_data_value
-0            74.6            46.0
-1            74.6            10.0
-2            74.6           151.0
-3            74.6            35.0
-4            74.6            11.0
+0            50.0            46.0
+1            36.0            10.0
+2            62.0           151.0
+3            64.0            35.0
+4            36.0            11.0
 Result of D LPLChampion_dirty_6.csv, acc_num: 0, total: 5, accuracy: 0.0
-Imputation Correct in round D LPLChampion_dirty_6.csv: 0
+Imputation Correct in round D LPLChampion_dirty_6.csv: 2
 Total in round D LPLChampion_dirty_6.csv: 26
-Accuracy in round D LPLChampion_dirty_6.csv: 0.0
-All Imputation Correct in D: 0
+Accuracy in round D LPLChampion_dirty_6.csv: 0.07692307692307693
+All Imputation Correct in D: 2
 All Total in D: 26
-All Accuracy in D : 0.0
+All Accuracy in D : 0.07692307692307693
 Error ids: []
-Program ran in 334.230584859848 seconds.
+Program ran in 28.296748638153076 seconds.

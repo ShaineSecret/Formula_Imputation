@@ -17,7 +17,7 @@ Version:
 import os
 import json
 import sys
-sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation")
+sys.path.append("Formula_Imputation")
 import requests
 from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
@@ -105,11 +105,11 @@ class AnswerGenerator(object):
 
 if __name__ == "__main__":
     llm = AnswerGenerator(
-        # sketch_formula_json_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt",
+        # sketch_formula_json_path="FormulaImputaton/llm-sketch/prompt_templates/sketch_formula.json",
+        dirty_data_path="Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+        API_file_path="Formula_Imputation/examples/API/api_ust_gpt.txt",
         API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        save_answer_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result/sketch_answer",
+        save_answer_path="Formula_Imputation/result/sketch_answer",
         model="gpt4"
     )
     print(llm.prompt_generate())

@@ -1,0 +1,842 @@
+['congestionSurcharge', 'tipAmount', 'tollsAmount', 'totalAmount']
+******************************************* Now runing congestionSurcharge *******************************************
+result_save_path
+Formula_Imputation/result/result_congestionSurcharge
+###################### Now runing greenTrip_dirty_1.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0            0.00            0.00
+1            1.65            0.00
+2            1.10            2.75
+3            0.00            0.00
+4            1.10            0.00
+Result of congestionSurcharge greenTrip_dirty_1.csv, acc_num: 2, total: 5, accuracy: 0.4
+Imputation Correct in round congestionSurcharge greenTrip_dirty_1.csv: 2
+Total in round congestionSurcharge greenTrip_dirty_1.csv: 5
+Accuracy in round congestionSurcharge greenTrip_dirty_1.csv: 0.4
+###################### Now runing greenTrip_dirty_2.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0            0.00            2.75
+1            1.65            2.75
+2            0.55            2.75
+Result of congestionSurcharge greenTrip_dirty_2.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round congestionSurcharge greenTrip_dirty_2.csv: 2
+Total in round congestionSurcharge greenTrip_dirty_2.csv: 8
+Accuracy in round congestionSurcharge greenTrip_dirty_2.csv: 0.25
+###################### Now runing greenTrip_dirty_3.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0            0.00             0.0
+1            0.00             0.0
+2            2.75             0.0
+Result of congestionSurcharge greenTrip_dirty_3.csv, acc_num: 2, total: 3, accuracy: 0.6666666666666666
+Imputation Correct in round congestionSurcharge greenTrip_dirty_3.csv: 4
+Total in round congestionSurcharge greenTrip_dirty_3.csv: 11
+Accuracy in round congestionSurcharge greenTrip_dirty_3.csv: 0.36363636363636365
+###################### Now runing greenTrip_dirty_4.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0            1.65             0.0
+1            0.00             0.0
+Result of congestionSurcharge greenTrip_dirty_4.csv, acc_num: 1, total: 2, accuracy: 0.5
+Imputation Correct in round congestionSurcharge greenTrip_dirty_4.csv: 5
+Total in round congestionSurcharge greenTrip_dirty_4.csv: 13
+Accuracy in round congestionSurcharge greenTrip_dirty_4.csv: 0.38461538461538464
+###################### Now runing greenTrip_dirty_5.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0            1.10            2.75
+1            1.65            0.00
+2            0.55            0.00
+3            1.65            2.75
+4            2.20            0.00
+5            1.10            2.75
+6            2.20            2.75
+7            0.00            0.00
+Result of congestionSurcharge greenTrip_dirty_5.csv, acc_num: 1, total: 8, accuracy: 0.125
+Imputation Correct in round congestionSurcharge greenTrip_dirty_5.csv: 6
+Total in round congestionSurcharge greenTrip_dirty_5.csv: 21
+Accuracy in round congestionSurcharge greenTrip_dirty_5.csv: 0.2857142857142857
+###################### Now runing greenTrip_dirty_6.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0            1.65            0.00
+1            1.65            2.75
+2            0.55            0.00
+Result of congestionSurcharge greenTrip_dirty_6.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round congestionSurcharge greenTrip_dirty_6.csv: 6
+Total in round congestionSurcharge greenTrip_dirty_6.csv: 24
+Accuracy in round congestionSurcharge greenTrip_dirty_6.csv: 0.25
+###################### Now runing greenTrip_dirty_7.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+Result of congestionSurcharge greenTrip_dirty_7.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round congestionSurcharge greenTrip_dirty_7.csv: 9
+Total in round congestionSurcharge greenTrip_dirty_7.csv: 27
+Accuracy in round congestionSurcharge greenTrip_dirty_7.csv: 0.3333333333333333
+###################### Now runing greenTrip_dirty_8.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             1.1             0.0
+2             0.0             0.0
+3             0.0             0.0
+4             0.0             0.0
+Result of congestionSurcharge greenTrip_dirty_8.csv, acc_num: 4, total: 5, accuracy: 0.8
+Imputation Correct in round congestionSurcharge greenTrip_dirty_8.csv: 13
+Total in round congestionSurcharge greenTrip_dirty_8.csv: 32
+Accuracy in round congestionSurcharge greenTrip_dirty_8.csv: 0.40625
+###################### Now runing greenTrip_dirty_9.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0            0.55            0.00
+1            1.10            2.75
+2            0.55            2.75
+Result of congestionSurcharge greenTrip_dirty_9.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round congestionSurcharge greenTrip_dirty_9.csv: 13
+Total in round congestionSurcharge greenTrip_dirty_9.csv: 35
+Accuracy in round congestionSurcharge greenTrip_dirty_9.csv: 0.37142857142857144
+###################### Now runing greenTrip_dirty_10.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0            1.65            0.00
+1            1.10            0.00
+2            1.65            2.75
+3            1.65            0.00
+Result of congestionSurcharge greenTrip_dirty_10.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round congestionSurcharge greenTrip_dirty_10.csv: 13
+Total in round congestionSurcharge greenTrip_dirty_10.csv: 39
+Accuracy in round congestionSurcharge greenTrip_dirty_10.csv: 0.3333333333333333
+###################### Now runing greenTrip_dirty_11.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0            1.10            0.00
+1            1.65            0.00
+2            0.55            2.75
+3            1.10            0.00
+4            0.00            0.00
+5            0.00            0.00
+Result of congestionSurcharge greenTrip_dirty_11.csv, acc_num: 2, total: 6, accuracy: 0.3333333333333333
+Imputation Correct in round congestionSurcharge greenTrip_dirty_11.csv: 15
+Total in round congestionSurcharge greenTrip_dirty_11.csv: 45
+Accuracy in round congestionSurcharge greenTrip_dirty_11.csv: 0.3333333333333333
+###################### Now runing greenTrip_dirty_12.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0            0.55             0.0
+Result of congestionSurcharge greenTrip_dirty_12.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round congestionSurcharge greenTrip_dirty_12.csv: 15
+Total in round congestionSurcharge greenTrip_dirty_12.csv: 46
+Accuracy in round congestionSurcharge greenTrip_dirty_12.csv: 0.32608695652173914
+###################### Now runing greenTrip_dirty_13.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0             1.1            2.75
+1             0.0            0.00
+Result of congestionSurcharge greenTrip_dirty_13.csv, acc_num: 1, total: 2, accuracy: 0.5
+Imputation Correct in round congestionSurcharge greenTrip_dirty_13.csv: 16
+Total in round congestionSurcharge greenTrip_dirty_13.csv: 48
+Accuracy in round congestionSurcharge greenTrip_dirty_13.csv: 0.3333333333333333
+###################### Now runing greenTrip_dirty_14.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0            1.10             0.0
+1            1.10             0.0
+2            1.10             0.0
+3            0.55             0.0
+4            0.55             0.0
+Result of congestionSurcharge greenTrip_dirty_14.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round congestionSurcharge greenTrip_dirty_14.csv: 16
+Total in round congestionSurcharge greenTrip_dirty_14.csv: 53
+Accuracy in round congestionSurcharge greenTrip_dirty_14.csv: 0.3018867924528302
+###################### Now runing greenTrip_dirty_15.csv ######################
+Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_congestionSurcharge/data/stats_data\greenTrip_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/congestionSurcharge/dirty_data\greenTrip_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0            1.10            2.75
+1            0.55            0.00
+Result of congestionSurcharge greenTrip_dirty_15.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round congestionSurcharge greenTrip_dirty_15.csv: 16
+Total in round congestionSurcharge greenTrip_dirty_15.csv: 55
+Accuracy in round congestionSurcharge greenTrip_dirty_15.csv: 0.2909090909090909
+All Imputation Correct in congestionSurcharge: 16
+All Total in congestionSurcharge: 55
+All Accuracy in congestionSurcharge : 0.2909090909090909
+******************************************* Now runing tipAmount *******************************************
+result_save_path
+Formula_Imputation/result/result_tipAmount
+###################### Now runing greenTrip_dirty_1.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           1.424             0.0
+1           2.660             0.0
+2           2.096             0.0
+3           1.424             4.4
+Result of tipAmount greenTrip_dirty_1.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_1.csv: 0
+Total in round tipAmount greenTrip_dirty_1.csv: 4
+Accuracy in round tipAmount greenTrip_dirty_1.csv: 0.0
+###################### Now runing greenTrip_dirty_2.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0           1.838            2.16
+1           1.790            0.00
+2           1.838            1.00
+3           3.030            0.00
+Result of tipAmount greenTrip_dirty_2.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_2.csv: 0
+Total in round tipAmount greenTrip_dirty_2.csv: 8
+Accuracy in round tipAmount greenTrip_dirty_2.csv: 0.0
+###################### Now runing greenTrip_dirty_3.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0           2.906            3.41
+1           3.258            5.08
+2           2.356            0.00
+Result of tipAmount greenTrip_dirty_3.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_3.csv: 0
+Total in round tipAmount greenTrip_dirty_3.csv: 11
+Accuracy in round tipAmount greenTrip_dirty_3.csv: 0.0
+###################### Now runing greenTrip_dirty_4.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           1.848            3.25
+1           1.440            2.02
+2           1.874            0.00
+3           3.850            3.50
+Result of tipAmount greenTrip_dirty_4.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_4.csv: 0
+Total in round tipAmount greenTrip_dirty_4.csv: 15
+Accuracy in round tipAmount greenTrip_dirty_4.csv: 0.0
+###################### Now runing greenTrip_dirty_5.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           0.270            2.70
+1           3.130           10.00
+2           0.348            3.03
+3           3.346            3.97
+Result of tipAmount greenTrip_dirty_5.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_5.csv: 0
+Total in round tipAmount greenTrip_dirty_5.csv: 19
+Accuracy in round tipAmount greenTrip_dirty_5.csv: 0.0
+###################### Now runing greenTrip_dirty_6.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0           0.000             0.0
+1           0.808             1.0
+Result of tipAmount greenTrip_dirty_6.csv, acc_num: 1, total: 2, accuracy: 0.5
+Imputation Correct in round tipAmount greenTrip_dirty_6.csv: 1
+Total in round tipAmount greenTrip_dirty_6.csv: 21
+Accuracy in round tipAmount greenTrip_dirty_6.csv: 0.047619047619047616
+###################### Now runing greenTrip_dirty_7.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0           1.338            4.00
+1           6.088            7.05
+2           0.916            0.00
+3           0.716            2.52
+Result of tipAmount greenTrip_dirty_7.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_7.csv: 1
+Total in round tipAmount greenTrip_dirty_7.csv: 25
+Accuracy in round tipAmount greenTrip_dirty_7.csv: 0.04
+###################### Now runing greenTrip_dirty_8.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0           5.004            0.00
+1           5.004           15.20
+2           3.448            4.26
+3           0.976            0.00
+Result of tipAmount greenTrip_dirty_8.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_8.csv: 1
+Total in round tipAmount greenTrip_dirty_8.csv: 29
+Accuracy in round tipAmount greenTrip_dirty_8.csv: 0.034482758620689655
+###################### Now runing greenTrip_dirty_9.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0           2.492            3.91
+1           2.616            5.12
+2           3.576            3.97
+Result of tipAmount greenTrip_dirty_9.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_9.csv: 1
+Total in round tipAmount greenTrip_dirty_9.csv: 32
+Accuracy in round tipAmount greenTrip_dirty_9.csv: 0.03125
+###################### Now runing greenTrip_dirty_10.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0           0.800            2.58
+1           3.624            3.83
+Result of tipAmount greenTrip_dirty_10.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_10.csv: 1
+Total in round tipAmount greenTrip_dirty_10.csv: 34
+Accuracy in round tipAmount greenTrip_dirty_10.csv: 0.029411764705882353
+###################### Now runing greenTrip_dirty_11.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0           3.252            5.00
+1           3.122            6.36
+2           1.534            0.00
+3           1.534            0.00
+4           1.528            0.00
+Result of tipAmount greenTrip_dirty_11.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_11.csv: 1
+Total in round tipAmount greenTrip_dirty_11.csv: 39
+Accuracy in round tipAmount greenTrip_dirty_11.csv: 0.02564102564102564
+###################### Now runing greenTrip_dirty_12.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0           0.838            0.00
+1           1.296            0.00
+2           0.324            0.00
+3           1.410            2.58
+Result of tipAmount greenTrip_dirty_12.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_12.csv: 1
+Total in round tipAmount greenTrip_dirty_12.csv: 43
+Accuracy in round tipAmount greenTrip_dirty_12.csv: 0.023255813953488372
+###################### Now runing greenTrip_dirty_13.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0           2.932            9.30
+1           2.932           15.61
+2           1.816            0.00
+Result of tipAmount greenTrip_dirty_13.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_13.csv: 1
+Total in round tipAmount greenTrip_dirty_13.csv: 46
+Accuracy in round tipAmount greenTrip_dirty_13.csv: 0.021739130434782608
+###################### Now runing greenTrip_dirty_14.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0           0.656            0.00
+1           1.052            0.00
+2           1.052            1.46
+Result of tipAmount greenTrip_dirty_14.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_14.csv: 1
+Total in round tipAmount greenTrip_dirty_14.csv: 49
+Accuracy in round tipAmount greenTrip_dirty_14.csv: 0.02040816326530612
+###################### Now runing greenTrip_dirty_15.csv ######################
+Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tipAmount/data/stats_data\greenTrip_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tipAmount/dirty_data\greenTrip_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0           0.786           12.00
+1           0.486            1.64
+2           4.696            5.05
+Result of tipAmount greenTrip_dirty_15.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round tipAmount greenTrip_dirty_15.csv: 1
+Total in round tipAmount greenTrip_dirty_15.csv: 52
+Accuracy in round tipAmount greenTrip_dirty_15.csv: 0.019230769230769232
+All Imputation Correct in tipAmount: 1
+All Total in tipAmount: 52
+All Accuracy in tipAmount : 0.019230769230769232
+******************************************* Now runing tollsAmount *******************************************
+result_save_path
+Formula_Imputation/result/result_tollsAmount
+###################### Now runing greenTrip_dirty_1.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+3             0.0             0.0
+4             0.0             0.0
+5             0.0             0.0
+Result of tollsAmount greenTrip_dirty_1.csv, acc_num: 6, total: 6, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_1.csv: 6
+Total in round tollsAmount greenTrip_dirty_1.csv: 6
+Accuracy in round tollsAmount greenTrip_dirty_1.csv: 1.0
+###################### Now runing greenTrip_dirty_2.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+3             0.0             0.0
+Result of tollsAmount greenTrip_dirty_2.csv, acc_num: 4, total: 4, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_2.csv: 10
+Total in round tollsAmount greenTrip_dirty_2.csv: 10
+Accuracy in round tollsAmount greenTrip_dirty_2.csv: 1.0
+###################### Now runing greenTrip_dirty_3.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0             0.0            0.00
+1             0.0            0.00
+2             0.0            0.00
+3             0.0            0.00
+4             0.0            6.94
+Result of tollsAmount greenTrip_dirty_3.csv, acc_num: 4, total: 5, accuracy: 0.8
+Imputation Correct in round tollsAmount greenTrip_dirty_3.csv: 14
+Total in round tollsAmount greenTrip_dirty_3.csv: 15
+Accuracy in round tollsAmount greenTrip_dirty_3.csv: 0.9333333333333333
+###################### Now runing greenTrip_dirty_4.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0           0.000             0.0
+1           0.000             0.0
+2           1.388             0.0
+Result of tollsAmount greenTrip_dirty_4.csv, acc_num: 2, total: 3, accuracy: 0.6666666666666666
+Imputation Correct in round tollsAmount greenTrip_dirty_4.csv: 16
+Total in round tollsAmount greenTrip_dirty_4.csv: 18
+Accuracy in round tollsAmount greenTrip_dirty_4.csv: 0.8888888888888888
+###################### Now runing greenTrip_dirty_5.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0           0.000            0.00
+1           1.388            6.94
+2           1.388            0.00
+3           0.000            0.00
+Result of tollsAmount greenTrip_dirty_5.csv, acc_num: 2, total: 4, accuracy: 0.5
+Imputation Correct in round tollsAmount greenTrip_dirty_5.csv: 18
+Total in round tollsAmount greenTrip_dirty_5.csv: 22
+Accuracy in round tollsAmount greenTrip_dirty_5.csv: 0.8181818181818182
+###################### Now runing greenTrip_dirty_6.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+Result of tollsAmount greenTrip_dirty_6.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_6.csv: 20
+Total in round tollsAmount greenTrip_dirty_6.csv: 24
+Accuracy in round tollsAmount greenTrip_dirty_6.csv: 0.8333333333333334
+###################### Now runing greenTrip_dirty_7.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+Result of tollsAmount greenTrip_dirty_7.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_7.csv: 23
+Total in round tollsAmount greenTrip_dirty_7.csv: 27
+Accuracy in round tollsAmount greenTrip_dirty_7.csv: 0.8518518518518519
+###################### Now runing greenTrip_dirty_8.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+Result of tollsAmount greenTrip_dirty_8.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_8.csv: 26
+Total in round tollsAmount greenTrip_dirty_8.csv: 30
+Accuracy in round tollsAmount greenTrip_dirty_8.csv: 0.8666666666666667
+###################### Now runing greenTrip_dirty_9.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0           1.388             0.0
+1           0.000             0.0
+2           0.000             0.0
+3           0.000             0.0
+4           0.000             0.0
+Result of tollsAmount greenTrip_dirty_9.csv, acc_num: 4, total: 5, accuracy: 0.8
+Imputation Correct in round tollsAmount greenTrip_dirty_9.csv: 30
+Total in round tollsAmount greenTrip_dirty_9.csv: 35
+Accuracy in round tollsAmount greenTrip_dirty_9.csv: 0.8571428571428571
+###################### Now runing greenTrip_dirty_10.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+3             0.0             0.0
+Result of tollsAmount greenTrip_dirty_10.csv, acc_num: 4, total: 4, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_10.csv: 34
+Total in round tollsAmount greenTrip_dirty_10.csv: 39
+Accuracy in round tollsAmount greenTrip_dirty_10.csv: 0.8717948717948718
+###################### Now runing greenTrip_dirty_11.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+Result of tollsAmount greenTrip_dirty_11.csv, acc_num: 3, total: 3, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_11.csv: 37
+Total in round tollsAmount greenTrip_dirty_11.csv: 42
+Accuracy in round tollsAmount greenTrip_dirty_11.csv: 0.8809523809523809
+###################### Now runing greenTrip_dirty_12.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0           0.000             0.0
+1           0.000             0.0
+2           0.000             0.0
+3           1.388             0.0
+Result of tollsAmount greenTrip_dirty_12.csv, acc_num: 3, total: 4, accuracy: 0.75
+Imputation Correct in round tollsAmount greenTrip_dirty_12.csv: 40
+Total in round tollsAmount greenTrip_dirty_12.csv: 46
+Accuracy in round tollsAmount greenTrip_dirty_12.csv: 0.8695652173913043
+###################### Now runing greenTrip_dirty_13.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+3             0.0             0.0
+4             0.0             0.0
+5             0.0             0.0
+6             0.0             0.0
+Result of tollsAmount greenTrip_dirty_13.csv, acc_num: 7, total: 7, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_13.csv: 47
+Total in round tollsAmount greenTrip_dirty_13.csv: 53
+Accuracy in round tollsAmount greenTrip_dirty_13.csv: 0.8867924528301887
+###################### Now runing greenTrip_dirty_14.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+2             0.0             0.0
+3             0.0             0.0
+Result of tollsAmount greenTrip_dirty_14.csv, acc_num: 4, total: 4, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_14.csv: 51
+Total in round tollsAmount greenTrip_dirty_14.csv: 57
+Accuracy in round tollsAmount greenTrip_dirty_14.csv: 0.8947368421052632
+###################### Now runing greenTrip_dirty_15.csv ######################
+Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_tollsAmount/data/stats_data\greenTrip_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/tollsAmount/dirty_data\greenTrip_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0             0.0             0.0
+1             0.0             0.0
+Result of tollsAmount greenTrip_dirty_15.csv, acc_num: 2, total: 2, accuracy: 1.0
+Imputation Correct in round tollsAmount greenTrip_dirty_15.csv: 53
+Total in round tollsAmount greenTrip_dirty_15.csv: 59
+Accuracy in round tollsAmount greenTrip_dirty_15.csv: 0.8983050847457628
+All Imputation Correct in tollsAmount: 53
+All Total in tollsAmount: 59
+All Accuracy in tollsAmount : 0.8983050847457628
+******************************************* Now runing totalAmount *******************************************
+result_save_path
+Formula_Imputation/result/result_totalAmount
+###################### Now runing greenTrip_dirty_1.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_1.csv
+csv file id: 1
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_1_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_1.csv ######################
+   llm_imputation  raw_data_value
+0           11.93           10.20
+1           11.93           12.12
+2           15.69           17.16
+3           18.32           22.14
+4           15.69           16.32
+Result of totalAmount greenTrip_dirty_1.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_1.csv: 0
+Total in round totalAmount greenTrip_dirty_1.csv: 5
+Accuracy in round totalAmount greenTrip_dirty_1.csv: 0.0
+###################### Now runing greenTrip_dirty_2.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_2.csv
+csv file id: 2
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_2_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_2.csv ######################
+   llm_imputation  raw_data_value
+0          27.928           28.92
+Result of totalAmount greenTrip_dirty_2.csv, acc_num: 0, total: 1, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_2.csv: 0
+Total in round totalAmount greenTrip_dirty_2.csv: 6
+Accuracy in round totalAmount greenTrip_dirty_2.csv: 0.0
+###################### Now runing greenTrip_dirty_3.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_3.csv
+csv file id: 3
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_3_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_3.csv ######################
+   llm_imputation  raw_data_value
+0          28.768            32.2
+1          13.312            12.5
+Result of totalAmount greenTrip_dirty_3.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_3.csv: 0
+Total in round totalAmount greenTrip_dirty_3.csv: 8
+Accuracy in round totalAmount greenTrip_dirty_3.csv: 0.0
+###################### Now runing greenTrip_dirty_4.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_4.csv
+csv file id: 4
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_4_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_4.csv ######################
+   llm_imputation  raw_data_value
+0          55.776           61.94
+1          12.312           12.20
+2          10.950           10.53
+Result of totalAmount greenTrip_dirty_4.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_4.csv: 0
+Total in round totalAmount greenTrip_dirty_4.csv: 11
+Accuracy in round totalAmount greenTrip_dirty_4.csv: 0.0
+###################### Now runing greenTrip_dirty_5.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_5.csv
+csv file id: 5
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_5_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_5.csv ######################
+   llm_imputation  raw_data_value
+0          10.644            4.50
+1          10.364           10.10
+2          10.550           10.80
+3          14.472           15.48
+4          14.472           14.64
+5          12.924           13.80
+Result of totalAmount greenTrip_dirty_5.csv, acc_num: 0, total: 6, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_5.csv: 0
+Total in round totalAmount greenTrip_dirty_5.csv: 17
+Accuracy in round totalAmount greenTrip_dirty_5.csv: 0.0
+###################### Now runing greenTrip_dirty_6.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_6.csv
+csv file id: 6
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_6_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_6.csv ######################
+   llm_imputation  raw_data_value
+0          21.574           23.82
+1           9.704            4.50
+2          24.594           25.35
+3          15.090           15.60
+Result of totalAmount greenTrip_dirty_6.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_6.csv: 0
+Total in round totalAmount greenTrip_dirty_6.csv: 21
+Accuracy in round totalAmount greenTrip_dirty_6.csv: 0.0
+###################### Now runing greenTrip_dirty_7.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_7.csv
+csv file id: 7
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_7_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_7.csv ######################
+   llm_imputation  raw_data_value
+0          14.428            13.6
+1          27.970            23.4
+2          12.414             7.3
+Result of totalAmount greenTrip_dirty_7.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_7.csv: 0
+Total in round totalAmount greenTrip_dirty_7.csv: 24
+Accuracy in round totalAmount greenTrip_dirty_7.csv: 0.0
+###################### Now runing greenTrip_dirty_8.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_8.csv
+csv file id: 8
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_8_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_8.csv ######################
+   llm_imputation  raw_data_value
+0          15.344           15.00
+1          17.154           15.70
+2           8.740            8.70
+3          11.340           12.62
+Result of totalAmount greenTrip_dirty_8.csv, acc_num: 0, total: 4, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_8.csv: 0
+Total in round totalAmount greenTrip_dirty_8.csv: 28
+Accuracy in round totalAmount greenTrip_dirty_8.csv: 0.0
+###################### Now runing greenTrip_dirty_9.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_9.csv
+csv file id: 9
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_9_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_9.csv ######################
+   llm_imputation  raw_data_value
+0           8.124            -5.2
+1          13.880            17.1
+Result of totalAmount greenTrip_dirty_9.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_9.csv: 0
+Total in round totalAmount greenTrip_dirty_9.csv: 30
+Accuracy in round totalAmount greenTrip_dirty_9.csv: 0.0
+###################### Now runing greenTrip_dirty_10.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_10.csv
+csv file id: 10
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_10_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_10.csv ######################
+   llm_imputation  raw_data_value
+0          32.538           38.80
+1           9.066            6.60
+2          17.822           18.84
+Result of totalAmount greenTrip_dirty_10.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_10.csv: 0
+Total in round totalAmount greenTrip_dirty_10.csv: 33
+Accuracy in round totalAmount greenTrip_dirty_10.csv: 0.0
+###################### Now runing greenTrip_dirty_11.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_11.csv
+csv file id: 11
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_11_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_11.csv ######################
+   llm_imputation  raw_data_value
+0          19.868           22.14
+1          24.050           19.20
+2          21.986           21.55
+Result of totalAmount greenTrip_dirty_11.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_11.csv: 0
+Total in round totalAmount greenTrip_dirty_11.csv: 36
+Accuracy in round totalAmount greenTrip_dirty_11.csv: 0.0
+###################### Now runing greenTrip_dirty_12.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_12.csv
+csv file id: 12
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_12_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_12.csv ######################
+   llm_imputation  raw_data_value
+0          28.858           33.06
+1          27.564           41.25
+Result of totalAmount greenTrip_dirty_12.csv, acc_num: 0, total: 2, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_12.csv: 0
+Total in round totalAmount greenTrip_dirty_12.csv: 38
+Accuracy in round totalAmount greenTrip_dirty_12.csv: 0.0
+###################### Now runing greenTrip_dirty_13.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_13.csv
+csv file id: 13
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_13_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_13.csv ######################
+   llm_imputation  raw_data_value
+0          19.042            18.5
+1          28.710            28.0
+2           9.876             9.4
+Result of totalAmount greenTrip_dirty_13.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_13.csv: 0
+Total in round totalAmount greenTrip_dirty_13.csv: 41
+Accuracy in round totalAmount greenTrip_dirty_13.csv: 0.0
+###################### Now runing greenTrip_dirty_14.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_14.csv
+csv file id: 14
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_14_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_14.csv ######################
+   llm_imputation  raw_data_value
+0          12.162           12.85
+1          14.054           14.84
+2          10.824           12.12
+Result of totalAmount greenTrip_dirty_14.csv, acc_num: 0, total: 3, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_14.csv: 0
+Total in round totalAmount greenTrip_dirty_14.csv: 44
+Accuracy in round totalAmount greenTrip_dirty_14.csv: 0.0
+###################### Now runing greenTrip_dirty_15.csv ######################
+Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_15.csv
+csv file id: 15
+######################### impute successfully, clean data in: Formula_Imputation/result/result_totalAmount/data/stats_data\greenTrip_dirty_15_imputed.csv #########################
+###################### Now evaluating Formula_Imputation/dataset/greenTrip/totalAmount/dirty_data\greenTrip_dirty_15.csv ######################
+   llm_imputation  raw_data_value
+0          17.250           21.25
+1           5.080            4.50
+2          21.730           27.18
+3          14.288           13.60
+4           8.740           10.90
+Result of totalAmount greenTrip_dirty_15.csv, acc_num: 0, total: 5, accuracy: 0.0
+Imputation Correct in round totalAmount greenTrip_dirty_15.csv: 0
+Total in round totalAmount greenTrip_dirty_15.csv: 49
+Accuracy in round totalAmount greenTrip_dirty_15.csv: 0.0
+All Imputation Correct in totalAmount: 0
+All Total in totalAmount: 49
+All Accuracy in totalAmount : 0.0
+Error ids: []
+Program ran in 2.439938545227051 seconds.

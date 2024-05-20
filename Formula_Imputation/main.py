@@ -23,6 +23,7 @@ from tools.save_file import autoname_save_file
 from tools.string_to_python_script import string_to_python_script
 from tools.execute_python_script import execute_python_script
 from tools.gpt_code_imputation import gpt_code_imputation
+from tools.stats_imputate import knn_code_imputation
 from tools.summarizer import get_summary
 import json
 from typing import List
@@ -30,7 +31,7 @@ import sys
 import re
 import time
 import pandas as pd
-sys.path.append("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result")
+sys.path.append("Formula_Imputation/result")
 pd.set_option('display.max_rows', 500)
 pd.set_option('display.max_columns', 500)
 
@@ -212,63 +213,6 @@ def unprompt_imputation(input_config, dirty_data_path, raw_data_path):
     acc_item, total, accuracy = evaluation.accuracy()
     return acc_item, total, accuracy
 
-'''
-def gpt_code_imputation(input_config, dirty_data_path, raw_data_path):
-    result_save_path = input_config["result_save_path"]
-    API_file_path = input_config["API_file_path"]
-    API_URL = input_config["API_URL"]
-    temperature = input_config["temperature"]
-    model = input_config["model"]
-    prompt_template = """
-Assume you are an expert in filling in missing values. You are required to generate a Python code for the imputation of the given dirty data. The python code should take the given data for input and fill in the missing value of it.
-You must turn this data as DadaFrame of pandas in your python code. The imputed data in your python code must have same struture of columns and rows as the original data.
-The Python code need to save the dataset in csv format after imputation in this path {save_path} .
-Here is the requirement:
-Give only the Python code for your reply. Do not generate any other information! Especially ```python in here! And write your code in this format:
-### Python
-put only your rewrited python code here.
-### Python
-
-You must turn this data as DadaFrame in your python code. Here is the data:
-{data}
-            """
-    prompt = PromptTemplate.from_template(template=prompt_template)
-    dirty_data = load_formula_data(dirty_data_path=dirty_data_path, read_type=str)
-    data_save_path = autoname_save_file(result_save_path+ '/data/code_data', dirty_data_path, "csv")
-    impute_query = prompt.format(data=dirty_data, save_path=data_save_path)
-    print("######################### Here is the gpt code query #################################")
-    print(impute_query)
-    rewrited_code = llm_response(API_file_path, impute_query, API_URL, temperature, model=model)
-    impute_code_string = rewrited_code["choices"][0]["message"]["content"]
-    print("######################### Here is the rewrited code #################################")
-    print(impute_code_string)
-    impute_code_string = impute_code_string.strip('"')
-    impute_code_string = de_escape_char(impute_code_string)
-    impute_code_string = impute_code_string.replace("### Python", "")
-    impute_code_string = impute_code_string.replace("```python", "")
-    impute_code_string = impute_code_string.replace("```", "")
-    code_save_path = autoname_save_file(result_save_path + '/code_unsketch', dirty_data_path, "py")
-    string_to_python_script(code_string=impute_code_string, output_path=code_save_path)
-    try:
-        execute_python_script(code_save_path)
-        print("######################### code run successfully, code in path: {} #########################".format(code_save_path))
-    except Exception as e:
-        print("Execution gpt code no sketch failed:", e)
-        # 初始化评价指标对象，用于评估填充效果
-    evaluation = EvaluationFormulaImputation(
-        clean_data_path=data_save_path, 
-        raw_data_path=raw_data_path, 
-        dirty_data_path=dirty_data_path)
-    # 加载数据以进行评估
-    evaluation.load_evaluate_data()
-    imputation_pairs = evaluation.locate_imputation_pair()
-    print(f"###################### Now evaluating {dirty_data_path} ######################")
-    print(imputation_pairs)
-    # 计算准确率
-    acc_item, total, accuracy = evaluation.accuracy()
-    return acc_item, total, accuracy
-'''
-
 def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
     dirty_data = pd.read_csv(dirty_data_path)
     # dirty_data["date"] = dirty_data["date"].astype(str)
@@ -276,16 +220,16 @@ def rule_execute_code(result_save_path, dirty_data_path, clean_data_save_path):
     # dirty_data["InvoiceID"] = dirty_data["InvoiceID"].astype(str)
     # dirty_data["ProductLine"] = dirty_data["ProductLine"].astype(str)
     # dirty_data["Payment"] = dirty_data["Payment"].astype(str)
-    dirty_data["lpep_pickup_datetime"] = dirty_data["lpep_pickup_datetime"].astype(str)
-    dirty_data["lpep_dropoff_datetime"] = dirty_data["lpep_dropoff_datetime"].astype(str)
-    # dirty_data["Pos"] = dirty_data["Pos"].astype(str)
-    # dirty_data["Payment"] = dirty_data["Payment"].astype(str)
-    # dirty_data["Champion"] = dirty_data["Champion"].astype(str)
+    # dirty_data["lpep_pickup_datetime"] = dirty_data["lpep_pickup_datetime"].astype(str)
+    # dirty_data["lpep_dropoff_datetime"] = dirty_data["lpep_dropoff_datetime"].astype(str)
+    dirty_data["Pos"] = dirty_data["Pos"].astype(str)
+    dirty_data["Payment"] = dirty_data["Payment"].astype(str)
+    dirty_data["Champion"] = dirty_data["Champion"].astype(str)
     # dirty_data["Pos"] = dirty_data["Pos"].astype(str)
     try:
         import summary_imputed
         importlib.reload(summary_imputed)
-        print("here is the path", sys.path)
+        # print("here is the path", sys.path)
         summary_imputed.impute_missing_value(dirty_data, clean_data_save_path)
         # sys.path.pop()
         # print("here is the path for next round", sys.path)
@@ -354,7 +298,7 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
                 break
             except Exception as e:
                 print('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!')
-                print(f"执行失败: {e}, in execute code in extraction {_}, Retry: {retry} ")
+                print(f"execution fail: {e}, in execute code in extraction {_}, Retry: {retry} ")
         
         # 对填充结果进行评估
         evaluator = EvaluationFormulaImputation(
@@ -394,7 +338,10 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             print(f"Imputation Correct {acc_item}")
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
-            print(rewrite_code["choices"][0]["message"]["content"])
+            if input_config["model"] != "gpt4-openai":
+                print(rewrite_code["choices"][0]["message"]["content"])
+            else:
+                print(rewrite_code)
             retry += 1
             # return None, None
         else:
@@ -403,7 +350,10 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             print(f"Imputation Correct {acc_item}")
             print(f"Total: {total}")
             print(f"Accuracy: {accuracy}")
-            print(rewrite_code["choices"][0]["message"]["content"])
+            if input_config["model"] != "gpt4-openai":
+                print(rewrite_code["choices"][0]["message"]["content"])
+            else:
+                print(rewrite_code)
             # 对错误的草图进行反思，以生成新的草图
             sketch_reflector = SketchReflector(
                 wrong_sketch=sketch_answer,
@@ -417,7 +367,8 @@ def rule_extract(input_config, csv_folder, extract_rule_file):
             sketch_answer, sketch_answer_path = sketch_reflector.run()
 
     # 重写代码并返回
-    rewrite_code = rewrite_code["choices"][0]["message"]["content"]
+    if input_config["model"] != "gpt4-openai":
+        rewrite_code = rewrite_code["choices"][0]["message"]["content"]
     # rewrite_code = de_escape_char(rewrite_code)
     rewrite_code = rewrite_code.replace("```python", "")
     print(de_escape_char(rewrite_code))
@@ -531,7 +482,7 @@ def main(csv_special_files=None):
     返回值: 无
     """
     # 加载配置
-    with open("/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/config.json", "r") as config_file:
+    with open("Formula_Imputation/config.json", "r") as config_file:
         config = json.load(config_file)
     initial_result_save_path = config["result_save_path"]
     initial_dirty_data_path = config["dirty_data_dir"]
@@ -549,7 +500,10 @@ def main(csv_special_files=None):
     subdirs = [entry for entry in entries if os.path.isdir(os.path.join(all_csv_folder, entry))]
     # subdirs.remove("sma5_mul")
     # subdirs.remove("RSI8")
-    subdirs = ["mtaTax", "improvementSurcharge"]
+    # subdirs = ["sma5_mul"]
+    # subdirs = ["KDA"]
+    # subdirs = ["PRate", "PRateplusBRate"]
+    subdirs = ["K", "D"]
     # subdirs.remove("Bmi")
     
     print(subdirs)
@@ -643,8 +597,12 @@ def main(csv_special_files=None):
                         acc_num_temp, total_temp, accuracy_temp = unprompt_imputation(input_config=config, 
                                                                                     dirty_data_path=dirty_data_path, 
                                                                                     raw_data_path=raw_data_path)
-                    elif config["imputation_method"] == "code_unsketch":
+                    elif config["imputation_method"] == "code":
                         acc_num_temp, total_temp, accuracy_temp = gpt_code_imputation(input_config=config, 
+                                                                                    dirty_data_path=dirty_data_path, 
+                                                                                    raw_data_path=raw_data_path)
+                    elif config["imputation_method"] == "stats":
+                        acc_num_temp, total_temp, accuracy_temp = knn_code_imputation(input_config=config, 
                                                                                     dirty_data_path=dirty_data_path, 
                                                                                     raw_data_path=raw_data_path)
                     else:
@@ -658,8 +616,9 @@ def main(csv_special_files=None):
 
                 except Exception as e:
                     print('error', e)
+                    retries += 1
                     print(f"Error processing CSV file {sub_variable} {dirty_data_path}, retry {retries}/2: {e}")
-                    if retries == 1:
+                    if retries == 2:
                         error_data_ids.append(file_num)
                         print(f"###################### No Result for {sub_variable} {dirty_data_path} ######################")
                         unimpute_data = pd.read_csv(dirty_data_path)
@@ -668,7 +627,7 @@ def main(csv_special_files=None):
                         accuracy_temp = 0
                         acc_num += acc_num_temp
                         total += total_temp
-                    retries += 1
+                    
             # 计算整体准确率
             print(f"Imputation Correct in round {sub_variable} {csv_filename}: {acc_num}")
             print(f"Total in round {sub_variable} {csv_filename}: {total}")
@@ -693,15 +652,14 @@ def main(csv_special_files=None):
 
 if __name__ == '__main__':
     start_time = time.time()
-    sys.stdout = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console.txt', sys.stdout)
-    sys.stderr = Logger('/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/main_console_err.txt', sys.stderr)
+    sys.stdout = Logger('Formula_Imputation/main_console.txt', sys.stdout)
+    sys.stderr = Logger('Formula_Imputation/main_console_err.txt', sys.stderr)
     error_ids = main()
     # error_ids = main(['bajaj_dirty_28.csv'])
     print(f"Error ids: {error_ids}")
     end_time = time.time()
     run_time = end_time - start_time
     print(f"Program ran in {run_time} seconds.")
-    # output_file = "/hpc2hdd/home/yzhang269/Formula_Imputation/log.txt"
     # with open(output_file, 'w') as f:
     #     sys.stdout = f
     #     main()

@@ -360,24 +360,26 @@ You must turn this data as DadaFrame in your python code. Here is the data:
                 break
             except Exception as e:
                 print("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to execute python script $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
-                print(f"执行失败: {e}")
+                print(f"executino fail: {e}")
                 # 代码再次重写
-                # rewrite_again = rewrite_code + str(e)
-                # print(f"Here is the code need to be rewrited agian {rewrite_again}")
-                # self.rewrited_code = self.code_rewrite(rewrite_again)
-                # rewrite_code = self.rewrited_code
+                rewrite_again = rewrite_code + str(e)
+                print(f"Here is the code need to be rewrited agian {rewrite_again}")
+                self.rewrited_code = self.code_rewrite(rewrite_again)
+                rewrite_code = self.rewrited_code
+                raise e
 
         if not script_executed:
             clean_data_path = self.dirty_data_path
-            raise Exception(f"多次尝试执行Python脚本均失败, 数据源{self.dirty_data_path}")
+            raise Exception(f"mutiple execution fail, data source: {self.dirty_data_path}")
         else:
             # 尝试获取清理后的数据路径
             try:
                 clean_data_path = self.get_clean_data()
             except Exception as e:
                 print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ Fail to imputate $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
-                print(f"用temp_data填充缺失值失败: {e}")
+                print(f"imputation with temp_data fail: {e}")
                 clean_data_path = self.dirty_data_path
+                raise e
         return clean_data_path, rewrite_code, code_save_path
     # 废弃
     def code_llm_imputation_formula(self):
@@ -392,19 +394,19 @@ You must turn this data as DadaFrame in your python code. Here is the data:
         """
         # 通过调用gpt35_formula_response函数,生成imputation的响应
         self.imputation_response = llm_response(self.API_file_path, self.impute_query, self.API_URL, self.temperature)
-        answer_file_path = "/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/utils/code_impute_bajaj.json"
+        answer_file_path = "FormulaImputaton/llm-sketch/utils/code_impute_bajaj.json"
         with open(answer_file_path, "w") as f:
             json.dump(self.imputation_response, f)
         return self.imputation_response
     
 if __name__ == "__main__":
     llm_impute_formula = llmFormulaImputation(
-        # sketch_response_path="/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/examples/value_impute_bajaj.json",
-        sketch_response_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result/sketch_answer/bajaj_test_gemma_imputed.json",
-        dirty_data_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
-        API_file_path="/hpc2hdd/home/yzhang269/Formula_Imputation/examples/API/api_ust_gpt.txt",
+        # sketch_response_path="FormulaImputaton/llm-sketch/examples/value_impute_bajaj.json",
+        sketch_response_path="Formula_Imputation/result/sketch_answer/bajaj_test_gemma_imputed.json",
+        dirty_data_path="Formula_Imputation/examples/data_test/bajaj_test_gemma.csv",
+        API_file_path="Formula_Imputation/examples/API/api_ust_gpt.txt",
     API_URL="https://gpt-api.hkust-gz.edu.cn/v1/chat/completions",
-        result_save_path="/hpc2hdd/home/yzhang269/Formula_Imputation/result",
+        result_save_path="Formula_Imputation/result",
         temperature=0.0)
     # 缺少读json文件第一个函数
     print(llm_impute_formula.code_retrieve_allsktech())

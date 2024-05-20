@@ -1,14 +1,23 @@
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/result/result_PRate/data/code_data
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/PRate/raw_data
-/hpc2hdd/home/yzhang269/Formula/Formula_Imputation/dataset/LPLChampion/PRate/dirty_data
+Formula_Imputation/result/result_PRate/data/stats_data
+Formula_Imputation/dataset/LPLChampion/PRate/raw_data
+Formula_Imputation/dataset/LPLChampion/PRate/dirty_data
+################ calute metric for LPLChampion_dirty_1_imputed.csv and LPLChampion_raw_1.csv ################
+LPLChampion_dirty_1_imputed.csv RMSE: 0.02490461804565571, file num: 0
+LPLChampion_dirty_1_imputed.csv MAE: 0.016799999999999995, file num: 0
+################ calute metric for LPLChampion_dirty_2_imputed.csv and LPLChampion_raw_2.csv ################
+LPLChampion_dirty_2_imputed.csv RMSE: 0.09837052404048684, file num: 1
+LPLChampion_dirty_2_imputed.csv MAE: 0.09110000000000001, file num: 1
 ################ calute metric for LPLChampion_dirty_3_imputed.csv and LPLChampion_raw_3.csv ################
-LPLChampion_dirty_3_imputed.csv RMSE: 0.06470888656127533, file num: 0
-LPLChampion_dirty_3_imputed.csv MAE: 0.05499999999999998, file num: 0
+LPLChampion_dirty_3_imputed.csv RMSE: 0.05333021657559623, file num: 2
+LPLChampion_dirty_3_imputed.csv MAE: 0.04776, file num: 2
 ################ calute metric for LPLChampion_dirty_4_imputed.csv and LPLChampion_raw_4.csv ################
-LPLChampion_dirty_4_imputed.csv RMSE: 0.0931578947368422, file num: 1
-LPLChampion_dirty_4_imputed.csv MAE: 0.0931578947368422, file num: 1
+LPLChampion_dirty_4_imputed.csv RMSE: 0.0864, file num: 3
+LPLChampion_dirty_4_imputed.csv MAE: 0.0864, file num: 3
+################ calute metric for LPLChampion_dirty_5_imputed.csv and LPLChampion_raw_5.csv ################
+LPLChampion_dirty_5_imputed.csv RMSE: 0.11625347306639917, file num: 4
+LPLChampion_dirty_5_imputed.csv MAE: 0.10115, file num: 4
 ################ calute metric for LPLChampion_dirty_6_imputed.csv and LPLChampion_raw_6.csv ################
-LPLChampion_dirty_6_imputed.csv RMSE: 0.03131372514914268, file num: 2
-LPLChampion_dirty_6_imputed.csv MAE: 0.0312777777777778, file num: 2
-All Average RMSE: 0.06306016881575341, file num: 3
-All Average MAE: 0.059811890838206656, file num: 3
+LPLChampion_dirty_6_imputed.csv RMSE: 0.022453952881397076, file num: 5
+LPLChampion_dirty_6_imputed.csv MAE: 0.020700000000000003, file num: 5
+All Average RMSE: 0.06695213076825583, file num: 6
+All Average MAE: 0.060651666666666666, file num: 6

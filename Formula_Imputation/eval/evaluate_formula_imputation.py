@@ -103,9 +103,9 @@ class EvaluationFormulaImputation:
     
 if __name__ == '__main__':
     
-    clean_data_path = '/hpc2hdd/home/yzhang269/Formula_Imputation/result/data/unprompt_data/bajaj_test_gemma_imputed.csv'
-    dirty_data_path = '/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/examples/data_test/bajaj_test_gemma.csv'
-    raw_data_path = '/hpc2hdd/home/yzhang269/FormulaImputaton/llm-sketch/examples/data_test/bajaj_test_gemma_raw.csv'
+    clean_data_path = 'Formula_Imputation/result/data/unprompt_data/bajaj_test_gemma_imputed.csv'
+    dirty_data_path = 'FormulaImputaton/llm-sketch/examples/data_test/bajaj_test_gemma.csv'
+    raw_data_path = 'FormulaImputaton/llm-sketch/examples/data_test/bajaj_test_gemma_raw.csv'
     evaluation = EvaluationFormulaImputation(clean_data_path, raw_data_path, dirty_data_path)
     evaluation.load_evaluate_data()
     print(evaluation.locate_imputation_pair())
